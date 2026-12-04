@@ -5,7 +5,7 @@
   "items": [
    "Renamed the site and podcast to ChemE Fieldbook, with a new boxed masthead and a paper-and-grid theme across every page.",
    "New icon: “CHe” spelled with periodic-table tiles, carbon (6) and helium (2).",
-   "Podcast: two-voice episodes (American English) with a player on each lesson page, playback speed, resume and lock-screen details, plus a feed for podcast apps. First episodes: Lessons 06 and 08.",
+   "Podcast: two-voice episodes (American English) with a player on each lesson page, playback speed, resume and lock-screen details, plus a feed for podcast apps.",
    "Desktop layout: contents sidebar that follows your reading, and a three-column lesson grid on the home page.",
    "Swipe down to refresh in the home-screen app, drawn as a pressure gauge that relieves at its set point.",
    "Equations typeset properly (KaTeX, rendered at build time, work offline); plain identifiers like H_st now show real subscripts.",
@@ -13,14 +13,12 @@
    "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading.",
    "Changelog now updates automatically: every noticeable change is added under its date.",
    "Process flow diagrams in new lessons are now drawn with the PFD generator skill (proper equipment symbols, tags and stream numbers) instead of quick sketches.",
-   "Lesson 02: Figure 1 redrawn as a proper process flow diagram.",
-   "Lesson 02 diagram text enlarged for screen reading.",
    "Desktop: three-column lesson layout on wide screens (contents, lesson, and a pinned podcast player), figures that open full size on click, and a redesigned framed top bar showing the lesson title.",
    "Updates now reach your browser immediately instead of showing a cached older version.",
    "References: in-text citations like [3] now jump to the reference, and every reference has a link (a direct link where the lesson gives one, otherwise a Google Scholar search for its title).",
    "Equations now carry their own “where …” definitions inside the box, and less familiar terms are defined in margin notes beside the paragraph where they first appear (inline on phones).",
-   "Each lesson shows a small source line under its header. From Lesson 09 it reads “Compiled from N sources consulted”: every source read while researching and fact-checking, cited or not, with the full list collapsed at the end of the lesson.",
-   "All 24 lesson charts redrawn as sharp SVG from each lesson's own model and numbers; new lessons publish SVG charts"
+   "Each lesson shows a small source line under its header. It reads “Compiled from N sources consulted”: every source read while researching and fact-checking, cited or not, with the full list collapsed at the end of the lesson.",
+   "Charts redrawn as sharp vector graphics that stay crisp at any zoom."
   ]
  }
 ]
