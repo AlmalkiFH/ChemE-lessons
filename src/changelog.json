@@ -13,7 +13,9 @@
    "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading.",
    "Changelog now updates automatically: every noticeable change is added under its date.",
    "Process flow diagrams in new lessons are now drawn with the PFD generator skill (proper equipment symbols, tags and stream numbers) instead of quick sketches.",
-   "Lesson 02: Figure 1 redrawn as a proper process flow diagram, with an editable SVG download."
+   "Lesson 02: Figure 1 redrawn as a proper process flow diagram, with an editable SVG download.",
+   "Desktop: wider lesson layout, figures use the full width and open full size on click, larger brand mark, and a top bar with Lessons, Changelog and Podcast links.",
+   "Lesson 02 diagram text enlarged for screen reading."
   ]
  }
 ]

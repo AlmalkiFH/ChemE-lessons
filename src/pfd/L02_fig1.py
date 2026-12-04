@@ -89,6 +89,9 @@ out = Path(__file__).with_suffix(".svg")
 d.save(str(out))
 # crop the empty title band off the top
 svg = out.read_text().replace(f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"', f'width="{W}" height="{H-120}" viewBox="0 120 {W} {H-120}"')
+# web legibility: the sheet is shown ~700 px wide, so enlarge all text ~40 %
+import re
+svg = re.sub(r'font-size="([\d.]+)"', lambda m: f'font-size="{float(m.group(1))*1.4:.1f}"', svg)
 out.write_text(svg)
 if __name__ == "__main__":
     render(str(out), str(out.with_suffix(".png")), width=2800)

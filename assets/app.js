@@ -191,6 +191,15 @@
     });
   }
 
+  // click a figure to view it full size
+  var figs = document.querySelectorAll('.prose figure img');
+  if (figs.length) {
+    var z = document.createElement('div'); z.id = 'zoom'; z.innerHTML = '<img alt="">'; document.body.appendChild(z);
+    z.addEventListener('click', function () { z.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+    [].forEach.call(figs, function (im) { im.addEventListener('click', function () { z.firstChild.src = im.src; z.firstChild.alt = im.alt; z.classList.add('on'); }); });
+  }
+
   // offline support
   if ('serviceWorker' in navigator) {
     var swPath = document.body.classList.contains('lesson') ? '../sw.js' : 'sw.js';

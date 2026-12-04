@@ -48,3 +48,4 @@ if __name__ == "__main__":
     icon(180, a / "apple-touch-icon.png")
     icon(512, a / "icon-maskable-512.png", pad=0.1)
     icon(64, a / "favicon-64.png", tight=True)
+    icon(128, a / "brand-128.png", tight=True)

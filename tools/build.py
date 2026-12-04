@@ -31,7 +31,7 @@ OUT_LESSONS = ROOT / "lessons"
 OUT_FIGS = ROOT / "assets" / "figs"
 SITE_TITLE = "ChemE Fieldbook"
 SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
-BRAND = '<a href="{home}" class="brand" aria-label="ChemE Fieldbook home"><img src="{icon}" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a>'
+BRAND = '<a href="{home}" class="brand" aria-label="ChemE Fieldbook home"><img src="{icon}" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a>'
 THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
 AUTHOR = "Fahad Almalki"
 
@@ -519,7 +519,7 @@ def page(meta, body, prev_l, next_l):
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="progress" aria-hidden="true"></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="../assets/favicon-64.png" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-links"><a href="../index.html">Lessons</a><a href="../changelog.html">Changelog</a><a href="../feed.xml">Podcast</a></span><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">{e(meta.get('kicker', ''))}</div>
@@ -651,7 +651,7 @@ def changelog_page(index):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="page">
-<nav class="topbar">{BRAND.format(home="index.html", icon="assets/favicon-64.png")}<span class="tb-no">Changelog</span>{THEME_BTN}</nav>
+<nav class="topbar">{BRAND.format(home="index.html", icon="assets/brand-128.png") + '<span class="tb-links"><a href="index.html">Lessons</a><a href="changelog.html">Changelog</a><a href="feed.xml">Podcast</a></span>'}<span class="tb-no">Changelog</span>{THEME_BTN}</nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">SITE NOTES · WHAT CHANGED</div>
@@ -742,7 +742,7 @@ def index_page(index):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">
-<nav class="topbar"><a href="index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="assets/favicon-64.png" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-links"><a href="index.html">Lessons</a><a href="changelog.html">Changelog</a><a href="feed.xml">Podcast</a></span><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead home-mh">
 <div class="mh-main">
 <div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>
