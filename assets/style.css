@@ -602,3 +602,17 @@ body.lesson .prose::before, .consulted::before {
 }
 
 .provenance { position: relative; z-index: 2; margin-bottom: 6px; }
+
+/* ===== Home masthead on phones: tiles beside the title, one text edge ===== */
+@media (max-width: 759px) {
+  .home-mh .mh-brand { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "k k" "t h" "s s";
+    column-gap: 14px; row-gap: 0; align-items: center; padding: 18px; flex-direction: initial; }
+  .home-mh .mh-main { display: contents; }
+  .home-mh .kicker { grid-area: k; margin-bottom: 14px; }
+  .home-mh .el-tiles { grid-area: t; margin: 0; }
+  .home-mh h1 { grid-area: h; margin: 0; font-size: 34px; line-height: 1; }
+  .home-mh .subtitle { grid-area: s; margin-top: 14px; }
+  .home-mh .el { width: 50px; height: 58px; border-width: 1.75px; }
+  .home-mh .el .z { top: 3px; left: 5px; font-size: 10px; }
+  .home-mh .el .sym { font-size: 26px; margin-top: 5px; }
+}
