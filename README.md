@@ -49,3 +49,9 @@ Every commit that makes a noticeable change to the site, podcast or how lessons 
     python3 tools/changelog.py "What changed, in one plain sentence." [--title "Short title"]
 
 Entries group by date (Riyadh time); the page lists newest first. Daily lesson additions are NOT logged here (they appear on the home page). Routine fixes nobody would notice are not logged either.
+
+## References must be linked
+
+Every reference and Further Reading item needs a direct link (DOI, publisher, standard body or official PDF) in the email source.
+The build adds a "Find source" Google Scholar search link to any item that has none, as a fallback only.
+In-text citations like [3] are linked to the reference automatically.

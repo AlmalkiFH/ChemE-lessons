@@ -466,6 +466,59 @@ def prose_subscripts(body):
     return str(soup)
 
 
+def link_refs(body):
+    """Every reference gets a link; in-text [n] citations jump to their reference.
+    Items with no URL of their own get a Google Scholar search for their title (never a guessed URL)."""
+    from urllib.parse import quote_plus
+    soup = BeautifulSoup(body, "html.parser")
+    ref_ids = {}
+    for h in soup.find_all("h2"):
+        label = h.get_text()
+        if not re.search(r"Reference|Further", label, re.I):
+            continue
+        is_refs = "Reference" in label
+        items = []
+        for sib in h.find_next_siblings():
+            if sib.name == "h2":
+                break
+            if sib.name in ("ol", "ul"):
+                items += sib.find_all("li", recursive=False)
+            elif sib.name == "p" and re.match(r"\s*\[\d+\]", sib.get_text()):
+                items.append(sib)
+            elif sib.name == "div" and sib.find("table"):
+                items += [tr for tr in sib.find_all("tr") if not tr.find("th")]
+            elif sib.name == "div":
+                items += [p for p in sib.find_all("p") if re.match(r"\s*\[\d+\]", p.get_text())]
+        for k, it in enumerate(items, 1):
+            if is_refs and "Further" not in label:
+                m = re.match(r"\s*\[(\d+)\]", it.get_text())
+                num = int(m.group(1)) if m else k
+                it["id"] = f"ref-{num}"
+                ref_ids[num] = True
+            if it.find("a"):
+                continue
+            title_el = it.find(["em", "i"])
+            q = title_el.get_text(" ", strip=True) if title_el else re.sub(r"^\s*\[\d+\]\s*", "", it.get_text(" ", strip=True))[:160]
+            a = soup.new_tag("a", href="https://scholar.google.com/scholar?q=" + quote_plus(q),
+                             attrs={"class": "find", "target": "_blank", "rel": "noopener"})
+            a.string = "Find source ↗"
+            target = it.find_all("td")[-1] if it.name == "tr" else it
+            target.append(" ")
+            target.append(a)
+    if ref_ids:
+        cite = re.compile(r"\[(\d+(?:\s*[,–-]\s*\d+)*)\]")
+        for t in list(soup.find_all(string=cite)):
+            if t.find_parent(["a", "pre", "code"]) or t.find_parent(id=re.compile("^ref-")) or t.find_parent(class_=["math", "eq"]):
+                continue
+            def rep(m):
+                parts = re.split(r"(\s*[,–-]\s*)", m.group(1))
+                out = "".join(f'<a class="cite" href="#ref-{x}">{x}</a>' if x.isdigit() and int(x) in ref_ids else html.escape(x) for x in parts)
+                return "[" + out + "]"
+            new = cite.sub(rep, html.escape(str(t), quote=False))
+            t.replace_with(BeautifulSoup(new, "html.parser"))
+    return str(soup)
+
+
 # ------------------------------------------------------------- page shell
 def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -607,6 +660,7 @@ def build():
             continue
         body = apply_equations(body, num)
         body = prose_subscripts(body)
+        body = link_refs(body)
         full = {**auto, **meta}
         full["number"] = num
         full["date_human"] = human_date(full["date"])
