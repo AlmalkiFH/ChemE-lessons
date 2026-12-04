@@ -140,6 +140,15 @@ export default {
       return json(env, { ok: true });
     }
     if (pathname === '/unsubscribe') { await env.SUBS.delete(k); return json(env, { ok: true }); }
+    if (pathname === '/test') {                       // test alert to the caller's own, already-registered phone
+      const rec = await env.SUBS.getWithMetadata(k);
+      if (!rec.metadata) return json(env, { error: 'not subscribed' }, 404);
+      if (await env.SUBS.get('t:' + k)) return json(env, { error: 'wait a few minutes' }, 429);
+      await env.SUBS.put('t:' + k, '1', { expirationTtl: 300 });
+      const payload = JSON.stringify({ title: 'Daily ChE', body: 'Test alert: lesson notifications are working.', url: env.SITE + '/' });
+      const r = await sendOne(rec.metadata, payload, env, await vapidAuth(rec.metadata.endpoint, env));
+      return json(env, { ok: r.ok, status: r.status }, r.ok ? 200 : 502);
+    }
     return json(env, { error: 'not found' }, 404);
   },
   async scheduled(event, env, ctx) { ctx.waitUntil(tick(env)); },

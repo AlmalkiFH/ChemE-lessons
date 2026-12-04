@@ -254,12 +254,22 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
   function render(sub) {
-    if (sub) btn('🔔 Lesson alerts on', 'on', function () {
+    if (sub) {
+      btn('🔔 Lesson alerts on', 'on', off);
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'notify-test'; t.textContent = 'Send me a test';
+      t.addEventListener('click', function () {
+        t.disabled = true; t.textContent = 'Sending…';
+        post('/test', { endpoint: sub.endpoint }).then(function () { t.textContent = 'Sent ✓'; })
+          .catch(function () { t.textContent = 'Try again in a few minutes'; t.disabled = false; });
+      });
+      slot.appendChild(t);
+    }
+    function off() {
       btn('Turning off…', 'on');
       post('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}).then(function () { return sub.unsubscribe(); })
         .then(function () { render(null); });
-    });
-    else btn('🔔 Notify me when a lesson is out', '', subscribe);
+    }
+    if (!sub) btn('🔔 Notify me when a lesson is out', '', subscribe);
   }
   function subscribe() {
     btn('Turning on…');

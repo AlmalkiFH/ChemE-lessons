@@ -625,3 +625,4 @@ body.lesson .prose::before, .consulted::before {
 .notify-btn[disabled] { opacity: .6; cursor: default; }
 .notify-hint { font-size: 12.5px; color: var(--muted); }
 .byline { align-items: center; }
+.notify-test { margin-left: 10px; font: 500 12.5px/1 var(--sans); color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px 0; }
