@@ -59,10 +59,11 @@ jobs:
           echo "https://fahad9022.github.io/ChemE-lessons/" | wrangler secret put VAPID_SUBJECT
           rm /tmp/priv
           jq -n --arg u "https://daily-che-alerts.$SUBDOMAIN.workers.dev" --arg k "$(cat /tmp/pub)" '{worker_url:$u, vapid_public:$k}' > deployed.json
-      - name: Smoke test
-        run: |
-          sleep 10; U=$(jq -r .worker_url push/deployed.json); curl -s --retry 5 --retry-delay 5 "$U/status"; echo
       - name: Record deployment
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git add push/deployed.json && git commit -m "Record lesson-alerts worker deployment" && git push || echo "nothing to record"
+      - name: Smoke test (new workers.dev addresses can take a few minutes)
+        continue-on-error: true
+        run: |
+          sleep 10; U=$(jq -r .worker_url push/deployed.json); curl -s --retry 5 --retry-delay 5 "$U/status"; echo
