@@ -1,0 +1,20 @@
+%% MINIMUM STAGES — FENSKE (1)
+N_\text{min} = \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\cdot\dfrac{1-x_B}{x_B}\right]}{\ln \alpha}
+%% MINIMUM REFLUX — UNDERWOOD, q = 1 (2)
+R_\text{min} = \frac{1}{\alpha - 1}\left[\frac{x_D}{x_F} - \alpha\,\frac{1-x_D}{1-x_F}\right]
+%% STAGES VS REFLUX — GILLILAND/MOLOKANOV (3)
+X = \frac{R - R_\text{min}}{R+1}, \qquad
+Y = \frac{N - N_\text{min}}{N+1} = 1 - \exp\!\left[\frac{1 + 54.4X}{11 + 117.2X}\cdot\frac{X-1}{\sqrt{X}}\right]
+%% REBOILER DUTY (4)
+Q \approx V\lambda = (R+1)\,D\,\lambda
+%% FENSKE, SUBSTITUTED (5)
+N_\text{min} = \frac{\ln 4731}{\ln 1.12} = 74.7
+%% UNDERWOOD, SUBSTITUTED (6)
+R_\text{min} = \frac{1}{0.12}\left[\frac{0.996}{0.7} - 1.12\cdot\frac{0.004}{0.30}\right] = 11.73
+%% REBOILER DUTY, OPTION A (7)
+Q_A = (R+1)\,D\,\lambda = 13.91 \times 805\ \tfrac{\text{kmol}}{\text{h}} \times 42.08\ \tfrac{\text{kg}}{\text{kmol}} \times 291\ \tfrac{\text{kJ}}{\text{kg}} = 38.1\ \text{MW}
+%% COMPRESSOR SHAFT POWER (8)
+W = \frac{\dot m\,(h_{2s} - h_1)}{\eta_\text{is}} = \frac{131\ \text{kg/s} \times 21.59\ \text{kJ/kg}}{0.8} = 3.53\ \text{MW}
+%% HEAT-PUMP COP VS CARNOT (9)
+\text{COP} = \frac{Q_B}{W} = 12.8, \qquad
+\text{COP}_\text{Carnot} = \frac{T_c}{T_c - T_\text{top}} = \frac{310.4}{17.3} = 18.0 \quad (\text{ratio } 0.71)

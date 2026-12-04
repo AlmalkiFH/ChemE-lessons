@@ -1,0 +1,16 @@
+%% STICTION MODEL (1)
+x(k) = \begin{cases} x(k-1) & \text{if stuck and } |u - x_s| \le S \\[4pt] u - \operatorname{sgn}(\Delta u)\,\dfrac{S - J}{2} & \text{otherwise} \end{cases}
+%% LIMIT-CYCLE AMPLITUDE (2)
+A \approx \frac{K_p\, J}{2} = \frac{(0.25)(6)}{2} = 0.75\ \%\,\text{O}_2
+%% LIMIT-CYCLE PERIOD (3)
+P \approx \frac{2\,S\,T_i}{K_c\, A} = \frac{2(8)(25)}{(3.03)(0.82)} = 162\ \text{s}
+%% WET FLUE-GAS O2 (4)
+y_{\text{O}_2} = \frac{2e}{10.52 + 9.52\,e}
+%% STACK LOSS (5)
+q_\text{st} = \sum_i n_i \int_{T_\text{air}}^{T_\text{stack}} c_{p,i}\, dT
+%% HEATER EFFICIENCY (6)
+\eta = 1 - \frac{q_\text{st}}{\text{LHV}} - f_\text{rad}
+%% SET-POINT MARGIN (7)
+\text{SP} = L + z\sigma, \qquad \Delta\text{SP} = z(\sigma_b - \sigma_a) = 2(0.582 - 0.022) = 1.12\ \%\,\text{O}_2
+%% FUEL SAVING (8)
+\Delta F = Q\left(\frac{1}{\eta_b} - \frac{1}{\eta_a}\right) = 30\left(\frac{1}{0.8449} - \frac{1}{0.8525}\right) = 317\ \text{kW}

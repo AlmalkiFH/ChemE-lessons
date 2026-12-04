@@ -1,0 +1,18 @@
+%% MEASUREMENT MODEL (1)
+y = x + e, \qquad e \sim N(0, \Sigma)
+%% CONSERVATION CONSTRAINTS (2)
+A\,x = 0
+%% WEIGHTED LEAST SQUARES (3)
+\min_{\hat x}\; (y - \hat x)^{\mathsf T}\, \Sigma^{-1} (y - \hat x) \quad \text{subject to} \quad A\,\hat x = 0
+%% RECONCILED ESTIMATE (4)
+\hat x = y - \Sigma A^{\mathsf T} \left(A \Sigma A^{\mathsf T}\right)^{-1} r, \qquad a = y - \hat x
+%% PRECISION GAIN (5)
+\Sigma_{\hat x} = \Sigma - V, \qquad V = \Sigma A^{\mathsf T} \left(A \Sigma A^{\mathsf T}\right)^{-1} A\, \Sigma
+%% GLOBAL TEST (6)
+\gamma = r^{\mathsf T} \left(A \Sigma A^{\mathsf T}\right)^{-1} r \;\sim\; \chi^2(m)
+%% MEASUREMENT TEST (7)
+z_i = \frac{a_i}{\sqrt{V_{ii}}}; \quad \text{suspect if } |z_i| > z_{1-\beta/2}, \qquad \beta = 1 - (1-\alpha)^{1/n}
+%% SINGLE-NODE VARIANCE (8)
+\hat\sigma_i^2 = \sigma_i^2\left(1 - \frac{\sigma_i^2}{\sum_j \sigma_j^2}\right)
+%% DP FLOW ERROR (9)
+\frac{\sigma_q}{q} \approx \frac{1}{2}\,\frac{\varepsilon_s}{f^2} \qquad \left(f = \frac{q}{q_\text{max}},\ \varepsilon_s = \text{error as fraction of span}\right)

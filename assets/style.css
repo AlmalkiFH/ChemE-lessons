@@ -225,3 +225,11 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
 @media print {
   .topbar, #progress, .toc, .prevnext, .site-foot { display: none; }
 }
+
+/* typeset equations (KaTeX, rendered at build time) */
+.eq.math { font-family: inherit; white-space: normal; overflow-wrap: normal; padding: 8px 12px; }
+.eq.math .eq-line + .eq-line { border-top: 1px dashed color-mix(in srgb, var(--petrol) 25%, transparent); }
+.eq.math .katex-display { margin: 6px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: left; }
+.eq.math .katex-display > .katex { text-align: left; }
+.eq.math .katex { font-size: 1.1em; color: var(--ink); }
+@media (min-width: 760px) { .eq.math .katex { font-size: 1.18em; } }

@@ -1,0 +1,18 @@
+%% FOULED OVERALL COEFFICIENT (1)
+\frac{1}{U} = \frac{1}{U_c} + R_f
+%% RELATIVE LOSS OF U (2)
+\frac{U_c - U}{U_c} = \frac{R_f\, U_c}{1 + R_f\, U_c}
+%% KERN–SEATON ASYMPTOTIC FOULING (3)
+R_f(t) = R_{f,\infty}\left(1 - e^{-t/\tau}\right)
+%% THRESHOLD FOULING MODEL (4)
+\frac{dR_f}{dt} = \alpha\, \text{Re}^{-0.66}\, \text{Pr}^{-0.33}\, e^{-E/RT_f} - \gamma\, \tau_w
+%% SQUARE-ROOT LAW, LINEAR FOULING (5)
+T^* = \sqrt{\frac{2C}{a}}, \qquad J^* = \sqrt{2aC}
+%% CLEAN-OR-NOT CRITERION, ASYMPTOTIC FOULING (6)
+C < L_\infty\, \tau
+%% COUNTER-CURRENT EFFECTIVENESS (7)
+\varepsilon = \frac{1 - e^{-\text{NTU}(1-C_r)}}{1 - C_r\, e^{-\text{NTU}(1-C_r)}}, \qquad Q = \varepsilon\, C_\text{min}\,(T_{h,\text{in}} - T_{c,\text{in}})
+%% AVERAGE COST RATE OVER A CLEANING CYCLE (8)
+J(T) = \frac{C_\text{cl} + C_d + \int_0^T L(t)\, dt}{T + t_d}
+%% PUMPING POWER FOR HIGHER VELOCITY (9)
+\Delta W = \frac{\Delta(\Delta P)\,\dot V}{\eta_p}, \qquad \Delta P \propto v^{1.75}

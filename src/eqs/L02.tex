@@ -1,0 +1,17 @@
+%% ISOCHORIC PRESSURE RISE (1)
+\left(\frac{\partial P}{\partial T}\right)_{\!v} = \frac{\beta}{\kappa_T}, \qquad
+\beta = \frac{1}{v}\left(\frac{\partial v}{\partial T}\right)_{\!P}, \qquad
+\kappa_T = -\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_{\!T}
+%% PIPE COMPLIANCE (2)
+\frac{dV_p}{V_p} = 3\alpha_s\, dT + \psi\,\frac{D}{t\,E}\, dP, \qquad \psi = \tfrac{5}{4} - \nu
+%% BLOCKED-IN PRESSURE RISE (3)
+\frac{dP}{dT} = \frac{\beta - 3\alpha_s}{\kappa_T + \psi\, D/(t\,E)}
+%% GAS CUSHION REQUIRED (4)
+\varphi \ge \frac{x}{1 - \dfrac{P_0}{P_1}\dfrac{T_1}{T_0}}, \qquad x = (\beta - 3\alpha_s)\,\Delta T
+%% HEATING RATE (5)
+\frac{dT}{dt} = \frac{q'}{m'_l c_{p,l} + m'_s c_s}
+= \frac{147}{33.2 \times 2284 + 60.3 \times 480} \times 3600 = 5.1\ \text{K/h}
+%% HYDRAULIC EXPANSION RELIEF RATE (6)
+\dot V = \frac{\beta\,\Phi}{\rho\, c_p} = \frac{1.40\times10^{-3} \times 26.5\times10^{3}}{653 \times 2284} = 89\ \text{L/h}
+%% EQUIVALENT ANNUAL COST (7)
+\text{EAC} = \text{PV}\,\frac{r}{1 - (1+r)^{-N}}

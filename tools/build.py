@@ -23,6 +23,7 @@ from urllib.parse import parse_qs, urlparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 import markdown
+import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -364,6 +365,104 @@ def md_to_html(text, num):
     return meta, str(soup)
 
 
+
+# ------------------------------------------------------------- equations
+def read_tex(path):
+    """src/eqs/LNN.tex: blocks introduced by '%% EQUATION NAME (n)', TeX on the following lines."""
+    eqs, name, lines = [], None, []
+    for ln in path.read_text().splitlines():
+        if ln.startswith("%%"):
+            if name is not None:
+                eqs.append((name, "\n".join(lines).strip()))
+            name, lines = ln[2:].strip(), []
+        elif name is not None:
+            lines.append(ln)
+    if name is not None:
+        eqs.append((name, "\n".join(lines).strip()))
+    return eqs
+
+
+def split_top(tex):
+    """Split at top-level \\qquad so each sub-expression gets its own line on a phone."""
+    parts, depth, i, start = [], 0, 0, 0
+    env = 0
+    while i < len(tex):
+        if tex.startswith("\\begin", i):
+            env += 1
+        elif tex.startswith("\\end", i):
+            env -= 1
+        c = tex[i]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif tex.startswith("\\qquad", i) and depth == 0 and env == 0 and not tex[i + 6:i + 7].isalpha():
+            parts.append(tex[start:i])
+            start = i + 6
+            i += 6
+            continue
+        i += 1
+    parts.append(tex[start:])
+    return [p.strip().rstrip(",").strip() for p in parts if p.strip()]
+
+
+def render_tex(texs):
+    if not texs:
+        return []
+    if not (ROOT / "tools" / "node_modules" / "katex").exists():
+        subprocess.run(["npm", "ci", "--silent"], cwd=ROOT / "tools", check=True)
+    r = subprocess.run(["node", str(ROOT / "tools" / "tex.js")], input=json.dumps(texs), capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(r.stderr)
+    return json.loads(r.stdout)
+
+
+def apply_equations(body, num):
+    path = SRC / "eqs" / f"L{num:02d}.tex"
+    if not path.exists():
+        return body
+    eqs = read_tex(path)
+    soup = BeautifulSoup(body, "html.parser")
+    boxes = soup.select("div.eq")
+    if len(boxes) != len(eqs):
+        raise SystemExit(f"L{num:02d}: {len(eqs)} equations in {path.name} but {len(boxes)} equation boxes in the lesson")
+    flat, owner = [], []
+    for k, (_, tex) in enumerate(eqs):
+        for part in split_top(tex):
+            flat.append(part)
+            owner.append(k)
+    html_parts = render_tex(flat)
+    per = [[] for _ in eqs]
+    for k, h in zip(owner, html_parts):
+        per[k].append(h)
+    for box, (name, _), parts in zip(boxes, eqs, per):
+        prev = box.find_previous_sibling()
+        if prev is not None and "eq-name" in (prev.get("class") or []):
+            prev.string = name
+        new = BeautifulSoup('<div class="eq math">' + "".join(f'<div class="eq-line">{h}</div>' for h in parts)
+                            + "</div>", "html.parser")
+        box.replace_with(new)
+    return str(soup)
+
+
+SUB_RE = re.compile(r"(?<![\w/.:#=-])([A-Za-zΔαβγδεηκλμνρσταφψω]{1,3})_(\{[^}]{1,12}\}|[A-Za-z0-9∞]{1,6}(?:,[A-Za-z0-9]{1,4})?)(?![\w/])")
+
+
+def prose_subscripts(body):
+    """Turn plain-text identifiers like H_st or k_H(T) in prose into proper subscripts (outside links and math)."""
+    soup = BeautifulSoup(body, "html.parser")
+    for t in list(soup.find_all(string=True)):
+        if t.find_parent(["a", "pre", "code", "script", "style"]) or t.find_parent(class_=["math", "eq"]):
+            continue
+        s = str(t)
+        if "_" not in s:
+            continue
+        new = SUB_RE.sub(lambda m: f"<i>{m.group(1)}</i><sub>{m.group(2).strip('{}')}</sub>", html.escape(s, quote=False))
+        if new != html.escape(s, quote=False):
+            t.replace_with(BeautifulSoup(new, "html.parser"))
+    return str(soup)
+
+
 # ------------------------------------------------------------- page shell
 def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -412,7 +511,7 @@ def page(meta, body, prev_l, next_l):
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">\n<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="progress" aria-hidden="true"></div>
@@ -462,6 +561,8 @@ def build():
         else:
             print(f"skip {stem}: no source", file=sys.stderr)
             continue
+        body = apply_equations(body, num)
+        body = prose_subscripts(body)
         full = {**auto, **meta}
         full["number"] = num
         full["date_human"] = human_date(full["date"])

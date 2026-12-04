@@ -1,0 +1,20 @@
+%% OXYGEN-LIMITED CURRENT (1)
+i_L = \frac{4F\, D_{\text{O}_2}\, C_{\text{O}_2}}{\delta}
+%% FARADAY CONVERSION (2)
+\text{CR} = \frac{i\, M}{n F \rho} \;\;\Rightarrow\;\; \text{iron } (M = 55.85\ \text{g/mol},\ n = 2,\ \rho = 7.87\ \text{g/cm}^3)\!: \quad 1\ \text{A/m}^2 \approx 1.16\ \text{mm/y} \quad (1\ \mu\text{A/cm}^2 \approx 0.0116\ \text{mm/y})
+%% STOKES–EINSTEIN SCALING (3)
+D(T) = D_{25}\,\frac{T}{298.15\ \text{K}}\,\frac{\mu_{25}}{\mu(T)}, \qquad D_{25} \approx 2.1\times10^{-9}\ \text{m}^2/\text{s} \quad (\text{lit. } 2.0\text{–}2.4\times10^{-9})
+%% HENRY'S LAW WITH STEAM DILUTION (4)
+x_{\text{O}_2} = \frac{0.2095\,\left(P - p_\text{sat}(T)\right)}{k_H(T)}
+%% PRESSURE-DESIGN THICKNESS (5)
+t_p = \frac{P\, D_o}{2\,(S E W + P Y)} \qquad (W = 1)
+%% REMAINING LIFE (6)
+\text{RL} = \frac{0.875\, t_\text{nom} - t_\text{req}}{\text{CR}}, \qquad t_\text{req} = \max(t_p,\ t_\text{struct})
+%% TWO-CLOCK LEAK AGE (7)
+t_\text{leak} \approx t_\text{coating} + \text{RL}
+%% BARE-PIPE HEAT LOSS (8)
+q_\text{bare} = (h_c + h_r)\,\pi D\,(T_s - T_a), \qquad h_r = \varepsilon\sigma\,\frac{T_s^4 - T_a^4}{T_s - T_a} \quad (T \text{ in K})
+%% INSULATED-PIPE HEAT LOSS (9)
+q_\text{ins} = \frac{T_p - T_a}{\dfrac{\ln(r_2/r_1)}{2\pi k} + \dfrac{1}{h_o\,\pi D_2}} \qquad (h_o = h_c + h_r \text{ at the cladding, solved iteratively})
+%% BREAKEVEN UPKEEP PER CYCLE (10)
+C^*_\text{cycle} = V_\text{annual} \sum_{k=1}^{N} (1+i)^{-k}, \qquad N = 5\ \text{y},\ i = 8\,\% \;\Rightarrow\; \Sigma = 3.993
