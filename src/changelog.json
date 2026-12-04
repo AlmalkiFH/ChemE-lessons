@@ -19,7 +19,8 @@
    "Equations now carry their own “where …” definitions inside the box, and less familiar terms are defined in margin notes beside the paragraph where they first appear (inline on phones).",
    "Each lesson shows a small source line under its header. It reads “Compiled from N sources consulted”: every source read while researching and fact-checking, cited or not, with the full list collapsed at the end of the lesson.",
    "Charts redrawn as sharp vector graphics that stay crisp at any zoom.",
-   "Easier reading: lesson text now in a clean sans-serif at a slightly larger size, and a more compact lesson header on phones so the lesson starts sooner."
+   "Easier reading: lesson text now in a clean sans-serif at a slightly larger size, and a more compact lesson header on phones so the lesson starts sooner.",
+   "Grid paper texture softened behind lesson text (most on phones), kept around the edges and in headers."
   ]
  }
 ]
