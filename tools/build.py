@@ -704,7 +704,7 @@ def page(meta, body, prev_l, next_l):
 <nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>Daily ChE</span></a><span class="tb-no"><b>Lesson {n:02d}</b><span class="tb-title"> · {e(meta['title'])}</span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead">
 <div class="mh-main">
-<div class="kicker">{e(meta.get('kicker', ''))}</div>
+<div class="kicker">{e(re.sub(r'\s*·\s*lesson\s*\d+\s*$', '', meta.get('kicker', ''), flags=re.I))}</div>
 <h1>{e(meta['title'])}</h1>
 <p class="subtitle">{e(meta.get('subtitle', ''))}</p>
 </div>

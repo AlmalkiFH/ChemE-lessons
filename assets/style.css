@@ -568,3 +568,21 @@ a.find { font: 600 12.5px var(--sans); white-space: nowrap; }
 .el { border-color: #1F1D1A; }
 [data-theme="dark"] .el { border-color: #F4F1E6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .el { border-color: #F4F1E6; } }
+
+/* ===== Readability: sans-serif body, serif kept for emphasis ===== */
+.prose { font-family: var(--sans); font-size: 17.5px; line-height: 1.65; }
+.prose blockquote, .prose .result, .prose .callout { font-family: var(--serif); }
+@media (min-width: 760px) { .prose { font-size: 18px; } }
+
+/* ===== Lesson opening: tighter on phones ===== */
+@media (max-width: 759px) {
+  body.lesson .masthead .mh-main { padding-bottom: 12px; }
+  body.lesson .masthead .kicker { font-size: 10.5px; }
+  body.lesson .masthead h1 { font-size: 21px; line-height: 1.2; margin: 6px 0 6px; }
+  body.lesson .masthead .subtitle { font-size: 14.5px; line-height: 1.45; }
+  body.lesson .mh-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 9px 14px; border-top: 1px solid var(--frame); }
+  body.lesson .mh-stats > div { border: 0 !important; padding: 0 !important; display: flex; align-items: baseline; gap: 5px; }
+  body.lesson .mh-stats > div:first-child { display: none; }
+  body.lesson .mh-stats dt { font-size: 9.5px; color: var(--muted); }
+  body.lesson .mh-stats dd { margin: 0; font-size: 13px; }
+}
