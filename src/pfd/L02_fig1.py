@@ -6,9 +6,8 @@ sys.path.insert(0, str(Path.home() / ".claude/skills/synced/c1a50286-e603-4ceb-8
 from pid_lib import PID, EQ, SUB, BLUE, INK, render
 
 W, H = 1400, 640
-d = PID(W, H)
-d.title("LESSON 02 — BLOCKED-IN LIQUID-FULL TRANSFER LINE", stamp=False, subtitle=
-        "Light naphtha, jetty trestle, both MOVs closed at dawn | optional thermal relief across MOV-1")
+d = PID(W, H, border=False)
+# no drawing title: the lesson caption names the figure
 
 Y = 400                       # main line elevation
 TX0, TX1, TY0, TY1 = 70, 250, 190, 470   # tank
@@ -88,6 +87,9 @@ d.revision("Rev A · conceptual · omits vents, drains, line numbers", y=H - 30)
 
 out = Path(__file__).with_suffix(".svg")
 d.save(str(out))
+# crop the empty title band off the top
+svg = out.read_text().replace(f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"', f'width="{W}" height="{H-120}" viewBox="0 120 {W} {H-120}"')
+out.write_text(svg)
 if __name__ == "__main__":
     render(str(out), str(out.with_suffix(".png")), width=2800)
     print(out)
