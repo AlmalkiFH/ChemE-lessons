@@ -11,7 +11,8 @@
    "Equations typeset properly (KaTeX, rendered at build time, work offline); plain identifiers like H_st now show real subscripts.",
    "Every lesson is now fact-checked by a second, independent agent before it is published.",
    "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading.",
-   "Changelog now updates automatically: every noticeable change is added under its date."
+   "Changelog now updates automatically: every noticeable change is added under its date.",
+   "Process flow diagrams in new lessons are now drawn with the PFD generator skill (proper equipment symbols, tags and stream numbers) instead of quick sketches."
   ]
  }
 ]
