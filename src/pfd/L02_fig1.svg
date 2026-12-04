@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="640" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="600" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">LESSON 02 — BLOCKED-IN LIQUID-FULL TRANSFER LINE</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Light naphtha, jetty trestle, both MOVs closed at dawn | optional thermal relief across MOV-1</text>
+<rect x="1178" y="42" width="177" height="24" fill="none" stroke="#b02418" stroke-width="1.4"/>
+<text x="1266" y="59" font-size="11" font-weight="bold" fill="#b02418" text-anchor="middle" letter-spacing="0.4">NOT FOR CONSTRUCTION</text>
+<path d="M 96,190 L 224,190 Q 250,190 250,216 L 250,444 Q 250,470 224,470 L 96,470 Q 70,470 70,444 L 70,216 Q 70,190 96,190 Z" fill="#f7f8fa" stroke="#343a46" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M 70,250 L 250,250 L 250,444 Q 250,470 224,470 L 96,470 Q 70,470 70,444 Z" fill="#dce8f5"/>
+<line x1="76" y1="250" x2="244" y2="250" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="7,5"/>
+<text x="240" y="242" font-size="8.5" font-weight="normal" fill="#5a6472" text-anchor="end" letter-spacing="0.3">NLL</text>
+<text x="160.0" y="504" font-size="14" font-weight="bold" fill="#111418" text-anchor="middle">TK-01</text>
+<text x="160.0" y="522" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4">STORAGE TANK</text>
+<text x="160.0" y="539" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle">light naphtha</text>
+<path d="M 250,400 L 336,400" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 384,400 L 484,400" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 516,400 L 1094,400" fill="none" stroke="#1d4e89" stroke-width="6" stroke-linejoin="round"/>
+<path d="M 1126,400 L 1330,400" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 820,397 L 820,281" fill="none" stroke="#1d4e89" stroke-width="2" stroke-dasharray="9,6"/>
+<path d="M 804,265 L 760,265 L 760,180 L 440,180 L 440,394" fill="none" stroke="#1d4e89" stroke-width="2" stroke-dasharray="9,6" marker-end="url(#aBlue)"/>
+<circle cx="360" cy="400" r="24" fill="#ffffff" stroke="#343a46" stroke-width="1.8"/>
+<path d="M 350,386 L 374,400 L 350,414" fill="none" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 338,430 L 382,430" stroke="#343a46" stroke-width="1.6"/>
+<text x="360" y="454" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">P-01</text>
+<text x="360" y="469" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle">(stopped)</text>
+<path d="M 486,390 L 486,410 L 500,400 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.5"/>
+<path d="M 514,390 L 514,410 L 500,400 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.5"/>
+<line x1="500" y1="400" x2="500" y2="374" stroke="#343a46" stroke-width="1.4"/>
+<rect x="487" y="350" width="26" height="24" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="500" y="367" font-size="12" font-weight="bold" fill="#111418" text-anchor="middle">M</text>
+<text x="500" y="434" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">MOV-1</text>
+<text x="500" y="449" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle">closed</text>
+<path d="M 1096,390 L 1096,410 L 1110,400 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.5"/>
+<path d="M 1124,390 L 1124,410 L 1110,400 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.5"/>
+<line x1="1110" y1="400" x2="1110" y2="374" stroke="#343a46" stroke-width="1.4"/>
+<rect x="1097" y="350" width="26" height="24" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1110" y="367" font-size="12" font-weight="bold" fill="#111418" text-anchor="middle">M</text>
+<text x="1110" y="434" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">MOV-2</text>
+<text x="1110" y="449" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle">closed</text>
+<path d="M 808,281 L 832,281 L 820,265 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 804,253 L 804,277 L 820,265 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 820,265 L 820,255 L 827,251 L 813,245 L 827,239 L 813,233 L 820,229" fill="none" stroke="#343a46" stroke-width="1.4"/>
+<text x="838" y="251" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="start">TRV-01</text>
+<text x="838" y="266" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="start">set 19 barg</text>
+<text x="838" y="279" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="start">3/4 × 1, API D orifice</text>
+<text x="600.0" y="170" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">relief path (option): back across MOV-1</text>
+<line x1="960" y1="397" x2="960" y2="336" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="960" cy="314" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="960" y="312" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PI</text>
+<text x="960" y="326" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">01</text>
+<text x="805.0" y="434" font-size="11" font-weight="bold" fill="#111418" text-anchor="middle">180 m  DN250 Sch 40 carbon steel (273.1 × 9.27 mm)  ·  9.16 m³</text>
+<text x="805.0" y="452" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">uninsulated, sun-exposed, liquid-full, blocked in at 28 °C / 4 barg</text>
+<text x="805.0" y="469" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">weakest component: Class 150 flange, 19.7 barg</text>
+<text x="1328" y="386" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="end">to loading arm</text>
+<line x1="60" y1="582" x2="105" y2="582" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="115" y="587" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Process liquid</text>
+<line x1="320" y1="582" x2="365" y2="582" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="375" y="587" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Isolated segment</text>
+<line x1="580" y1="582" x2="625" y2="582" stroke="#1d4e89" stroke-width="1.6" stroke-dasharray="7,5.5"/>
+<text x="635" y="587" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Relief path (option)</text>
+<line x1="320" y1="582" x2="365" y2="582" stroke="#1d4e89" stroke-width="6"/>
+<text x="1345" y="610" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Rev A · conceptual · omits vents, drains, line numbers</text>
+</svg>
