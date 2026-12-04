@@ -1,0 +1,131 @@
+{
+ "calc": [
+  [
+   "Faraday conversion, iron",
+   "1 A/m² ≈ 1.16 mm/y"
+  ],
+  [
+   "Closed / open rate at 90 °C",
+   "3.48× / 0.67× of 25 °C"
+  ],
+  [
+   "Ceiling at δ = 0.2 mm, 90 °C closed",
+   "4.27 mm/y"
+  ],
+  [
+   "2-in Sch 40: design thickness / spare wall",
+   "0.43 mm / 1.62 mm"
+  ],
+  [
+   "Rate that fails within 5 y",
+   "> 0.32 mm/y"
+  ],
+  [
+   "Leak age, 8 y coating + 0.5 mm/y",
+   "≈ 11 y"
+  ],
+  [
+   "Insulation saving, 2-in at 120 °C",
+   "245 W/m (91.5 %)"
+  ],
+  [
+   "Fuel value at $2.15",
+   "SAR 67/m·y"
+  ],
+  [
+   "Breakeven upkeep per 5-y cycle",
+   "SAR 266/m"
+  ],
+  [
+   "Crossover temperature at $2.15 / $4 / $9",
+   "151 / 107 / 71 °C"
+  ]
+ ],
+ "nom": [
+  [
+   "i_L",
+   "oxygen-limited current density",
+   "A/m²"
+  ],
+  [
+   "F",
+   "Faraday constant",
+   "C/mol"
+  ],
+  [
+   "D_{\\text{O}_2},\\ C_{\\text{O}_2}",
+   "O₂ diffusivity, concentration",
+   "m²/s, mol/m³"
+  ],
+  [
+   "\\delta",
+   "diffusion layer / film thickness",
+   "m"
+  ],
+  [
+   "\\text{CR}",
+   "corrosion rate",
+   "mm/y"
+  ],
+  [
+   "M,\\ n,\\ \\rho",
+   "molar mass, electrons, density",
+   "g/mol, –, g/cm³"
+  ],
+  [
+   "\\mu",
+   "water viscosity",
+   "Pa·s"
+  ],
+  [
+   "x_{\\text{O}_2},\\ k_H",
+   "dissolved O₂ mole fraction, Henry constant",
+   "–, Pa"
+  ],
+  [
+   "p_\\text{sat}",
+   "water vapour pressure",
+   "Pa"
+  ],
+  [
+   "t_p,\\ t_\\text{nom},\\ t_\\text{req}",
+   "pressure-design, nominal, required thickness",
+   "mm"
+  ],
+  [
+   "S,\\ E,\\ W,\\ Y",
+   "allowable stress, quality, weld, Y factors",
+   "MPa, –"
+  ],
+  [
+   "D_o",
+   "outside diameter",
+   "mm"
+  ],
+  [
+   "\\text{RL}",
+   "remaining life",
+   "y"
+  ],
+  [
+   "h_c,\\ h_r",
+   "convective, radiative coefficient",
+   "W/(m²·K)"
+  ],
+  [
+   "\\varepsilon,\\ \\sigma",
+   "emissivity, Stefan–Boltzmann constant",
+   "–, W/(m²·K⁴)"
+  ],
+  [
+   "k,\\ r_1,\\ r_2",
+   "insulation conductivity, radii",
+   "W/(m·K), m"
+  ],
+  [
+   "C^*_\\text{cycle},\\ i",
+   "breakeven upkeep, discount rate",
+   "SAR/m, –"
+  ]
+ ]
+}

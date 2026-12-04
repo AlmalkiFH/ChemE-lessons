@@ -477,3 +477,26 @@ a.cite { text-decoration: none; font-weight: 600; }
 a.cite:hover { text-decoration: underline; }
 a.find { font: 600 12.5px var(--sans); white-space: nowrap; }
 [id^="ref-"]:target { background: var(--amber-wash); outline: 2px solid var(--amber-line); outline-offset: 2px; }
+
+/* ---------- working margin: player, calculation summary, nomenclature ---------- */
+.rail { margin: 14px 0; }
+.rail .listen { margin: 0 0 12px; }
+.side { background: var(--card); border: 1px solid var(--frame); margin: 0 0 12px; }
+.side summary { cursor: pointer; padding: 10px 12px; font: 700 11px/1.2 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--kicker); }
+.side table { width: 100%; border-collapse: collapse; font: 13px/1.35 var(--sans); }
+.side td { padding: 6px 12px; border-top: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
+.side td.num { text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.side td.sym { white-space: nowrap; color: var(--ink); width: 1%; padding-right: 4px; }
+.side td.sym .katex { font-size: 1.05em; }
+.side .unit { display: block; font-size: 11.5px; color: var(--muted); }
+.side-note { font: 11.5px/1.4 var(--sans); color: var(--muted); margin: 0; padding: 6px 12px 10px; border-top: 1px solid var(--rule); }
+@media (max-width: 1399px) { .side:not([open]) table, .side:not([open]) .side-note { display: none; } }
+@media (min-width: 1400px) {
+  body.lesson .prose { grid-template-columns: 230px minmax(0, 1fr) 300px !important; }
+  body.lesson .prose > .rail {
+    grid-column: 3; grid-row: 1 / span 500; position: sticky; top: 86px; align-self: start;
+    max-height: calc(100vh - 104px); overflow-y: auto; margin-top: 30px; scrollbar-width: thin;
+  }
+  body.lesson .prose > .rail .side summary { pointer-events: none; list-style: none; }
+  body.lesson .prose > .rail .side summary::-webkit-details-marker { display: none; }
+}

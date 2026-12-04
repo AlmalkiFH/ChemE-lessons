@@ -1,0 +1,130 @@
+{
+ "calc": [
+  [
+   "Critical ΔT, RT²/E at 80 °C",
+   "10.4 K"
+  ],
+  [
+   "Adiabatic rise, full charge",
+   "150 K"
+  ],
+  [
+   "Accumulation, 80 °C / 50 °C",
+   "15 % / 64 %"
+  ],
+  [
+   "Peak heat release, 80 °C / 50 °C",
+   "212 / 105 kW"
+  ],
+  [
+   "Jacket capacity",
+   "311 kW"
+  ],
+  [
+   "MTSR at 80 °C",
+   "102.7 °C (class 1)"
+  ],
+  [
+   "MTSR at 50 °C",
+   "146.0 °C (class 4)"
+  ],
+  [
+   "Feed stopped on cooling loss",
+   "peaks at 89 °C"
+  ],
+  [
+   "Feed left running",
+   "runaway ≈ 4.5 h"
+  ],
+  [
+   "Cold start, feed stopped",
+   "runaway ≈ 7.8 h"
+  ],
+  [
+   "2.5 h dose + interlock",
+   "net ≈ 113 k$/y"
+  ]
+ ],
+ "nom": [
+  [
+   "q_\\text{gen},\\ q_\\text{rem}",
+   "heat generated, removed",
+   "kW"
+  ],
+  [
+   "\\Delta H_r",
+   "heat of reaction",
+   "kJ/mol"
+  ],
+  [
+   "k_0,\\ E",
+   "pre-exponential factor, activation energy",
+   "–, kJ/mol"
+  ],
+  [
+   "R",
+   "gas constant",
+   "J/(mol·K)"
+  ],
+  [
+   "C_A,\\ C_B",
+   "reactant concentrations",
+   "mol/m³"
+  ],
+  [
+   "V",
+   "liquid volume",
+   "m³"
+  ],
+  [
+   "U A",
+   "jacket conductance",
+   "kW/K"
+  ],
+  [
+   "T,\\ T_j,\\ T_p",
+   "reactor, jacket, process temperature",
+   "°C"
+  ],
+  [
+   "\\text{MTSR}",
+   "maximum temperature of synthesis reaction",
+   "°C"
+  ],
+  [
+   "X_\\text{ac}",
+   "accumulation (unreacted fraction)",
+   "–"
+  ],
+  [
+   "\\Delta T_\\text{ad}",
+   "adiabatic temperature rise",
+   "K"
+  ],
+  [
+   "n_A,\\ m,\\ c_p",
+   "moles fed, mass, specific heat",
+   "mol, kg, kJ/(kg·K)"
+  ],
+  [
+   "\\text{MTT}",
+   "maximum technical temperature",
+   "°C"
+  ],
+  [
+   "T_{D24}",
+   "temperature for 24 h TMRad",
+   "°C"
+  ],
+  [
+   "\\text{TMR}_\\text{ad}",
+   "adiabatic time to maximum rate",
+   "h"
+  ],
+  [
+   "q'_0,\\ E_d",
+   "decomposition heat rate, activation energy",
+   "W/kg, kJ/mol"
+  ]
+ ]
+}

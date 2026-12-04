@@ -1,0 +1,113 @@
+{
+ "calc": [
+  [
+   "Global test γ vs critical",
+   "10.2 > 7.81"
+  ],
+  [
+   "Critical |z|, n = 7, α = 0.05",
+   "2.68"
+  ],
+  [
+   "Gross error identified",
+   "S6 reads 1.28 ± 0.69 t/h high"
+  ],
+  [
+   "Reconciled S3 (meas. 74.55)",
+   "75.62 t/h"
+  ],
+  [
+   "Reconciled S6 (meas. 29.12)",
+   "28.80 t/h"
+  ],
+  [
+   "Nuclear uprate recaptured",
+   "1.63 % → 16.1 MWe"
+  ],
+  [
+   "Value of uprate",
+   "5.2–7.8 M$/y"
+  ],
+  [
+   "Feed-uncertainty cut worth",
+   "0.16–0.64 M$/y"
+  ]
+ ],
+ "nom": [
+  [
+   "y,\\ x,\\ \\hat x",
+   "measured, true, reconciled values",
+   "t/h"
+  ],
+  [
+   "e,\\ \\Sigma",
+   "measurement error, its covariance",
+   "t/h, (t/h)²"
+  ],
+  [
+   "A",
+   "balance (incidence) matrix",
+   "–"
+  ],
+  [
+   "r",
+   "balance residual, A·y",
+   "t/h"
+  ],
+  [
+   "a",
+   "adjustment, y − x̂",
+   "t/h"
+  ],
+  [
+   "V",
+   "covariance of adjustments",
+   "(t/h)²"
+  ],
+  [
+   "\\gamma",
+   "global test statistic",
+   "–"
+  ],
+  [
+   "m",
+   "number of independent balances",
+   "–"
+  ],
+  [
+   "z_i",
+   "measurement test statistic",
+   "–"
+  ],
+  [
+   "\\alpha,\\ \\beta",
+   "overall, per-test significance",
+   "–"
+  ],
+  [
+   "n",
+   "number of meters tested",
+   "–"
+  ],
+  [
+   "\\sigma_i,\\ \\hat\\sigma_i",
+   "meter, reconciled standard deviation",
+   "t/h"
+  ],
+  [
+   "\\sigma_q/q",
+   "relative flow error",
+   "–"
+  ],
+  [
+   "f",
+   "flow as fraction of meter maximum",
+   "–"
+  ],
+  [
+   "\\varepsilon_s",
+   "DP error as fraction of span",
+   "–"
+  ]
+ ]
+}

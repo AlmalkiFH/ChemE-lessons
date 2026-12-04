@@ -17,7 +17,8 @@
    "Lesson 02 diagram text enlarged for screen reading.",
    "Desktop: three-column lesson layout on wide screens (contents, lesson, and a pinned podcast player), figures that open full size on click, and a redesigned framed top bar showing the lesson title.",
    "Updates now reach your browser immediately instead of showing a cached older version.",
-   "References: in-text citations like [3] now jump to the reference, and every reference has a link (a direct link where the lesson gives one, otherwise a Google Scholar search for its title)."
+   "References: in-text citations like [3] now jump to the reference, and every reference has a link (a direct link where the lesson gives one, otherwise a Google Scholar search for its title).",
+   "Lessons now carry a working margin: calculation summary and nomenclature beside the text on wide screens (with the podcast player), and as collapsible panels on phones."
   ]
  }
 ]

@@ -1,0 +1,125 @@
+{
+ "calc": [
+  [
+   "Distillate / bottoms",
+   "805 / 367 kmol/h"
+  ],
+  [
+   "Minimum stages, Fenske",
+   "74.7"
+  ],
+  [
+   "Minimum reflux, Underwood",
+   "11.73"
+  ],
+  [
+   "Design reflux (1.10 Rmin)",
+   "12.91"
+  ],
+  [
+   "Theoretical / actual stages",
+   "175 / 205"
+  ],
+  [
+   "Reboiler duty, option A",
+   "38.1 MW"
+  ],
+  [
+   "Reboiler duty, option B",
+   "45.0 MW"
+  ],
+  [
+   "Compressor shaft power",
+   "3.53 MW"
+  ],
+  [
+   "COP / Carnot COP",
+   "12.8 / 18.0"
+  ],
+  [
+   "Energy cost, A / B",
+   "18.7 / 7.0 M SAR/y"
+  ],
+  [
+   "Heat-pump payback",
+   "3.6 y"
+  ]
+ ],
+ "nom": [
+  [
+   "N_\\text{min}",
+   "minimum theoretical stages",
+   "–"
+  ],
+  [
+   "R,\\ R_\\text{min}",
+   "reflux ratio, minimum",
+   "–"
+  ],
+  [
+   "\\alpha",
+   "relative volatility",
+   "–"
+  ],
+  [
+   "x_D,\\ x_B,\\ x_F",
+   "mole fraction propylene: distillate, bottoms, feed",
+   "–"
+  ],
+  [
+   "X,\\ Y",
+   "Gilliland variables",
+   "–"
+  ],
+  [
+   "N",
+   "theoretical stages",
+   "–"
+  ],
+  [
+   "Q",
+   "reboiler duty",
+   "MW"
+  ],
+  [
+   "V,\\ D",
+   "vapour, distillate flow",
+   "kmol/h"
+  ],
+  [
+   "\\lambda",
+   "latent heat",
+   "kJ/kg"
+  ],
+  [
+   "W",
+   "compressor shaft power",
+   "MW"
+  ],
+  [
+   "\\dot m",
+   "mass flow",
+   "kg/s"
+  ],
+  [
+   "h_1,\\ h_{2s}",
+   "enthalpy in, isentropic out",
+   "kJ/kg"
+  ],
+  [
+   "\\eta_\\text{is}",
+   "isentropic efficiency",
+   "–"
+  ],
+  [
+   "\\text{COP}",
+   "coefficient of performance",
+   "–"
+  ],
+  [
+   "T_c,\\ T_\\text{top}",
+   "condensing, column-top temperature",
+   "K"
+  ]
+ ]
+}

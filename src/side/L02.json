@@ -1,0 +1,131 @@
+{
+ "calc": [
+  [
+   "Slope dP/dT, rigid / with pipe (hexane)",
+   "8.0 / 7.3 bar/K"
+  ],
+  [
+   "Slope, water rigid → in DN250",
+   "6.4 → 4.3 bar/K"
+  ],
+  [
+   "ΔT to pass 19.7 barg flange",
+   "2.15 K"
+  ],
+  [
+   "Heating rate, morning sun",
+   "5.1 K/h"
+  ],
+  [
+   "Time to pass flange rating",
+   "≈ 26 min"
+  ],
+  [
+   "Pressure if unrelieved, mid-afternoon",
+   "≈ 196 barg"
+  ],
+  [
+   "Gas cushion needed, hexane / water",
+   "≈ 5 % / 0.9 %"
+  ],
+  [
+   "Required relief rate",
+   "89 L/h"
+  ],
+  [
+   "TRV capacity / requirement",
+   "≈ 149×"
+  ],
+  [
+   "EAC: TRV across MOV-1 / procedural",
+   "0.84 / 2.08 k$/y"
+  ]
+ ],
+ "nom": [
+  [
+   "P",
+   "pressure",
+   "bar"
+  ],
+  [
+   "T",
+   "temperature",
+   "K"
+  ],
+  [
+   "v",
+   "specific volume",
+   "m³/kg"
+  ],
+  [
+   "\\beta",
+   "volumetric expansion coefficient",
+   "K⁻¹"
+  ],
+  [
+   "\\kappa_T",
+   "isothermal compressibility",
+   "Pa⁻¹"
+  ],
+  [
+   "\\alpha_s",
+   "steel linear expansion coefficient",
+   "K⁻¹"
+  ],
+  [
+   "\\psi",
+   "closed-end cylinder factor, 5/4 − ν",
+   "–"
+  ],
+  [
+   "\\nu",
+   "Poisson's ratio",
+   "–"
+  ],
+  [
+   "D,\\ t",
+   "pipe diameter, wall thickness",
+   "m"
+  ],
+  [
+   "E",
+   "Young's modulus",
+   "Pa"
+  ],
+  [
+   "\\varphi",
+   "gas cushion volume fraction",
+   "–"
+  ],
+  [
+   "q'",
+   "heat input per metre",
+   "W/m"
+  ],
+  [
+   "m',\\ c",
+   "mass per metre, specific heat",
+   "kg/m, J/(kg·K)"
+  ],
+  [
+   "\\dot V",
+   "relief rate",
+   "m³/s"
+  ],
+  [
+   "\\Phi",
+   "total heat input",
+   "W"
+  ],
+  [
+   "\\text{EAC}",
+   "equivalent annual cost",
+   "k$/y"
+  ],
+  [
+   "r,\\ N",
+   "discount rate, life",
+   "–, y"
+  ]
+ ]
+}

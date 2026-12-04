@@ -1,0 +1,125 @@
+{
+ "calc": [
+  [
+   "Clean duty, E-H1",
+   "11.86 MW"
+  ],
+  [
+   "Effectiveness / NTU",
+   "0.770 / 1.90"
+  ],
+  [
+   "Fouling rate at 1.2 m/s",
+   "3.0 × 10⁻¹¹ m²K/J"
+  ],
+  [
+   "Fouling resistance after 1 year",
+   "9.5 × 10⁻⁴ m²K/W"
+  ],
+  [
+   "U, clean → 1 year",
+   "380 → 280 W/m²K (−26 %)"
+  ],
+  [
+   "Duty lost after 1 year",
+   "1.42 MW (12 %)"
+  ],
+  [
+   "Threshold velocity at 260 °C",
+   "2.0 m/s"
+  ],
+  [
+   "Optimum interval, $2.15 / $8",
+   "1.20 / 0.72 y"
+  ],
+  [
+   "Cost at optimum, $2.15 / $8",
+   "124 / 287 k$/y"
+  ],
+  [
+   "4-year interval at $8",
+   "683 k$/y"
+  ],
+  [
+   "1 K thermocouple error ≈",
+   "35 days of fouling"
+  ]
+ ],
+ "nom": [
+  [
+   "U,\\ U_c",
+   "overall coefficient, clean",
+   "W/(m²·K)"
+  ],
+  [
+   "R_f,\\ R_{f,\\infty}",
+   "fouling resistance, asymptotic",
+   "m²·K/W"
+  ],
+  [
+   "\\tau",
+   "fouling time constant",
+   "y"
+  ],
+  [
+   "\\alpha,\\ \\gamma",
+   "deposition, removal constants (fitted)",
+   "–"
+  ],
+  [
+   "\\text{Re},\\ \\text{Pr}",
+   "Reynolds, Prandtl numbers",
+   "–"
+  ],
+  [
+   "E",
+   "activation energy",
+   "kJ/mol"
+  ],
+  [
+   "T_f",
+   "film temperature",
+   "K"
+  ],
+  [
+   "\\tau_w",
+   "wall shear stress",
+   "Pa"
+  ],
+  [
+   "T^*,\\ J^*",
+   "optimum interval, cost rate",
+   "y, k$/y"
+  ],
+  [
+   "C,\\ a",
+   "cleaning cost, rate of cost growth",
+   "k$, k$/y²"
+  ],
+  [
+   "L_\\infty",
+   "asymptotic loss rate",
+   "k$/y"
+  ],
+  [
+   "\\varepsilon,\\ \\text{NTU},\\ C_r",
+   "effectiveness, transfer units, capacity ratio",
+   "–"
+  ],
+  [
+   "C_\\text{min}",
+   "minimum heat capacity rate",
+   "kW/K"
+  ],
+  [
+   "C_\\text{cl},\\ C_d,\\ t_d",
+   "cleaning cost, downtime fuel cost, downtime",
+   "k$, k$, y"
+  ],
+  [
+   "\\Delta W,\\ \\dot V,\\ \\eta_p",
+   "pumping power, flow, pump efficiency",
+   "kW, m³/s, –"
+  ]
+ ]
+}

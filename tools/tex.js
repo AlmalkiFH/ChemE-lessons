@@ -5,9 +5,11 @@ let buf = '';
 process.stdin.on('data', d => (buf += d));
 process.stdin.on('end', () => {
   const items = JSON.parse(buf);
-  const out = items.map((tex, i) => {
+  const out = items.map((item, i) => {
+    const tex = typeof item === 'string' ? item : item.tex;
+    const display = typeof item === 'string' ? true : !item.inline;
     try {
-      return katex.renderToString(tex, { displayMode: true, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
+      return katex.renderToString(tex, { displayMode: display, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
     } catch (e) {
       console.error(`TeX error in item ${i}: ${e.message}\n  ${tex}`);
       process.exit(1);

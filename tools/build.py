@@ -582,8 +582,8 @@ def page(meta, body, prev_l, next_l):
 {stats_row(lesson_stats(meta))}
 </header>
 <main class="prose">
-{player(meta)}
 <details class="toc"><summary>Contents</summary><ol>{toc_html}</ol></details>
+{rail(meta)}
 {body}
 </main>
 <nav class="prevnext">{''.join(nav)}</nav>
@@ -613,6 +613,25 @@ def home_stats(index):
     latest = max(index, key=lambda m: m["number"])["date_human"] if index else "—"
     return [("Lessons", f"{n} lesson{'s' * (n != 1)}"), ("Podcast", f"{eps} episode{'s' * (eps != 1)}"),
             ("Topics", f"{topics} areas"), ("Latest", latest)]
+
+
+def rail(meta):
+    """Working margin: podcast player, calculation summary and nomenclature (src/side/LNN.json)."""
+    e = html.escape
+    f = SRC / "side" / f"L{meta['number']:02d}.json"
+    side = json.loads(f.read_text()) if f.exists() else {}
+    parts = [player(meta)]
+    if side.get("calc"):
+        rows = "".join(f"<tr><td>{e(k)}</td><td class=\"num\">{e(v)}</td></tr>" for k, v in side["calc"])
+        parts.append(f'<details class="side calc" open><summary>Calculation summary</summary>'
+                     f'<table>{rows}</table><p class="side-note">Values as computed in the lesson; case data are illustrative.</p></details>')
+    if side.get("nom"):
+        syms = render_tex([{"tex": s0, "inline": True} for s0, _, _ in side["nom"]])
+        rows = "".join(f"<tr><td class=\"sym\">{h}</td><td>{e(m)}<span class=\"unit\">{e(u)}</span></td></tr>"
+                       for h, (_, m, u) in zip(syms, side["nom"]))
+        parts.append(f'<details class="side nom" open><summary>Nomenclature</summary><table>{rows}</table></details>')
+    inner = "".join(p for p in parts if p)
+    return f'<aside class="rail">{inner}</aside>' if inner else ""
 
 
 def mmss(sec):

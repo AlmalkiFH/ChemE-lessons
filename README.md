@@ -55,3 +55,9 @@ Entries group by date (Riyadh time); the page lists newest first. Daily lesson a
 Every reference and Further Reading item needs a direct link (DOI, publisher, standard body or official PDF) in the email source.
 The build adds a "Find source" Google Scholar search link to any item that has none, as a fallback only.
 In-text citations like [3] are linked to the reference automatically.
+
+## Working margin (required for each lesson)
+
+Write `src/side/LNN.json`: `{"calc": [[quantity, value], ...], "nom": [[TeX symbol, meaning, unit], ...]}`.
+`calc` lists the headline computed results (8–12 rows, values exactly as in the lesson, units included, no TeX or underscores).
+`nom` lists every symbol used in the equations (TeX, KaTeX-compatible). It appears beside the lesson on wide screens and as collapsible panels on phones.

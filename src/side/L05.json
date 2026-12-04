@@ -1,0 +1,131 @@
+{
+ "calc": [
+  [
+   "Limit-cycle amplitude, Eq. 2",
+   "0.75 %O₂ (sim ±0.93)"
+  ],
+  [
+   "Period at base tuning",
+   "162 s (≈ 2.7 min)"
+  ],
+  [
+   "Period at half gain",
+   "5.8 min, same amplitude"
+  ],
+  [
+   "Set-point margin released",
+   "1.12 %O₂"
+  ],
+  [
+   "O₂ set point",
+   "2.66 → 1.54 %"
+  ],
+  [
+   "Efficiency (LHV)",
+   "84.5 → 85.3 %"
+  ],
+  [
+   "Fuel saved",
+   "317 kW (0.89 %)"
+  ],
+  [
+   "Annual saving",
+   "9,088 MMBtu, 526 t CO₂"
+  ],
+  [
+   "Value, regulated / opportunity",
+   "23 / 82 k$/y"
+  ],
+  [
+   "Payback on $30k repair",
+   "16 / 4 months"
+  ]
+ ],
+ "nom": [
+  [
+   "x,\\ u",
+   "valve position, controller output",
+   "% span"
+  ],
+  [
+   "S,\\ J",
+   "stiction band, slip jump",
+   "% span"
+  ],
+  [
+   "x_s",
+   "position where valve stuck",
+   "% span"
+  ],
+  [
+   "A",
+   "limit-cycle amplitude",
+   "%O₂"
+  ],
+  [
+   "K_p",
+   "process gain",
+   "%O₂ per %"
+  ],
+  [
+   "P",
+   "limit-cycle period",
+   "s"
+  ],
+  [
+   "K_c,\\ T_i",
+   "controller gain, integral time",
+   "% per %O₂, s"
+  ],
+  [
+   "y_{\\text{O}_2}",
+   "flue-gas O₂, wet",
+   "–"
+  ],
+  [
+   "e",
+   "excess air fraction",
+   "–"
+  ],
+  [
+   "q_\\text{st}",
+   "stack loss",
+   "kJ/mol fuel"
+  ],
+  [
+   "n_i,\\ c_{p,i}",
+   "flue-gas moles, heat capacity",
+   "mol, J/(mol·K)"
+  ],
+  [
+   "\\eta",
+   "heater efficiency",
+   "–"
+  ],
+  [
+   "\\text{LHV}",
+   "lower heating value",
+   "kJ/mol"
+  ],
+  [
+   "f_\\text{rad}",
+   "casing loss fraction",
+   "–"
+  ],
+  [
+   "\\text{SP},\\ L",
+   "O₂ set point, minimum limit",
+   "%O₂"
+  ],
+  [
+   "z,\\ \\sigma",
+   "margin factor, O₂ standard deviation",
+   "–, %O₂"
+  ],
+  [
+   "Q,\\ \\Delta F",
+   "absorbed duty, fuel saving",
+   "MW, kW"
+  ]
+ ]
+}

@@ -191,6 +191,10 @@
     });
   }
 
+  // working-margin panels: open on wide screens, collapsed on phones
+  var sides = document.querySelectorAll('.rail .side');
+  if (sides.length && !matchMedia('(min-width: 1400px)').matches) [].forEach.call(sides, function (d) { d.open = false; });
+
   // click a figure to view it full size
   var figs = document.querySelectorAll('.prose figure img');
   if (figs.length) {

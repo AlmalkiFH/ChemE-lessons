@@ -1,0 +1,121 @@
+{
+ "calc": [
+  [
+   "Pump head at 300 m³/h, full speed",
+   "71.6 m"
+  ],
+  [
+   "Head required, A / B",
+   "36.9 / 47.8 m"
+  ],
+  [
+   "Head burned in valve, A / B",
+   "34.7 m (48 %) / 23.8 m (33 %)"
+  ],
+  [
+   "Power, throttled",
+   "73.5 kW"
+  ],
+  [
+   "VSD speed needed, A / B",
+   "75 % / 84 %"
+  ],
+  [
+   "Power with VSD, A / B",
+   "36.4 / 48.0 kW"
+  ],
+  [
+   "Minimum speed, A / B",
+   "50 % / 75 %"
+  ],
+  [
+   "Saving, A / B",
+   "37 kW (50 %) / 26 kW (35 %)"
+  ],
+  [
+   "Energy saved, A / B",
+   "223 / 153 MWh/y"
+  ],
+  [
+   "Payback at 150 k SAR, A / B",
+   "2.9 / 4.2 y"
+  ]
+ ],
+ "nom": [
+  [
+   "H_\\text{sys}",
+   "system head required",
+   "m"
+  ],
+  [
+   "H_\\text{st}",
+   "static head",
+   "m"
+  ],
+  [
+   "k",
+   "friction coefficient",
+   "m/(m³/h)²"
+  ],
+  [
+   "Q",
+   "volumetric flow",
+   "m³/h"
+  ],
+  [
+   "H_p,\\ H_0",
+   "pump head, shut-off head",
+   "m"
+  ],
+  [
+   "a",
+   "pump curve coefficient",
+   "m/(m³/h)²"
+  ],
+  [
+   "P_\\text{sh}",
+   "shaft power",
+   "kW"
+  ],
+  [
+   "\\rho",
+   "liquid density",
+   "kg/m³"
+  ],
+  [
+   "g",
+   "gravitational acceleration",
+   "m/s²"
+  ],
+  [
+   "\\eta_p",
+   "pump efficiency",
+   "–"
+  ],
+  [
+   "n",
+   "speed ratio",
+   "–"
+  ],
+  [
+   "S",
+   "annual saving",
+   "SAR/y"
+  ],
+  [
+   "t",
+   "operating hours",
+   "h/y"
+  ],
+  [
+   "c",
+   "electricity price",
+   "SAR/kWh"
+  ],
+  [
+   "\\text{SPB}",
+   "simple payback",
+   "y"
+  ]
+ ]
+}
