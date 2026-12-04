@@ -1,0 +1,109 @@
+[
+ {
+  "number": 1,
+  "date": "2026-11-28",
+  "date_human": "28 Nov 2026",
+  "title": "Throttling, Static Head and the Limits of the Affinity Laws",
+  "subtitle": "Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.",
+  "kicker": "FLUID MECHANICS · PUMPING ENERGY · LESSON 01",
+  "read_min": 12,
+  "tags": [
+   "Fluid mechanics",
+   "Energy",
+   "Economics"
+  ]
+ },
+ {
+  "number": 2,
+  "date": "2026-11-28",
+  "date_human": "28 Nov 2026",
+  "title": "Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe",
+  "subtitle": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal relief valves are about set point and destination rather than capacity.",
+  "kicker": "PROCESS SAFETY · THERMODYNAMICS · LESSON 02",
+  "read_min": 14,
+  "tags": [
+   "Process safety",
+   "Thermodynamics"
+  ]
+ },
+ {
+  "number": 3,
+  "date": "2026-11-29",
+  "date_human": "29 Nov 2026",
+  "title": "When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump",
+  "subtitle": "Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam reboiler.",
+  "kicker": "SEPARATIONS · DISTILLATION ECONOMICS · LESSON 03",
+  "read_min": 14,
+  "tags": [
+   "Separations",
+   "Energy",
+   "Economics"
+  ]
+ },
+ {
+  "number": 4,
+  "date": "2026-11-30",
+  "date_human": "30 Nov 2026",
+  "title": "Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors",
+  "subtitle": "Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.",
+  "kicker": "REACTION ENGINEERING · PROCESS SAFETY · LESSON 04",
+  "read_min": 14,
+  "tags": [
+   "Reaction engineering",
+   "Process safety"
+  ]
+ },
+ {
+  "number": 5,
+  "date": "2026-12-01",
+  "date_human": "1 Dec 2026",
+  "title": "Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift",
+  "subtitle": "Retuning can't fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point.",
+  "kicker": "PROCESS CONTROL · VALVE STICTION · LESSON 05",
+  "read_min": 14,
+  "tags": [
+   "Process control",
+   "Energy"
+  ]
+ },
+ {
+  "number": 6,
+  "date": "2026-12-02",
+  "date_human": "2 Dec 2026",
+  "title": "Heat-Exchanger Fouling: The Threshold Velocity and the Square-Root Law of Cleaning",
+  "subtitle": "Why some exchangers foul and others do not, how to read a fouling trend, and how often cleaning pays",
+  "kicker": "HEAT TRANSFER · FOULING & CLEANING ECONOMICS · LESSON 06",
+  "read_min": 14,
+  "tags": [
+   "Heat transfer",
+   "Reliability",
+   "Economics"
+  ]
+ },
+ {
+  "number": 7,
+  "date": "2026-12-03",
+  "date_human": "3 Dec 2026",
+  "title": "Data Reconciliation: Why the Balance Never Closes",
+  "subtitle": "Weighted least squares, the global and measurement tests, and why redundancy decides what a plant balance can tell you",
+  "kicker": "ENGINEERING JUDGMENT · MEASUREMENT & DATA · LESSON 07",
+  "read_min": 14,
+  "tags": [
+   "Measurement & data",
+   "Digital"
+  ]
+ },
+ {
+  "number": 8,
+  "date": "2026-12-04",
+  "date_human": "4 Dec 2026",
+  "title": "Corrosion Under Insulation: Why a Wet Film Under Cladding Eats Steel Faster Than a Bucket of Water",
+  "subtitle": "The oxygen-transport physics behind CUI, two-clock remaining life for small-bore lines, and when insulation costs more to keep safe than the fuel it saves",
+  "kicker": "MATERIALS & RELIABILITY · CORROSION UNDER INSULATION · LESSON 08",
+  "read_min": 14,
+  "tags": [
+   "Materials & corrosion",
+   "Reliability"
+  ]
+ }
+]

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 03 — When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</title>
+<meta name="description" content="Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam reboiler.">
+<meta name="theme-color" content="#0B5E6B">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="lesson" data-lesson="3">
+<div id="progress" aria-hidden="true"></div>
+<nav class="topbar"><a href="../index.html" class="back" aria-label="All lessons">‹ Lessons</a><span class="tb-no">Lesson 03</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="banner">
+<div class="kicker">SEPARATIONS · DISTILLATION ECONOMICS · LESSON 03</div>
+<h1>When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</h1>
+<p class="subtitle">Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam reboiler.</p>
+</header>
+<p class="byline">Fahad Almalki · 29 Nov 2026 · ~14 min read</p>
+<main class="prose">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#the-concept">The concept</a></li><li><a href="#fundamental-principle">Fundamental principle</a></li><li><a href="#engineering-intuition">Engineering intuition</a></li><li><a href="#industrial-application-case-study">Industrial application: case study</a></li><li><a href="#the-economic-dimension">The economic dimension</a></li><li><a href="#cross-disciplinary-connection-rotating-e">Cross-disciplinary connection: rotating equipment and control</a></li><li><a href="#engineering-judgment">Engineering judgment</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#challenge-my-thinking">Challenge my thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further reading</a></li></ol></details>
+<h2 id="the-concept">1 The concept</h2>
+<p>Every distillation column buys separation with two currencies: stages (steel) and reflux (energy). Which one dominates depends almost entirely on one number, the relative volatility α. For most refinery splits α is 2–5 and nobody thinks hard about it. When α falls towards 1, as for propylene/propane, ethylene/ethane, the xylenes or isotopes, the column changes character. The energy demand explodes, the tower becomes one of the tallest objects on the site, and the economic answer is often to stop buying heat altogether and pump it instead.</p>
+<p>Distillation and other separations take an estimated 10–15 % of the world's energy use [1], and close-boiling splits are the worst offenders per tonne of product. This lesson uses the propylene–propane (C3) splitter as the case: a column with 150–250 trays and a reflux of 5–10 times the feed [2], usually driven by a compressor.</p>
+<h2 id="fundamental-principle">2 Fundamental principle</h2>
+<p>For a binary with constant α, two limits bracket every design. At total reflux the stages needed are a minimum (Fenske). At minimum reflux the stages needed are infinite (Underwood, saturated-liquid feed). Both follow from the equilibrium relation y = αx / [1 + (α − 1)x] [3].</p>
+<div class="eq-name">Minimum stages — Fenske (1)</div>
+<div class="eq">Nmin = ln[ (xD/(1−xD)) · ((1−xB)/xB) ] / ln α</div>
+<div class="eq-name">Minimum reflux — Underwood, q = 1 (2)</div>
+<div class="eq">Rmin = [ xD/xF − α·(1−xD)/(1−xF) ] / (α − 1)</div>
+<p>Read the denominators. As α → 1, ln α ≈ α − 1, so N<sub>min</sub> and R<sub>min</sub> both grow like 1/(α − 1). Halving (α − 1) doubles both the energy floor and the steel floor. Figure 1 shows the curve: going from α = 1.5 to α = 1.12, R<sub>min</sub> rises from 2.8 to 11.7 for the same product specification.</p>
+<figure><img alt="Minimum reflux (solid, left axis) and minimum stages (dashed, right axis) against α for xF = 0.70, xD = 0.996, xB = 0.05. Both rise steeply below α ≈ 1.3." loading="lazy" src="../assets/figs/L03-att0.png"/><figcaption><span class="fig-no">FIGURE 1</span> Minimum reflux (solid, left axis) and minimum stages (dashed, right axis) against α for xF = 0.70, xD = 0.996, xB = 0.05. Both rise steeply below α ≈ 1.3.</figcaption></figure>
+<p>Between the limits, the Gilliland correlation (Molokanov form [4]) links actual reflux to actual stages, and the reflux fixes the vapour that must be boiled:</p>
+<div class="eq-name">Stages vs reflux — Gilliland/Molokanov (3)</div>
+<div class="eq">X = (R − Rmin)/(R + 1)
+Y = (N − Nmin)/(N + 1) = 1 − exp[ (1 + 54.4X)/(11 + 117.2X) · (X − 1)/√X ]</div>
+<div class="eq-name">Reboiler duty (4)</div>
+<div class="eq">Q ≈ V·λ = (R + 1)·D·λ</div>
+<figure><img alt="Theoretical stages (solid) and reboiler duty (dashed) against R/Rmin for the case study. Stages collapse in the first 10–20 % above Rmin; duty keeps climbing in a straight line. That shape is the whole design problem." loading="lazy" src="../assets/figs/L03-att1.png"/><figcaption><span class="fig-no">FIGURE 2</span> Theoretical stages (solid) and reboiler duty (dashed) against R/Rmin for the case study. Stages collapse in the first 10–20 % above Rmin; duty keeps climbing in a straight line. That shape is the whole design problem.</figcaption></figure>
+<h2 id="engineering-intuition">3 Engineering intuition</h2>
+<p>Picture each tray as a small flash that enriches the vapour by a factor α. With α = 1.12 each tray improves the propylene-to-propane ratio by only 12 %. To go from a 0.05 bottoms to a 0.996 overhead the ratio must change by a factor of 4,731, and 1.12<sup>75</sup> ≈ 4,913: that is N<sub>min</sub>.</p>
+<p>Reflux is what lets those weak trays work. With α close to 1 the equilibrium curve hugs the diagonal, so the operating line must hug it too, which means L/V close to 1: a lot of liquid returned for every unit of product. At R<sub>min</sub> the operating line touches the equilibrium curve at the feed (the pinch), and the trays near the feed stop doing anything.</p>
+<p>Three consequences an experienced engineer carries in his head:</p>
+<ol>
+<li><strong>Energy is per tonne of product, not per tonne of feed.</strong> Here every kmol of propylene product needs 13.9 kmol of vapour boiled up.</li>
+<li><strong>The optimum sits very close to R<sub>min</sub>.</strong> Stages are cheap compared with a reflux that is already nine times the feed, so designers accept huge towers to shave a few per cent off R.</li>
+<li><strong>Small errors in α are large errors in everything.</strong> If the true α is 1.10 rather than 1.12, R<sub>min</sub> is 14.1, which is above the design reflux of 12.9. The column cannot make specification at any tray count.</li>
+</ol>
+<aside class="box note"><div class="box-label">NOTE</div><p>A common misconception: the ratio of pure-component vapour pressures gives α. At 45 °C it gives 1.20 (CoolProp [5]); reported design values are 1.05–1.20 [2], lower at high pressure. Use measured VLE for close-boiling systems.</p></aside>
+<h2 id="industrial-application-case-study">4 Industrial application: case study</h2>
+<h3>System</h3>
+<p>An illustrative C3 splitter takes 50 t/h of refinery-grade C3 (70 mol % propylene). It makes polymer-grade propylene (99.6 mol %) overhead and a propane bottoms with 5 mol % propylene. Two energy options are compared:</p>
+<ol>
+<li><strong>Option A:</strong> high-pressure column, condenser on cooling water, reboiler on LP steam.</li>
+<li><strong>Option B (open-loop heat pump):</strong> lower-pressure column. Overhead vapour (stream 2) is compressed in K-1 to 16.0 bar (stream 3) and condenses in the reboiler/condenser E-1, boiling the bottoms. The condensate goes to drum D-1, which supplies reflux (throttled back to the column) and product. A trim cooler removes the compressor work.</li>
+</ol>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Item</th>
+<th class="num">Option A</th>
+<th class="num">Option B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top pressure / temperature</td>
+<td class="num">18.4 bar / 45 °C</td>
+<td class="num">10.2 bar / 20 °C</td>
+</tr>
+<tr>
+<td>Bottom pressure / temperature</td>
+<td class="num">19.7 bar / 56 °C</td>
+<td class="num">11.4 bar / 32 °C</td>
+</tr>
+<tr>
+<td>Condenser</td>
+<td class="num">cooling water</td>
+<td class="num">reboiler E-1 + trim cooler</td>
+</tr>
+<tr>
+<td>Reboiler heat source</td>
+<td class="num">LP steam</td>
+<td class="num">compressed vapour, 16.0 bar</td>
+</tr>
+<tr>
+<td>Latent heat of propylene, λ</td>
+<td class="num">291 kJ/kg</td>
+<td class="num">344 kJ/kg</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Basis and assumptions</h3>
+<ol>
+<li>Binary propylene/propane, constant α = 1.12 in both options (illustrative, within the 1.05–1.20 range in [2]). The lower pressure in B would raise α slightly; this is not credited, so B is conservative.</li>
+<li>Saturated-liquid feed and constant molar overflow; shortcut Fenske–Underwood–Gilliland [3, 4]. About ±10 % on duty; design needs rigorous simulation with fitted VLE.</li>
+<li>Tray efficiency 85 %, 0.6 kPa per tray [10].</li>
+<li>Heat pump: isentropic efficiency 0.80, 5 K reboiler approach, 0.5 bar loop ΔP allowance; flash-vapour recycle and superheat ignored.</li>
+<li>8400 h/y. Electricity 0.20 SAR/kWh to end-2026, 0.23 SAR/kWh from 1 Jan 2027 [6]. LP steam 30 SAR/t and cooling water 0.08 SAR/m³ are illustrative site values.</li>
+<li>Installed compressor 12,000 SAR per kW of shaft power (illustrative, ±40 %). Column and exchanger cost differences are excluded from the payback.</li>
+</ol>
+<h3>Worked calculation</h3>
+<p>Feed 1171 kmol/h. The component balance gives D = F(x<sub>F</sub> − x<sub>B</sub>)/(x<sub>D</sub> − x<sub>B</sub>) = 805 kmol/h and B = 367 kmol/h (check: F·x<sub>F</sub> = 819.9 = D·x<sub>D</sub> + B·x<sub>B</sub>).</p>
+<div class="eq-name">Fenske, substituted (5)</div>
+<div class="eq">Nmin = ln(4,731) / ln 1.12 = 74.7</div>
+<div class="eq-name">Underwood, substituted (6)</div>
+<div class="eq">Rmin = [0.996/0.7 − 1.12·0.004/0.30] / 0.12 = 11.73</div>
+<p>At R = 1.10·R<sub>min</sub> = 12.91, Eq. (3) gives N = 175 theoretical stages, or 205 actual trays at 85 % efficiency. That is about 135 m of tray height at 0.6 m spacing, so in practice the column is built as two shells in series. Reflux is 10,387 kmol/h, 8.9 times the feed, inside the 5–10 range quoted for real units [2].</p>
+<div class="eq-name">Reboiler duty, option A (7)</div>
+<div class="eq">QA = (R+1)·D·λ = 13.91 × 805 kmol/h × 42.08 kg/kmol × 291 kJ/kg = 38.1 MW</div>
+<p>In option B the column runs at 10.2 bar so the top is at 20 °C. The bottoms boil at 32.3 °C, so the vapour must condense at 37.3 °C: a pressure ratio of only 1.57. The latent heat is higher at the lower temperature, so the duty rises to 45.0 MW.</p>
+<div class="eq-name">Compressor shaft power (8)</div>
+<div class="eq">W = ṁ·(h2s − h1)/ηis = 131 kg/s × 21.59 kJ/kg / 0.8 = 3.53 MW</div>
+<div class="eq-name">Heat-pump COP vs Carnot (9)</div>
+<div class="eq">COP = QB/W = 12.8
+COP_Carnot = Tc/(Tc − Ttop) = 310.4/17.3 = 18.0
+(ratio 0.71)</div>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>The splitter needs a 38 MW reboiler with steam, or 3.5 MW of compressor power with a heat pump.</strong> Every 1 MW of shaft power moves about 13 MW of heat across a 17 K lift. That leverage exists only because top and bottom are close in temperature, which follows directly from α being close to 1.</p></aside>
+<h2 id="the-economic-dimension">5 The economic dimension</h2>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Item (M SAR/y)</th>
+<th class="num">Quantity</th>
+<th class="num">Option A</th>
+<th class="num">Option B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LP steam</td>
+<td class="num">65 t/h</td>
+<td class="num">16.5</td>
+<td class="num">–</td>
+</tr>
+<tr>
+<td>Cooling water, condenser</td>
+<td class="num">3,284 m³/h</td>
+<td class="num">2.21</td>
+<td class="num">–</td>
+</tr>
+<tr>
+<td>Electricity, 2027 tariff</td>
+<td class="num">3,531 kW</td>
+<td class="num">–</td>
+<td class="num">6.8</td>
+</tr>
+<tr>
+<td>Cooling water, trim cooler</td>
+<td class="num">304 m³/h</td>
+<td class="num">–</td>
+<td class="num">0.20</td>
+</tr>
+<tr class="total">
+<td><strong>Total energy cost</strong></td>
+<td class="num"></td>
+<td class="num"><strong>18.7</strong></td>
+<td class="num"><strong>7.0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The saving is 11.7 M SAR/y against an installed compressor of about 42 M SAR, a simple payback of 3.6 years (3.4 years at the 2026 tariff). The 15 % tariff rise in 2027 adds only a few months to the payback, because the electricity bill is small to begin with.</p>
+<p>Reflux itself is an economic variable. Figure 3 sweeps total annual cost (capital annualised at 10 %/20 y; column cost from Towler and Sinnott correlations [7]) against R/R<sub>min</sub>. The optimum is 1.05·R<sub>min</sub> with steam and 1.07·R<sub>min</sub> with the heat pump. Both are well below the textbook 1.2–1.5, which is consistent with the 1.05–1.1 guidance for difficult separations [3].</p>
+<figure><img alt="Total annual cost against R/Rmin for steam (A) and heat-pump (B) energy. Both curves are flat near the optimum (dots) and rise on the left as the stage count runs away." loading="lazy" src="../assets/figs/L03-att2.png"/><figcaption><span class="fig-no">FIGURE 3</span> Total annual cost against R/Rmin for steam (A) and heat-pump (B) energy. Both curves are flat near the optimum (dots) and rise on the left as the stage count runs away.</figcaption></figure>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>The heat pump cuts total annual cost from 34 to 26 M SAR/y and pays back in about 3.6 years against 30 SAR/t steam.</strong> Energy costs are equal at a steam price of only 8.8 SAR/t, and a 3-year payback needs 35 SAR/t.</p></aside>
+<aside class="box note"><div class="box-label">NOTE</div><p><strong>Cheaper alternatives and caveats.</strong> If the reboiler can use heat that would otherwise be rejected (quench water in a steam cracker, a hot pumparound), its marginal cost is near zero and option A wins. Before buying a compressor, check tray efficiency: in this model, 200 trays at 60 % efficiency need 1.47·R<sub>min</sub>, while the same trays at 95 % need 1.06·R<sub>min</sub>, 26 % less vapour. Internally heat-integrated columns (HIDiC) promise a further 30–40 % saving but remain largely pre-commercial [8].</p></aside>
+<h2 id="cross-disciplinary-connection-rotating-e">6 Cross-disciplinary connection: rotating equipment and control</h2>
+<p>A heat-pumped column is no longer a column with a utility. It is a column and a compressor that share one heat balance, and three consequences matter to the process engineer:</p>
+<ol>
+<li><strong>The compressor sets the capacity.</strong> Reflux, boil-up and propylene recovery are limited by the machine's flow and head. Once it is at its limit, the only lever left is better separation per tray.</li>
+<li><strong>Control is coupled.</strong> Column pressure is held by compressor speed or guide vanes, and the trim cooler closes the energy balance (Q<sub>trim</sub> ≈ W). Anti-surge recycle at low feed wastes power and must be watched at turndown.</li>
+<li><strong>Start-up and trips need a second heat source.</strong> With no vapour there is nothing to compress, so most units keep a start-up steam reboiler. A compressor trip removes condensing and reboiling together, and the column must be brought down in a controlled way.</li>
+</ol>
+<p>The 2021 revamp of Saudi Kayan's C3 splitter in Jubail illustrates the first point [9]. The two 100-tray columns lost propylene to the bottoms when feed was raised, and the heat-pump compressor was already at its limit, outside its normal operating curve. The cause was unbalanced four-pass trays: vapour-to-liquid ratios of 1.35 and 0.8 on the two panels against a target of 1.0, with estimated tray efficiency near 60 %. New high-capacity trays raised efficiency above 95 %, cut reflux by about 25 % and gave hydraulic margin for more than 25 % more feed, all without a new compressor. (The illustrative model here gives 26 % less vapour for 60 → 95 % efficiency, the same order.)</p>
+<h2 id="engineering-judgment">7 Engineering judgment</h2>
+<p><strong>Scenario.</strong> A heat-pumped C3 splitter has been stable for a year. Over three months, propylene in the bottoms has crept from 5 to 9 mol % at the same feed rate. The compressor is at maximum speed, so operations cannot add reflux. Each extra mol % in the bottoms is propylene sold at propane value.</p>
+<p><strong>How an experienced engineer works it:</strong></p>
+<ol>
+<li>Confirm the measurement: check the bottoms analyser against a lab sample and close the propylene balance before believing the trend.</li>
+<li>Check what changed in the feed. A lower x<sub>F</sub> changes R<sub>min</sub>. Ethane in the overhead raises column pressure, lowers α and loads the compressor with vapour that never condenses.</li>
+<li>Check column pressure against design. Every bar of extra pressure lowers α; trace any rise to non-condensables, trim-cooler fouling or compressor performance.</li>
+<li>Read the pressure-drop profile section by section. Rising ΔP points to flooding, fouling or foaming; falling ΔP with poor separation points to damaged trays or maldistribution. A gamma scan confirms it.</li>
+<li>Fit tray efficiency by matching a rigorous simulation to plant data. A fall from about 85 % to 65 % is the signature of tray problems, not energy shortage.</li>
+<li>Check the heat pump itself: compressor head and efficiency against its curve, reboiler approach temperature, and condensate level in the reboiler (a flooded reboiler loses area).</li>
+<li>Only then choose the fix: clean or repair trays, vent non-condensables, adjust the feed tray, or revamp internals. A bigger compressor is the last option, not the first.</li>
+</ol>
+<h2 id="key-takeaways">8 Key takeaways</h2>
+<ol>
+<li><strong>Relative volatility is the master variable.</strong> R<sub>min</sub> and N<sub>min</sub> both scale with about 1/(α − 1); halve (α − 1) and both double.</li>
+<li><strong>Close-boiling columns are designed near minimum reflux.</strong> Here the optimum is 1.05–1.07·R<sub>min</sub>, and the cost curve is flat: 1.20·R<sub>min</sub> costs only about 5 % more with steam.</li>
+<li><strong>A small temperature lift makes heat pumping cheap.</strong> A 17 K lift gives a COP near 13; the same machine on a 60 K lift would not pay.</li>
+<li><strong>The heat pump is worth what the heat it replaces is worth.</strong> Against 30 SAR/t steam it pays back in 3.6 years; against free waste heat it never pays.</li>
+<li><strong>Tray efficiency is worth a compressor.</strong> Going from 60 % to 95 % efficiency on 200 trays cuts the required vapour by 26 %.</li>
+</ol>
+<h2 id="challenge-my-thinking">9 Challenge my thinking</h2>
+<aside class="box challenge"><div class="box-label">CHALLENGE</div><p>A colleague proposes lowering the operating pressure of the <em>conventional</em> option A column, which he says would raise α from 1.12 to 1.16. (a) Estimate the new R<sub>min</sub>, the percentage cut in reboiler duty at the same R/R<sub>min</sub>, and how many theoretical stages the existing column could then spare. (b) Explain why the condenser makes this proposal hard for option A but natural for option B, and what you would have to add to option A to do it. (c) Name one effect of lower pressure that works against the benefit.</p>
+<p><em>Reply with your attempt and we will work through it.</em></p></aside>
+<h2 id="references">References</h2>
+<p>[1] Sholl, D.S., Lively, R.P., 2016. Seven chemical separations to change the world. <em>Nature</em> 532, 435–437.</p>
+<p>[2] US Patents 10,315,971 and 10,214,695, <em>Process for recovering heat from a hydrocarbon separation</em>. USPTO, 2019.</p>
+<p>[3] Seader, J.D., Henley, E.J., Roper, D.K., 2011. <em>Separation Process Principles</em>, 3rd ed. Wiley.</p>
+<p>[4] Molokanov, Y.K. et al., 1972. An approximate method for calculating the basic parameters of multicomponent fractionation. <em>Int. Chem. Eng.</em> 12(2), 209–212.</p>
+<p>[5] Bell, I.H., Wronski, J., Quoilin, S., Lemort, V., 2014. CoolProp. <em>Ind. Eng. Chem. Res.</em> 53(6), 2498–2508.</p>
+<p>[6] Saudi Gazette, 26 Oct 2026. Saudi Arabia announces revised electricity, water and wastewater tariffs effective January 1, 2027.</p>
+<p>[7] Towler, G., Sinnott, R., 2013. <em>Chemical Engineering Design</em>, 2nd ed. Butterworth-Heinemann.</p>
+<p>[8] Kiss, A.A., Flores Landaeta, S.J., Infante Ferreira, C.A., 2012. Towards energy efficient distillation technologies – making the right choice. <em>Energy</em> 47, 531–542.</p>
+<p>[9] Krishnamoorthy, S. et al. (Sulzer, Saudi Kayan, SABIC), 2023. C3 splitter revamp case study emphasizes importance of balancing in four-pass trays. <em>Hydrocarbon Processing</em>, June 2023.</p>
+<p>[10] Kister, H.Z., 1992. <em>Distillation Design</em>. McGraw-Hill.</p>
+<h2 id="further-reading">Further reading</h2>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Source</th>
+<th>What and why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kister, <em>Distillation Design</em> (1992)</td>
+<td>The standard reference on shortcut design, tray hydraulics and efficiency.</td>
+</tr>
+<tr>
+<td>Kister, <em>Distillation Troubleshooting</em> (Wiley, 2006)</td>
+<td>Case histories of real column malfunctions; build your own checklist from them.</td>
+</tr>
+<tr>
+<td>Seader, Henley &amp; Roper (2011), Ch. 7 and 9</td>
+<td>McCabe–Thiele, Fenske–Underwood–Gilliland and optimum-reflux heuristics with worked examples.</td>
+</tr>
+<tr>
+<td>Krishnamoorthy et al., <a href="https://read.nxtbook.com/gulf_energy_information/hydrocarbon_processing/june_2023/special_focus_krishnamoorthy_.html">Hydrocarbon Processing, June 2023</a></td>
+<td>The Saudi Kayan C3 splitter revamp, a Jubail case on four-pass tray balancing (free).</td>
+</tr>
+<tr>
+<td>Kiss et al., <em>Energy</em> 47 (2012)</td>
+<td>When to choose a heat pump, a dividing-wall column or HIDiC.</td>
+</tr>
+<tr>
+<td>Sholl &amp; Lively, <a href="https://doi.org/10.1038/532435a">Nature 532 (2016)</a></td>
+<td>Short piece on why separations dominate industrial energy use.</td>
+</tr>
+<tr>
+<td><a href="http://www.coolprop.org">CoolProp documentation</a></td>
+<td>Free property library used here; quick λ, Psat and compressor work in Python.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="footnote">The full Technical Note (PDF, with calculation summary and nomenclature) is in the Claude app.</p>
+</main>
+<nav class="prevnext"><a class="pn prev" href="L02.html"><span>← Lesson 02</span>Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</a><a class="pn next" href="L04.html"><span>Lesson 04 →</span>Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</a></nav>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · Engineering Judgment program</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

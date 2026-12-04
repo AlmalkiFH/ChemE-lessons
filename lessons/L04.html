@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 04 — Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</title>
+<meta name="description" content="Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.">
+<meta name="theme-color" content="#0B5E6B">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="lesson" data-lesson="4">
+<div id="progress" aria-hidden="true"></div>
+<nav class="topbar"><a href="../index.html" class="back" aria-label="All lessons">‹ Lessons</a><span class="tb-no">Lesson 04</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="banner">
+<div class="kicker">REACTION ENGINEERING · PROCESS SAFETY · LESSON 04</div>
+<h1>Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</h1>
+<p class="subtitle">Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.</p>
+</header>
+<p class="byline">Fahad Almalki · 30 Nov 2026 · ~14 min read</p>
+<main class="prose">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-concept">1  The Concept</h2>
+<p>Most engineers picture a runaway as a cooling failure: the water stops, the reactor overheats. That is the trigger, not the cause. The cause is that the reactor held enough unreacted chemical energy to take the mass somewhere dangerous once cooling stopped. In a semi-batch reactor, where one reactant is fed into a heel of the other, that stored energy is set by one number: how much of the feed has entered but not yet reacted, the <em>accumulation</em>.</p>
+<p>This produces the counterintuitive result of this lesson. Run the reactor colder and the reaction slows while the feed pump keeps going, so accumulation rises. A colder semi-batch reactor can therefore be much more dangerous than a hotter one. The 2008 Bayer CropScience explosion in Institute, West Virginia, is a textbook case. Operators fed methomyl residue into a vessel that had not reached its minimum decomposition temperature, after bypassing the interlock meant to prevent exactly that. The vessel ended up holding a methomyl solution of up to about 20 %, against a design value below 1 %, and it ruptured violently, killing two workers [2].</p>
+<h2 id="fundamental-principle">2  Fundamental Principle</h2>
+<p>Semenov's thermal-explosion analysis [9] compares two curves. Heat generation follows Arrhenius kinetics and rises exponentially with temperature. Heat removal through a jacket is linear in the temperature difference:</p>
+<div class="eq-name">Heat generation (1)</div>
+<div class="eq">q_gen = (−ΔH_r) · k0 · exp(−E/RT) · C_A · C_B · V</div>
+<div class="eq-name">Heat removal (2)</div>
+<div class="eq">q_rem = U · A · (T − T_j)</div>
+<p>A steady operating point is stable only if, when T rises slightly, removal rises faster than generation. At the tangency between the two curves the reactor-to-coolant difference reaches its critical value, which to a good approximation depends only on the kinetics:</p>
+<div class="eq-name">Critical temperature difference (3)</div>
+<div class="eq">ΔT_crit ≈ R·T²/E = 8.314 × 353² / 100 000 = 10.4 K</div>
+<p>With E = 100 kJ/mol at 80 °C, the rate doubles every 7.2 K. For the cooling-failure case Stoessel's method [3, 4] replaces the dynamics with one number. If cooling stops, the worst temperature the desired reaction can reach is the process temperature plus the adiabatic rise of whatever has accumulated:</p>
+<div class="eq-name">Maximum temperature of the synthesis reaction (4)</div>
+<div class="eq">MTSR = T_p + X_ac · ΔT_ad,
+ΔT_ad = (−ΔH_r)·n_A / (m·c_p)</div>
+<p>The MTSR is then compared with two other temperatures. The first is the <strong>MTT</strong>, the maximum technical temperature, usually the boiling point at the vent pressure, where evaporation can temper the rise. The second is <strong>T<sub>D24</sub></strong>, the temperature at which a secondary decomposition reaches its maximum rate within 24 h under adiabatic conditions. The adiabatic time to maximum rate follows Townsend and Tou [8]:</p>
+<div class="eq-name">Adiabatic time to maximum rate (5)</div>
+<div class="eq">TMR_ad = c_p · R · T0² / (q′0 · E_d)</div>
+<p>The ordering of T<sub>p</sub>, MTSR, MTT and T<sub>D24</sub> gives five criticality classes. In classes 1 and 2 the MTSR stays below the boiling point. In class 3 boiling must be handled. In classes 4 and 5 the desired reaction alone pushes the mass into decomposition, so safety rests on the boiling barrier, or on nothing [3, 4].</p>
+<h2 id="engineering-intuition">3  Engineering Intuition</h2>
+<p><strong>Scale works against you.</strong> A 1 L round flask has about 48 m² of wall per m³ of liquid, while a 10 m³ vessel holding 8 m³ has 2.0 m²/m³, about 24 times less. T2 Laboratories found this out at full scale: its 1 L development reactor never needed cooling, while the 2,450 gal production reactor had an unexpected exotherm on its very first batch [1].</p>
+<p><strong>Semi-batch converts a kinetics problem into a feed problem, but only if the reaction keeps up.</strong> When the reaction is fast relative to the feed, heat release equals feed rate times heat of reaction, and the reactor behaves like a controlled burner. When it is slow, feed builds up and the reactor drifts back towards a batch reactor with all its energy on board.</p>
+<p><strong>The temperature controller is a safety function.</strong> At the end of dosing in the case below, the reactor generates 138 kW at 80 °C with the jacket at about 56 °C. At frozen composition, generation rises at 13 kW/K against removal of 5.7 kW/K, so the operating point is open-loop unstable (Figure 1). Only consumption of the small remaining inventory and the controller keep the excursion small. With the cold-start inventory, the generation curve shifts up by more than an order of magnitude.</p>
+<figure><img alt="Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal." loading="lazy" src="../assets/figs/L04-att0.png"/><figcaption><span class="fig-no">FIGURE 1</span> Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal.</figcaption></figure>
+<h2 id="industrial-application-case-study">4  Industrial Application: Case Study</h2>
+<p><strong>Process.</strong> An illustrative jacketed 10 m³ semi-batch reactor runs a generic exothermic coupling A + B → P. B is charged with solvent, and A is fed from a day tank through a dosing valve over a fixed time. The jacket uses 25 °C cooling water. Two temperature elements and an agitator-speed signal feed a dosing interlock:</p>
+<pre class="sketch">TK-1 (feed A) ──FV──▶ R-1 (10 m³, agitated, jacketed)
+                      ▲    │ TT×2 ─▶ interlock: stop FV if
+   interlock ─────────┘    │         T &lt; Tmin, T &gt; Tmax, no stirring
+                 CW 25 °C ─▶ jacket ─▶ CW return</pre>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Parameter</th>
+<th class="num">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial charge / feed</td>
+<td class="num">6,000 kg / 2,000 kg</td>
+</tr>
+<tr>
+<td>Moles A = moles B</td>
+<td class="num">8,000 mol</td>
+</tr>
+<tr>
+<td>Heat of reaction</td>
+<td class="num">−300 kJ/mol</td>
+</tr>
+<tr>
+<td>Specific heat</td>
+<td class="num">2.0 kJ/(kg·K)</td>
+</tr>
+<tr>
+<td>Adiabatic rise, full charge</td>
+<td class="num">150 K</td>
+</tr>
+<tr>
+<td>Activation energy</td>
+<td class="num">100 kJ/mol</td>
+</tr>
+<tr>
+<td>Boiling point at vent pressure (MTT)</td>
+<td class="num">110 °C</td>
+</tr>
+<tr>
+<td>Decomposition T<sub>D24</sub> / E<sub>d</sub></td>
+<td class="num">130 °C / 120 kJ/mol</td>
+</tr>
+<tr>
+<td>Jacket U / wetted area / UA</td>
+<td class="num">0.35 kW/(m²·K) / 16.2 m² / 5.7 kW/K</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Basis &amp; Assumptions</h3>
+<ol>
+<li>All data are illustrative, typical of organic synthesis, and not taken from a specific process.</li>
+<li>Second-order kinetics, stoichiometric feed at a constant rate.</li>
+<li>Ideal temperature control while cooling works (isothermal). A real controller adds overshoot, which raises the MTSR slightly.</li>
+<li>Cooling failure is fully adiabatic with no boiling credit, which is conservative above MTT.</li>
+<li>The decomposition is zero-order and fixed by T<sub>D24</sub> = 130 °C. An autocatalytic decomposition would shorten every time quoted below.</li>
+</ol>
+<h3>Worked Calculation</h3>
+<p>Integrating the balances over the batch: at 80 °C the reaction keeps pace with the feed. Accumulation peaks at 15 % of the charge at the end of the 3 h dose, and heat release peaks at 212 kW against 311 kW of jacket capacity. At 50 °C the rate constant is 24 times lower, heat release peaks at only 105 kW, and the feed piles up to 64 %. To a board operator the cold batch looks calmer, because it is storing the energy instead of releasing it.</p>
+<div class="eq-name">Worked MTSR (6)</div>
+<div class="eq">MTSR(80 °C) = 80 + 0.152 × 150 = 102.7 °C
+MTSR(50 °C) = 50 + 0.640 × 150 = 146.0 °C</div>
+<p>Repeating this over a range of temperatures and dosing times gives a U-shaped curve (Figure 2). For a 3 h dose the lowest MTSR, 103 °C, occurs near 82 °C. Below that, accumulation dominates; above it, the higher starting point dominates. An all-in batch at 80 °C would have an MTSR of 230 °C.</p>
+<figure><img alt="MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case." loading="lazy" src="../assets/figs/L04-att1.png"/><figcaption><span class="fig-no">FIGURE 2</span> MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case.</figcaption></figure>
+<p>Three cooling failures (Figure 3): <strong>A.</strong> Cooling fails halfway through dosing at 80 °C and the interlock stops the feed; the mass rises only to 89 °C. <strong>B.</strong> The same failure with the feed left running; every kilogram fed now reacts adiabatically, and the decomposition runs away about 4.5 h later. <strong>C.</strong> Cooling fails at the end of a cold-start batch; the stored feed alone reaches 146 °C, where TMR<sub>ad</sub> is 6.6 h, and runaway follows after about 7.8 h.</p>
+<figure><img alt="Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped." loading="lazy" src="../assets/figs/L04-att2.png"/><figcaption><span class="fig-no">FIGURE 3</span> Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped.</figcaption></figure>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>3 h dose at 80 °C: MTSR 103 °C (class 1). The same recipe at 50 °C: MTSR 146 °C (class 4).</strong> A 30 K colder process gives a 43 K hotter worst case. Stopping the feed on loss of cooling caps the excursion at 89 °C; leaving it on leads to runaway in about 4.5 h.</p></aside>
+<h2 id="the-economic-dimension">5  The Economic Dimension</h2>
+<p>The commercial pressure is always to dose faster. With 7 h of fixed batch time and an illustrative contribution margin of $3,000 per batch, cutting dosing from 3 h to 2 h adds 87 batches a year. Annualised costs below use 10 % over 15 years (CRF 0.131). Chiller power is priced at the Saudi industrial tariff of 0.23 SAR/kWh, which applies from 2027.</p>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Option</th>
+<th class="num">Batches/y</th>
+<th class="num">Net gain k$/y</th>
+<th class="num">CAPEX k$</th>
+<th class="num">MTSR °C</th>
+<th class="num">Cooling used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base: 3 h dose</td>
+<td class="num">780</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">103</td>
+<td class="num">68 %</td>
+</tr>
+<tr>
+<td>2 h dose, as is</td>
+<td class="num">867</td>
+<td class="num">260</td>
+<td class="num">0</td>
+<td class="num">108</td>
+<td class="num">100 %</td>
+</tr>
+<tr>
+<td>2 h dose + chilled glycol</td>
+<td class="num">867</td>
+<td class="num">230</td>
+<td class="num">135</td>
+<td class="num">108</td>
+<td class="num">73 %</td>
+</tr>
+<tr>
+<td>2.5 h dose + interlock</td>
+<td class="num">821</td>
+<td class="num">113</td>
+<td class="num">80</td>
+<td class="num">105</td>
+<td class="num">81 %</td>
+</tr>
+<tr>
+<td>3 h dose + interlock</td>
+<td class="num">780</td>
+<td class="num">−11</td>
+<td class="num">80</td>
+<td class="num">103</td>
+<td class="num">68 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dosing in 2 h with the existing jacket uses 100 % of the cooling capacity, which leaves the controller no margin. A 450 kW chilled-glycol system at 5 °C raises capacity to 424 kW and nets about $230k/y, including about $12k/y of electricity ($11k/y at the 2026 tariff of 0.20 SAR/kWh). But the MTSR stays at 108 °C, only 2 K below boiling.</p>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>More cooling buys throughput, not safety.</strong> A feed interlock at about $80k installed ($11k/y annualised) is the cheapest measure that changes the outcome of a cooling failure. Paired with a 2.5 h dose it nets about $113k/y with an MTSR of 105 °C.</p></aside>
+<aside class="box note"><div class="box-label">NOTE</div><p>All costs are order-of-magnitude assumptions; the chiller uses a large-system benchmark of about $300/kW-th [10], and small units cost more per kW. Cheaper alternatives come before hardware. Dosing can be paced by the heat-flow signal instead of a clock, or fed in pulses with a hold so accumulation is checked before more is added. For high-volume products, a continuous flow reactor holds litres instead of cubic metres. An interlock is only as good as its bypass management; the Bayer interlock existed [2].</p></aside>
+<h2 id="cross-disciplinary-connection">6  Cross-Disciplinary Connection</h2>
+<p><strong>Instrumentation &amp; control.</strong> The dosing permissive must use measurements that show the reaction can proceed, not only that equipment is energised. It should combine temperature above a minimum, temperature below a maximum, and proof of agitation from shaft speed or motor power. A motor-contactor status is not enough, because a sheared coupling leaves the motor running. Use two diverse temperature elements, since a thermowell in a vapour pocket reads low and invites more feed. The interlock belongs in the safety instrumented system with a controlled bypass procedure. A heat-balance accumulation estimate, comparing jacket flow × ΔT with the heat expected from the feed fed so far, gives operators a live X<sub>ac</sub> trend.</p>
+<p><strong>Mechanical &amp; relief design.</strong> Loss of agitation is the classic accumulation trap. Feed layers on an unmixed heel, and restarting the agitator mixes the whole inventory at once. At T2 the jacket ran on city water that boiled to atmosphere, scale was a credible cause of failure, and the cooling system had single-point failures with no backup [1]. The 400 psig rupture disk was sized for normal hydrogen evolution. CSB testing found that a disk set at 75 psig would probably have vented during the first exotherm and tempered the batch by boiling, before the sodium–diglyme decomposition started [1]. In criticality-class terms, the relief set pressure decides the MTT.</p>
+<h2 id="engineering-judgment">7  Engineering Judgment</h2>
+<p><em>Scenario.</em> A semi-batch reactor is "slow to light off" on winter nights. Operators start dosing a few degrees below the procedure's start temperature, since the reaction heat will "bring it up". There has been no incident in two years, and the shift log calls the practice normal. Treat it as a near-miss pattern:</p>
+<ol>
+<li><strong>Quantify accumulation for the real practice.</strong> Rebuild the heat balance from DCS history (jacket flow, inlet and outlet temperature, feed totaliser) for cold-start batches and compare heat released with heat expected.</li>
+<li><strong>Recalculate the MTSR</strong> at the actual start temperature with Eq. (4). Compare it with the MTT at the actual vent pressure and with T<sub>D24</sub> from current DSC or ARC data on the real mixture.</li>
+<li><strong>Find why heat-up is slow:</strong> heating-medium supply temperature, trap or pump performance, jacket fouling. Bayer's heater was known to be undersized, and that drove the workaround [2].</li>
+<li><strong>Audit the interlocks:</strong> the minimum-temperature permissive, its trip and bypass history, and whether its temperature element is validated.</li>
+<li><strong>Challenge the normalisation.</strong> The practice has passed only because accumulation stayed under a threshold nobody calculated. Raise it through management of change.</li>
+<li><strong>Fix the cause:</strong> restore heating capacity or lengthen the hold, enforce the permissive, and put the accumulation trend on the operator display.</li>
+</ol>
+<h2 id="key-takeaways">8  Key Takeaways</h2>
+<ol>
+<li><strong>The hazard is the energy on board, not the cooling.</strong> Cooling failure triggers a runaway; accumulation decides how far it goes.</li>
+<li><strong>Colder is not automatically safer.</strong> Here 30 K colder gave a 43 K hotter worst case, and the MTSR curve has a minimum.</li>
+<li><strong>A cooled exothermic reactor's real margin is about RT²/E, roughly 10 K here.</strong> Large reactors often run at open-loop-unstable points, so temperature control is safety-relevant.</li>
+<li><strong>Extra cooling buys throughput; feed interlocks buy safety.</strong> A chiller lets you dose faster but leaves the MTSR unchanged.</li>
+<li><strong>Every recipe change is a new hazard study.</strong> T2 raised its batch size by one-third without new analysis, and the 175th batch exploded [1].</li>
+</ol>
+<h2 id="challenge-my-thinking">9  Challenge My Thinking</h2>
+<aside class="box challenge"><div class="box-label">CHALLENGE</div><p>A semi-batch reaction has ΔT<sub>ad</sub> = 120 K for the full charge, T<sub>p</sub> = 70 °C, MTT = 100 °C and T<sub>D24</sub> = 125 °C. Dosing is planned over 4 h. Heat-flow calorimetry shows that halfway through dosing, the cumulative heat released is only 35 % of the heat expected for the whole charge.</p>
+<p>(a) What are the accumulation and the MTSR at that moment, and which criticality class applies?<br/>
+(b) A colleague proposes raising T<sub>p</sub> to 80 °C to cut accumulation. What else changes, and what data would you need before agreeing?<br/>
+(c) If you could change only the dosing, what instantaneous accumulation limit keeps the MTSR below MTT throughout, and how would you enforce it on the plant?</p>
+<p><strong>Reply with your attempt and we will work through it.</strong></p></aside>
+<h2 id="references">References</h2>
+<ol>
+<li>CSB, 2009. <em>T2 Laboratories, Inc. Runaway Reaction</em>, Report 2008-3-I-FL. <a href="https://www.csb.gov/assets/1/20/T2_Final_Copy_9_17_09.pdf">csb.gov</a></li>
+<li>CSB, 2011. <em>Bayer CropScience Pesticide Waste Tank Explosion</em>, Report 2008-08-I-WV. <a href="https://www.csb.gov/assets/1/20/Final_Report1.pdf">csb.gov</a></li>
+<li>Stoessel, F., 2020. <em>Thermal Safety of Chemical Processes: Risk Assessment and Process Design</em>, 2nd ed. Wiley-VCH.</li>
+<li>Stoessel, F., 1993. What is your thermal risk? <em>Chemical Engineering Progress</em> 89(10), 68–75.</li>
+<li>Barton, J.A., Nolan, P.F., 1989. Incidents in the chemical industry due to thermal-runaway chemical reactions. IChemE Symp. Ser. 115. <a href="https://www.icheme.org/media/10474/x-paper-02.pdf">icheme.org</a></li>
+<li>HSE, 2014. <em>Chemical Reaction Hazards and the Risk of Thermal Runaway</em>, INDG254.</li>
+<li>CCPS, 1999. <em>Guidelines for Process Safety in Batch Reaction Systems</em>. AIChE.</li>
+<li>Townsend, D.I., Tou, J.C., 1980. Thermal hazard evaluation by an accelerating rate calorimeter. <em>Thermochimica Acta</em> 37, 1–30.</li>
+<li>Semenov, N.N., 1928. Zur Theorie des Verbrennungsprozesses. <em>Zeitschrift für Physik</em> 48, 571–582.</li>
+<li class="refs">Thunder Said Energy, 2024. Industrial cooling: chillers and evaporators (cost model). <a href="https://thundersaidenergy.com/downloads/industrial-cooling-chillers-and-evaporators/">thundersaidenergy.com</a></li>
+</ol>
+<h2 id="further-reading">Further Reading</h2>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Read</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stoessel, <em>Thermal Safety of Chemical Processes</em></td>
+<td>The reference for MTSR, criticality classes and semi-batch design.</td>
+</tr>
+<tr>
+<td>CSB T2 report and video <em>Runaway</em> (free, <a href="https://www.csb.gov/assets/1/20/T2_Final_Copy_9_17_09.pdf">csb.gov</a>)</td>
+<td>Scale-up, single-point cooling failure and a relief device sized for normal operation.</td>
+</tr>
+<tr>
+<td>CSB Bayer CropScience report (free, <a href="https://www.csb.gov/assets/1/20/Final_Report1.pdf">csb.gov</a>)</td>
+<td>Feeding below minimum temperature: accumulation in practice.</td>
+</tr>
+<tr>
+<td>HSE INDG254 (free, <a href="https://www.hse.gov.uk/pubns/indg254.htm">hse.gov.uk</a>)</td>
+<td>Short primer for briefing operators and supervisors.</td>
+</tr>
+<tr>
+<td>Steensma &amp; Westerterp, <em>Chem. Eng. Sci.</em> 43 (1988) (<a href="https://ris.utwente.nl/ws/files/6435878/Steensma88thermally.pdf">pdf</a>)</td>
+<td>Quantitative theory of safe dosing regimes.</td>
+</tr>
+<tr>
+<td>EU JRC MAHB Lessons Learned Bulletin No. 9, Runaway reactions (free)</td>
+<td>Short case collection grouped by cause.</td>
+</tr>
+<tr>
+<td>CCPS, <em>Essential Practices for Managing Chemical Reactivity Hazards</em></td>
+<td>Screening method for sites that rarely run reactive chemistry.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="footnote">The full Technical Note (TN-2026-L04) with the calculation summary and nomenclature is in the Claude app. Case-study data are illustrative; incident facts are from the CSB reports cited.</p>
+</main>
+<nav class="prevnext"><a class="pn prev" href="L03.html"><span>← Lesson 03</span>When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</a><a class="pn next" href="L05.html"><span>Lesson 05 →</span>Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</a></nav>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · Engineering Judgment program</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

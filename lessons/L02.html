@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 02 — Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</title>
+<meta name="description" content="Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal relief valves are about set point and destination rather than capacity.">
+<meta name="theme-color" content="#0B5E6B">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="lesson" data-lesson="2">
+<div id="progress" aria-hidden="true"></div>
+<nav class="topbar"><a href="../index.html" class="back" aria-label="All lessons">‹ Lessons</a><span class="tb-no">Lesson 02</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="banner">
+<div class="kicker">PROCESS SAFETY · THERMODYNAMICS · LESSON 02</div>
+<h1>Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</h1>
+<p class="subtitle">Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal relief valves are about set point and destination rather than capacity.</p>
+</header>
+<p class="byline">Fahad Almalki · 28 Nov 2026 · ~14 min read</p>
+<main class="prose">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-concept">1  The Concept</h2>
+<p>Every plant has hundreds of short lengths of pipe that can be closed at both ends: a transfer line between two motor-operated valves, the shell of a standby exchanger, a pump suction between its isolation valve and a check valve, the cavity of a ball valve. If such a segment is full of liquid and anything warms it (sun, a steam tracer, an adjacent hot line, an exchanger still passing heat) the pressure does not creep up. It jumps, by several bar for every kelvin.</p>
+<p>This is the mechanism behind well-documented losses. At the Williams olefins plant in Geismar, Louisiana, in June 2013 a standby propane reboiler isolated from its relief valve was heated by quench water; the trapped liquid expanded, the shell ruptured, and the release and fire killed two workers [1]. A CCPS Process Safety Beacon describes a 2019 specialty-chemicals incident in which a closed-off section full of liquid isobutene warmed slowly until a cast-iron strainer burst, followed by an explosion and fire that injured 31 people, one fatally [2]. No reaction, no fire, no upset: just a liquid warmed with nowhere to go.</p>
+<h2 id="fundamental-principle">2  Fundamental Principle</h2>
+<p>For a liquid in a perfectly rigid container the specific volume is fixed. Setting dv = 0 in the total differential of v(T, P) gives the slope of the isochore from two measurable properties:</p>
+<div class="eq-name">Isochoric pressure rise (1)</div>
+<div class="eq">(∂P/∂T)<sub>v</sub> = β / κ<sub>T</sub>
+β = (1/v)(∂v/∂T)<sub>P</sub>
+κ<sub>T</sub> = −(1/v)(∂v/∂P)<sub>T</sub></div>
+<p>Liquids expand modestly (β ≈ 2–3×10⁻⁴ K⁻¹ for water, 1–3×10⁻³ K⁻¹ for light hydrocarbons and liquefied gases) but they are very stiff (κ<sub>T</sub> of order 10⁻⁹ Pa⁻¹). The ratio lands at 5–15 bar/K for most process liquids. At 28 °C CoolProp [9] gives 6.4 bar/K for water, 8.0 for n-hexane, 5.0 for subcooled propane and 15.5 for ammonia.</p>
+<p>A real pipe is not rigid: its metal expands with temperature (3α<sub>s</sub>) and its wall stretches elastically under pressure. For a thin closed-end cylinder:</p>
+<div class="eq-name">Pipe compliance (2)</div>
+<div class="eq">dV<sub>p</sub>/V<sub>p</sub> = 3α<sub>s</sub>·dT + ψ·D/(t·E)·dP
+ψ = 5/4 − ν</div>
+<p>Equating the liquid's change in specific volume with the pipe's change in volume (mass inside fixed) gives the working equation, the same structure as the API 521 / ISO 23251 blocked-in expression [3, 4]:</p>
+<div class="eq-name">Blocked-in pressure rise (3)</div>
+<div class="eq">dP/dT = (β − 3α<sub>s</sub>) / (κ<sub>T</sub> + ψ·D/(t·E))</div>
+<p>The numerator says the pipe steals a little of the expansion (3α<sub>s</sub> ≈ 3.6×10⁻⁵ K⁻¹ for carbon steel). The denominator says the wall acts as a spring in parallel with the liquid's own compressibility. Which spring dominates decides how much the pipe helps.</p>
+<h2 id="engineering-intuition">3  Engineering Intuition</h2>
+<p>For DN250 Sch 40, ψD/(tE) = 1.3×10⁻¹⁰ Pa⁻¹. Water has κ<sub>T</sub> ≈ 4.5×10⁻¹⁰ Pa⁻¹, so the wall is a third of the total compliance and the slope falls from 6.4 to 4.3 bar/K. Propane is about 52 times more compressible than the wall is compliant, so the pipe barely helps (5.0 → 4.9 bar/K). <strong>The belief that pipe elasticity makes the rigid estimate wildly conservative is true for water and almost irrelevant for liquefied gases.</strong></p>
+<p>The pressure scale is set by the weakest component, not the pipe. DN250 Sch 40 reaches hoop yield near 164 barg, but a Class 150 flange is rated 19.7 barg at ambient and a gasket typically blows near 34 barg [5]. Valve bonnets, instrument fittings, sight glasses and cast-iron strainers sit in the same range.</p>
+<p>A gas pocket is a far better cushion than pipe stretch, but only if it is big enough and does not condense. To first order:</p>
+<div class="eq-name">Gas cushion required (4)</div>
+<div class="eq">φ ≥ x / [1 − (P<sub>0</sub>/P<sub>1</sub>)(T<sub>1</sub>/T<sub>0</sub>)]
+x = (β − 3α<sub>s</sub>)·ΔT</div>
+<p>Over a 27 K day, from 4 barg to the flange rating, hexane needs a gas pocket of about 5 % of line volume; water about 0.9 %. A 1 % bubble protects a water line and does nothing for a hydrocarbon line. In a saturated liquefied gas the vapour space follows the vapour-pressure curve (≈0.3–0.4 bar/K for propane) only until the last vapour condenses; then the slope jumps to the values above. That is how a line that 'has always been fine' fails on the hottest day of the year. For refrigerated and cryogenic liquids the gap to ambient is so large that operator action cannot be relied on [7].</p>
+<h2 id="industrial-application-case-study">4  Industrial Application: Case Study</h2>
+<p>Illustrative case (not data from a specific plant): a light-naphtha transfer line at a marine terminal. At dawn both MOVs close and the 180 m uninsulated DN250 line sits liquid-full on the jetty trestle in Gulf summer sun.</p>
+<figure><img alt="Case-study line. The petrol segment is liquid-full and isolated between MOV-1 and MOV-2; the dashed path is one protection option, a TRV relieving back across MOV-1." loading="lazy" src="../assets/figs/L02-att0.png"/><figcaption><span class="fig-no">FIGURE 1</span> Case-study line. The petrol segment is liquid-full and isolated between MOV-1 and MOV-2; the dashed path is one protection option, a TRV relieving back across MOV-1.</figcaption></figure>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Item</th>
+<th class="num">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipe</td>
+<td class="num">DN250 Sch 40 carbon steel, 273.1 × 9.27 mm</td>
+</tr>
+<tr>
+<td>Blocked-in length / volume</td>
+<td class="num">180 m / 9.16 m³</td>
+</tr>
+<tr>
+<td>Liquid (light naphtha proxy)</td>
+<td class="num">n-hexane</td>
+</tr>
+<tr>
+<td>Initial state</td>
+<td class="num">28 °C, 4 barg</td>
+</tr>
+<tr>
+<td>Afternoon liquid temperature</td>
+<td class="num">55 °C</td>
+</tr>
+<tr>
+<td>Peak solar flux × absorptivity</td>
+<td class="num">900 W/m² × 0.60</td>
+</tr>
+<tr>
+<td>Weakest component</td>
+<td class="num">Class 150 flange, 19.7 barg</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Basis &amp; Assumptions</h3>
+<ol>
+<li>Properties from CoolProp [9] along the path; light naphtha β is within ±20 % of hexane.</li>
+<li>Thin-wall closed-end pipe free to grow axially; flange rotation and valve-body compliance ignored (slightly overstates pressure for short spools [6]).</li>
+<li>Liquid and metal at one uniform temperature.</li>
+<li>Solar gain on projected area with no convective loss at the start (fastest credible rate); 55 °C afternoon temperature is an assumption for an uninsulated painted line.</li>
+<li>No credit for valve-seat leakage.</li>
+</ol>
+<h3>Worked calculation</h3>
+<p>Integrating Eq. (3) from 28 °C gives an initial slope of 7.3 bar/K (rigid: 8.0). The flange rating is passed at ΔT = 2.15 K. The heating rate from an energy balance on one metre:</p>
+<div class="eq-name">Heating rate (5)</div>
+<div class="eq">dT/dt = q′ / (m′<sub>l</sub>c<sub>p,l</sub> + m′<sub>s</sub>c<sub>s</sub>)
+= 147 / [33.2×2284 + 60.3×480] × 3600 = 5.1 K/h</div>
+<figure><img alt="Pressure rise in a liquid-full DN250 Sch 40 line from 28 °C, Eq. (3). Every fluid passes the Class 150 rating within about 3.5 K; ammonia within 0.6 K." loading="lazy" src="../assets/figs/L02-att1.png"/><figcaption><span class="fig-no">FIGURE 2</span> Pressure rise in a liquid-full DN250 Sch 40 line from 28 °C, Eq. (3). Every fluid passes the Class 150 rating within about 3.5 K; ammonia within 0.6 K.</figcaption></figure>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>The blocked-in naphtha line passes its 19.7 barg flange rating after 2.2 K of warming — about 26 minutes of morning sun.</strong> Pipe elasticity lowers the slope by only 9 % for this fluid. Unchecked, the arithmetic carries the line to ~196 barg by mid-afternoon; in practice a gasket, packing or fitting fails long before.</p></aside>
+<p>API 521 approximates the relief rate for hydraulic expansion from the heat input [4]:</p>
+<div class="eq-name">Hydraulic expansion relief rate (6)</div>
+<div class="eq">V̇ = β·Φ / (ρ·c<sub>p</sub>)
+= 1.40×10⁻³ × 26.5×10³ / (653 × 2284) = 89 L/h</div>
+<p>A 3/4 × 1 TRV with an API 'D' orifice passes about 13 m³/h of this liquid at 10 % overpressure on a 19 barg set — some 149 times the requirement. The whole day expels only 336 L. That is why thermal relief valves are rarely sized and API 521 notes a DN20 × DN25 valve usually suffices for liquid expansion alone [4, 5]. The exception is heat input large enough to vaporise liquid (a blocked-in cold side of an exchanger, as at Geismar): then size for vapour.</p>
+<figure><img alt="Pressure in the case-study line over a summer day (illustrative temperature profile). With a TRV the line rides at its set point; without one it passes the flange rating soon after sunrise." loading="lazy" src="../assets/figs/L02-att2.png"/><figcaption><span class="fig-no">FIGURE 3</span> Pressure in the case-study line over a summer day (illustrative temperature profile). With a TRV the line rides at its set point; without one it passes the flange rating soon after sunrise.</figcaption></figure>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>Required relief rate 89 L/h; a standard 3/4 × 1 TRV has ~149× that capacity.</strong> Capacity is not the design problem. Set pressure (below the weakest component's rating) and discharge destination are.</p></aside>
+<h2 id="the-economic-dimension">5  The Economic Dimension</h2>
+<p>Three ways to protect one blockable segment, compared on a 20-year equivalent annual cost at r = 8 %. Costs are illustrative order-of-magnitude assumptions, not quotes: installed TRV with inlet/outlet piping, bench test every 4 years, and for the procedural option operator time to drain or re-open the line twice a week (2 × 0.5 h × $40/h).</p>
+<div class="eq-name">Equivalent annual cost (7)</div>
+<div class="eq">EAC = PV · r / [1 − (1 + r)<sup>−N</sup>]</div>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Option</th>
+<th class="num">Capex k$</th>
+<th class="num">Test k$</th>
+<th class="num">Opex k$/y</th>
+<th class="num">PV 20 y k$</th>
+<th class="num">EAC k$/y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRV to closed drain header</td>
+<td class="num">12.0</td>
+<td class="num">1.5 / 4 y</td>
+<td class="num">–</td>
+<td class="num">15.3</td>
+<td class="num">1.56</td>
+</tr>
+<tr>
+<td>TRV relieving across upstream valve</td>
+<td class="num">5.0</td>
+<td class="num">1.5 / 4 y</td>
+<td class="num">–</td>
+<td class="num">8.3</td>
+<td class="num"><strong>0.84</strong></td>
+</tr>
+<tr>
+<td>Procedural (drain / leave one valve open)</td>
+<td class="num">0.0</td>
+<td class="num">–</td>
+<td class="num">2.1</td>
+<td class="num">20.4</td>
+<td class="num">2.08</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box result"><div class="box-label">RESULT</div><p><strong>A TRV relieving across the upstream valve costs ~0.84 k$/y, less than half the procedural option at 2.08 k$/y.</strong> Against an assumed 1 M$ loss-of-containment event it pays for itself if it prevents one event every 1187 years — far rarer than the credible failure rate of a procedure applied twice a week.</p></aside>
+<aside class="box note"><div class="box-label">NOTE</div><p>The cheapest hardware is often no new relief header: relieve the TRV back across a block valve into the upstream line or tank. Check the upstream side cannot itself be isolated, include back-pressure in the set point, and make sure the discharge cannot back-flow into a segment under maintenance. Drilled-ball or self-relieving-seat valves handle ball-valve cavity pressure at almost no cost. Where a TRV would pass toxic or volatile liquid to atmosphere, the closed header is worth its price.</p></aside>
+<h2 id="cross-disciplinary-connection">6  Cross-Disciplinary Connection</h2>
+<p><strong>Mechanical.</strong> ASME B31.3 does not require a relief device where piping can withstand the highest pressure developed, and allows occasional excursions to 120 % or 133 % of design pressure for limited hours per year [5, 8]. Those allowances are for the piping; the weak link is usually the flange joint, whose gasket stress falls as the flange rotates. For short flanged spools the flanges add real expansion volume, so — counterintuitively — a longer spool reaches higher pressure than a short one [6].</p>
+<p><strong>Materials.</strong> The weakest component is often not steel: cast-iron strainer bodies, sight glasses, lined valves and brass instrument fittings fail in a brittle way. The 2019 isobutene release began at a cast-iron strainer [2].</p>
+<p><strong>Instrumentation.</strong> Valve cavities in double-block-and-bleed and trunnion ball valves are themselves blocked-in volumes. A pressure transmitter on an isolated segment is a free indicator: a daily sawtooth in the historian on a closed line means the TRV is lifting — or something else is yielding.</p>
+<h2 id="engineering-judgment">7  Engineering Judgment</h2>
+<p><strong>Scenario.</strong> A terminal transfer line is closed every evening. In summer, operators report a flange weeping product in the early afternoon — never in winter. The line has a TRV whose last bench test passed. How would an experienced engineer approach it?</p>
+<ol>
+<li>Walk the segment boundaries in the field, not on the P&amp;ID: which valves actually close, including check valves and manual valves added later. A TRV protects only the volume it is connected to.</li>
+<li>Pull the segment pressure trend over a summer week. A clean plateau at set pressure means the TRV works; a peak above it means the TRV is not seeing the pressure (closed inlet isolation, plugged nozzle).</li>
+<li>Compare set pressure plus discharge back-pressure with the rating of the weakest component at actual metal temperature — not with pipe design pressure.</li>
+<li>Check the discharge path. If it relieves across a valve into a segment that can also be closed, the 'relief' just moves the problem.</li>
+<li>Inspect the joint: gasket type, bolt-torque records, relaxation from daily thermal cycling.</li>
+<li>Ask whether the line needs to be blocked in at all. Leaving one valve open to the tank, or draining by gravity, removes the scenario instead of managing it.</li>
+</ol>
+<h2 id="key-takeaways">8  Key Takeaways</h2>
+<ol>
+<li><strong>A blocked-in liquid gains roughly 5–15 bar per kelvin.</strong> The slope is β/κ<sub>T</sub>; two or three kelvin of sun passes a Class 150 rating.</li>
+<li><strong>Pipe stiffness helps water, not liquefied gases.</strong> The wall's compliance rivals water's compressibility but is tiny next to propane's (5.0 vs 4.9 bar/K).</li>
+<li><strong>A gas pocket protects only if it is large and non-condensable.</strong> Hexane needs ~5 % gas over a 27 K day; a saturated vapour space vanishes when it is needed most.</li>
+<li><strong>Thermal relief valves are about set point and destination, not capacity.</strong> 89 L/h required vs ~149× that in the smallest standard TRV — unless heat input can vaporise liquid.</li>
+<li><strong>Hardware usually beats procedure on cost as well as risk.</strong> A TRV across the upstream valve costs less over 20 years than a twice-weekly drain-down.</li>
+</ol>
+<h2 id="challenge-my-thinking">9  Challenge My Thinking</h2>
+<aside class="box challenge"><div class="box-label">CHALLENGE</div><p>A 60 m DN150 Sch 40 line carries refrigerated liquid propylene at −47 °C and atmospheric pressure from a storage tank to a loading pump. Its cold insulation is in good condition, with a heat leak of about 20 W per metre. Both end valves close during a pump trip.</p>
+<p>(a) Estimate how long it takes the line to pass a 19 barg flange rating, stating the properties you assume.<br/>
+(b) An operator argues the line always contains some boil-off vapour, so it cannot overpressure. Under what conditions is he right, and how would you check it?<br/>
+(c) Would you protect this segment with a TRV to the tank, rely on the vapour, or redesign? Justify with numbers.</p>
+<p><em>Reply with your attempt and we will work through it.</em></p></aside>
+<h2 id="references">References</h2>
+<ol>
+<li>U.S. Chemical Safety and Hazard Investigation Board, 2016. <em>Williams Geismar Olefins Plant Reboiler Rupture and Fire — Case Study</em>, Report 2013-03-I-LA. <a href="https://www.csb.gov/assets/1/6/Williams_Case_Study_2016-10-19.pdf">csb.gov</a></li>
+<li>CCPS, 2025. <em>Process Safety Beacon: Thermal expansion runs hot and cold!</em> AIChE CCPS; republished by JOIFF. <a href="https://www.joiff.com/process-safety-beacon-thermal-expansion-runs-hot-and-cold/">joiff.com</a></li>
+<li>Melhem, G.A., 2018. <em>Thermal Expansion Relief Requirements for Liquids, Vapors, and Supercritical Fluids</em>. ioMosaic; CSB Williams report Appendix E. <a href="https://www.csb.gov/assets/1/6/Appendix_E_Thermal_Expansion_Calculations.pdf">csb.gov</a></li>
+<li>American Petroleum Institute, 2020. <em>API Std 521: Pressure-relieving and Depressuring Systems</em>, 7th ed. (equivalent to ISO 23251).</li>
+<li>Eskridge, C., 2006. Assessing pressure relief needs. <em>Chemical Processing</em>, 10 Feb 2006. <a href="https://www.chemicalprocessing.com/processing-equipment/fluid-handling/article/11381098/assessing-pressure-relief-needs-chemical-processing">chemicalprocessing.com</a></li>
+<li>Dynaflow Research Group, 2025. <em>Thermal expansion of trapped liquids</em>. <a href="https://dynaflow.com/news/articles/thermal-expansion-of-trapped-liquids/">dynaflow.com</a></li>
+<li>Rahimi, S., 2010. <em>What You Should Know about Liquid Thermal Expansion</em>. <a href="https://files.engineering.com/files/53dfab92-87d0-4d1d-8b26-ec04f092b165/what_you_should_know_about_liquid_thermal_expansion.pdf">engineering.com</a></li>
+<li>ASME, 2022. <em>ASME B31.3: Process Piping</em>.</li>
+<li class="refs">Bell, I.H., Wronski, J., Quoilin, S., Lemort, V., 2014. CoolProp. <em>Ind. Eng. Chem. Res.</em> 53(6), 2498–2508.</li>
+</ol>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><strong>CSB Williams Geismar case study &amp; video</strong> — the clearest real example of a blocked-in exchanger and how isolation from relief became normal (free, <a href="http://csb.gov">csb.gov</a>).</li>
+<li><strong>Melhem (2018), ioMosaic white paper</strong> — rigorous derivation incl. vessel compliance, relief dynamics and the superheat limit (free, CSB Appendix E).</li>
+<li><strong>API 521, hydraulic expansion section</strong> — the governing guidance: when TRVs are needed, the relief-rate equation, typical β values.</li>
+<li><strong>Eskridge (2006), Chemical Processing</strong> — a B31.3 committee chairman on when piping needs a TRV and what fails first (free).</li>
+<li><strong>Dynaflow (2025)</strong> — flange rotation and why longer spools reach higher pressure (free).</li>
+<li><strong>Parry, C.F., 1992. <em>Relief Systems Handbook</em>, IChemE</strong> — classic practical text on relief scenarios, cited by API 521.</li>
+<li><strong>Hellemans, M., 2009. <em>The Safety Relief Valve Handbook</em></strong> — set pressure, blowdown, back-pressure and testing in practice.</li>
+<li class="refs"><strong>CCPS Process Safety Beacon archive</strong> — one-page monthly incident lessons; several on trapped liquids (free, <a href="http://aiche.org/ccps">aiche.org/ccps</a>).</li>
+</ul>
+<p class="footnote">Case-study figures are illustrative and computed from first principles; costs are order-of-magnitude assumptions. The full Technical Note (PDF) is in the Claude app.</p>
+</main>
+<nav class="prevnext"><a class="pn prev" href="L01.html"><span>← Lesson 01</span>Throttling, Static Head and the Limits of the Affinity Laws</a><a class="pn next" href="L03.html"><span>Lesson 03 →</span>When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</a></nav>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · Engineering Judgment program</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

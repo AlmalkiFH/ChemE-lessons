@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Build the phone-friendly lesson site.
+
+Sources live in src/:
+  LNN.meta.json     required: {"number", "date", "tags", ...optional overrides}
+  LNN.email.html    the HTML email body as sent (converted automatically), OR
+  LNN.md            Markdown with ::: blocks (see README)
+Figures live in src/figs/LNN-attK.png (K = zero-based cid:attK index in the email)
+or are referenced by file name from the Markdown.
+
+Output (repo root, served by GitHub Pages):
+  index.html, lessons/LNN.html, assets/figs/*, lessons.json
+
+Usage: python3 tools/build.py
+"""
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from bs4 import BeautifulSoup, NavigableString, Tag
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+OUT_LESSONS = ROOT / "lessons"
+OUT_FIGS = ROOT / "assets" / "figs"
+SITE_TITLE = "Engineering Judgment"
+AUTHOR = "Fahad Almalki"
+
+
+# ---------------------------------------------------------------- helpers
+def style_of(el):
+    return (el.get("style") or "").lower().replace(" ", "") if isinstance(el, Tag) else ""
+
+
+def clean_href(href):
+    """Undo Gmail's google.com/url?q= redirect wrapping."""
+    if href and "google.com/url" in href:
+        q = parse_qs(urlparse(href).query).get("q")
+        if q:
+            return q[0]
+    return href
+
+
+def text_of(el):
+    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
+
+
+# ------------------------------------------------- email HTML -> clean HTML
+class EmailConverter:
+    """Map the program's inline-styled email markup onto semantic classes."""
+
+    def __init__(self, raw, num):
+        self.soup = BeautifulSoup(raw, "html.parser")
+        self.num = num
+        self.meta = {}
+
+    def header(self):
+        s = self.soup
+        kicker = s.find(lambda t: t.name == "div" and re.search(r"LESSON\s*\d+\s*$", t.get_text(strip=True) or "")
+                        and len(t.get_text(strip=True)) < 120)
+        if kicker:
+            self.meta["kicker"] = text_of(kicker)
+            sib = [x for x in kicker.find_next_siblings("div")]
+            if sib:
+                self.meta["title"] = text_of(sib[0])
+            if len(sib) > 1:
+                self.meta["subtitle"] = text_of(sib[1])
+        metaline = s.find(lambda t: t.name in ("td", "div") and "min read" in t.get_text() and len(t.get_text()) < 120)
+        if metaline:
+            m = re.search(r"~\s*(\d+)\s*min", metaline.get_text())
+            if m:
+                self.meta["read_min"] = int(m.group(1))
+
+    def body_nodes(self):
+        h2 = self.soup.find("h2")
+        if h2 is None:
+            raise SystemExit("email has no <h2>; cannot find lesson body")
+        return [h2] + list(h2.next_siblings)
+
+    # classification
+    def box_kind(self, el):
+        st = style_of(el)
+        if "border:1pxsolid#0b5e6b" in st:
+            return "challenge"
+        if "border-left:4pxsolid#d9822b" in st:
+            return "note"
+        if "border-left:4pxsolid#0b5e6b" in st:
+            return "result"
+        return None
+
+    def is_mono(self, el):
+        return "couriernew" in style_of(el) or "monospace" in style_of(el)
+
+    def is_eqname(self, el):
+        st = style_of(el)
+        return el.name == "div" and "font-size:10px" in st and "letter-spacing" in st
+
+    def convert_children(self, el):
+        out = []
+        for c in el.children:
+            out.append(self.convert(c))
+        return "".join(out)
+
+    def inline(self, el):
+        """Keep inline formatting only."""
+        if isinstance(el, NavigableString):
+            return html.escape(str(el), quote=False)
+        if not isinstance(el, Tag):
+            return ""
+        name = el.name
+        inner = "".join(self.inline(c) for c in el.children)
+        if name in ("b", "strong"):
+            return f"<strong>{inner}</strong>"
+        if name in ("i", "em"):
+            return f"<em>{inner}</em>"
+        if name in ("sub", "sup", "code"):
+            return f"<{name}>{inner}</{name}>"
+        if name == "br":
+            return "<br>"
+        if name == "a":
+            href = html.escape(clean_href(el.get("href", "")), quote=True)
+            return f'<a href="{href}">{inner}</a>'
+        return inner
+
+    def eq_block(self, el):
+        st = style_of(el)
+        keep_newlines = "white-space:pre" in st
+        parts, buf = [], []
+
+        def flush():
+            txt = "".join(buf)
+            if not keep_newlines:
+                txt = re.sub(r"[\r\n]+", "", txt)
+            txt = txt.strip("\r\n")
+            if txt.strip():
+                parts.append(("eq", txt))
+            buf.clear()
+
+        for c in el.children:
+            if isinstance(c, Tag) and self.is_eqname(c):
+                flush()
+                parts.append(("name", text_of(c)))
+            elif isinstance(c, Tag) and c.name == "br":
+                buf.append("\n")
+            else:
+                buf.append(self.inline(c) if isinstance(c, Tag) else html.escape(str(c), quote=False))
+        flush()
+        out = []
+        for kind, val in parts:
+            if kind == "name":
+                out.append(f'<div class="eq-name">{html.escape(val)}</div>')
+            else:
+                val = re.sub(r"\n{3,}", "\n\n", val).strip("\n")
+                out.append(f'<div class="eq">{val}</div>')
+        return "".join(out)
+
+    def box(self, kind, el):
+        label = {"result": "RESULT", "note": "NOTE", "challenge": "CHALLENGE"}[kind]
+        inner = []
+        for c in el.children:
+            if isinstance(c, Tag) and c.name == "div" and text_of(c).upper() == label:
+                continue
+            inner.append(self.convert(c))
+        body = "".join(inner).strip()
+        if not re.match(r"^<(p|ol|ul|div)", body):
+            body = f"<p>{body}</p>"
+        return f'<aside class="box {kind}"><div class="box-label">{label}</div>{body}</aside>'
+
+    def figure(self, el):
+        img = el.find("img")
+        m = re.search(r"cid:att(\d+)", img.get("src", ""))
+        k = int(m.group(1)) if m else 0
+        fname = f"L{self.num:02d}-att{k}.png"
+        alt = html.escape(img.get("alt", "") or "")
+        cap_el = None
+        for d in el.find_all("div"):
+            if "FIGURE" in d.get_text() and d.find("img") is None:
+                cap_el = d
+        if cap_el is None:
+            nxt = el.find_next_sibling()
+            if nxt is not None and "FIGURE" in nxt.get_text()[:20]:
+                cap_el = nxt
+                self._consumed.add(id(nxt))
+        cap = ""
+        if cap_el is not None:
+            t = self.inline(cap_el).strip()
+            t = re.sub(r"^<strong>(FIGURE\s*\d+)</strong>\s*", r'<span class="fig-no">\1</span> ', t)
+            cap = f"<figcaption>{t}</figcaption>"
+        return (f'<figure><img src="../assets/figs/{fname}" alt="{alt}" loading="lazy">{cap}</figure>')
+
+    def data_table(self, el):
+        rows = []
+        for tr in el.find_all("tr"):
+            cells = []
+            row_st = style_of(tr)
+            total = "border-top:2px" in row_st or any("border-top:2px" in style_of(td) for td in tr.find_all(["td", "th"]))
+            for td in tr.find_all(["td", "th"]):
+                tag = td.name
+                al = (td.get("align") or "").lower()
+                st = style_of(td)
+                if "text-align:right" in st:
+                    al = "right"
+                elif "text-align:center" in st:
+                    al = "center"
+                cls = ' class="num"' if al in ("right", "center") else ""
+                inner = self.inline(td).strip()
+                if "font-weight:bold" in st and not inner.startswith("<strong>"):
+                    inner = f"<strong>{inner}</strong>"
+                cells.append(f"<{tag}{cls}>{inner}</{tag}>")
+            rcls = ' class="total"' if total else ""
+            rows.append(f"<tr{rcls}>{''.join(cells)}</tr>")
+        return f'<div class="table-wrap"><table class="data">{"".join(rows)}</table></div>'
+
+    def convert(self, el):
+        if isinstance(el, NavigableString):
+            t = str(el)
+            return "" if not t.strip() else html.escape(t, quote=False)
+        if not isinstance(el, Tag):
+            return ""
+        if id(el) in self._consumed:
+            return ""
+        name, st = el.name, style_of(el)
+
+        if name in ("h2", "h3"):
+            return f"<{name}>{self.inline(el).strip()}</{name}>"
+        # wrapper table around a box
+        if name == "table" and not el.find("th"):
+            tds = el.find_all("td", recursive=True)
+            for td in tds:
+                k = self.box_kind(td)
+                if k:
+                    return self.box(k, td)
+            # layout table: unwrap its outermost cells
+            cells = [td for td in el.find_all("td") if td.find_parent("td") is None or td.find_parent("table") is el]
+            return "".join(self.convert(c) for td in cells for c in td.children)
+        if name == "table":
+            return self.data_table(el)
+        if name in ("div", "td"):
+            k = self.box_kind(el)
+            if k:
+                return self.box(k, el)
+            if el.find("img") is not None and len(el.find_all("img")) == 1 and not el.find("table"):
+                return self.figure(el)
+            if self.is_eqname(el):
+                nxt = el.find_next_sibling()
+                return f'<div class="eq-name">{html.escape(text_of(el))}</div>'
+            if self.is_mono(el):
+                txt = el.get_text()
+                if "white-space:pre;" in st + ";" and "pre-wrap" not in st or "PROCESS SKETCH" in txt or "─" in txt:
+                    inner = "".join(self.inline(c) if isinstance(c, Tag) else html.escape(str(c), quote=False)
+                                    for c in el.children)
+                    inner = inner.replace("<br>", "\n")
+                    if "white-space:pre" not in st:
+                        inner = re.sub(r"\r?\n(?!$)", "", inner) if "<br>" not in str(el) else inner
+                    return f'<pre class="sketch">{inner.strip()}</pre>'
+                return self.eq_block(el)
+            if "font-size:12px" in st and el.find("b") and re.match(r"\s*Table\s*\d", el.get_text()):
+                return f'<p class="table-caption">{self.inline(el).strip()}</p>'
+            if "height:" in st and not el.get_text(strip=True):
+                return ""
+            inner = self.convert_children(el)
+            if el.get_text(strip=True) and not re.match(r"^\s*<", inner):
+                return f"<p>{inner.strip()}</p>"
+            return inner
+        if name == "p":
+            if "border-top" in st:
+                return f'<p class="footnote">{self.inline(el).strip()}</p>'
+            m = re.match(r"\s*\[(\d+)\]\s*", el.get_text())
+            return f"<p>{self.inline(el).strip()}</p>"
+        if name in ("ol", "ul"):
+            items = "".join(f"<li>{self.inline_block(li)}</li>" for li in el.find_all("li", recursive=False))
+            cls = ' class="refs"' if "font-size:13px" in st else ""
+            return f"<{name}{cls}>{items}</{name}>"
+        if name == "br":
+            return ""
+        return self.inline(el)
+
+    def inline_block(self, li):
+        # list items may contain nested lists
+        out = []
+        for c in li.children:
+            if isinstance(c, Tag) and c.name in ("ol", "ul"):
+                out.append(self.convert(c))
+            else:
+                out.append(self.inline(c) if isinstance(c, Tag) else html.escape(str(c), quote=False))
+        return "".join(out).strip()
+
+    def run(self):
+        self._consumed = set()
+        self.header()
+        body = "".join(self.convert(n) for n in self.body_nodes())
+        return self.meta, body
+
+
+# ------------------------------------------------------- Markdown -> HTML
+def md_to_html(text, num):
+    meta = {}
+    if text.startswith("---"):
+        _, fm, text = text.split("---", 2)
+        for line in fm.strip().splitlines():
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    lines, out, i = text.splitlines(), [], 0
+    while i < len(lines):
+        ln = lines[i]
+        m = re.match(r"^:::\s*(\w+)\s*(.*)$", ln)
+        if m:
+            kind, arg = m.group(1), m.group(2).strip()
+            j = i + 1
+            block = []
+            while j < len(lines) and lines[j].strip() != ":::":
+                block.append(lines[j])
+                j += 1
+            i = j + 1
+            if kind == "eq":
+                if arg:
+                    out.append(f'<div class="eq-name">{html.escape(arg)}</div>')
+                out.append('<div class="eq">' + "\n".join(block).strip("\n") + "</div>")
+            elif kind == "sketch":
+                out.append('<pre class="sketch">' + html.escape("\n".join(block)) + "</pre>")
+            else:
+                inner = markdown.markdown("\n".join(block), extensions=["tables", "sane_lists"])
+                out.append(f'<aside class="box {kind}"><div class="box-label">{kind.upper()}</div>{inner}</aside>')
+            out.append("")
+            continue
+        out.append(ln)
+        i += 1
+    body = markdown.markdown("\n".join(out), extensions=["tables", "sane_lists", "md_in_html", "attr_list"])
+    soup = BeautifulSoup(body, "html.parser")
+    for t in soup.find_all("table"):
+        t["class"] = "data"
+        w = soup.new_tag("div", attrs={"class": "table-wrap"})
+        t.wrap(w)
+        for tr in t.find_all("tr"):
+            if tr.find("td") and all(td.find("strong") and td.get_text(strip=True) == td.strong.get_text(strip=True)
+                                     for td in tr.find_all("td") if td.get_text(strip=True)):
+                tr["class"] = "total"
+        for cell in t.find_all(["td", "th"]):
+            al = (cell.get("style") or "")
+            if "right" in al or "center" in al:
+                cell["class"] = "num"
+            if cell.has_attr("style"):
+                del cell["style"]
+    for p in soup.find_all("p"):
+        img = p.find("img")
+        if img is not None and len(p.contents) == 1:
+            alt = img.get("alt", "")
+            src = img["src"]
+            fig = soup.new_tag("figure")
+            new = soup.new_tag("img", src=f"../assets/figs/{src}", alt=re.sub(r"^FIGURE\s*\d+\s*", "", alt), loading="lazy")
+            fig.append(new)
+            cap = soup.new_tag("figcaption")
+            mm = re.match(r"^(FIGURE\s*\d+)\s*(.*)$", alt)
+            if mm:
+                cap.append(BeautifulSoup(f'<span class="fig-no">{mm.group(1)}</span> {html.escape(mm.group(2))}',
+                                         "html.parser"))
+                fig.append(cap)
+            p.replace_with(fig)
+    return meta, str(soup)
+
+
+# ------------------------------------------------------------- page shell
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def split_wide_gaps(body):
+    """On a phone, runs of 3+ spaces inside an equation separate sub-expressions: put each on its own line."""
+    def fix(m):
+        inner = re.sub(r"(?<=\S) {3,}(?=\S)", "\n", m.group(2))
+        return m.group(1) + inner + m.group(3)
+    return re.sub(r'(<div class="eq">)(.*?)(</div>)', fix, body, flags=re.S)
+
+
+def add_ids_and_toc(body):
+    body = split_wide_gaps(body)
+    soup = BeautifulSoup(body, "html.parser")
+    toc = []
+    for h in soup.find_all("h2"):
+        label = h.get_text(" ", strip=True)
+        clean = re.sub(r"^\d+[\.\s]*\s*", "", label)
+        hid = slugify(clean)[:40] or f"s{len(toc)}"
+        h["id"] = hid
+        toc.append((hid, clean))
+    return str(soup), toc
+
+
+def page(meta, body, prev_l, next_l):
+    body, toc = add_ids_and_toc(body)
+    n = meta["number"]
+    toc_html = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc)
+    nav = []
+    nav.append(f'<a class="pn prev" href="L{prev_l["number"]:02d}.html"><span>← Lesson {prev_l["number"]:02d}</span>'
+               f'{html.escape(prev_l["title"])}</a>' if prev_l else "<span></span>")
+    nav.append(f'<a class="pn next" href="L{next_l["number"]:02d}.html"><span>Lesson {next_l["number"]:02d} →</span>'
+               f'{html.escape(next_l["title"])}</a>' if next_l else "<span></span>")
+    date_h = meta["date_human"]
+    e = html.escape
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson {n:02d} — {e(meta['title'])}</title>
+<meta name="description" content="{e(meta.get('subtitle', ''))}">
+<meta name="theme-color" content="#0B5E6B">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="lesson" data-lesson="{n}">
+<div id="progress" aria-hidden="true"></div>
+<nav class="topbar"><a href="../index.html" class="back" aria-label="All lessons">‹ Lessons</a><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="banner">
+<div class="kicker">{e(meta.get('kicker', ''))}</div>
+<h1>{e(meta['title'])}</h1>
+<p class="subtitle">{e(meta.get('subtitle', ''))}</p>
+</header>
+<p class="byline">{AUTHOR} · {date_h} · ~{meta.get('read_min', 14)} min read</p>
+<main class="prose">
+<details class="toc"><summary>Contents</summary><ol>{toc_html}</ol></details>
+{body}
+</main>
+<nav class="prevnext">{''.join(nav)}</nav>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · {SITE_TITLE} program</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def human_date(iso):
+    import datetime as dt
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+def build():
+    OUT_LESSONS.mkdir(exist_ok=True)
+    OUT_FIGS.mkdir(parents=True, exist_ok=True)
+    for f in (SRC / "figs").glob("*"):
+        shutil.copy(f, OUT_FIGS / f.name)
+    lessons = []
+    for mf in sorted(SRC.glob("L*.meta.json")):
+        meta = json.loads(mf.read_text())
+        num = int(meta["number"])
+        stem = f"L{num:02d}"
+        email = SRC / f"{stem}.email.html"
+        mdf = SRC / f"{stem}.md"
+        if email.exists():
+            auto, body = EmailConverter(email.read_text(), num).run()
+        elif mdf.exists():
+            auto, body = md_to_html(mdf.read_text(), num)
+            if "read_min" in auto:
+                auto["read_min"] = int(auto["read_min"])
+        else:
+            print(f"skip {stem}: no source", file=sys.stderr)
+            continue
+        full = {**auto, **meta}
+        full["number"] = num
+        full["date_human"] = human_date(full["date"])
+        lessons.append((full, body))
+    lessons.sort(key=lambda x: x[0]["number"])
+    index = []
+    for i, (m, body) in enumerate(lessons):
+        prev_l = lessons[i - 1][0] if i > 0 else None
+        next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
+        (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(page(m, body, prev_l, next_l))
+        index.append({k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
+                                             "read_min", "tags")})
+    (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+    (ROOT / "index.html").write_text(index_page(index))
+    print(f"built {len(index)} lessons")
+
+
+def index_page(index):
+    e = html.escape
+    tags = sorted({t for m in index for t in (m.get("tags") or [])})
+    chips = "".join(f'<button class="chip" data-tag="{e(t)}">{e(t)}</button>' for t in tags)
+    cards = []
+    for m in sorted(index, key=lambda x: -x["number"]):
+        tg = " ".join(f'<span class="tag">{e(t)}</span>' for t in (m.get("tags") or []))
+        cards.append(
+            f'<li class="card" data-n="{m["number"]}" data-tags="{e("|".join(m.get("tags") or []))}" '
+            f'data-text="{e((m["title"] + " " + (m.get("subtitle") or "") + " " + (m.get("kicker") or "")).lower())}">'
+            f'<a href="lessons/L{m["number"]:02d}.html">'
+            f'<div class="card-top"><span class="no">{m["number"]:02d}</span><span class="date">{e(m["date_human"])}'
+            f' · {m.get("read_min") or 14} min</span><span class="read-mark" aria-label="read">✓</span></div>'
+            f'<h2>{e(m["title"])}</h2><p>{e(m.get("subtitle") or "")}</p><div class="tags">{tg}</div></a></li>')
+    n = len(index)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{SITE_TITLE} — {AUTHOR}</title>
+<meta name="description" content="A daily lesson in chemical engineering judgment.">
+<meta name="theme-color" content="#0B5E6B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+<nav class="topbar"><span class="wordmark">{AUTHOR}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="banner">
+<div class="kicker">CHEMICAL ENGINEERING · DAILY</div>
+<h1>{SITE_TITLE}</h1>
+<p class="subtitle">One lesson a day on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
+</header>
+<p class="byline"><span id="count">{n} lessons</span><span id="progress-count"></span></p>
+<main class="home-main">
+<a id="resume" class="resume" hidden></a>
+<input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
+<div class="chips"><button class="chip on" data-tag="">All</button>{chips}</div>
+<ol class="cards" reversed>{''.join(cards)}</ol>
+<p id="empty" class="empty" hidden>No lessons match.</p>
+</main>
+<footer class="site-foot">Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    build()
