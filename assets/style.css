@@ -423,3 +423,51 @@ figure img { border-radius: 0; box-shadow: 0 0 0 1px var(--rule); }
   body.lesson .prose > h3, body.lesson .prose > .eq-name { max-width: 760px; }
   body.lesson .prose > .eq, body.lesson .prose > aside.box { max-width: 860px; }
 }
+
+/* ================= top bar v2: framed strip, aligned to the page ================= */
+.topbar {
+  height: 56px; gap: 14px; background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 1.5px solid var(--frame);
+}
+.brand { font: 800 16px/1 var(--head); letter-spacing: -.01em; }
+.brand img { width: 32px; height: 32px; border-radius: 0; }
+.topbar .tb-no { flex: 1; min-width: 0; text-align: left; font: 500 13.5px/1 var(--head); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 14px; border-left: 1px solid var(--rule); }
+.topbar .tb-no b { color: var(--ink); font-weight: 700; }
+.tb-title { display: none; }
+.tb-btn { border-radius: 0; border: 1px solid var(--frame); width: 34px; height: 34px; background: var(--card); color: var(--ink); }
+#progress { height: 3px; background: var(--petrol); top: 54px; }
+@media (min-width: 900px) {
+  .topbar { height: 62px; padding-left: max(28px, calc((100vw - var(--page)) / 2)); padding-right: max(28px, calc((100vw - var(--page)) / 2)); gap: 18px; }
+  .brand { font-size: 18px; gap: 12px; }
+  .brand img { width: 36px; height: 36px; }
+  .tb-title { display: inline; }
+  #progress { top: 60px; }
+}
+
+/* ================= wide desktop: three columns, margins put to work ================= */
+@media (min-width: 1400px) {
+  :root { --page: min(1560px, 92vw); }
+  body.lesson .prose {
+    grid-template-columns: 230px minmax(0, 1fr) 290px; column-gap: 52px; max-width: var(--page);
+  }
+  body.lesson .prose > * { grid-column: 2; }
+  body.lesson .prose > .toc { grid-column: 1; }
+  /* right rail: the listen panel stays in view while reading */
+  body.lesson .prose > .listen {
+    grid-column: 3; grid-row: 1 / span 500; position: sticky; top: 86px; margin-top: 30px; align-self: start;
+  }
+  body.lesson .prose > p, body.lesson .prose > ul, body.lesson .prose > ol,
+  body.lesson .prose > h2, body.lesson .prose > h3, body.lesson .prose > .eq-name { max-width: none; }
+  body.lesson .prose > .eq, body.lesson .prose > aside.box { max-width: none; }
+  body { font-size: 18.5px; }
+  .masthead { max-width: var(--page); }
+  .home-main { max-width: var(--page); }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1400px) {
+  /* lessons without an episode: no empty right rail, content takes the space */
+  body.lesson .prose:not(:has(> .listen)) { grid-template-columns: 230px minmax(0, 1fr); }
+  /* align home content with the masthead edges */
+  .home .byline, .home-main { padding-left: 0; padding-right: 0; max-width: var(--page); }
+}

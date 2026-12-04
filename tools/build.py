@@ -519,7 +519,7 @@ def page(meta, body, prev_l, next_l):
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="progress" aria-hidden="true"></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-links"><a href="../index.html">Lessons</a><a href="../changelog.html">Changelog</a><a href="../feed.xml">Podcast</a></span><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-no"><b>Lesson {n:02d}</b><span class="tb-title"> · {e(meta['title'])}</span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">{e(meta.get('kicker', ''))}</div>
@@ -623,7 +623,22 @@ def build():
     (ROOT / "index.html").write_text(index_page(index))
     (ROOT / "feed.xml").write_text(feed(index))
     (ROOT / "changelog.html").write_text(changelog_page(index))
+    bust()
     print(f"built {len(index)} lessons")
+
+
+def bust():
+    """Append ?v=<content hash> to every local asset URL so browsers and the offline cache
+    always fetch a changed file instead of showing a stale copy."""
+    import hashlib
+    def h(rel):
+        f = ROOT / rel
+        return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
+    pat = re.compile(r'((?:src|href)=")((?:\.\./)?)(assets/[^"?#]+|audio/[^"?#]+)(")')
+    for page in [ROOT / "index.html", ROOT / "changelog.html", *sorted(OUT_LESSONS.glob("L*.html"))]:
+        t = page.read_text()
+        t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)
+        page.write_text(t)
 
 
 def changelog_page(index):
@@ -651,7 +666,7 @@ def changelog_page(index):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="page">
-<nav class="topbar">{BRAND.format(home="index.html", icon="assets/brand-128.png") + '<span class="tb-links"><a href="index.html">Lessons</a><a href="changelog.html">Changelog</a><a href="feed.xml">Podcast</a></span>'}<span class="tb-no">Changelog</span>{THEME_BTN}</nav>
+<nav class="topbar">{BRAND.format(home="index.html", icon="assets/brand-128.png")}<span class="tb-no">Changelog</span>{THEME_BTN}</nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">SITE NOTES · WHAT CHANGED</div>
@@ -742,7 +757,7 @@ def index_page(index):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">
-<nav class="topbar"><a href="index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-links"><a href="index.html">Lessons</a><a href="changelog.html">Changelog</a><a href="feed.xml">Podcast</a></span><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>ChemE Fieldbook</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead home-mh">
 <div class="mh-main">
 <div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>
