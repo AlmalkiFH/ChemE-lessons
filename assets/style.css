@@ -600,3 +600,5 @@ body.lesson .prose::before, .consulted::before {
   [data-theme="dark"] { --grid: rgba(255, 255, 255, .025); }
   body.lesson .prose::before, .consulted::before { opacity: .9; inset: 0; -webkit-mask-image: none; mask-image: none; }
 }
+
+.provenance { position: relative; z-index: 2; margin-bottom: 6px; }
