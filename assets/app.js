@@ -32,7 +32,6 @@
       requestAnimationFrame(function () {
         var h = document.documentElement.scrollHeight - innerHeight;
         var f = h > 0 ? Math.min(1, scrollY / h) : 1;
-        if (bar) bar.style.width = (f * 100) + '%';
         var pct = document.getElementById('tb-pct'); if (pct) pct.textContent = Math.round(f * 100) + '%';
         pos[n] = scrollY; store.set('ej-pos', pos);
         store.set('ej-last', { n: +n, title: document.querySelector('h1').textContent, f: f });
@@ -311,23 +310,96 @@
   ed.lastChild.textContent = short + ' · No. ' + no;
 })();
 
-// lesson: the reading-progress pipe gets a flange at the start of each section
+// lesson: reading progress as a pipe. The fluid follows the page with a little inertia; the flow pattern
+// drifts gently at rest, surges when you scroll fast, runs backwards when you scroll up, and coasts down when you stop.
 (function () {
-  var pipe = document.getElementById('pipe'); if (!pipe) return;
-  var heads = [].slice.call(document.querySelectorAll('.toc a')).map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  var pipe = document.getElementById('pipe'), fluid = document.getElementById('progress');
+  if (!pipe || !fluid) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P = 18, S = 64;                                   // stripe and streak periods (px)
+  var stream = document.createElement('span'); stream.className = 'stream';
+  var streak = document.createElement('span'); streak.className = 'streak';
+  fluid.appendChild(stream); fluid.appendChild(streak);
+
+  var heads = [].slice.call(document.querySelectorAll('.toc a'))
+    .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
   var fl = heads.map(function () { var s = document.createElement('span'); s.className = 'flange'; pipe.appendChild(s); return s; });
-  var at = [];
-  function place() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    at = heads.map(function (el) { return h > 0 ? Math.max(0, Math.min(1, (el.getBoundingClientRect().top + scrollY - 160) / h)) : 0; });
+  var at = [], wet = [], docH = 1;
+  function measure() {
+    docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    at = heads.map(function (el) { return Math.max(0, Math.min(1, (el.getBoundingClientRect().top + scrollY - 160) / docH)); });
     fl.forEach(function (s, i) { s.style.left = (at[i] * 100) + '%'; });
-    mark();
   }
-  function mark() {
-    var h = document.documentElement.scrollHeight - innerHeight, f = h > 0 ? scrollY / h : 1;
-    fl.forEach(function (s, i) { s.classList.toggle('wet', f >= at[i] - 0.002); });
+  function target() { return Math.max(0, Math.min(1, scrollY / docH)); }
+  function flanges(w) {
+    fl.forEach(function (s, i) {
+      var now = w >= at[i] - 0.002;
+      if (now !== wet[i]) {
+        s.classList.toggle('wet', now);
+        if (wet[i] !== undefined) { s.classList.remove('pop', 'drain'); void s.offsetWidth; s.classList.add(now ? 'pop' : 'drain'); }
+        wet[i] = now;
+      }
+    });
   }
-  addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
-  addEventListener('resize', place); addEventListener('load', place); place();
-  setTimeout(place, 1500);
+  measure();
+  var w = target();
+  fluid.style.width = (w * 100) + '%'; flanges(w);
+  if (window.ResizeObserver) new ResizeObserver(function () { measure(); flanges(w); }).observe(document.body);
+  addEventListener('resize', measure);
+
+  if (reduce) {                                         // no motion: the level simply follows the page
+    addEventListener('scroll', function () { w = target(); fluid.style.width = (w * 100) + '%'; flanges(w); }, { passive: true });
+    return;
+  }
+
+  var off = 0, off2 = 0, vel = 0, lastY = scrollY, lastT = 0, running = false, still = 0;
+  function frame(now) {
+    var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016; lastT = now;
+    var y = scrollY, v = Math.max(-4000, Math.min(4000, (y - lastY) / dt)); lastY = y;   // px/s, + = reading forward
+    // quick to pick up speed, slow to let it go, so a flick surges and then coasts down
+    vel += (v - vel) * (1 - Math.exp(-dt / (Math.abs(v) > Math.abs(vel) ? 0.05 : 0.32)));
+    // Fine stripes stay below ~6 px per 60 Hz frame (a third of their 18 px period), or they would strobe and
+    // seem to stand still or run backwards; the long streaks (64 px) carry the sense of a fast surge instead.
+    var drift = 22 * Math.exp(-Math.abs(vel) / 60);
+    var vs = 290 * Math.tanh(vel / 650) + drift;        // stripes, px/s
+    var vk = 1150 * Math.tanh(vel / 1200) + drift;      // streaks, px/s
+    off = (off + vs * dt) % P; off2 = (off2 + vk * dt) % S;
+    stream.style.transform = 'translate3d(' + (off - P).toFixed(2) + 'px,0,0)';
+    streak.style.transform = 'translate3d(' + (off2 - S).toFixed(2) + 'px,0,0)';
+    var a = Math.abs(vel), mag = Math.min(1, a / 2200);
+    var sk = Math.max(0, Math.min(1, (a - 300) / 1500)); sk = sk * sk * (3 - 2 * sk);   // smoothstep
+    streak.style.opacity = sk.toFixed(3);
+    stream.style.opacity = (1 - 0.55 * sk).toFixed(3);
+    pipe.style.setProperty('--mag', mag.toFixed(3));
+    var surge = vel;
+    fluid.classList.toggle('back', surge < -60);
+    // the level follows the page like a damped float: no jumps, no overshoot
+    var t = target(); w += (t - w) * (1 - Math.exp(-dt / 0.11));
+    fluid.style.width = (w * 100).toFixed(3) + '%'; flanges(w);
+    // once everything has settled, hand the gentle drift to CSS and stop the loop (saves battery)
+    still = (Math.abs(vel) < 15 && Math.abs(t - w) < 0.0004) ? (still || now) : 0;
+    if (still && now - still > 400) { sleep(); return; }
+    requestAnimationFrame(frame);
+  }
+  function sleep() {
+    running = false; vel = 0;
+    stream.style.setProperty('--p0', (off - P).toFixed(2) + 'px');
+    streak.style.opacity = 0; stream.style.opacity = 1; pipe.style.setProperty('--mag', 0); fluid.classList.remove('back');
+    stream.classList.add('drift');
+  }
+  function wake() {
+    if (running) return;
+    if (stream.classList.contains('drift')) {           // carry on from where the CSS drift has got to: no jump
+      var m = new DOMMatrix(getComputedStyle(stream).transform);
+      off = (m.m41 + P) % P;
+      stream.classList.remove('drift');
+      stream.style.transform = 'translate3d(' + (off - P).toFixed(2) + 'px,0,0)';
+    }
+    running = true; lastT = performance.now() - 16;
+    requestAnimationFrame(frame);
+  }
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastY = scrollY; wake(); } });
+  wake();
 })();

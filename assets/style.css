@@ -687,3 +687,22 @@ body.lesson .prose::before, .consulted::before {
   :root:not([data-theme="light"]) #pipe #progress { background-color: #0E6E7D; } }
 @media (prefers-reduced-motion: reduce) { #pipe #progress { animation: none; } }
 @media print { #pipe { display: none; } }
+
+/* ===== Pipe v2: scroll-driven flow (pattern moved by JS; CSS keeps only the resting drift) ===== */
+#pipe #progress { animation: none; transition: none; overflow: hidden;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 45%, rgba(0,0,0,.12)); background-size: auto; }
+#pipe .stream, #pipe .streak { position: absolute; top: 0; bottom: 0; left: -72px; right: -72px; will-change: transform; pointer-events: none; }
+#pipe .stream { background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.30) 14px 18px); }
+#pipe .streak { opacity: 0; mix-blend-mode: screen;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,.55) 34px, rgba(255,255,255,0) 64px); }
+#pipe .stream.drift { animation: pipedrift .82s linear infinite; }
+@keyframes pipedrift { from { transform: translate3d(var(--p0, -18px), 0, 0); } to { transform: translate3d(calc(var(--p0, -18px) + 18px), 0, 0); } }
+#pipe #progress::after { right: 0; z-index: 2; width: calc(4px + var(--mag, 0) * 7px); border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, rgba(111,163,170,.2), #9CC7CC);
+  box-shadow: 0 0 calc(var(--mag, 0) * 12px) rgba(156,199,204,.9); transition: background .25s; }
+#pipe #progress.back::after { background: linear-gradient(90deg, #9CC7CC, rgba(156,199,204,.15)); }
+#pipe .flange.pop { animation: flpop .45s cubic-bezier(.2,1.6,.4,1); }
+#pipe .flange.drain { animation: fldrain .35s ease-out; }
+@keyframes flpop { 0% { transform: scaleY(1); } 40% { transform: scaleY(1.45); box-shadow: 0 0 10px #6FA3AA; } 100% { transform: scaleY(1); } }
+@keyframes fldrain { 0% { opacity: .5; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #pipe .stream.drift { animation: none; } #pipe .flange.pop, #pipe .flange.drain { animation: none; } }

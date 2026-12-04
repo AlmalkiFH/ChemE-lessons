@@ -4,7 +4,8 @@
   "title": "Updates",
   "items": [
    "Redesigned top bar: petrol accent strip, live section name and reading gauge on lessons, and a dated edition line on the home page.",
-   "Reading progress is now a pipe: fluid fills it as you read, with flanges marking each section."
+   "Reading progress is now a pipe: fluid fills it as you read, with flanges marking each section.",
+   "The reading pipe now responds to scrolling: the flow surges when you scroll fast, runs backwards when you scroll up, and coasts to a gentle drift when you stop."
   ]
  },
  {
