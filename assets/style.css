@@ -233,3 +233,17 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
 .eq.math .katex-display > .katex { text-align: left; }
 .eq.math .katex { font-size: 1.1em; color: var(--ink); }
 @media (min-width: 760px) { .eq.math .katex { font-size: 1.18em; } }
+
+/* pull-to-refresh indicator */
+#ptr {
+  position: fixed; top: calc(48px + env(safe-area-inset-top)); left: 50%; z-index: 7;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--card); color: var(--petrol);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); border: 1px solid var(--rule);
+  transform: translate(-50%, -50px); opacity: 0; pointer-events: none;
+}
+#ptr.ready { background: var(--petrol); color: #fff; }
+#ptr.spin svg { animation: ptr-spin .8s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (display-mode: standalone) { html, body { overscroll-behavior-y: contain; } }

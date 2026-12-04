@@ -1,5 +1,6 @@
-// Offline support: pages are network-first (so new lessons appear), assets cache-first.
-const CACHE = 'ej-v1';
+// Offline support: pages are network-first (so new lessons appear);
+// assets are served from cache and refreshed in the background (stale-while-revalidate).
+const CACHE = 'ej-v2';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -18,8 +19,12 @@ self.addEventListener('fetch', e => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
     }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
   } else {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
-    })));
+    e.respondWith(caches.match(req).then(hit => {
+      const net = fetch(req).then(r => {
+        if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return r;
+      }).catch(() => hit);
+      return hit || net;
+    }));
   }
 });
