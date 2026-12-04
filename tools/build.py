@@ -815,8 +815,18 @@ def build():
     (ROOT / "index.html").write_text(index_page(index))
     (ROOT / "feed.xml").write_text(feed(index))
     (ROOT / "changelog.html").write_text(changelog_page(index))
+    prefer_svg()
     bust()
     print(f"built {len(index)} lessons")
+
+
+def prefer_svg():
+    """Use the sharp SVG version of a figure on the site when src/figs has one (the PNG stays for the email)."""
+    for page in [*sorted(OUT_LESSONS.glob("L*.html"))]:
+        t = page.read_text()
+        t2 = re.sub(r'(assets/figs/)([A-Za-z0-9_-]+)\.png', lambda m: m.group(1) + m.group(2) + (".svg" if (SRC / "figs" / (m.group(2) + ".svg")).exists() else ".png"), t)
+        if t2 != t:
+            page.write_text(t2)
 
 
 def bust():
