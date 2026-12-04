@@ -310,3 +310,24 @@
   ed.firstChild.textContent = day + ' ' + date + '  ·  Edition ' + no;
   ed.lastChild.textContent = short + ' · No. ' + no;
 })();
+
+// lesson: the reading-progress pipe gets a flange at the start of each section
+(function () {
+  var pipe = document.getElementById('pipe'); if (!pipe) return;
+  var heads = [].slice.call(document.querySelectorAll('.toc a')).map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  var fl = heads.map(function () { var s = document.createElement('span'); s.className = 'flange'; pipe.appendChild(s); return s; });
+  var at = [];
+  function place() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    at = heads.map(function (el) { return h > 0 ? Math.max(0, Math.min(1, (el.getBoundingClientRect().top + scrollY - 160) / h)) : 0; });
+    fl.forEach(function (s, i) { s.style.left = (at[i] * 100) + '%'; });
+    mark();
+  }
+  function mark() {
+    var h = document.documentElement.scrollHeight - innerHeight, f = h > 0 ? scrollY / h : 1;
+    fl.forEach(function (s, i) { s.classList.toggle('wet', f >= at[i] - 0.002); });
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
+  addEventListener('resize', place); addEventListener('load', place); place();
+  setTimeout(place, 1500);
+})();

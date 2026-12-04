@@ -663,3 +663,27 @@ body.lesson .prose::before, .consulted::before {
 @media (max-width: 600px) { body.lesson .brand > span:last-child { display: none; } body.lesson .topbar { gap: 12px; } }
 .tb-ed .long { display: inline; } .tb-ed .short { display: none; }
 @media (max-width: 520px) { .tb-ed .long { display: none; } .tb-ed .short { display: inline; } }
+
+/* ===== Reading progress as a pipe: fluid fills it, flow pattern moves, flanges mark sections ===== */
+#pipe { position: fixed; left: 0; right: 0; top: 56px; height: 10px; z-index: 6; pointer-events: none;
+  background: var(--bg); border-top: 1.5px solid var(--frame); border-bottom: 1.5px solid var(--frame);
+  box-shadow: inset 0 2px 0 rgba(0,0,0,.05); }
+@media (min-width: 900px) { #pipe { top: 62px; } }
+#pipe #progress { position: absolute; top: 0; bottom: 0; left: 0; height: auto; width: 0; z-index: 1;
+  background-color: #0B5E6B;
+  background-image: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.28) 14px 18px),
+                    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 45%, rgba(0,0,0,.12));
+  background-size: 18px 100%, 100% 100%;
+  animation: pipeflow .9s linear infinite; transition: width .15s linear; }
+#pipe #progress::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 4px; border-radius: 0 3px 3px 0;
+  background: #6FA3AA; }
+@keyframes pipeflow { from { background-position: 0 0, 0 0; } to { background-position: 18px 0, 0 0; } }
+#pipe .flange { position: absolute; top: -5px; width: 4px; height: 17px; margin-left: -2px; z-index: 2;
+  background: var(--bg); border: 1.5px solid var(--frame); box-sizing: border-box; transition: background .2s, border-color .2s; }
+#pipe .flange.wet { background: #0B5E6B; border-color: #0B5E6B; }
+[data-theme="dark"] #pipe .flange.wet { background: #6FA3AA; border-color: #6FA3AA; }
+[data-theme="dark"] #pipe #progress { background-color: #0E6E7D; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pipe .flange.wet { background: #6FA3AA; border-color: #6FA3AA; }
+  :root:not([data-theme="light"]) #pipe #progress { background-color: #0E6E7D; } }
+@media (prefers-reduced-motion: reduce) { #pipe #progress { animation: none; } }
+@media print { #pipe { display: none; } }
