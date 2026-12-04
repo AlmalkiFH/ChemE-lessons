@@ -56,8 +56,8 @@ Every reference and Further Reading item needs a direct link (DOI, publisher, st
 The build adds a "Find source" Google Scholar search link to any item that has none, as a fallback only.
 In-text citations like [3] are linked to the reference automatically.
 
-## Working margin (required for each lesson)
+## Equation definitions and margin glossary (required for each lesson)
 
-Write `src/side/LNN.json`: `{"calc": [[quantity, value], ...], "nom": [[TeX symbol, meaning, unit], ...]}`.
-`calc` lists the headline computed results (8–12 rows, values exactly as in the lesson, units included, no TeX or underscores).
-`nom` lists every symbol used in the equations (TeX, KaTeX-compatible). It appears beside the lesson on wide screens and as collapsible panels on phones.
+Write `src/side/LNN.json`: `{"nom": [[TeX symbol, meaning, unit], ...], "gloss": [[term, definition], ...]}`.
+- `nom`: every symbol used in the equations (KaTeX-compatible TeX; group related symbols as `"U,\\ U_c"`). The build places each symbol in a "where …" list inside the first equation box that uses it.
+- `gloss`: 4–6 less familiar concepts or terms (abbreviations, named methods, jargon), each defined in one plain sentence. The term must appear verbatim in the lesson text; the build places the note beside the paragraph where it first appears (margin on wide screens, inline note on phones) and warns if a term is not found.

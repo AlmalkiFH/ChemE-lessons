@@ -1,46 +1,4 @@
 {
- "calc": [
-  [
-   "Pump head at 300 m³/h, full speed",
-   "71.6 m"
-  ],
-  [
-   "Head required, A / B",
-   "36.9 / 47.8 m"
-  ],
-  [
-   "Head burned in valve, A / B",
-   "34.7 m (48 %) / 23.8 m (33 %)"
-  ],
-  [
-   "Power, throttled",
-   "73.5 kW"
-  ],
-  [
-   "VSD speed needed, A / B",
-   "75 % / 84 %"
-  ],
-  [
-   "Power with VSD, A / B",
-   "36.4 / 48.0 kW"
-  ],
-  [
-   "Minimum speed, A / B",
-   "50 % / 75 %"
-  ],
-  [
-   "Saving, A / B",
-   "37 kW (50 %) / 26 kW (35 %)"
-  ],
-  [
-   "Energy saved, A / B",
-   "223 / 153 MWh/y"
-  ],
-  [
-   "Payback at 150 k SAR, A / B",
-   "2.9 / 4.2 y"
-  ]
- ],
  "nom": [
   [
    "H_\\text{sys}",
@@ -98,6 +56,11 @@
    "–"
   ],
   [
+   "n_\\text{min}",
+   "minimum speed ratio for any flow",
+   "–"
+  ],
+  [
    "S",
    "annual saving",
    "SAR/y"
@@ -116,6 +79,28 @@
    "\\text{SPB}",
    "simple payback",
    "y"
+  ]
+ ],
+ "gloss": [
+  [
+   "affinity laws",
+   "Scaling rules for one centrifugal pump at different speeds: flow ∝ speed, head ∝ speed², power ∝ speed³."
+  ],
+  [
+   "static head",
+   "The part of required head that does not change with flow: elevation difference plus destination-minus-source pressure."
+  ],
+  [
+   "best efficiency point",
+   "The flow at which a pump runs at its highest efficiency; running far from it raises wear and recirculation."
+  ],
+  [
+   "impeller trim",
+   "Machining a pump impeller to a smaller diameter so it delivers less head permanently."
+  ],
+  [
+   "IEEE 519",
+   "IEEE standard limiting the harmonic distortion that equipment such as VFDs may inject into the power system."
   ]
  ]
 }

@@ -438,13 +438,83 @@ def apply_equations(body, num):
     per = [[] for _ in eqs]
     for k, h in zip(owner, html_parts):
         per[k].append(h)
-    for box, (name, _), parts in zip(boxes, eqs, per):
+    wheres = where_lists(num, [t for _, t in eqs])
+    for box, (name, _), parts, wh in zip(boxes, eqs, per, wheres):
         prev = box.find_previous_sibling()
         if prev is not None and "eq-name" in (prev.get("class") or []):
             prev.string = name
         new = BeautifulSoup('<div class="eq math">' + "".join(f'<div class="eq-line">{h}</div>' for h in parts)
-                            + "</div>", "html.parser")
+                            + wh + "</div>", "html.parser")
         box.replace_with(new)
+    return str(soup)
+
+
+def where_lists(num, texs):
+    """For each equation, define the symbols that appear for the first time ('where ...'),
+    using the lesson's nomenclature in src/side/LNN.json."""
+    f = SRC / "side" / f"L{num:02d}.json"
+    nom = json.loads(f.read_text()).get("nom", []) if f.exists() else []
+    if not nom:
+        return [""] * len(texs)
+
+    def clean(t):
+        t = re.sub(r"\\(?:text|operatorname|mathsf|mathrm)\{[^}]*\}", " ", t)
+        return t
+
+    def hit(part, tex):
+        part = part.strip()
+        if not part:
+            return False
+        if "\\" in part or "_" in part or "^" in part:
+            esc_ = re.escape(part)
+            return re.search(esc_ + r"(?![A-Za-z])", tex) is not None
+        body = re.sub(r"\\[A-Za-z]+", " ", clean(tex))
+        return re.search(r"(?<![A-Za-z_^{])" + re.escape(part) + r"(?![A-Za-z_^])", body) is not None
+
+    seen, out, pending = set(), [], []
+    for tex in texs:
+        rows = []
+        for k, (sym, mean, unit) in enumerate(nom):
+            if k in seen:
+                continue
+            parts = re.split(r",\\?\s*(?:\\\s)?", sym)
+            if any(hit(p_, tex) for p_ in parts):
+                seen.add(k)
+                rows.append((sym, mean, unit))
+        pending.append(rows)
+    flat = [{"tex": r[0], "inline": True} for rows in pending for r in rows]
+    rendered = iter(render_tex(flat))
+    e = html.escape
+    for rows in pending:
+        if not rows:
+            out.append("")
+            continue
+        items = "".join(f'<div class="w-row"><span class="w-sym">{next(rendered)}</span>'
+                        f'<span class="w-def">{e(m)}{f" <span class=\"w-unit\">[{e(u)}]</span>" if u and u != "–" else ""}</span></div>'
+                        for _, m, u in rows)
+        out.append(f'<div class="where"><span class="w-label">where</span>{items}</div>')
+    return out
+
+
+def glossary(body, num):
+    """Margin glossary: each term's definition sits beside the paragraph where it first appears."""
+    f = SRC / "side" / f"L{num:02d}.json"
+    gl = json.loads(f.read_text()).get("gloss", []) if f.exists() else []
+    if not gl:
+        return body
+    soup = BeautifulSoup(body, "html.parser")
+    blocks = [b for b in soup.find_all(["p", "li", "h3"], recursive=True)
+              if not b.find_parent(["table", "figure", "details"]) and b.find_parent("li") is None]
+    for term, definition in gl:
+        pat = re.compile(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", re.I)
+        for b in blocks:
+            if pat.search(b.get_text(" ")):
+                anchor = b.find_parent("aside") or (b.find_parent(["ol", "ul"]) if b.name == "li" else b)
+                note = BeautifulSoup(f'<aside class="gloss"><b>{html.escape(term)}</b> {html.escape(definition)}</aside>', "html.parser")
+                anchor.insert_before(note)
+                break
+        else:
+            print(f"  glossary term not found in L{num:02d}: {term}", file=sys.stderr)
     return str(soup)
 
 
@@ -616,22 +686,8 @@ def home_stats(index):
 
 
 def rail(meta):
-    """Working margin: podcast player, calculation summary and nomenclature (src/side/LNN.json)."""
-    e = html.escape
-    f = SRC / "side" / f"L{meta['number']:02d}.json"
-    side = json.loads(f.read_text()) if f.exists() else {}
-    parts = [player(meta)]
-    if side.get("calc"):
-        rows = "".join(f"<tr><td>{e(k)}</td><td class=\"num\">{e(v)}</td></tr>" for k, v in side["calc"])
-        parts.append(f'<details class="side calc" open><summary>Calculation summary</summary>'
-                     f'<table>{rows}</table><p class="side-note">Values as computed in the lesson; case data are illustrative.</p></details>')
-    if side.get("nom"):
-        syms = render_tex([{"tex": s0, "inline": True} for s0, _, _ in side["nom"]])
-        rows = "".join(f"<tr><td class=\"sym\">{h}</td><td>{e(m)}<span class=\"unit\">{e(u)}</span></td></tr>"
-                       for h, (_, m, u) in zip(syms, side["nom"]))
-        parts.append(f'<details class="side nom" open><summary>Nomenclature</summary><table>{rows}</table></details>')
-    inner = "".join(p for p in parts if p)
-    return f'<aside class="rail">{inner}</aside>' if inner else ""
+    p = player(meta)
+    return f'<aside class="rail">{p}</aside>' if p else ""
 
 
 def mmss(sec):
@@ -680,6 +736,7 @@ def build():
         body = apply_equations(body, num)
         body = prose_subscripts(body)
         body = link_refs(body)
+        body = glossary(body, num)
         full = {**auto, **meta}
         full["number"] = num
         full["date_human"] = human_date(full["date"])

@@ -1,46 +1,4 @@
 {
- "calc": [
-  [
-   "Slope dP/dT, rigid / with pipe (hexane)",
-   "8.0 / 7.3 bar/K"
-  ],
-  [
-   "Slope, water rigid → in DN250",
-   "6.4 → 4.3 bar/K"
-  ],
-  [
-   "ΔT to pass 19.7 barg flange",
-   "2.15 K"
-  ],
-  [
-   "Heating rate, morning sun",
-   "5.1 K/h"
-  ],
-  [
-   "Time to pass flange rating",
-   "≈ 26 min"
-  ],
-  [
-   "Pressure if unrelieved, mid-afternoon",
-   "≈ 196 barg"
-  ],
-  [
-   "Gas cushion needed, hexane / water",
-   "≈ 5 % / 0.9 %"
-  ],
-  [
-   "Required relief rate",
-   "89 L/h"
-  ],
-  [
-   "TRV capacity / requirement",
-   "≈ 149×"
-  ],
-  [
-   "EAC: TRV across MOV-1 / procedural",
-   "0.84 / 2.08 k$/y"
-  ]
- ],
  "nom": [
   [
    "P",
@@ -126,6 +84,28 @@
    "r,\\ N",
    "discount rate, life",
    "–, y"
+  ]
+ ],
+ "gloss": [
+  [
+   "isochore",
+   "A line of constant specific volume on a P–T diagram; a liquid trapped in a rigid box follows it."
+  ],
+  [
+   "compressibility",
+   "Fractional volume decrease per unit pressure rise at constant temperature (κT)."
+  ],
+  [
+   "TRV",
+   "Thermal relief valve: a small relief valve that bleeds off liquid expanding in a blocked-in segment."
+  ],
+  [
+   "Class 150",
+   "ASME B16.5 flange pressure class; the rated pressure falls as temperature rises."
+  ],
+  [
+   "equivalent annual cost",
+   "A project's present-value cost spread into equal yearly payments over its life."
   ]
  ]
 }

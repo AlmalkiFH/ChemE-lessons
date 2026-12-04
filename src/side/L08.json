@@ -1,46 +1,4 @@
 {
- "calc": [
-  [
-   "Faraday conversion, iron",
-   "1 A/m² ≈ 1.16 mm/y"
-  ],
-  [
-   "Closed / open rate at 90 °C",
-   "3.48× / 0.67× of 25 °C"
-  ],
-  [
-   "Ceiling at δ = 0.2 mm, 90 °C closed",
-   "4.27 mm/y"
-  ],
-  [
-   "2-in Sch 40: design thickness / spare wall",
-   "0.43 mm / 1.62 mm"
-  ],
-  [
-   "Rate that fails within 5 y",
-   "> 0.32 mm/y"
-  ],
-  [
-   "Leak age, 8 y coating + 0.5 mm/y",
-   "≈ 11 y"
-  ],
-  [
-   "Insulation saving, 2-in at 120 °C",
-   "245 W/m (91.5 %)"
-  ],
-  [
-   "Fuel value at $2.15",
-   "SAR 67/m·y"
-  ],
-  [
-   "Breakeven upkeep per 5-y cycle",
-   "SAR 266/m"
-  ],
-  [
-   "Crossover temperature at $2.15 / $4 / $9",
-   "151 / 107 / 71 °C"
-  ]
- ],
  "nom": [
   [
    "i_L",
@@ -73,8 +31,13 @@
    "g/mol, –, g/cm³"
   ],
   [
-   "\\mu",
-   "water viscosity",
+   "D(T),\\ D_{25}",
+   "O₂ diffusivity at T, at 25 °C",
+   "m²/s"
+  ],
+  [
+   "\\mu(T),\\ \\mu_{25}",
+   "water viscosity at T, at 25 °C",
    "Pa·s"
   ],
   [
@@ -108,6 +71,11 @@
    "y"
   ],
   [
+   "t_\\text{leak},\\ t_\\text{coating}",
+   "age at first leak, coating life",
+   "y"
+  ],
+  [
    "h_c,\\ h_r",
    "convective, radiative coefficient",
    "W/(m²·K)"
@@ -126,6 +94,32 @@
    "C^*_\\text{cycle},\\ i",
    "breakeven upkeep, discount rate",
    "SAR/m, –"
+  ]
+ ],
+ "gloss": [
+  [
+   "CUI",
+   "Corrosion under insulation: external corrosion of insulated steel by trapped water."
+  ],
+  [
+   "diffusion-limited",
+   "When reaction rate is set by how fast a reactant (here O₂) reaches the surface, not by kinetics."
+  ],
+  [
+   "stress-corrosion cracking",
+   "Chloride stress-corrosion cracking: cracking of stainless steel under tensile stress when chlorides concentrate on a warm surface."
+  ],
+  [
+   "RBI",
+   "Risk-based inspection: inspection effort ranked by probability and consequence of failure."
+  ],
+  [
+   "thermal-spray aluminium",
+   "Sprayed aluminium coating that acts both as a barrier and as a sacrificial anode."
+  ],
+  [
+   "infrared thermography",
+   "Thermal imaging that shows warm patches on cladding where insulation is wet."
   ]
  ]
 }

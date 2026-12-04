@@ -1,50 +1,4 @@
 {
- "calc": [
-  [
-   "Distillate / bottoms",
-   "805 / 367 kmol/h"
-  ],
-  [
-   "Minimum stages, Fenske",
-   "74.7"
-  ],
-  [
-   "Minimum reflux, Underwood",
-   "11.73"
-  ],
-  [
-   "Design reflux (1.10 Rmin)",
-   "12.91"
-  ],
-  [
-   "Theoretical / actual stages",
-   "175 / 205"
-  ],
-  [
-   "Reboiler duty, option A",
-   "38.1 MW"
-  ],
-  [
-   "Reboiler duty, option B",
-   "45.0 MW"
-  ],
-  [
-   "Compressor shaft power",
-   "3.53 MW"
-  ],
-  [
-   "COP / Carnot COP",
-   "12.8 / 18.0"
-  ],
-  [
-   "Energy cost, A / B",
-   "18.7 / 7.0 M SAR/y"
-  ],
-  [
-   "Heat-pump payback",
-   "3.6 y"
-  ]
- ],
  "nom": [
   [
    "N_\\text{min}",
@@ -120,6 +74,32 @@
    "T_c,\\ T_\\text{top}",
    "condensing, column-top temperature",
    "K"
+  ]
+ ],
+ "gloss": [
+  [
+   "relative volatility",
+   "Ratio of the K-values of two components; how much richer the vapour is in the lighter one."
+  ],
+  [
+   "minimum reflux",
+   "The reflux below which no number of stages can make the separation; a pinch forms at the feed."
+  ],
+  [
+   "pinch",
+   "Where the operating line touches the equilibrium curve, so stages there do no separation."
+  ],
+  [
+   "COP",
+   "Coefficient of performance: heat delivered per unit of work for a heat pump."
+  ],
+  [
+   "tray efficiency",
+   "Fraction of an ideal equilibrium stage that a real tray achieves."
+  ],
+  [
+   "HIDiC",
+   "Internally heat-integrated distillation column: the rectifying section heats the stripping section directly."
   ]
  ]
 }

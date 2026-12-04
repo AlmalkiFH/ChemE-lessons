@@ -1,50 +1,4 @@
 {
- "calc": [
-  [
-   "Critical ΔT, RT²/E at 80 °C",
-   "10.4 K"
-  ],
-  [
-   "Adiabatic rise, full charge",
-   "150 K"
-  ],
-  [
-   "Accumulation, 80 °C / 50 °C",
-   "15 % / 64 %"
-  ],
-  [
-   "Peak heat release, 80 °C / 50 °C",
-   "212 / 105 kW"
-  ],
-  [
-   "Jacket capacity",
-   "311 kW"
-  ],
-  [
-   "MTSR at 80 °C",
-   "102.7 °C (class 1)"
-  ],
-  [
-   "MTSR at 50 °C",
-   "146.0 °C (class 4)"
-  ],
-  [
-   "Feed stopped on cooling loss",
-   "peaks at 89 °C"
-  ],
-  [
-   "Feed left running",
-   "runaway ≈ 4.5 h"
-  ],
-  [
-   "Cold start, feed stopped",
-   "runaway ≈ 7.8 h"
-  ],
-  [
-   "2.5 h dose + interlock",
-   "net ≈ 113 k$/y"
-  ]
- ],
  "nom": [
   [
    "q_\\text{gen},\\ q_\\text{rem}",
@@ -125,6 +79,32 @@
    "q'_0,\\ E_d",
    "decomposition heat rate, activation energy",
    "W/kg, kJ/mol"
+  ]
+ ],
+ "gloss": [
+  [
+   "accumulation",
+   "Feed that has entered a semi-batch reactor but not yet reacted; stored chemical energy."
+  ],
+  [
+   "Semenov",
+   "Thermal-explosion theory comparing exponential heat generation with linear heat removal."
+  ],
+  [
+   "MTT",
+   "Maximum technical temperature: usually the boiling point at the vent pressure, where evaporation can absorb heat."
+  ],
+  [
+   "criticality classes",
+   "Stoessel's five-level ranking from the order of process temperature, MTSR, MTT and TD24."
+  ],
+  [
+   "ARC",
+   "Accelerating rate calorimeter: measures adiabatic self-heating to find onset temperatures and times to maximum rate."
+  ],
+  [
+   "interlock",
+   "An automatic trip that blocks an action, here dosing, unless permissive conditions are met."
   ]
  ]
 }

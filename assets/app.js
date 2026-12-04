@@ -195,6 +195,26 @@
   var sides = document.querySelectorAll('.rail .side');
   if (sides.length && !matchMedia('(min-width: 1400px)').matches) [].forEach.call(sides, function (d) { d.open = false; });
 
+  // margin notes: align each with the paragraph where its term first appears, without overlaps
+  var notes = [].slice.call(document.querySelectorAll('.prose > .gloss'));
+  if (notes.length) {
+    var wideM = matchMedia('(min-width: 1400px)');
+    var place = function () {
+      var prose = document.querySelector('.prose'), rail = document.querySelector('.prose > .rail');
+      var floor = rail && wideM.matches ? 24 + rail.offsetHeight + 16 : 0;
+      notes.forEach(function (n) {
+        if (!wideM.matches) { n.style.top = ''; return; }
+        var anchor = n.nextElementSibling;
+        while (anchor && anchor.classList.contains('gloss')) anchor = anchor.nextElementSibling;
+        var top = Math.max(anchor ? anchor.offsetTop : 0, floor);
+        n.style.top = top + 'px';
+        floor = top + n.offsetHeight + 12;
+      });
+    };
+    place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  }
+
   // click a figure to view it full size
   var figs = document.querySelectorAll('.prose figure img');
   if (figs.length) {

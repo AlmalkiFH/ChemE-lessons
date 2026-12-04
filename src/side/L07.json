@@ -1,38 +1,4 @@
 {
- "calc": [
-  [
-   "Global test γ vs critical",
-   "10.2 > 7.81"
-  ],
-  [
-   "Critical |z|, n = 7, α = 0.05",
-   "2.68"
-  ],
-  [
-   "Gross error identified",
-   "S6 reads 1.28 ± 0.69 t/h high"
-  ],
-  [
-   "Reconciled S3 (meas. 74.55)",
-   "75.62 t/h"
-  ],
-  [
-   "Reconciled S6 (meas. 29.12)",
-   "28.80 t/h"
-  ],
-  [
-   "Nuclear uprate recaptured",
-   "1.63 % → 16.1 MWe"
-  ],
-  [
-   "Value of uprate",
-   "5.2–7.8 M$/y"
-  ],
-  [
-   "Feed-uncertainty cut worth",
-   "0.16–0.64 M$/y"
-  ]
- ],
  "nom": [
   [
    "y,\\ x,\\ \\hat x",
@@ -108,6 +74,32 @@
    "\\varepsilon_s",
    "DP error as fraction of span",
    "–"
+  ]
+ ],
+ "gloss": [
+  [
+   "data reconciliation",
+   "Adjusting measurements by least squares so they satisfy mass and energy balances."
+  ],
+  [
+   "gross error",
+   "A measurement fault larger than random noise, such as a biased meter or a leak."
+  ],
+  [
+   "global test",
+   "A chi-square test on balance residuals that asks whether any gross error is present."
+  ],
+  [
+   "smearing",
+   "When one gross error spreads into adjustments of good meters and hides its source."
+  ],
+  [
+   "Coriolis",
+   "Mass-flow meter measuring flow from tube vibration; high accuracy, wide turndown."
+  ],
+  [
+   "MUR",
+   "Measurement-uncertainty recapture: a nuclear power uprate allowed by better feedwater flow measurement."
   ]
  ]
 }
