@@ -725,6 +725,15 @@ def page(meta, body, prev_l, next_l):
 """
 
 
+def ext_links(h):
+    """Open outside links (references, sources, further reading) in a new tab."""
+    def fix(m):
+        tag = m.group(0)
+        if "target=" in tag: return tag
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return re.sub(r'<a\s[^>]*href="https?://[^"]*"[^>]*>', fix, h)
+
+
 def stats_row(cells):
     e = html.escape
     return '<dl class="mh-stats">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in cells) + "</dl>"
@@ -808,7 +817,7 @@ def build():
     for i, (m, body) in enumerate(lessons):
         prev_l = lessons[i - 1][0] if i > 0 else None
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
-        (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(page(m, body, prev_l, next_l))
+        (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(ext_links(page(m, body, prev_l, next_l)))
         index.append({k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
                                              "read_min", "tags", "audio")})
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
