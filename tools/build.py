@@ -29,9 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT_LESSONS = ROOT / "lessons"
 OUT_FIGS = ROOT / "assets" / "figs"
-SITE_TITLE = "CHe Primer"
+SITE_TITLE = "Daily ChE"
 SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
-BRAND = '<a href="{home}" class="brand" aria-label="CHe Primer home"><img src="{icon}" alt="" width="34" height="34"><span>CHe Primer</span></a>'
+BRAND = '<a href="{home}" class="brand" aria-label="Daily ChE home"><img src="{icon}" alt="" width="34" height="34"><span>Daily ChE</span></a>'
 THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
 AUTHOR = "Fahad Almalki"
 
@@ -701,7 +701,7 @@ def page(meta, body, prev_l, next_l):
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="progress" aria-hidden="true"></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="CHe Primer home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>CHe Primer</span></a><span class="tb-no"><b>Lesson {n:02d}</b><span class="tb-title"> · {e(meta['title'])}</span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><img src="../assets/brand-128.png" alt="" width="34" height="34"><span>Daily ChE</span></a><span class="tb-no"><b>Lesson {n:02d}</b><span class="tb-title"> · {e(meta['title'])}</span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">{e(meta.get('kicker', ''))}</div>
@@ -958,7 +958,7 @@ def index_page(index):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">
-<nav class="topbar"><a href="index.html" class="brand" aria-label="CHe Primer home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>CHe Primer</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="index.html" class="brand" aria-label="Daily ChE home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>Daily ChE</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead home-mh">
 <div class="mh-main">
 <div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>

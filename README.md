@@ -1,4 +1,4 @@
-# CHe Primer — daily ChemE lessons
+# Daily ChE — daily ChemE lessons
 
 Phone-friendly archive of Fahad Almalki's daily chemical-engineering lessons, served by GitHub Pages from the repository root.
 

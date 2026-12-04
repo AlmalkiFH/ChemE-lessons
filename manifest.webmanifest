@@ -1,6 +1,6 @@
 {
-  "name": "CHe Primer",
-  "short_name": "CHe Primer",
+  "name": "Daily ChE",
+  "short_name": "Daily ChE",
   "description": "A daily lesson in chemical engineering judgment.",
   "start_url": "./index.html",
   "scope": "./",

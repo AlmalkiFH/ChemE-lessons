@@ -1,4 +1,4 @@
-"""Draw the CHe Primer icon: 'CHe' spelled with two periodic-table tiles, carbon (6) and helium (2)."""
+"""Draw the Daily ChE icon: 'CHe' spelled with two periodic-table tiles, carbon (6) and helium (2)."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 

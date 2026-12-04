@@ -307,7 +307,7 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
   .card a { height: 100%; }
 }
 
-/* ================= CHe Primer: paper theme ================= */
+/* ================= Daily ChE: paper theme ================= */
 :root {
   --bg: #F4F1E6; --card: #FAF8F1; --grid: rgba(60, 50, 20, .055);
   --ink: #1F1D1A; --ink-2: #3B3934; --muted: #6A665C; --rule: #D8D2C0; --frame: #1F1D1A;
