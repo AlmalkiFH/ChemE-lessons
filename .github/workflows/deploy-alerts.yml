@@ -1,0 +1,68 @@
+name: Deploy lesson alerts worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["push/worker.js", "push/wrangler.toml", ".github/workflows/deploy-alerts.yml"]
+permissions:
+  contents: write
+concurrency: deploy-alerts
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Check secrets
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets"; exit 1; }
+      - name: Install wrangler
+        run: npm i -g wrangler@4
+      - name: Ensure workers.dev subdomain
+        run: |
+          API=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID
+          AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          SUB=$(curl -s -H "$AUTH" $API/workers/subdomain | jq -r '.result.subdomain // empty')
+          if [ -z "$SUB" ]; then
+            SUB="dailyche-$(echo $CLOUDFLARE_ACCOUNT_ID | cut -c1-6)"
+            curl -s -X PUT -H "$AUTH" -H "Content-Type: application/json" -d "{\"subdomain\":\"$SUB\"}" $API/workers/subdomain | jq -c '.success, .errors'
+          fi
+          echo "SUBDOMAIN=$SUB" >> $GITHUB_ENV
+      - name: Ensure KV namespace
+        run: |
+          API=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces
+          AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          ID=$(curl -s -H "$AUTH" "$API?per_page=100" | jq -r '.result[] | select(.title=="daily-che-subs") | .id' | head -1)
+          if [ -z "$ID" ]; then
+            ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d '{"title":"daily-che-subs"}' $API | jq -r '.result.id')
+          fi
+          [ -n "$ID" ] && [ "$ID" != null ] || { echo "::error::could not create KV namespace"; exit 1; }
+          sed -i "s/__KV_ID__/$ID/" push/wrangler.toml
+      - name: Deploy worker
+        working-directory: push
+        run: wrangler deploy
+      - name: Set VAPID keys (first deploy only)
+        working-directory: push
+        run: |
+          if [ -f deployed.json ] && [ "$(jq -r .vapid_public deployed.json)" != "" ]; then echo "keys already set"; exit 0; fi
+          node -e '
+            const c=require("crypto"); const k=c.generateKeyPairSync("ec",{namedCurve:"prime256v1"});
+            const j=k.privateKey.export({format:"jwk"}); const b=s=>Buffer.from(s,"base64url");
+            const pub=Buffer.concat([Buffer.from([4]),b(j.x),b(j.y)]).toString("base64url");
+            require("fs").writeFileSync("/tmp/pub",pub); require("fs").writeFileSync("/tmp/priv",j.d);'
+          cat /tmp/pub | wrangler secret put VAPID_PUBLIC
+          cat /tmp/priv | wrangler secret put VAPID_PRIVATE
+          echo "https://fahad9022.github.io/ChemE-lessons/" | wrangler secret put VAPID_SUBJECT
+          rm /tmp/priv
+          jq -n --arg u "https://daily-che-alerts.$SUBDOMAIN.workers.dev" --arg k "$(cat /tmp/pub)" '{worker_url:$u, vapid_public:$k}' > deployed.json
+      - name: Smoke test
+        run: |
+          sleep 10; U=$(jq -r .worker_url push/deployed.json); curl -s --retry 5 --retry-delay 5 "$U/status"; echo
+      - name: Record deployment
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add push/deployed.json && git commit -m "Record lesson-alerts worker deployment" && git push || echo "nothing to record"

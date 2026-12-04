@@ -1,0 +1,16 @@
+name = "daily-che-alerts"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+SITE = "https://fahad9022.github.io/ChemE-lessons"
+
+# Check for a new lesson every 30 min from 06:30 to 12:30 Riyadh time (03:30–09:30 UTC).
+# The worker only sends once per new lesson, so repeated checks are harmless.
+[triggers]
+crons = ["*/30 3-9 * * *"]
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "__KV_ID__"
