@@ -496,6 +496,47 @@ def where_lists(num, texs):
     return out
 
 
+def count_sources(body):
+    soup = BeautifulSoup(body, "html.parser")
+    refs = further = 0
+    anchor = None
+    for h in soup.find_all("h2"):
+        label = h.get_text()
+        if not re.search(r"Reference|Further", label, re.I):
+            continue
+        n = 0
+        for sib in h.find_next_siblings():
+            if sib.name == "h2":
+                break
+            if sib.name in ("ol", "ul"):
+                n += len(sib.find_all("li", recursive=False))
+            elif sib.name == "p" and re.match(r"\s*\[\d+\]", sib.get_text()):
+                n += 1
+            elif sib.name == "div" and sib.find("table"):
+                n += len([tr for tr in sib.find_all("tr") if not tr.find("th")])
+            elif sib.name == "div":
+                n += len([q for q in sib.find_all("p") if re.match(r"\s*\[\d+\]", q.get_text())])
+        if anchor is None:
+            anchor = slugify(re.sub(r"^\d+[\.\s]*\s*", "", h.get_text(" ", strip=True)))[:40]
+        if "Reference" in label:
+            refs += n
+        else:
+            further += n
+    return refs, further, anchor
+
+
+def provenance(meta):
+    refs, further, anchor = meta.get("_sources", (0, 0, None))
+    if not refs and not further:
+        return ""
+    bits = [f'<a href="#{anchor}">{refs} cited source{"s" * (refs != 1)}</a>']
+    if further:
+        bits.append(f"{further} for further reading")
+    check = ('<span class="pv-check">✓ Independently fact-checked</span>' if meta.get("fact_checked")
+             else '<span class="pv-plain">Sources</span>')
+    return f'<p class="provenance">{check}<span class="pv-sep">·</span>{" · ".join(bits)}</p>'
+
+
 def glossary(body, num):
     """Margin glossary: each term's definition sits beside the paragraph where it first appears."""
     f = SRC / "side" / f"L{num:02d}.json"
@@ -651,6 +692,7 @@ def page(meta, body, prev_l, next_l):
 </div>
 {stats_row(lesson_stats(meta))}
 </header>
+{provenance(meta)}
 <main class="prose">
 <details class="toc"><summary>Contents</summary><ol>{toc_html}</ol></details>
 {rail(meta)}
@@ -737,6 +779,7 @@ def build():
         body = prose_subscripts(body)
         body = link_refs(body)
         body = glossary(body, num)
+        meta["_sources"] = count_sources(body)
         full = {**auto, **meta}
         full["number"] = num
         full["date_human"] = human_date(full["date"])

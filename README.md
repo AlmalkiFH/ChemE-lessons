@@ -61,3 +61,7 @@ In-text citations like [3] are linked to the reference automatically.
 Write `src/side/LNN.json`: `{"nom": [[TeX symbol, meaning, unit], ...], "gloss": [[term, definition], ...]}`.
 - `nom`: every symbol used in the equations (KaTeX-compatible TeX; group related symbols as `"U,\\ U_c"`). The build places each symbol in a "where …" list inside the first equation box that uses it.
 - `gloss`: 4–6 less familiar concepts or terms (abbreviations, named methods, jargon), each defined in one plain sentence. The term must appear verbatim in the lesson text; the build places the note beside the paragraph where it first appears (margin on wide screens, inline note on phones) and warns if a term is not found.
+
+## Fact-check flag
+
+Lessons that went through the independent fact-check get `"fact_checked": true` in `src/LNN.meta.json`. The page then shows "✓ Independently fact-checked" with the number of cited and further-reading sources under the masthead; older lessons show the source counts only.
