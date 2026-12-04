@@ -234,16 +234,32 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
 .eq.math .katex { font-size: 1.1em; color: var(--ink); }
 @media (min-width: 760px) { .eq.math .katex { font-size: 1.18em; } }
 
-/* pull-to-refresh indicator */
+/* pull-to-refresh: pressure gauge with relief set point */
 #ptr {
   position: fixed; top: calc(48px + env(safe-area-inset-top)); left: 50%; z-index: 7;
-  width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--card); color: var(--petrol);
-  box-shadow: 0 2px 10px rgba(0,0,0,.18); border: 1px solid var(--rule);
-  transform: translate(-50%, -50px); opacity: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transform: translate(-50%, -78px); opacity: 0; pointer-events: none;
 }
-#ptr.ready { background: var(--petrol); color: #fff; }
-#ptr.spin svg { animation: ptr-spin .8s linear infinite; }
-@keyframes ptr-spin { to { transform: rotate(360deg); } }
+#ptr svg { filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); overflow: visible; }
+#ptr .g-face { fill: var(--card); stroke: var(--rule); stroke-width: 1.5; }
+#ptr .g-track { fill: none; stroke: var(--petrol); stroke-width: 3; stroke-linecap: round; opacity: .35; }
+#ptr .g-red { fill: none; stroke: #B03A2E; stroke-width: 3.5; stroke-linecap: round; }
+#ptr .g-tick { stroke: var(--muted); stroke-width: 1; }
+#ptr .g-tick.major { stroke: var(--ink-2); stroke-width: 1.6; }
+#ptr .g-unit { font: 600 6.5px/1 var(--sans); fill: var(--muted); text-anchor: middle; letter-spacing: .04em; }
+#ptr .g-needle { transform-origin: 32px 32px; }
+#ptr .g-needle path { fill: var(--petrol); }
+#ptr .g-hub { fill: var(--ink-2); }
+#ptr.ready .g-needle path { fill: #B03A2E; }
+#ptr.ready .g-face { stroke: #B03A2E; }
+#ptr .g-cap {
+  font: 600 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 9px;
+}
+#ptr.ready .g-cap { color: #B03A2E; border-color: #B03A2E; }
+/* valve lifts: needle drops back to zero as the pressure is relieved, the face pulses */
+#ptr.lift .g-needle { transition: transform .45s cubic-bezier(.3,1.6,.5,1) !important; transform: rotate(-125deg) !important; }
+#ptr.lift .g-face { animation: g-pulse .9s ease-in-out infinite; }
+#ptr.lift .g-cap { color: var(--petrol); border-color: var(--petrol); }
+@keyframes g-pulse { 50% { stroke: var(--petrol); stroke-width: 3; } }
 @media (display-mode: standalone) { html, body { overscroll-behavior-y: contain; } }

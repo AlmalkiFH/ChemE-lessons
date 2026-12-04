@@ -74,22 +74,48 @@
     });
   }
 
-  // pull (swipe down) to refresh — added for the home-screen app, where the browser's own gesture is missing
+  // pull (swipe down) to refresh, drawn as a pressure gauge with a relief valve:
+  // pulling raises the pressure, past the red set point the valve lifts and the page reloads.
   (function () {
     var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
     var force = /[?&]ptr=1/.test(location.search);
     if (!standalone && !force) return;
+    var A0 = -125, A1 = 125, SET = 0.78;           // needle sweep (deg) and set point as fraction of span
+    function pt(a, r) { a = a * Math.PI / 180; return (32 + r * Math.sin(a)).toFixed(2) + ' ' + (32 - r * Math.cos(a)).toFixed(2); }
+    function arc(a, b, r) { return 'M' + pt(a, r) + ' A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + pt(b, r); }
+    var aSet = A0 + SET * (A1 - A0), ticks = '';
+    for (var i = 0; i <= 10; i++) {
+      var a = A0 + i * (A1 - A0) / 10, major = i % 5 === 0;
+      ticks += '<path d="M' + pt(a, 24) + ' L' + pt(a, major ? 18.5 : 21) + '" class="g-tick' + (major ? ' major' : '') + '"/>';
+    }
     var ind = document.createElement('div');
     ind.id = 'ptr';
-    ind.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    ind.setAttribute('aria-hidden', 'true');
+    ind.innerHTML =
+      '<svg viewBox="0 0 64 64" width="58" height="58">' +
+      '<circle cx="32" cy="32" r="29" class="g-face"/>' +
+      '<path d="' + arc(A0, aSet, 24) + '" class="g-track"/>' +
+      '<path d="' + arc(aSet, A1, 24) + '" class="g-red"/>' + ticks +
+      '<text x="32" y="47" class="g-unit">barg</text>' +
+      '<g class="g-needle"><path d="M32 34.5 L30.6 32 L32 11 L33.4 32 Z"/></g>' +
+      '<circle cx="32" cy="32" r="3.2" class="g-hub"/>' +
+      '</svg><span class="g-cap">Pull to pressurise</span>';
     document.body.appendChild(ind);
-    var y0 = null, dy = 0, busy = false, TH = 72, MAX = 110;
+    var needle = ind.querySelector('.g-needle'), cap = ind.querySelector('.g-cap');
+    var y0 = null, dy = 0, busy = false, TH = 80, MAX = 115;
     function set(d, anim) {
-      ind.style.transition = anim ? 'transform .25s ease, opacity .25s ease' : 'none';
-      ind.style.transform = 'translate(-50%,' + (d - 50) + 'px) rotate(' + (d >= TH ? 180 : d * 2) + 'deg)';
-      ind.style.opacity = Math.min(1, d / TH);
-      ind.classList.toggle('ready', d >= TH);
+      var f = Math.min(1, (d / TH) * SET);
+      if (d > TH) f = Math.min(1, SET + (d - TH) / (MAX - TH) * (1 - SET));
+      ind.style.transition = anim ? 'transform .3s ease, opacity .3s ease' : 'none';
+      needle.style.transition = anim ? 'transform .3s ease' : 'none';
+      ind.style.transform = 'translate(-50%,' + (Math.min(d, TH) - 78) + 'px)';
+      ind.style.opacity = Math.min(1, d / (TH * 0.6));
+      needle.style.transform = 'rotate(' + (A0 + f * (A1 - A0)) + 'deg)';
+      var ready = d >= TH;
+      ind.classList.toggle('ready', ready);
+      cap.textContent = ready ? 'Release to relieve' : 'Pull to pressurise';
     }
+    set(0, false);
     window.addEventListener('touchstart', function (e) {
       if (busy || scrollY > 0 || e.touches.length !== 1) { y0 = null; return; }
       y0 = e.touches[0].clientY; dy = 0;
@@ -97,7 +123,7 @@
     window.addEventListener('touchmove', function (e) {
       if (y0 === null) return;
       var d = e.touches[0].clientY - y0;
-      if (d <= 0 || scrollY > 0) { if (dy) set(0, true); y0 = d <= 0 ? y0 : null; dy = 0; return; }
+      if (d <= 0 || scrollY > 0) { if (dy) set(0, true); if (d > 0) y0 = null; dy = 0; return; }
       dy = Math.min(MAX, d * 0.55);
       set(dy, false);
     }, { passive: true });
@@ -106,14 +132,18 @@
       y0 = null;
       if (dy >= TH) {
         busy = true;
-        ind.classList.add('spin');
         set(TH, true);
-        var go = function () { location.reload(); };
-        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-          navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); })
-            .catch(function () {}).then(go);
-          setTimeout(go, 1500);
-        } else go();
+        ind.classList.add('lift');
+        cap.textContent = 'Relieving… refreshing';
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+        var done = false, go = function () { if (!done) { done = true; location.reload(); } };
+        setTimeout(function () {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+            navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); })
+              .catch(function () {}).then(go);
+            setTimeout(go, 1500);
+          } else go();
+        }, 450);
       } else set(0, true);
       dy = 0;
     });
