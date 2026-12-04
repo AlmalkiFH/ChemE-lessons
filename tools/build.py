@@ -29,8 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT_LESSONS = ROOT / "lessons"
 OUT_FIGS = ROOT / "assets" / "figs"
-SITE_TITLE = "Engineering Judgment"
+SITE_TITLE = "ChemE Fieldbook"
 SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
+BRAND = '<a href="{home}" class="brand" aria-label="ChemE Fieldbook home"><img src="{icon}" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a>'
+THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
 AUTHOR = "Fahad Almalki"
 
 
@@ -508,32 +510,56 @@ def page(meta, body, prev_l, next_l):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson {n:02d} — {e(meta['title'])}</title>
 <meta name="description" content="{e(meta.get('subtitle', ''))}">
-<meta name="theme-color" content="#0B5E6B">
+<meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../assets/icon-192.png">
+<link rel="icon" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">\n<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="progress" aria-hidden="true"></div>
-<nav class="topbar"><a href="../index.html" class="back" aria-label="All lessons">‹ Lessons</a><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
-<header class="banner">
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="../assets/favicon-64.png" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a><span class="tb-no">Lesson {n:02d}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="masthead">
+<div class="mh-main">
 <div class="kicker">{e(meta.get('kicker', ''))}</div>
 <h1>{e(meta['title'])}</h1>
 <p class="subtitle">{e(meta.get('subtitle', ''))}</p>
+</div>
+{stats_row(lesson_stats(meta))}
 </header>
-<p class="byline">{AUTHOR} · {date_h} · ~{meta.get('read_min', 14)} min read</p>
 <main class="prose">
 {player(meta)}
 <details class="toc"><summary>Contents</summary><ol>{toc_html}</ol></details>
 {body}
 </main>
 <nav class="prevnext">{''.join(nav)}</nav>
-<footer class="site-foot"><a href="../index.html">All lessons</a> · {SITE_TITLE} program</footer>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · {SITE_TITLE} · {AUTHOR}</footer>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>
 """
+
+
+def stats_row(cells):
+    e = html.escape
+    return '<dl class="mh-stats">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in cells) + "</dl>"
+
+
+def lesson_stats(meta):
+    a = meta.get("audio")
+    return [("Lesson", f"{meta['number']:02d}"), ("Published", meta["date_human"]),
+            ("Reading", f"~{meta.get('read_min', 14)} min"),
+            ("Listen", mmss(a["seconds"]) if a else "—") if a else ("Topics", " · ".join(meta.get("tags") or []) or "—")]
+
+
+def home_stats(index):
+    n = len(index)
+    eps = sum(1 for m in index if m.get("audio"))
+    topics = len({t for m in index for t in (m.get("tags") or [])})
+    latest = max(index, key=lambda m: m["number"])["date_human"] if index else "—"
+    return [("Lessons", f"{n} lesson{'s' * (n != 1)}"), ("Podcast", f"{eps} episode{'s' * (eps != 1)}"),
+            ("Topics", f"{topics} areas"), ("Latest", latest)]
 
 
 def mmss(sec):
@@ -596,7 +622,50 @@ def build():
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     (ROOT / "index.html").write_text(index_page(index))
     (ROOT / "feed.xml").write_text(feed(index))
+    (ROOT / "changelog.html").write_text(changelog_page(index))
     print(f"built {len(index)} lessons")
+
+
+def changelog_page(index):
+    e = html.escape
+    log = json.loads((SRC / "changelog.json").read_text())
+    log.sort(key=lambda x: x["date"], reverse=True)
+    entries = "".join(
+        f'<section class="cl-entry"><div class="cl-date">{e(human_date(x["date"]))}</div>'
+        f'<h2>{e(x.get("title", ""))}</h2><ul>' + "".join(f"<li>{e(i)}</li>" for i in x["items"]) + "</ul></section>"
+        for x in log)
+    eps = sum(1 for m in index if m.get("audio"))
+    cells = [("Updates", str(sum(len(x["items"]) for x in log))), ("Last change", human_date(log[0]["date"]) if log else "—"),
+             ("Lessons", str(len(index))), ("Episodes", str(eps))]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog — {SITE_TITLE}</title>
+<meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page">
+<nav class="topbar">{BRAND.format(home="index.html", icon="assets/favicon-64.png")}<span class="tb-no">Changelog</span>{THEME_BTN}</nav>
+<header class="masthead">
+<div class="mh-main">
+<div class="kicker">SITE NOTES · WHAT CHANGED</div>
+<h1>Changelog</h1>
+<p class="subtitle">Changes to the site, the podcast and how each lesson is made. Daily lessons themselves are listed on the home page.</p>
+</div>
+{stats_row(cells)}
+</header>
+<main class="prose changelog">{entries}</main>
+<footer class="site-foot"><a href="index.html">All lessons</a> · {SITE_TITLE} · {AUTHOR}</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
 
 
 def feed(index):
@@ -665,20 +734,24 @@ def index_page(index):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{SITE_TITLE} — {AUTHOR}</title>
 <meta name="description" content="A daily lesson in chemical engineering judgment.">
-<meta name="theme-color" content="#0B5E6B">
+<meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">
-<nav class="topbar"><span class="wordmark">{AUTHOR}</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
-<header class="banner">
-<div class="kicker">CHEMICAL ENGINEERING · DAILY</div>
+<nav class="topbar"><a href="index.html" class="brand" aria-label="ChemE Fieldbook home"><img src="assets/favicon-64.png" alt="" width="26" height="26"><span>ChemE Fieldbook</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<header class="masthead home-mh">
+<div class="mh-main">
+<div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>
 <h1>{SITE_TITLE}</h1>
-<p class="subtitle">One lesson a day on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
+<p class="subtitle">A daily working lesson on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
+</div>
+{stats_row(home_stats(index))}
 </header>
-<p class="byline"><span id="count">{n} lessons</span><span id="progress-count"></span></p>
+<p class="byline"><span>{AUTHOR}</span><span id="progress-count"></span></p>
 <main class="home-main">
 <a id="resume" class="resume" hidden></a>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
@@ -686,7 +759,7 @@ def index_page(index):
 <ol class="cards" reversed>{''.join(cards)}</ol>
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </main>
-<footer class="site-foot">Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="changelog.html">Changelog</a> · <a href="feed.xml">Podcast feed</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 HOST[1.08]: Here's a question that costs refineries millions. || Why does one heat exchanger stay clean for years, while the one right next to it chokes up in months?
 ENGINEER: And the answer is not what most engineers expect.
-HOST[1.06]: This is Engineering Judgment. I'm your host, and today, lesson six: heat-exchanger fouling. || Okay. Let's start with that number on every exchanger datasheet.
+HOST[1.06]: This is Chem-E Fieldbook. I'm your host, and today, lesson six: heat-exchanger fouling. || Okay. Let's start with that number on every exchanger datasheet.
 ENGINEER: The fouling factor! Everybody treats it as a constant. Add it on, buy a bit more area, done. || But in a real plant? It's not a constant at all. Fouling is a process with a rate. And that rate depends on two things: how fast the fluid moves past the wall, and how hot that wall is.
 HOST[1.08]: Wait. So the number on the datasheet is really a guess about a rate... dressed up as a fixed value?
 ENGINEER: Exactly! And here's the part that surprises people. || The same deposit hurts a good exchanger far more than a poor one.
@@ -23,4 +23,4 @@ ENGINEER: Not so fast! || Early fouling trends are mostly instrument error. Here
 HOST[1.1]: Thirty-five days? From one degree?
 ENGINEER: One degree. || So check that the hot side and the cold side agree. Check if the flows or the crude changed. And watch the pressure drop. Real fouling narrows the tubes, so pressure drop should climb with it. If U drops but pressure drop is flat... be suspicious.
 HOST[1.08]: Alright, here's today's challenge. A vendor offers tube inserts. They cut the fouling rate by sixty percent, but they raise the pressure drop. || Do they pay back within their eight-year life, at both gas prices? And which one plant fact would change your answer the most?
-HOST[1.04]: Send in your attempt, and we'll work through it together. This has been Engineering Judgment. See you tomorrow.
+HOST[1.04]: Send in your attempt, and we'll work through it together. This has been Chem-E Fieldbook. See you tomorrow.

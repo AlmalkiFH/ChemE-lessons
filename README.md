@@ -1,4 +1,4 @@
-# Engineering Judgment — daily ChemE lessons
+# ChemE Fieldbook — daily ChemE lessons
 
 Phone-friendly archive of Fahad Almalki's daily chemical-engineering lessons, served by GitHub Pages from the repository root.
 

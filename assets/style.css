@@ -306,3 +306,92 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
   .card { margin: 0; }
   .card a { height: 100%; }
 }
+
+/* ================= ChemE Fieldbook: paper theme ================= */
+:root {
+  --bg: #F4F1E6; --card: #FAF8F1; --grid: rgba(60, 50, 20, .055);
+  --ink: #1F1D1A; --ink-2: #3B3934; --muted: #6A665C; --rule: #D8D2C0; --frame: #1F1D1A;
+  --kicker: #2E5A5E; --petrol-wash: #ECEFE6; --petrol-pale: #E6EBE2; --amber-wash: #F6ECDA;
+  --head: "Helvetica Neue", Helvetica, Arial, var(--sans);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181B; --card: #1C1F23; --grid: rgba(255, 255, 255, .035);
+    --ink: #E9E5D9; --ink-2: #C9C4B6; --muted: #9A958A; --rule: #33373C; --frame: #CFC9B8;
+    --kicker: #8CC3C9; --petrol-wash: #1D2528; --petrol-pale: #1A2427; --amber-wash: #2A2219;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181B; --card: #1C1F23; --grid: rgba(255, 255, 255, .035);
+  --ink: #E9E5D9; --ink-2: #C9C4B6; --muted: #9A958A; --rule: #33373C; --frame: #CFC9B8;
+  --kicker: #8CC3C9; --petrol-wash: #1D2528; --petrol-pale: #1A2427; --amber-wash: #2A2219;
+}
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* top bar brand */
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font: 700 15px/1 var(--head); letter-spacing: -.01em; }
+.brand img { border-radius: 4px; display: block; }
+.topbar .tb-no { text-align: right; font-weight: 600; color: var(--muted); padding-right: 4px; }
+
+/* masthead: boxed, like a reference sheet */
+.masthead {
+  max-width: 720px; margin: 16px auto 0; border: 1.5px solid var(--frame); background: var(--bg);
+}
+.lesson .masthead, .home .masthead { margin-left: 14px; margin-right: 14px; }
+.mh-main { padding: 18px 18px 18px; }
+.masthead .kicker { font: 500 11.5px/1.45 var(--head); letter-spacing: .1em; color: var(--kicker); text-transform: uppercase; }
+.masthead h1 { font: 700 24px/1.18 var(--head); color: var(--ink); margin: 10px 0 10px; letter-spacing: -.015em; }
+.home-mh h1 { font-size: 38px; letter-spacing: -.02em; }
+.masthead .subtitle { font: italic 15.5px/1.5 var(--head); color: var(--ink-2); margin: 0; }
+.mh-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1.5px solid var(--frame); }
+.mh-stats > div { padding: 10px 14px 11px; border-right: 1px solid var(--frame); border-bottom: 1px solid var(--frame); }
+.mh-stats > div:nth-child(2n) { border-right: 0; }
+.mh-stats > div:nth-last-child(-n+2) { border-bottom: 0; }
+.mh-stats dt { font: 600 10.5px/1.3 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.mh-stats dd { margin: 3px 0 0; font: 700 14.5px/1.3 var(--head); color: var(--ink); }
+.byline { border-bottom: 0; padding-top: 8px; }
+.lesson .byline { display: none; }
+
+/* cards and panels sit on the paper as bordered sheets */
+.card a { background: var(--card); border: 1px solid var(--frame); border-left: 4px solid var(--petrol); border-radius: 0; }
+.card.read a { border-left-color: var(--rule); }
+.card h2 { color: var(--ink); font-family: var(--head); }
+.chip { background: var(--card); border-color: var(--frame); border-radius: 0; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+#q { background: var(--card); border: 1px solid var(--frame); border-radius: 0; }
+.toc { background: var(--card); border-color: var(--frame); border-radius: 0; }
+.pn { background: var(--card); border-color: var(--frame); border-radius: 0; }
+.listen { background: var(--card); border-color: var(--frame); border-left-color: var(--amber-line); border-radius: 0; }
+.table-wrap { border-color: var(--frame); border-radius: 0; }
+.prose h2 { font-family: var(--head); border-top-color: var(--frame); }
+.prose h3 { font-family: var(--head); }
+.resume { border-radius: 0; background: var(--ink); color: var(--bg); }
+figure img { border-radius: 0; box-shadow: 0 0 0 1px var(--rule); }
+
+@media (min-width: 760px) {
+  .masthead, .lesson .masthead, .home .masthead { margin: 24px auto 0; }
+  .mh-main { padding: 26px 30px 24px; }
+  .masthead h1 { font-size: 34px; }
+  .home-mh h1 { font-size: 52px; }
+  .masthead .subtitle { font-size: 18px; max-width: 46em; }
+  .mh-stats { grid-template-columns: repeat(4, 1fr); }
+  .mh-stats > div { border-bottom: 0; padding: 12px 20px 13px; }
+  .mh-stats > div:nth-child(2n) { border-right: 1px solid var(--frame); }
+  .mh-stats > div:last-child { border-right: 0; }
+}
+@media (min-width: 1100px) {
+  .masthead { max-width: var(--page); }
+}
+
+/* changelog */
+.changelog { padding-top: 10px; }
+.cl-entry { background: var(--card); border: 1px solid var(--frame); padding: 14px 16px 6px; margin: 18px 0; }
+.cl-date { font: 600 11px/1.3 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--kicker); }
+.changelog .cl-entry h2 { border: 0; padding: 0; margin: 4px 0 10px; font-size: 19px; color: var(--ink); }
+.cl-entry li { font-size: 16px; }
+.page .masthead { margin-left: 14px; margin-right: 14px; }
+@media (min-width: 760px) { .page .masthead { margin: 24px auto 0; } }

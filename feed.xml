@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>Engineering Judgment</title>
+<title>ChemE Fieldbook</title>
 <link>https://fahad9022.github.io/ChemE-lessons/</link>
 <atom:link href="https://fahad9022.github.io/ChemE-lessons/feed.xml" rel="self" type="application/rss+xml"/>
 <language>en-us</language>
@@ -19,8 +19,8 @@
 <link>https://fahad9022.github.io/ChemE-lessons/lessons/L08.html</link>
 <guid isPermaLink="false">ej-lesson-08</guid>
 <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L08.mp3" length="3043298" type="audio/mpeg"/>
-<itunes:duration>507</itunes:duration>
+<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L08.mp3" length="3038402" type="audio/mpeg"/>
+<itunes:duration>506</itunes:duration>
 <itunes:episode>8</itunes:episode>
 <itunes:explicit>false</itunes:explicit>
 </item><item>
@@ -29,8 +29,8 @@
 <link>https://fahad9022.github.io/ChemE-lessons/lessons/L06.html</link>
 <guid isPermaLink="false">ej-lesson-06</guid>
 <pubDate>Wed, 02 Dec 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L06.mp3" length="1632477" type="audio/mpeg"/>
-<itunes:duration>272</itunes:duration>
+<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L06.mp3" length="1628642" type="audio/mpeg"/>
+<itunes:duration>271</itunes:duration>
 <itunes:episode>6</itunes:episode>
 <itunes:explicit>false</itunes:explicit>
 </item>

@@ -1,4 +1,4 @@
-// Engineering Judgment — small client behaviours. Storage is per-device and optional.
+// ChemE Fieldbook — small client behaviours. Storage is per-device and optional.
 (function () {
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -184,7 +184,7 @@
       ep.playbackRate = store.get('ej-rate') || 1;
       if ('mediaSession' in navigator && window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: document.querySelector('h1').textContent, artist: 'Engineering Judgment', album: 'Lesson ' + String(n2).padStart(2, '0'),
+          title: document.querySelector('h1').textContent, artist: 'ChemE Fieldbook', album: 'Lesson ' + String(n2).padStart(2, '0'),
           artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '3000x3000', type: 'image/jpeg' }]
         });
       }

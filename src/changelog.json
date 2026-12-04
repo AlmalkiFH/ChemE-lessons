@@ -1,0 +1,16 @@
+[
+ {
+  "date": "2026-12-04",
+  "title": "ChemE Fieldbook",
+  "items": [
+   "Renamed the site and podcast to ChemE Fieldbook, with a new boxed masthead and a paper-and-grid theme across every page.",
+   "New icon: “CHe” spelled with periodic-table tiles, carbon (6) and helium (2).",
+   "Podcast: two-voice episodes (American English) with a player on each lesson page, playback speed, resume and lock-screen details, plus a feed for podcast apps. First episodes: Lessons 06 and 08.",
+   "Desktop layout: contents sidebar that follows your reading, and a three-column lesson grid on the home page.",
+   "Swipe down to refresh in the home-screen app, drawn as a pressure gauge that relieves at its set point.",
+   "Equations typeset properly (KaTeX, rendered at build time, work offline); plain identifiers like H_st now show real subscripts.",
+   "Every lesson is now fact-checked by a second, independent agent before it is published.",
+   "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading."
+  ]
+ }
+]
