@@ -960,11 +960,12 @@ def index_page(index):
 <body class="home">
 <nav class="topbar"><a href="index.html" class="brand" aria-label="Daily ChE home"><img src="assets/brand-128.png" alt="" width="34" height="34"><span>Daily ChE</span></a><span class="tb-no"></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead home-mh">
+<div class="mh-brand"><div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span><span class="nm">Carbon</span><span class="am">12.011</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="am">4.0026</span></div></div>
 <div class="mh-main">
 <div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>
 <h1>{SITE_TITLE}</h1>
 <p class="subtitle">A daily working lesson on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
-</div>
+</div></div>
 {stats_row(home_stats(index))}
 </header>
 <p class="byline"><span>{AUTHOR}</span><span id="progress-count"></span></p>
