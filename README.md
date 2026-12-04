@@ -44,7 +44,7 @@ Content is public. Keep site-specific or confidential plant data out of the less
 
 ## Changelog (required)
 
-Every commit that makes a noticeable change to the site, podcast or how lessons are made must add a line to the changelog in the same commit:
+Every commit that makes a noticeable change to the site, podcast or how lessons are made must add a line to the changelog in the same commit: Site-wide changes only: never add entries about a single lesson (a new lesson, a redrawn figure in one lesson, an episode for one lesson).
 
     python3 tools/changelog.py "What changed, in one plain sentence." [--title "Short title"]
 
