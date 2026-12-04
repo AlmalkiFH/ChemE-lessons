@@ -1,6 +1,6 @@
 # Daily ChE — daily ChemE lessons
 
-Phone-friendly archive of Fahad Almalki's daily chemical-engineering lessons, served by GitHub Pages from the repository root.
+Phone-friendly archive of daily chemical-engineering lessons, served by GitHub Pages from the repository root.
 
 Site: https://fahad9022.github.io/ChemE-lessons/
 
@@ -72,3 +72,5 @@ Lessons that went through the independent fact-check get `"fact_checked": true` 
 ## Figures for the site (required)
 
 The email copies of charts are small 14-colour PNGs; never let those be the only version. For every chart or drawing, also save a full-quality **SVG** from the same plotting script as `src/figs/LNN-attK.svg` (same K as the email attachment). Use `tools/figstyle.py` (`import figstyle; figstyle.apply()` then `figstyle.save(fig, path)`) so text stays real text and colours match the site. The build serves the SVG on the site automatically and keeps the PNG for the email.
+
+Do not show the author's name anywhere on the site.
