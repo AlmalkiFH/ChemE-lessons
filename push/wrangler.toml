@@ -6,10 +6,10 @@ workers_dev = true
 [vars]
 SITE = "https://fahad9022.github.io/ChemE-lessons"
 
-# Check for a new lesson every 30 min from 06:30 to 12:30 Riyadh time (03:30–09:30 UTC).
-# The worker only sends once per new lesson, so repeated checks are harmless.
+# Every 5 min, 06:00–12:59 Riyadh (03:00–09:59 UTC): look for a new lesson, then send in batches of 25
+# (free-plan limits), continuing each run until everyone has it. ~84 runs/day -> about 2,000 subscribers.
 [triggers]
-crons = ["*/30 3-9 * * *"]
+crons = ["*/5 3-9 * * *"]
 
 [[kv_namespaces]]
 binding = "SUBS"

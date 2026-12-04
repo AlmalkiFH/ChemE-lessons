@@ -267,12 +267,15 @@
       if (p !== 'granted') { hint(p === 'denied' ? '🔕 Alerts blocked in settings' : ''); if (p !== 'denied') render(null); return; }
       return navigator.serviceWorker.ready.then(function (reg) {
         return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b2u(key) });
-      }).then(function (sub) { return post('/subscribe', sub.toJSON()).then(function () { render(sub); }); });
+      }).then(function (sub) { return post('/subscribe', sub.toJSON()).then(function () { try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} render(sub); }); });
     }).catch(function () { btn('Could not turn on alerts · try again', '', subscribe); });
   }
   navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
     .then(function (sub) {
-      if (sub) post('/subscribe', sub.toJSON()).catch(function () {});   // keep the server copy fresh
+      // re-send the subscription at most once a week, so the server copy stays fresh without using up free-plan writes
+      var last = 0; try { last = +localStorage.getItem('pushSync') || 0; } catch (_) {}
+      if (sub && Date.now() - last > 7 * 864e5) post('/subscribe', sub.toJSON()).then(function () {
+        try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} }).catch(function () {});
       render(sub);
     }).catch(function () {});
 })();

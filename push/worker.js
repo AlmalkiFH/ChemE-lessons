@@ -57,11 +57,15 @@ export async function vapidAuth(endpoint, env) {
   return `vapid t=${head}.${body}.${b64u.enc(sig)}, k=${env.VAPID_PUBLIC}`;
 }
 
-async function sendOne(sub, payload, env) {
+// Free-plan budget: one invocation may make ~50 outgoing requests and use ~10 ms CPU,
+// so each cron run sends to at most BATCH subscribers and the next run continues from a saved cursor.
+const BATCH = 25;
+
+async function sendOne(sub, payload, env, auth) {
   const body = await encryptPayload(sub, payload);
   return fetch(sub.endpoint, {
     method: 'POST',
-    headers: { Authorization: await vapidAuth(sub.endpoint, env), 'Content-Encoding': 'aes128gcm',
+    headers: { Authorization: auth, 'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'normal', Topic: 'lesson' },
     body,
   });
@@ -69,57 +73,59 @@ async function sendOne(sub, payload, env) {
 
 const keyFor = async endpoint => 'sub:' + b64u.enc(await crypto.subtle.digest('SHA-256', enc.encode(endpoint))).slice(0, 32);
 
-async function listSubs(env) {
-  const out = []; let cursor;
-  do {
-    const r = await env.SUBS.list({ prefix: 'sub:', cursor });
-    for (const k of r.keys) { const v = await env.SUBS.get(k.name, 'json'); if (v) out.push([k.name, v]); }
-    cursor = r.list_complete ? null : r.cursor;
-  } while (cursor);
-  return out;
-}
-
-async function broadcast(env, lesson) {
-  const payload = JSON.stringify({
-    title: `New lesson ${String(lesson.number).padStart(2, '0')}`,
-    body: lesson.title,
-    url: `${env.SITE}/lessons/L${String(lesson.number).padStart(2, '0')}.html`,
-  });
+// Subscriptions live in KV metadata, so one list() call returns a whole batch with no per-key reads.
+async function sendBatch(env, job) {
+  const page = await env.SUBS.list({ prefix: 'sub:', limit: BATCH, cursor: job.cursor || undefined });
+  const auths = {};
   let sent = 0, removed = 0;
-  for (const [name, sub] of await listSubs(env)) {
+  for (const k of page.keys) {
+    const sub = k.metadata; if (!sub || !sub.endpoint) continue;
     try {
-      const r = await sendOne(sub, payload, env);
-      if (r.status === 404 || r.status === 410) { await env.SUBS.delete(name); removed++; }
+      const aud = new URL(sub.endpoint).origin;
+      auths[aud] = auths[aud] || await vapidAuth(sub.endpoint, env);      // one signature per push service per run
+      const r = await sendOne(sub, job.payload, env, auths[aud]);
+      if (r.status === 404 || r.status === 410) { (job.dead = job.dead || []).push(k.name); removed++; }   // delete after the pass
       else if (r.ok) sent++;
-    } catch (e) { /* keep subscription; try again next lesson */ }
+    } catch (e) { /* keep it; next lesson will retry */ }
   }
-  return { sent, removed };
+  job.sent = (job.sent || 0) + sent; job.removed = (job.removed || 0) + removed;
+  if (page.list_complete) {
+    for (const name of job.dead || []) await env.SUBS.delete(name);
+    await env.SUBS.delete('job'); return { done: true, lesson: job.lesson, sent: job.sent, removed: job.removed };
+  }
+  job.cursor = page.cursor; await env.SUBS.put('job', JSON.stringify(job));
+  return { done: false, sent: job.sent };
 }
 
-async function checkForNewLesson(env, force = false) {
+async function tick(env) {
+  const pending = await env.SUBS.get('job', 'json');
+  if (pending) return sendBatch(env, pending);                      // finish the current lesson first
   const r = await fetch(`${env.SITE}/lessons.json?t=${Date.now()}`, { cf: { cacheTtl: 0 } });
   if (!r.ok) return { error: `site ${r.status}` };
   const list = await r.json();
   const latest = list.reduce((a, b) => (b.number > a.number ? b : a));
   const last = Number(await env.SUBS.get('last') || 0);
-  if (!last && !force) { await env.SUBS.put('last', String(latest.number)); return { primed: latest.number }; }
-  if (latest.number <= last && !force) return { nothing_new: last };
-  const res = await broadcast(env, latest);
-  await env.SUBS.put('last', String(latest.number));
-  return { lesson: latest.number, ...res };
+  if (!last) { await env.SUBS.put('last', String(latest.number)); return { primed: latest.number }; }
+  if (latest.number <= last) return { nothing_new: last };
+  const nn = String(latest.number).padStart(2, '0');
+  const job = { lesson: latest.number, cursor: null, sent: 0, removed: 0,
+    payload: JSON.stringify({ title: `New lesson ${nn}`, body: latest.title, url: `${env.SITE}/lessons/L${nn}.html` }) };
+  await env.SUBS.put('last', String(latest.number));               // claim it before sending, so it is sent once
+  return sendBatch(env, job);
 }
 
 const cors = env => ({ 'Access-Control-Allow-Origin': new URL(env.SITE).origin, 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json' });
 const json = (env, obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: cors(env) });
 
+export { tick };
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && pathname === '/status') {
-      const n = (await env.SUBS.list({ prefix: 'sub:' })).keys.length;
-      return json(env, { subscribers: n, last: Number(await env.SUBS.get('last') || 0) });
+      let n = 0, cursor; do { const p = await env.SUBS.list({ prefix: 'sub:', cursor }); n += p.keys.length; cursor = p.list_complete ? null : p.cursor; } while (cursor);
+      return json(env, { subscribers: n, last: Number(await env.SUBS.get('last') || 0), sending: !!(await env.SUBS.get('job')) });
     }
     if (req.method !== 'POST') return json(env, { error: 'not found' }, 404);
     let body; try { body = await req.json(); } catch { return json(env, { error: 'bad json' }, 400); }
@@ -128,11 +134,13 @@ export default {
     const k = await keyFor(body.endpoint);
     if (pathname === '/subscribe') {
       if (!body.keys || !body.keys.p256dh || !body.keys.auth) return json(env, { error: 'missing keys' }, 400);
-      await env.SUBS.put(k, JSON.stringify({ endpoint: body.endpoint, keys: { p256dh: body.keys.p256dh, auth: body.keys.auth } }));
+      const sub = { endpoint: body.endpoint, keys: { p256dh: body.keys.p256dh, auth: body.keys.auth } };
+      if (JSON.stringify(sub).length > 1000) return json(env, { error: 'too large' }, 400);
+      await env.SUBS.put(k, '1', { metadata: sub });
       return json(env, { ok: true });
     }
     if (pathname === '/unsubscribe') { await env.SUBS.delete(k); return json(env, { ok: true }); }
     return json(env, { error: 'not found' }, 404);
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(checkForNewLesson(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(tick(env)); },
 };
