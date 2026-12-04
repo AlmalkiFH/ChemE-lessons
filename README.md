@@ -62,6 +62,10 @@ Write `src/side/LNN.json`: `{"nom": [[TeX symbol, meaning, unit], ...], "gloss":
 - `nom`: every symbol used in the equations (KaTeX-compatible TeX; group related symbols as `"U,\\ U_c"`). The build places each symbol in a "where …" list inside the first equation box that uses it.
 - `gloss`: 4–6 less familiar concepts or terms (abbreviations, named methods, jargon), each defined in one plain sentence. The term must appear verbatim in the lesson text; the build places the note beside the paragraph where it first appears (margin on wide screens, inline note on phones) and warns if a term is not found.
 
+## Sources consulted
+
+Record every source actually read while researching and fact-checking (web pages, papers, standards, datasets — not search-result snippets), deduplicated by URL, in `src/sources/LNN.json` as `[{"title": ..., "url": ...}, ...]`, and set `"sources_consulted": <count>` in the meta file. The page header then reads "Compiled from N sources consulted · M cited sources · K for further reading", and a collapsed list sits at the end of the lesson. Never estimate or pad the count; if it was not recorded, omit the field.
+
 ## Fact-check flag
 
 Lessons that went through the independent fact-check get `"fact_checked": true` in `src/LNN.meta.json`. The page then shows "✓ Independently fact-checked" with the number of cited and further-reading sources under the masthead; older lessons show the source counts only.

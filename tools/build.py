@@ -534,7 +534,25 @@ def provenance(meta):
         bits.append(f"{further} for further reading")
     check = ('<span class="pv-check">✓ Independently fact-checked</span>' if meta.get("fact_checked")
              else '<span class="pv-plain">Sources</span>')
+    consulted = meta.get("sources_consulted")
+    if consulted:
+        lst = SRC / "sources" / f"L{meta['number']:02d}.json"
+        lead = f"Compiled from {consulted} sources consulted"
+        bits.insert(0, f'<a href="#sources-consulted">{lead}</a>' if lst.exists() else lead)
     return f'<p class="provenance">{check}<span class="pv-sep">·</span>{" · ".join(bits)}</p>'
+
+
+def consulted_list(meta):
+    """Collapsed list of every source read while researching and fact-checking (src/sources/LNN.json)."""
+    f = SRC / "sources" / f"L{meta['number']:02d}.json"
+    if not f.exists():
+        return ""
+    e = html.escape
+    items = json.loads(f.read_text())
+    lis = "".join(f'<li><a href="{e(x["url"], quote=True)}" target="_blank" rel="noopener">{e(x.get("title") or x["url"])}</a></li>'
+                  for x in items if x.get("url"))
+    return (f'<details id="sources-consulted" class="consulted"><summary>All {len(items)} sources consulted while compiling '
+            f'and fact-checking this lesson</summary><ol>{lis}</ol></details>')
 
 
 def glossary(body, num):
@@ -698,6 +716,7 @@ def page(meta, body, prev_l, next_l):
 {rail(meta)}
 {body}
 </main>
+{consulted_list(meta)}
 <nav class="prevnext">{''.join(nav)}</nav>
 <footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · {SITE_TITLE} · {AUTHOR}</footer>
 <script src="../assets/app.js" defer></script>
