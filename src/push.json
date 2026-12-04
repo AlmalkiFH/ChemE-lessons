@@ -1,4 +1,4 @@
 {
- "worker_url": "",
- "vapid_public": ""
+  "worker_url": "https://daily-che-alerts.dailyche-c13532.workers.dev",
+  "vapid_public": "BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"
 }

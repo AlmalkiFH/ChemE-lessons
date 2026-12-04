@@ -20,7 +20,8 @@
    "Each lesson shows a small source line under its header. It reads “Compiled from N sources consulted”: every source read while researching and fact-checking, cited or not, with the full list collapsed at the end of the lesson.",
    "Charts redrawn as sharp vector graphics that stay crisp at any zoom.",
    "Easier reading: lesson text now in a clean sans-serif at a slightly larger size, and a more compact lesson header on phones so the lesson starts sooner.",
-   "Grid paper texture softened behind lesson text (most on phones), kept around the edges and in headers."
+   "Grid paper texture softened behind lesson text (most on phones), kept around the edges and in headers.",
+   "Lesson alerts: tap “Notify me” on the home page to get a notification when each new lesson is out (on iPhone, add the site to your Home Screen first)."
   ]
  }
 ]
