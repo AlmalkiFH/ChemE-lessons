@@ -149,6 +149,48 @@
     });
   })();
 
+  // desktop: keep contents open in the sidebar and highlight the section being read
+  var toc = document.querySelector('.toc');
+  if (toc) {
+    var wide = matchMedia('(min-width: 1100px)');
+    var syncToc = function () { if (wide.matches) toc.open = true; };
+    syncToc(); if (wide.addEventListener) wide.addEventListener('change', syncToc);
+    var links = [].slice.call(toc.querySelectorAll('a'));
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var spy = false;
+    var mark = function () {
+      spy = false;
+      var cur = 0;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    };
+    window.addEventListener('scroll', function () { if (!spy) { spy = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+    toc.addEventListener('click', function (e) { if (e.target.tagName === 'A' && !wide.matches) toc.open = false; });
+  }
+
+  // podcast player: playback speed (remembered), resume position, lock-screen info
+  var ep = document.getElementById('ep');
+  if (ep) {
+    var rates = [1, 1.25, 1.5, 1.75], rb = document.querySelector('.listen .rate');
+    var r0 = store.get('ej-rate') || 1;
+    function setRate(r) { ep.playbackRate = r; ep.defaultPlaybackRate = r; rb.textContent = r + '×'; store.set('ej-rate', r); }
+    setRate(r0);
+    rb.addEventListener('click', function () { setRate(rates[(rates.indexOf(ep.playbackRate) + 1) % rates.length] || 1); });
+    var n2 = document.body.getAttribute('data-lesson'), apos = store.get('ej-apos') || {};
+    ep.addEventListener('loadedmetadata', function () { if (apos[n2] && apos[n2] < ep.duration - 5) ep.currentTime = apos[n2]; });
+    ep.addEventListener('timeupdate', function () { apos[n2] = Math.floor(ep.currentTime); store.set('ej-apos', apos); });
+    ep.addEventListener('play', function () {
+      ep.playbackRate = store.get('ej-rate') || 1;
+      if ('mediaSession' in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: document.querySelector('h1').textContent, artist: 'Engineering Judgment', album: 'Lesson ' + String(n2).padStart(2, '0'),
+          artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '3000x3000', type: 'image/jpeg' }]
+        });
+      }
+    });
+  }
+
   // offline support
   if ('serviceWorker' in navigator) {
     var swPath = document.body.classList.contains('lesson') ? '../sw.js' : 'sw.js';

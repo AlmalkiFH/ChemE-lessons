@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (so new lessons appear);
 // assets are served from cache and refreshed in the background (stale-while-revalidate).
-const CACHE = 'ej-v3';
+const CACHE = 'ej-v4';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -13,6 +13,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // audio streams with range requests; let the browser handle it directly (Safari needs 206 responses)
+  if (req.headers.has('range') || req.url.includes('/audio/') || req.url.endsWith('.mp3')) return;
   const isPage = req.mode === 'navigate' || req.url.endsWith('.json');
   if (isPage) {
     e.respondWith(fetch(req).then(r => {

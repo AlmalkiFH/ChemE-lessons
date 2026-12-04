@@ -263,3 +263,46 @@ figcaption { font: 13px/1.45 var(--sans); color: var(--muted); margin-top: 8px; 
 #ptr.lift .g-cap { color: var(--petrol); border-color: var(--petrol); }
 @keyframes g-pulse { 50% { stroke: var(--petrol); stroke-width: 3; } }
 @media (display-mode: standalone) { html, body { overscroll-behavior-y: contain; } }
+
+/* listen panel */
+.listen { margin: 16px 0 6px; padding: 12px 12px 10px; border: 1px solid var(--rule); border-left: 4px solid var(--amber-line); border-radius: 0 10px 10px 0; background: var(--card); }
+.listen-top { display: flex; justify-content: space-between; font: 700 11px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+.listen-len { color: var(--muted); letter-spacing: .02em; }
+.listen audio { width: 100%; height: 40px; display: block; }
+.listen-tools { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font: 13px var(--sans); }
+.rate { border: 1px solid var(--rule); background: transparent; color: var(--petrol); border-radius: 999px; padding: 5px 12px; font: 700 13px var(--sans); cursor: pointer; }
+.subscribe { color: var(--muted); }
+.ep-mark { font: 700 11.5px/1 var(--sans); color: var(--amber); }
+
+/* ---------- wide screens: desktop layout ---------- */
+@media (min-width: 1100px) {
+  :root { --page: 1040px; }
+  .banner, .byline, .prevnext, .site-foot { max-width: var(--page); }
+  body.lesson .prose {
+    max-width: var(--page); display: grid;
+    grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start;
+  }
+  body.lesson .prose > * { grid-column: 2; }
+  body.lesson .prose > .toc {
+    grid-column: 1; grid-row: 1 / span 500; position: sticky; top: 72px;
+    border: 0; background: transparent; margin-top: 30px;
+  }
+  .toc summary { pointer-events: none; list-style: none; padding: 0 0 10px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol { padding: 0 0 0 18px; font-size: 14px; border-left: 2px solid var(--rule); list-style: none; counter-reset: none; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 5px 0 5px 10px; margin-left: -20px; border-left: 2px solid transparent; color: var(--ink-2); }
+  .toc a.on { color: var(--petrol); border-left-color: var(--petrol); font-weight: 600; }
+  body.lesson .prose figure img { max-width: 640px; }
+  .home-main { max-width: var(--page); }
+  .chips { flex-wrap: wrap; overflow: visible; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { margin: 0; }
+  .card a { height: 100%; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .home-main { max-width: 900px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { margin: 0; }
+  .card a { height: 100%; }
+}

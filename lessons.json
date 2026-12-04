@@ -11,7 +11,8 @@
    "Fluid mechanics",
    "Energy",
    "Economics"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 2,
@@ -24,7 +25,8 @@
   "tags": [
    "Process safety",
    "Thermodynamics"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 3,
@@ -38,7 +40,8 @@
    "Separations",
    "Energy",
    "Economics"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 4,
@@ -51,7 +54,8 @@
   "tags": [
    "Reaction engineering",
    "Process safety"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 5,
@@ -64,7 +68,8 @@
   "tags": [
    "Process control",
    "Energy"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 6,
@@ -78,7 +83,12 @@
    "Heat transfer",
    "Reliability",
    "Economics"
-  ]
+  ],
+  "audio": {
+   "file": "audio/L06.mp3",
+   "bytes": 1632477,
+   "seconds": 272
+  }
  },
  {
   "number": 7,
@@ -91,7 +101,8 @@
   "tags": [
    "Measurement & data",
    "Digital"
-  ]
+  ],
+  "audio": null
  },
  {
   "number": 8,
@@ -104,6 +115,11 @@
   "tags": [
    "Materials & corrosion",
    "Reliability"
-  ]
+  ],
+  "audio": {
+   "file": "audio/L08.mp3",
+   "bytes": 3043298,
+   "seconds": 507
+  }
  }
 ]

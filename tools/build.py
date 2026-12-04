@@ -30,6 +30,7 @@ SRC = ROOT / "src"
 OUT_LESSONS = ROOT / "lessons"
 OUT_FIGS = ROOT / "assets" / "figs"
 SITE_TITLE = "Engineering Judgment"
+SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
 AUTHOR = "Fahad Almalki"
 
 
@@ -523,6 +524,7 @@ def page(meta, body, prev_l, next_l):
 </header>
 <p class="byline">{AUTHOR} · {date_h} · ~{meta.get('read_min', 14)} min read</p>
 <main class="prose">
+{player(meta)}
 <details class="toc"><summary>Contents</summary><ol>{toc_html}</ol></details>
 {body}
 </main>
@@ -532,6 +534,22 @@ def page(meta, body, prev_l, next_l):
 </body>
 </html>
 """
+
+
+def mmss(sec):
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def player(meta):
+    a = meta.get("audio")
+    if not a:
+        return ""
+    return (f'<section class="listen" aria-label="Listen to this lesson">'
+            f'<div class="listen-top"><span class="listen-label">Listen · podcast episode</span>'
+            f'<span class="listen-len">{mmss(a["seconds"])}</span></div>'
+            f'<audio id="ep" controls preload="none" src="../{a["file"]}"></audio>'
+            f'<div class="listen-tools"><button class="rate" type="button" aria-label="Playback speed">1×</button>'
+            f'<a href="../feed.xml" class="subscribe">Podcast feed</a></div></section>')
 
 
 def human_date(iso):
@@ -574,10 +592,55 @@ def build():
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
         (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(page(m, body, prev_l, next_l))
         index.append({k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
-                                             "read_min", "tags")})
+                                             "read_min", "tags", "audio")})
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     (ROOT / "index.html").write_text(index_page(index))
+    (ROOT / "feed.xml").write_text(feed(index))
     print(f"built {len(index)} lessons")
+
+
+def feed(index):
+    """Podcast RSS feed (Apple Podcasts compatible). Follow it by URL in the Podcasts app."""
+    import datetime as dt
+    from email.utils import format_datetime
+    x = lambda t: html.escape(t or "", quote=True)
+    items = []
+    for m in sorted(index, key=lambda m: -m["number"]):
+        a = m.get("audio")
+        if not a:
+            continue
+        pub = dt.datetime.fromisoformat(m["date"]).replace(hour=5, tzinfo=dt.timezone.utc)
+        link = f"{SITE_URL}lessons/L{m['number']:02d}.html"
+        items.append(f"""<item>
+<title>Lesson {m['number']:02d} — {x(m['title'])}</title>
+<description>{x(m.get('subtitle'))} Read the full lesson: {link}</description>
+<link>{link}</link>
+<guid isPermaLink="false">ej-lesson-{m['number']:02d}</guid>
+<pubDate>{format_datetime(pub)}</pubDate>
+<enclosure url="{SITE_URL}{a['file']}" length="{a['bytes']}" type="audio/mpeg"/>
+<itunes:duration>{a['seconds']}</itunes:duration>
+<itunes:episode>{m['number']}</itunes:episode>
+<itunes:explicit>false</itunes:explicit>
+</item>""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{SITE_TITLE}</title>
+<link>{SITE_URL}</link>
+<atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>
+<language>en-us</language>
+<description>A daily chemical engineering lesson: first principles, the numbers, the money and the judgment calls. Case-study data are illustrative unless a source is cited.</description>
+<itunes:author>{AUTHOR}</itunes:author>
+<itunes:owner><itunes:name>{AUTHOR}</itunes:name></itunes:owner>
+<itunes:image href="{SITE_URL}assets/podcast-cover.jpg"/>
+<itunes:category text="Science"/>
+<itunes:category text="Education"/>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+{''.join(items)}
+</channel>
+</rss>
+"""
 
 
 def index_page(index):
@@ -592,7 +655,7 @@ def index_page(index):
             f'data-text="{e((m["title"] + " " + (m.get("subtitle") or "") + " " + (m.get("kicker") or "")).lower())}">'
             f'<a href="lessons/L{m["number"]:02d}.html">'
             f'<div class="card-top"><span class="no">{m["number"]:02d}</span><span class="date">{e(m["date_human"])}'
-            f' · {m.get("read_min") or 14} min</span><span class="read-mark" aria-label="read">✓</span></div>'
+            f' · {m.get("read_min") or 14} min</span>{'<span class="ep-mark">▶ ' + mmss(m['audio']['seconds']) + '</span>' if m.get('audio') else ''}<span class="read-mark" aria-label="read">✓</span></div>'
             f'<h2>{e(m["title"])}</h2><p>{e(m.get("subtitle") or "")}</p><div class="tags">{tg}</div></a></li>')
     n = len(index)
     return f"""<!DOCTYPE html>

@@ -5,5 +5,10 @@
   "Heat transfer",
   "Reliability",
   "Economics"
- ]
+ ],
+ "audio": {
+  "file": "audio/L06.mp3",
+  "bytes": 1632477,
+  "seconds": 272
+ }
 }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Engineering Judgment</title>
+<link>https://fahad9022.github.io/ChemE-lessons/</link>
+<atom:link href="https://fahad9022.github.io/ChemE-lessons/feed.xml" rel="self" type="application/rss+xml"/>
+<language>en-us</language>
+<description>A daily chemical engineering lesson: first principles, the numbers, the money and the judgment calls. Case-study data are illustrative unless a source is cited.</description>
+<itunes:author>Fahad Almalki</itunes:author>
+<itunes:owner><itunes:name>Fahad Almalki</itunes:name></itunes:owner>
+<itunes:image href="https://fahad9022.github.io/ChemE-lessons/assets/podcast-cover.jpg"/>
+<itunes:category text="Science"/>
+<itunes:category text="Education"/>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>Lesson 08 — Corrosion Under Insulation: Why a Wet Film Under Cladding Eats Steel Faster Than a Bucket of Water</title>
+<description>The oxygen-transport physics behind CUI, two-clock remaining life for small-bore lines, and when insulation costs more to keep safe than the fuel it saves Read the full lesson: https://fahad9022.github.io/ChemE-lessons/lessons/L08.html</description>
+<link>https://fahad9022.github.io/ChemE-lessons/lessons/L08.html</link>
+<guid isPermaLink="false">ej-lesson-08</guid>
+<pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L08.mp3" length="3043298" type="audio/mpeg"/>
+<itunes:duration>507</itunes:duration>
+<itunes:episode>8</itunes:episode>
+<itunes:explicit>false</itunes:explicit>
+</item><item>
+<title>Lesson 06 — Heat-Exchanger Fouling: The Threshold Velocity and the Square-Root Law of Cleaning</title>
+<description>Why some exchangers foul and others do not, how to read a fouling trend, and how often cleaning pays Read the full lesson: https://fahad9022.github.io/ChemE-lessons/lessons/L06.html</description>
+<link>https://fahad9022.github.io/ChemE-lessons/lessons/L06.html</link>
+<guid isPermaLink="false">ej-lesson-06</guid>
+<pubDate>Wed, 02 Dec 2026 05:00:00 +0000</pubDate>
+<enclosure url="https://fahad9022.github.io/ChemE-lessons/audio/L06.mp3" length="1632477" type="audio/mpeg"/>
+<itunes:duration>272</itunes:duration>
+<itunes:episode>6</itunes:episode>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>

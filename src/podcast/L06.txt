@@ -1,0 +1,26 @@
+HOST[1.08]: Here's a question that costs refineries millions. || Why does one heat exchanger stay clean for years, while the one right next to it chokes up in months?
+ENGINEER: And the answer is not what most engineers expect.
+HOST[1.06]: This is Engineering Judgment. I'm your host, and today, lesson six: heat-exchanger fouling. || Okay. Let's start with that number on every exchanger datasheet.
+ENGINEER: The fouling factor! Everybody treats it as a constant. Add it on, buy a bit more area, done. || But in a real plant? It's not a constant at all. Fouling is a process with a rate. And that rate depends on two things: how fast the fluid moves past the wall, and how hot that wall is.
+HOST[1.08]: Wait. So the number on the datasheet is really a guess about a rate... dressed up as a fixed value?
+ENGINEER: Exactly! And here's the part that surprises people. || The same deposit hurts a good exchanger far more than a poor one.
+HOST[1.1]: Hold on, how does that work?
+ENGINEER: Take one layer of fouling. On a gas cooler, it costs you about four and a half percent of its heat-transfer coefficient. On the crude exchanger in this lesson? Twenty-six percent. || And on a clean water cooler... fifty-nine percent! Same deposit. Wildly different damage.
+HOST[1.06]: Okay, that's a big deal. So, crude oil. Why does it foul in the first place?
+ENGINEER: At two to three hundred degrees, it's mostly chemistry at the hot wall. Heavy molecules, asphaltenes, turn into solid gunk right where it's hottest. || Then Ebert and Panchal had a brilliant idea. They said the fouling rate is a tug of war. Deposition grows with wall temperature. Removal grows with wall shear. And where the two balance... you get a threshold.
+HOST[1.1]: A threshold. Meaning what, exactly?
+ENGINEER: Meaning below a certain velocity, the exchanger fouls. Above it, the fouling rate is basically zero! || Some exchangers don't have to foul at all. They're just on the wrong side of a line.
+HOST[1.08]: That's wild. So where's our exchanger?
+ENGINEER: Crude running at one point two metres per second. The threshold is about two. So it's deep in fouling territory. || And here's the trap. Design for a big fouling allowance, you add area. The same flow spreads over more tubes. The velocity drops... and now it fouls even faster!
+HOST[1.1]: So the safety margin actually causes the problem. I love that. || Okay, say it does foul. When do you clean it?
+ENGINEER: It's a trade. Cleaning is a fixed cost. Lost heat is a cost that keeps growing. Balance them, and you get a square-root law. || Two surprises. First, the optimum is flat. Clean at half or twice the ideal interval, and you pay only about a quarter more. Not double!
+HOST[1.08]: And the second?
+ENGINEER: Halving the fouling rate only cuts your fouling bill by about twenty-nine percent. || If you really want to save money, don't slow the fouling down. Get across that threshold.
+HOST[1.06]: And I'm guessing the price of energy changes everything.
+ENGINEER: Massively. At the regulated Saudi gas price, about two dollars fifteen per million B-T-U, you'd clean this exchanger about every fourteen months. || Value that gas at eight dollars, closer to what it's really worth, and it's about every eight and a half months. And waiting for a four-year turnaround? That costs more than twice the optimum.
+HOST[1.1]: Last one, and this is a good one. The historian shows a sudden jump in fouling. Do you pull the bundle?
+ENGINEER: Not so fast! || Early fouling trends are mostly instrument error. Here, one single degree of error on one thermocouple looks like thirty-five days of fouling.
+HOST[1.1]: Thirty-five days? From one degree?
+ENGINEER: One degree. || So check that the hot side and the cold side agree. Check if the flows or the crude changed. And watch the pressure drop. Real fouling narrows the tubes, so pressure drop should climb with it. If U drops but pressure drop is flat... be suspicious.
+HOST[1.08]: Alright, here's today's challenge. A vendor offers tube inserts. They cut the fouling rate by sixty percent, but they raise the pressure drop. || Do they pay back within their eight-year life, at both gas prices? And which one plant fact would change your answer the most?
+HOST[1.04]: Send in your attempt, and we'll work through it together. This has been Engineering Judgment. See you tomorrow.
