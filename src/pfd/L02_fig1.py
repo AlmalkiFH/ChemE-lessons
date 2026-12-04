@@ -20,7 +20,11 @@ RET_Y = 180                   # return header elevation
 RET_X = 440                   # tie-in upstream of MOV-1
 
 # ---- equipment bodies
-d.vessel(TX0, TY0, TX1, TY1, level=LEVEL, level_label="NLL")
+d.vessel(TX0, TY0, TX1, TY1, level=LEVEL)
+# alarm/trip level marks on the tank wall (HH, H above operating level; L, LL above the pump suction nozzle)
+for lab, ly in (("HH", 222), ("H", 240), ("L", 350), ("LL", 372)):
+    d.add(f'<line x1="{TX1-34}" y1="{ly}" x2="{TX1-6}" y2="{ly}" stroke="{EQ}" stroke-width="1.1"/>')
+    d.txt(TX1 - 40, ly + 3.5, lab, size=9, fill=SUB, anchor="end", weight="bold")
 d.equip_tag((TX0 + TX1) / 2, TY1 + 34, "TK-01", "STORAGE TANK", "light naphtha")
 
 # ---- process lines
