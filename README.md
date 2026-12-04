@@ -41,3 +41,11 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 Title, subtitle, kicker and read time are taken from the email header; any of them can be overridden in the meta file.
 
 Content is public. Keep site-specific or confidential plant data out of the lessons.
+
+## Changelog (required)
+
+Every commit that makes a noticeable change to the site, podcast or how lessons are made must add a line to the changelog in the same commit:
+
+    python3 tools/changelog.py "What changed, in one plain sentence." [--title "Short title"]
+
+Entries group by date (Riyadh time); the page lists newest first. Daily lesson additions are NOT logged here (they appear on the home page). Routine fixes nobody would notice are not logged either.

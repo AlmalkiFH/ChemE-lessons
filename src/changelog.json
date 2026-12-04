@@ -10,7 +10,8 @@
    "Swipe down to refresh in the home-screen app, drawn as a pressure gauge that relieves at its set point.",
    "Equations typeset properly (KaTeX, rendered at build time, work offline); plain identifiers like H_st now show real subscripts.",
    "Every lesson is now fact-checked by a second, independent agent before it is published.",
-   "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading."
+   "Launched the phone-friendly site with Lessons 01–08: search, topic filters, dark mode, read marks, offline reading.",
+   "Changelog now updates automatically: every noticeable change is added under its date."
   ]
  }
 ]
