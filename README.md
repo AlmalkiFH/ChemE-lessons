@@ -23,9 +23,8 @@ Each lesson can have a two-voice episode (American English: host `af_heart`, eng
 1. Write `src/podcast/LNN.txt`: one turn per line, `HOST: …` or `ENGINEER: …`; `HOST[1.1]: …` sets that turn's speed; `||` inserts a short pause.
 2. `bash tools/podcast/get_model.sh` (fetches the model from npm with pinned SHA-256 hashes; cached in `~/.cache/ej-tts`).
 3. `python3 tools/podcast/render.py NN --budget 500` — repeat until it prints `DONE` (it resumes where it stopped). Writes `audio/LNN.mp3` and adds `audio` to `src/LNN.meta.json`.
-4. Rebuild. The page gets a player and `feed.xml` gets the episode.
+4. Rebuild. The page gets a player.
 
-Subscribe in Apple Podcasts: Library → ⋯ → Follow a Show by URL → `https://fahad9022.github.io/ChemE-lessons/feed.xml`.
 Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move older audio elsewhere before `audio/` passes ~700 MB.
 
 ## Adding a lesson

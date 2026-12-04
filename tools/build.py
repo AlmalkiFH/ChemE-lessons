@@ -764,7 +764,7 @@ def player(meta):
             f'<span class="listen-len">{mmss(a["seconds"])}</span></div>'
             f'<audio id="ep" controls preload="none" src="../{a["file"]}"></audio>'
             f'<div class="listen-tools"><button class="rate" type="button" aria-label="Playback speed">1×</button>'
-            f'<a href="../feed.xml" class="subscribe">Podcast feed</a></div></section>')
+            f'</div></section>')
 
 
 def human_date(iso):
@@ -813,7 +813,6 @@ def build():
                                              "read_min", "tags", "audio")})
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     (ROOT / "index.html").write_text(index_page(index))
-    (ROOT / "feed.xml").write_text(feed(index))
     (ROOT / "changelog.html").write_text(changelog_page(index))
     prefer_svg()
     bust()
@@ -976,7 +975,7 @@ def index_page(index):
 <ol class="cards" reversed>{''.join(cards)}</ol>
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </main>
-<footer class="site-foot"><a href="changelog.html">Changelog</a> · <a href="feed.xml">Podcast feed</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
