@@ -31,6 +31,7 @@
 <h2 id="the-concept">1. The Concept</h2>
 <p>Walk past almost any transfer pump in an operating plant and look at the control valve downstream. It often sits 25–40% open for most of its life while the motor draws close to full current. That valve is mostly converting purchased electricity into heat and noise.</p>
 <p>The obvious fix is a variable speed drive (VSD), and the saving is usually estimated with the affinity-law "cube law". That estimate is one of the most misapplied calculations in plant energy work. Whether a VSD saves half the power or a third depends on one thing most estimates never measure: <strong>how much of the required head is static</strong>.</p>
+<p>This lesson follows one pump on two systems that look identical on paper: both need 50 m at 400 m³/h. In System A most of that head is pipe friction; in System B most of it is static lift. Throttled to 300 m³/h, both draw 73.5 kW. With a VSD, System A drops to 36.4 kW and System B only to 48.0 kW.</p>
 <h2 id="fundamental-principle">2. Fundamental Principle</h2>
 <p>A centrifugal pump delivers a head–flow curve; the operating point is where it crosses the system curve.</p>
 <div class="eq-name">SYSTEM CURVE (1)</div>
@@ -46,7 +47,7 @@
 <h2 id="engineering-intuition">3. Engineering Intuition</h2>
 <ol>
 <li><strong>Throttling wastes most at low demand.</strong> As flow falls the pump climbs to higher head while the system needs less; the valve's share grows fast.</li>
-<li><strong>Throttled power is almost flat with flow.</strong> In the case below, cutting flow from 300 to 200 m³/h saves only 0.2 kW.</li>
+<li><strong>Throttled power is almost flat with flow.</strong> On the System A and B pump, cutting flow from 300 to 200 m³/h saves only 0.2 kW.</li>
 <li><strong>Static head sets a speed floor.</strong></li>
 </ol>
 <div class="eq-name">MINIMUM SPEED (5)</div>
