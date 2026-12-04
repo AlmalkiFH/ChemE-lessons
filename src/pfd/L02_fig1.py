@@ -7,7 +7,7 @@ from pid_lib import PID, EQ, SUB, BLUE, INK, render
 
 W, H = 1400, 640
 d = PID(W, H)
-d.title("LESSON 02 — BLOCKED-IN LIQUID-FULL TRANSFER LINE",
+d.title("LESSON 02 — BLOCKED-IN LIQUID-FULL TRANSFER LINE", stamp=False, subtitle=
         "Light naphtha, jetty trestle, both MOVs closed at dawn | optional thermal relief across MOV-1")
 
 Y = 400                       # main line elevation
