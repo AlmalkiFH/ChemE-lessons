@@ -34,6 +34,8 @@ SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
 BRAND = '<a href="{home}" class="brand" aria-label="Daily ChE home"><img src="{icon}" alt="" width="34" height="34"><span>Daily ChE</span></a>'
 THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
 AUTHOR = "Fahad Almalki"
+_pp = Path(__file__).resolve().parent.parent / "src" / "push.json"
+PUSH = json.loads(_pp.read_text()) if _pp.exists() else {}
 
 
 # ---------------------------------------------------------------- helpers
@@ -977,7 +979,7 @@ def index_page(index):
 </div></div>
 {stats_row(home_stats(index))}
 </header>
-<p class="byline"><span></span><span id="progress-count"></span></p>
+<p class="byline"><span id="notify" data-url="{e(PUSH.get('worker_url', ''))}" data-key="{e(PUSH.get('vapid_public', ''))}"></span><span id="progress-count"></span></p>
 <main class="home-main">
 <a id="resume" class="resume" hidden></a>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">

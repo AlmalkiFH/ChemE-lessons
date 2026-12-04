@@ -616,3 +616,12 @@ body.lesson .prose::before, .consulted::before {
   .home-mh .el .z { top: 3px; left: 5px; font-size: 10px; }
   .home-mh .el .sym { font-size: 26px; margin-top: 5px; }
 }
+
+/* ===== Lesson alerts button ===== */
+.notify-btn { font: 600 13px/1 var(--sans); color: var(--ink); background: transparent; border: 1.5px solid var(--frame);
+  padding: 8px 12px; cursor: pointer; }
+.notify-btn:hover { background: var(--ink); color: var(--bg); }
+.notify-btn.on { border-color: #0B5E6B; color: #0B5E6B; }
+.notify-btn[disabled] { opacity: .6; cursor: default; }
+.notify-hint { font-size: 12.5px; color: var(--muted); }
+.byline { align-items: center; }

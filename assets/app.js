@@ -230,3 +230,49 @@
     navigator.serviceWorker.register(swPath).catch(function () {});
   }
 })();
+
+// ---------- lesson alerts (Web Push; Apple's push service on iPhone) ----------
+(function () {
+  var slot = document.getElementById('notify');
+  if (!slot || !slot.dataset.url || !slot.dataset.key) return;
+  var api = slot.dataset.url.replace(/\/$/, ''), key = slot.dataset.key;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function b2u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function btn(label, cls, fn) {
+    slot.innerHTML = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'notify-btn ' + (cls || '');
+    b.innerHTML = label; if (fn) b.addEventListener('click', fn); else b.disabled = true; slot.appendChild(b); return b;
+  }
+  function hint(text) { slot.innerHTML = '<span class="notify-hint">' + text + '</span>'; }
+  if (ios && !standalone) { hint('🔔 For lesson alerts: Share → Add to Home Screen, then open it from there'); return; }
+  if (!supported) return;
+  if (Notification.permission === 'denied') { hint('🔕 Alerts blocked in settings'); return; }
+  function post(path, body) {
+    return fetch(api + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+  }
+  function render(sub) {
+    if (sub) btn('🔔 Lesson alerts on', 'on', function () {
+      btn('Turning off…', 'on');
+      post('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}).then(function () { return sub.unsubscribe(); })
+        .then(function () { render(null); });
+    });
+    else btn('🔔 Notify me when a lesson is out', '', subscribe);
+  }
+  function subscribe() {
+    btn('Turning on…');
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') { hint(p === 'denied' ? '🔕 Alerts blocked in settings' : ''); if (p !== 'denied') render(null); return; }
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b2u(key) });
+      }).then(function (sub) { return post('/subscribe', sub.toJSON()).then(function () { render(sub); }); });
+    }).catch(function () { btn('Could not turn on alerts · try again', '', subscribe); });
+  }
+  navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+    .then(function (sub) {
+      if (sub) post('/subscribe', sub.toJSON()).catch(function () {});   // keep the server copy fresh
+      render(sub);
+    }).catch(function () {});
+})();
