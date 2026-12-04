@@ -641,3 +641,25 @@ body.lesson .prose::before, .consulted::before {
 @media (min-width: 760px) { .mt { width: 32px; height: 36px; font-size: 15px; } }
 [data-theme="dark"] .el-c { background: #1F1D1A; color: #F4F1E6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .el-c { background: #1F1D1A; color: #F4F1E6; } }
+
+/* ===== Top bar v3: accent strip, lesson tag, live section, reading gauge, edition line ===== */
+.topbar { position: sticky; border-top: 3px solid #0B5E6B; }
+.topbar .tb-no { display: flex; align-items: center; gap: 10px; min-width: 0; text-align: left; }
+.tb-tag { flex: none; font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em;
+  color: #F4F1E6; background: #0B5E6B; padding: 5px 7px 4px; }
+.tb-sec { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13.5px/1.2 var(--head); color: var(--ink); }
+.tb-sec.flip { animation: tbflip .35s ease-out; }
+@keyframes tbflip { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.tb-pct { flex: none; min-width: 3.2em; text-align: right; font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #0B5E6B; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .tb-pct { color: #6FA3AA; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb-pct { color: #6FA3AA; } }
+.tb-ed { font: 600 11.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .tb-ed { font-size: 10px; letter-spacing: .04em; } .tb-sec { font-size: 13px; } }
+@media (max-width: 380px) { .tb-pct { display: none; } }
+@media (min-width: 900px) { .tb-sec { font-size: 14.5px; } .tb-tag { font-size: 12px; } }
+@media (reduced-motion: reduce) { .tb-sec.flip { animation: none; } }
+@media (max-width: 600px) { body.lesson .brand > span:last-child { display: none; } body.lesson .topbar { gap: 12px; } }
+.tb-ed .long { display: inline; } .tb-ed .short { display: none; }
+@media (max-width: 520px) { .tb-ed .long { display: none; } .tb-ed .short { display: inline; } }

@@ -33,6 +33,7 @@
         var h = document.documentElement.scrollHeight - innerHeight;
         var f = h > 0 ? Math.min(1, scrollY / h) : 1;
         if (bar) bar.style.width = (f * 100) + '%';
+        var pct = document.getElementById('tb-pct'); if (pct) pct.textContent = Math.round(f * 100) + '%';
         pos[n] = scrollY; store.set('ej-pos', pos);
         store.set('ej-last', { n: +n, title: document.querySelector('h1').textContent, f: f });
         if (f > 0.85 && !read[n]) { read[n] = Date.now(); store.set('ej-read', read); }
@@ -163,6 +164,13 @@
       var cur = 0;
       heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) cur = i; });
       links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+      var sec = document.getElementById('tb-sec');
+      if (sec) {
+        if (!sec.dataset.title) sec.dataset.title = sec.textContent;
+        var past = heads[0] && heads[0].getBoundingClientRect().top < 160;
+        var label = past ? (cur + 1) + ' · ' + links[cur].textContent.replace(/^\s*\d+\s*/, '') : sec.dataset.title;
+        if (sec.textContent !== label) { sec.textContent = label; sec.classList.remove('flip'); void sec.offsetWidth; sec.classList.add('flip'); }
+      }
     };
     window.addEventListener('scroll', function () { if (!spy) { spy = true; requestAnimationFrame(mark); } }, { passive: true });
     mark();
@@ -288,4 +296,17 @@
         try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} }).catch(function () {});
       render(sub);
     }).catch(function () {});
+})();
+
+// home: newspaper-style edition line in the top bar
+(function () {
+  var ed = document.getElementById('tb-ed'); if (!ed) return;
+  var d = new Date();
+  var day = d.toLocaleDateString('en-GB', { weekday: 'short' });
+  var date = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  var no = String(ed.dataset.ed).padStart(2, '0');
+  var short = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+  ed.innerHTML = '<span class="long"></span><span class="short"></span>';
+  ed.firstChild.textContent = day + ' ' + date + '  ·  Edition ' + no;
+  ed.lastChild.textContent = short + ' · No. ' + no;
 })();
