@@ -718,7 +718,7 @@ def page(meta, body, prev_l, next_l):
 </main>
 {consulted_list(meta)}
 <nav class="prevnext">{''.join(nav)}</nav>
-<footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · {SITE_TITLE} · {AUTHOR}</footer>
+<footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · {SITE_TITLE}</footer>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>
@@ -886,7 +886,7 @@ def changelog_page(index):
 {stats_row(cells)}
 </header>
 <main class="prose changelog">{entries}</main>
-<footer class="site-foot"><a href="index.html">All lessons</a> · {SITE_TITLE} · {AUTHOR}</footer>
+<footer class="site-foot"><a href="index.html">All lessons</a> · {SITE_TITLE}</footer>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
@@ -957,7 +957,7 @@ def index_page(index):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{SITE_TITLE} — {AUTHOR}</title>
+<title>{SITE_TITLE}</title>
 <meta name="description" content="A daily lesson in chemical engineering judgment.">
 <meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
@@ -977,7 +977,7 @@ def index_page(index):
 </div></div>
 {stats_row(home_stats(index))}
 </header>
-<p class="byline"><span>{AUTHOR}</span><span id="progress-count"></span></p>
+<p class="byline"><span></span><span id="progress-count"></span></p>
 <main class="home-main">
 <a id="resume" class="resume" hidden></a>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">

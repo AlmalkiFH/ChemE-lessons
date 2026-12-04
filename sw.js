@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (so new lessons appear);
 // assets are served from cache and refreshed in the background (stale-while-revalidate).
-const CACHE = 'ej-v17';
+const CACHE = 'ej-v18';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
