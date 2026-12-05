@@ -248,7 +248,7 @@ def home_page(index, B):
             f'<span class="ctitle">{e(m["title"])}<span class="read-mark" aria-label="read"> ✓</span></span>'
             f'<span class="lead" aria-hidden="true"></span>'
             f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min{" · ▶\ufe0e " + B.mmss(a["seconds"]) if a else ""}</span>'
-            f'<span class="csub">{e(m.get("subtitle") or "")}</span></a></li>')
+            '</a></li>')
     n = len(index)
     eps = sum(1 for m in index if m.get("audio"))
     latest = max(index, key=lambda m: m["number"]) if index else None

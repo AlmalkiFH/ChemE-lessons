@@ -367,12 +367,12 @@ html.tb .titlepage .tp-def b{font-weight:600;letter-spacing:.02em}
 @media (max-width:600px){html.tb .titlepage .tp-def{font-size:.8em;padding:0 .6em}}
 
 /* Contents: give each lesson room — more air, and a short centred rule between entries instead of a full-width hairline */
-html.tb .card a { padding: 1.05rem 0 1.15rem; border-bottom: 0; }
+html.tb .card a { padding: .85rem 0 .9rem; border-bottom: 0; }
 html.tb .card { position: relative; }
 html.tb .card + .card::before { content: ""; display: block; width: 4.5rem; margin: 0 auto; border-top: 1px solid var(--faint); }
 html.tb .cards .month + .card::before { display: none; }
 html.tb .card .csub { margin-top: .35rem; }
 @media (max-width: 600px) {
-  html.tb .card a { padding: 1.2rem 0 1.3rem; }
+  html.tb .card a { padding: .95rem 0 1rem; }
   html.tb .card .cmeta { margin-top: .15rem; }
 }
