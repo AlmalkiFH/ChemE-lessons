@@ -1,0 +1,24 @@
+name: Lesson alerts status
+on: workflow_dispatch
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Worker status
+        run: |
+          U=$(jq -r .worker_url push/deployed.json)
+          echo "STATUS: $(curl -s "$U/status")"
+      - name: Cron schedules
+        run: |
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/daily-che-alerts/schedules" | jq -c '.result, .success, .errors'
+      - name: Recent cron runs (last 6 h)
+        run: |
+          SINCE=$(date -u -d '-6 hours' +%Y-%m-%dT%H:%M:%SZ); UNTIL=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          Q='{"query":"query($a:String!,$s:Time!,$u:Time!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsAdaptive(limit:100,filter:{scriptName:\"daily-che-alerts\",datetime_geq:$s,datetime_leq:$u},orderBy:[datetimeFiveMinutes_ASC]){dimensions{datetimeFiveMinutes status} sum{requests errors subrequests}}}}}","variables":{"a":"'$CLOUDFLARE_ACCOUNT_ID'","s":"'$SINCE'","u":"'$UNTIL'"}}'
+          curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+            https://api.cloudflare.com/client/v4/graphql -d "$Q" | jq -c '.data.viewer.accounts[0].workersInvocationsAdaptive[]? , .errors'
