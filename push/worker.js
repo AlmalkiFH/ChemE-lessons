@@ -84,14 +84,18 @@ async function sendBatch(env, job) {
       const aud = new URL(sub.endpoint).origin;
       auths[aud] = auths[aud] || await vapidAuth(sub.endpoint, env);      // one signature per push service per run
       const r = await sendOne(sub, job.payload, env, auths[aud]);
+      job.codes = job.codes || {}; job.codes[r.status] = (job.codes[r.status] || 0) + 1;
+      if (!r.ok && !job.err) job.err = (r.status + ' ' + (await r.text()).slice(0, 200));
       if (r.status === 404 || r.status === 410) { (job.dead = job.dead || []).push(k.name); removed++; }   // delete after the pass
       else if (r.ok) sent++;
-    } catch (e) { /* keep it; next lesson will retry */ }
+    } catch (e) { job.err = job.err || ('exception ' + String(e).slice(0, 200)); }   // keep it; next lesson will retry
   }
   job.sent = (job.sent || 0) + sent; job.removed = (job.removed || 0) + removed;
   if (page.list_complete) {
     for (const name of job.dead || []) await env.SUBS.delete(name);
-    await env.SUBS.delete('job'); return { done: true, lesson: job.lesson, sent: job.sent, removed: job.removed };
+    const rep = { lesson: job.lesson, at: new Date().toISOString(), sent: job.sent, removed: job.removed, codes: job.codes || {}, err: job.err || null };
+    await env.SUBS.put('lastsend', JSON.stringify(rep));
+    await env.SUBS.delete('job'); return { done: true, ...rep };
   }
   job.cursor = page.cursor; await env.SUBS.put('job', JSON.stringify(job));
   return { done: false, sent: job.sent };
@@ -125,7 +129,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && pathname === '/status') {
       let n = 0, cursor; do { const p = await env.SUBS.list({ prefix: 'sub:', cursor }); n += p.keys.length; cursor = p.list_complete ? null : p.cursor; } while (cursor);
-      return json(env, { subscribers: n, last: Number(await env.SUBS.get('last') || 0), sending: !!(await env.SUBS.get('job')) });
+      return json(env, { subscribers: n, last: Number(await env.SUBS.get('last') || 0), sending: !!(await env.SUBS.get('job')),
+        lastsend: await env.SUBS.get('lastsend', 'json') });
     }
     if (req.method !== 'POST') return json(env, { error: 'not found' }, 404);
     let body; try { body = await req.json(); } catch { return json(env, { error: 'bad json' }, 400); }
