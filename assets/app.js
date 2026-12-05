@@ -509,7 +509,18 @@
 
   var heads = [].slice.call(document.querySelectorAll('.toc a'))
     .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
-  var fl = heads.map(function () { var s = document.createElement('span'); s.className = 'flange'; pipe.appendChild(s); return s; });
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc a'));
+  var fl = heads.map(function (h, i) {
+    var s = document.createElement('span'); s.className = 'flange';
+    var t = (tocLinks[i] ? tocLinks[i].textContent : h.textContent).replace(/\s+/g, ' ').trim();
+    var no = h.querySelector && h.querySelector('.secno');
+    if (no && t.indexOf('§') !== 0) t = no.textContent.trim() + ' · ' + t.replace(/^\d+\s*[·.]?\s*/, '');
+    var lab = document.createElement('span'); lab.className = 'fl-tip'; lab.textContent = t; s.appendChild(lab);
+    s.setAttribute('role', 'link'); s.setAttribute('tabindex', '-1'); s.setAttribute('aria-label', 'Go to ' + t);
+    s.addEventListener('click', function () { h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+    pipe.appendChild(s); return s;
+  });
+  ['in', 'out'].forEach(function (k) { var e = document.createElement('span'); e.className = 'pipe-end ' + k; pipe.appendChild(e); });
   var at = [], wet = [], docH = 1;
   function measure() {
     docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);

@@ -22,7 +22,8 @@
    "Layout realigned: every page now shares one centre line, with margin notes and equation names level with their text in a symmetric outer margin. Each lesson opens with a written synopsis instead of a list of its sections.",
    "Dark mode now uses one warm paper-and-ink palette everywhere, with no blue-grey panels or teal pipe. The podcast player is a single quiet line under the lesson details instead of a large box.",
    "New in the left margin: Brush up notes that point to a short, high-quality refresher when a lesson relies on a prerequisite. First trial in Lesson 09.",
-   "Wider text column on every page, and a Colophon at the end of each lesson counting the work behind it: sources read, claims fact-checked, equations, figures, terms and words."
+   "Wider text column on every page, and a Colophon at the end of each lesson counting the work behind it: sources read, claims fact-checked, equations, figures, terms and words.",
+   "The reading pipe now runs between the page edges with flanged ends; each section joint is a bolted flange you can hover to see the section and click to jump there."
   ]
  },
  {

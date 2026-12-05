@@ -592,3 +592,41 @@ html.tb .ep-fill::after { width: 9px; height: 9px; right: -4.5px; top: -3.5px; t
 html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1.45); }
 html.tb .ep.dragging .ep-bar { cursor: grabbing; }
 html.tb .ep-time { min-width: 6.6em; text-align: right; }
+
+/* ================= the reading pipe, drawn like a pipe =================
+   It runs between the sheet's edges (not the whole window), ends in a flanged inlet and outlet,
+   and each section joint is a bolted flange pair. Hover a joint to read the section; click to go there. */
+@media (min-width: 1101px) {
+  html.tb #pipe { left: calc((100vw - var(--sheet)) / 2); right: calc((100vw - var(--sheet)) / 2); height: 9px; }
+}
+html.tb #pipe { border-top-width: 1.25px; border-bottom-width: 1.25px; box-shadow: inset 0 1.5px 0 rgba(0,0,0,.06); }
+html.tb #pipe .pipe-end { position: absolute; top: -6px; width: 5px; height: 19px; z-index: 3; background: var(--paper);
+  border: 1.25px solid var(--rule); box-sizing: border-box; pointer-events: none; }
+html.tb #pipe .pipe-end.in { left: -3px; }
+html.tb #pipe .pipe-end.out { right: -3px; }
+/* a section joint: two flange plates with a gasket line between them */
+html.tb #pipe .flange { top: -6px; width: 7px; height: 19px; margin-left: -3.5px; background: transparent; border: 0;
+  pointer-events: auto; cursor: pointer; }
+html.tb #pipe .flange::before, html.tb #pipe .flange::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2.5px;
+  background: var(--paper); border: 1px solid var(--rule); box-sizing: border-box; transition: background .2s, border-color .2s; }
+html.tb #pipe .flange::before { left: 0; }
+html.tb #pipe .flange::after { right: 0; }
+html.tb:not(.x-unused) #pipe .flange.wet { background: transparent; }
+html.tb #pipe .flange.wet::before, html.tb #pipe .flange.wet::after { background: var(--fluid); border-color: var(--fluid); }
+/* a wider, invisible hit area so the joint is easy to hover or tap */
+html.tb #pipe .flange { box-shadow: 0 0 0 7px transparent; }
+html.tb #pipe .fl-tip { position: absolute; top: 24px; left: 50%; transform: translateX(-50%) translateY(-3px); white-space: nowrap;
+  padding: .3rem .55rem; background: var(--paper); border: .75px solid var(--rule); color: var(--ink);
+  font: italic 13px/1.2 var(--serif-tb); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+html.tb #pipe .flange:hover .fl-tip { opacity: 1; transform: translateX(-50%); }
+html.tb #pipe .flange:hover::before, html.tb #pipe .flange:hover::after { border-color: var(--red); }
+@media (max-width: 600px) {
+  html.tb #pipe .flange { top: -4px; height: 12px; width: 5px; margin-left: -2.5px; }
+  html.tb #pipe .flange::before, html.tb #pipe .flange::after { width: 2px; }
+  html.tb #pipe .pipe-end { top: -4px; height: 12px; width: 4px; }
+  html.tb #pipe .fl-tip { display: none; }
+}
+html.tb[data-theme="dark"] #pipe .flange::before, html.tb[data-theme="dark"] #pipe .flange::after,
+html.tb[data-theme="dark"] #pipe .pipe-end { border-color: var(--pipe-line); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) #pipe .flange::before, html.tb:not([data-theme="light"]) #pipe .flange::after,
+  html.tb:not([data-theme="light"]) #pipe .pipe-end { border-color: var(--pipe-line); } }
