@@ -70,7 +70,7 @@ Record every source actually read while researching and fact-checking (web pages
 
 ## Fact-check flag
 
-Lessons that went through the independent fact-check get `"fact_checked": true` in `src/LNN.meta.json`. The page then shows "✓ Independently fact-checked" with the number of cited and further-reading sources under the masthead; older lessons show the source counts only.
+Lessons that went through the independent fact-check get `"fact_checked": true` in `src/LNN.meta.json`. The page then shows "Independently fact-checked" with the number of cited and further-reading sources under the masthead; older lessons show the source counts only.
 
 ## Figures for the site (required)
 

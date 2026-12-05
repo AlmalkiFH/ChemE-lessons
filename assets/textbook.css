@@ -5,13 +5,17 @@
 @font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond.woff2) format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond-italic.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
 
+/* ---------- palette and the page grid ----------
+   The sheet is symmetric: the text column (--measure) sits in the middle with an outer margin of the same
+   width on each side (--side). Margin notes and equation names hang on the right, "Sharpen" notes on the left;
+   headings, the opener, the contents and the footer all centre on the same axis on every page. */
 html.tb {
   --paper: #F5EFDF; --desk: #E3DBC6; --ink: #1E1A14; --ink-2: #4A4235; --muted: #6E6553; --rule: #2A241B; --faint: #B9AE95;
   --red: #8E2B1F; --fluid: #5B4A35; --fluid-hi: #A08A66;
-  --bg: var(--paper); --card: #FAF6EA; --frame: var(--rule); --petrol: var(--ink); --kicker: var(--red);
   --serif-tb: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
-  --head: var(--serif-tb); --sans: var(--serif-tb);
-  --measure: 41rem; --margin: 12.5rem; --gap: 2.2rem;
+  --measure: 41rem; --margin: 12.5rem; --gap: 2.2rem; --wide: 44rem; --pad-x: 3rem;
+  --side: calc(var(--margin) + var(--gap));
+  --sheet: min(calc(var(--measure) + 2 * var(--side) + 2 * var(--pad-x)), calc(100vw - 2rem));
   color-scheme: light; scroll-padding-top: 70px;
 }
 @media (prefers-color-scheme: dark) {
@@ -42,56 +46,166 @@ html.tb .book { position: relative; max-width: calc(var(--measure) + var(--margi
 html.tb[data-theme="dark"] .book { background-image: none; box-shadow: 0 0 0 1px #2E271F, 0 18px 50px -20px #000; }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .book { background-image: none; box-shadow: 0 0 0 1px #2E271F, 0 18px 50px -20px #000; } }
 
-/* ---------- top bar as a running head ---------- */
-html.tb .topbar { background: color-mix(in srgb, var(--desk) 92%, transparent); border-bottom: .75px solid var(--rule); border-top: 0;
+/* One palette in both themes. The classic stylesheet sets its own colour variables on :root (and dark-mode
+   overrides there too); they are all mapped onto paper and ink here. ":not(.x-unused)" only raises the
+   selector's weight so it beats those :root rules. */
+html.tb:not(.x-unused) {
+  --bg: var(--paper); --card: var(--paper); --grid: transparent; --frame: var(--rule); --kicker: var(--red);
+  --petrol: var(--ink); --petrol-ink: var(--ink); --petrol-pale: transparent; --petrol-wash: transparent;
+  --amber: var(--red); --amber-line: var(--red); --amber-wash: transparent;
+  --link: var(--ink); --th-bg: transparent; --th-ink: var(--ink); --sans: var(--serif-tb); --head: var(--serif-tb);
+}
+html.tb[data-theme="dark"] { --pipe-line: #8C7F66; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) { --pipe-line: #8C7F66; } }
+html.tb[data-theme="dark"] body { font-weight: 400; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body { font-weight: 400; } }
+@media (min-width: 1101px) {
+  html.tb .book { max-width: var(--sheet); padding-left: var(--pad-x); padding-right: var(--pad-x); }
+}
+
+/* ---------- top bar as a running head (its edges line up with the sheet on desktop) ---------- */
+html.tb .topbar { z-index: 7; background: color-mix(in srgb, var(--desk) 92%, transparent); border-bottom: .75px solid var(--rule); border-top: 0;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (min-width: 1101px) {
+  html.tb .topbar { padding-left: max(24px, calc((100vw - var(--sheet)) / 2)); padding-right: max(24px, calc((100vw - var(--sheet)) / 2)); }
+}
 html.tb .brand { font: 400 13px/1 var(--serif-tb); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+html.tb .brand > span:last-child { text-transform: none; letter-spacing: .12em; font-size: 14px; }
 html.tb .topbar .tb-no { text-align: center; }
 html.tb .tb-tag { background: none; color: var(--red); font: 400 13px/1 var(--serif-tb); letter-spacing: .12em; padding: 0; }
-html.tb .tb-sec { font: 400 12.5px/1.2 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .tb-sec { font: 450 12.5px/1.2 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
 html.tb .tb-ed { font: 400 12px/1 var(--serif-tb); letter-spacing: .2em; color: var(--ink-2); }
 html.tb .tb-pct { font: italic 13px/1 var(--serif-tb); color: var(--ink-2); }
 html.tb .tb-btn { background: none; border: .75px solid var(--rule); color: var(--ink); border-radius: 0; }
 html.tb .plates-btn { width: auto; padding: 0 .6rem; font: italic 13px/1 var(--serif-tb); }
-html.tb .mt { border-color: var(--rule); }
+html.tb .mini-tiles, html.tb .mt { text-transform: none; letter-spacing: -.02em; font-family: var(--serif-tb); }
+html.tb:not(.x-unused) .mt, html.tb:not(.x-unused) .el { border-color: var(--rule); }
+html.tb:not(.x-unused) .mt-c, html.tb:not(.x-unused) .el-c { background: var(--paper); color: var(--ink); }
+html.tb:not(.x-unused) .mt-he, html.tb:not(.x-unused) .el-he { background: var(--ink); color: var(--paper); }
+/* Greek letters keep their shape in upper-case running heads (α must not become A) */
+html.tb .nt { text-transform: none; letter-spacing: 0; }
 
-/* the pipe, drawn in ink */
-html.tb #pipe { background: var(--paper); border-color: var(--rule); }
-html.tb #pipe #progress { background-color: var(--fluid); }
+/* the alerts bell and its panel; on lesson pages the panel opens below the reading pipe */
+html.tb .bell-wrap { position: relative; display: inline-flex; }
+html.tb .tb-btn + .bell-wrap, html.tb .bell-wrap + .tb-btn { margin-left: 0; }
+html.tb .tb-btn.bell { display: grid; place-items: center; }
+html.tb .tb-btn.bell[hidden] { display: none; }
+html.tb .tb-btn.bell svg { width: 18px; height: 18px; }
+html.tb .bell .bell-slash { display: none; }
+html.tb .bell.blocked .bell-slash { display: inline; }
+html.tb .bell.blocked { color: var(--muted); }
+html.tb .bell.on { color: var(--red); }
+html.tb .bell.on .bell-body { fill: currentColor; }
+html.tb .bell-pop { position: absolute; top: calc(100% + 10px); right: -4px; width: min(17.5rem, calc(100vw - 2rem)); z-index: 20;
+  background: var(--paper); color: var(--ink); border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px;
+  padding: .8rem .95rem .85rem; font: 400 15px/1.45 var(--serif-tb); text-align: left; box-shadow: 0 10px 28px rgba(30,26,20,.14); }
+html.tb body.lesson .bell-pop { top: calc(100% + 44px); }
+html.tb .bell-pop[hidden] { display: none; }
+html.tb .bell-pop p { margin: 0 0 .45rem; hyphens: none; -webkit-hyphens: none; }
+html.tb .bell-pop p:last-child { margin-bottom: 0; }
+html.tb .bell-pop .bp-head { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .bell-pop .bp-acts { display: flex; gap: .6rem; margin-top: .7rem; }
+html.tb .bell-pop button { font: italic 14.5px/1 var(--serif-tb); padding: .5rem .8rem; background: none; color: var(--ink); border: .75px solid var(--rule); border-radius: 0; cursor: pointer; }
+html.tb .bell-pop button[data-a="on"] { color: var(--paper); background: var(--ink); }
+html.tb .bell-pop button:disabled { opacity: .6; }
+
+/* ---------- the reading pipe, drawn like a pipe ----------
+   It hangs on the running head's rule, runs between the sheet's edges on desktop, ends in flanges, and each
+   section joint is a bolted flange pair (two flanges, a gasket, studs and nuts; drawn by app.js as a small SVG).
+   Hover a joint to read the section; click to go there. */
+html.tb #pipe { top: 62px; z-index: 8; background: var(--paper); border-color: var(--rule);
+  border-top-width: 1.25px; border-bottom-width: 1.25px; box-shadow: inset 0 1.5px 0 rgba(0,0,0,.06); }
+@media (max-width: 899px) { html.tb #pipe { top: 56px; } }
+@media (min-width: 1101px) {
+  html.tb #pipe { left: calc((100vw - var(--sheet)) / 2); right: calc((100vw - var(--sheet)) / 2); height: 9px; }
+}
+html.tb:not(.x-unused) #pipe #progress { background-color: var(--fluid); }
 html.tb #pipe #progress::after { background: linear-gradient(90deg, transparent, var(--fluid-hi)); box-shadow: none; }
-html.tb #pipe .flange { background: var(--paper); border-color: var(--rule); }
-html.tb #pipe .flange.wet { background: var(--fluid); border-color: var(--fluid); }
+html.tb #pipe .pipe-end { position: absolute; top: -5.8px; width: 3px; height: 17.6px; z-index: 3; background: var(--paper);
+  border: 1.25px solid var(--rule); box-sizing: border-box; pointer-events: none; }
+html.tb #pipe .pipe-end.in { left: -3px; }
+html.tb #pipe .pipe-end.out { right: -3px; }
+html.tb #pipe .flange { top: -5.8px; width: 10px; height: 17.6px; margin-left: -5px; background: transparent; border: 0;
+  pointer-events: auto; cursor: pointer; box-shadow: 0 0 0 7px transparent; }
+html.tb:not(.x-unused) #pipe .flange.wet { background: transparent; }
+html.tb #pipe .fj { display: block; width: 100%; height: 100%; overflow: visible; }
+html.tb #pipe .fj .pl { fill: var(--paper); stroke: var(--rule); stroke-width: .9; transition: fill .25s, stroke .25s; }
+html.tb #pipe .fj .gk { stroke: var(--rule); stroke-width: .6; }
+html.tb #pipe .fj .st { stroke: var(--rule); stroke-width: .9; }
+html.tb #pipe .fj .nt { fill: var(--rule); }
+html.tb #pipe .flange.wet .fj .pl { fill: var(--fluid); stroke: var(--fluid); }
+html.tb #pipe .flange.wet .fj .gk { stroke: var(--paper); }
+html.tb #pipe .flange:hover .fj .pl { stroke: var(--red); }
+html.tb #pipe .flange:hover .fj .nt, html.tb #pipe .flange:hover .fj .st { fill: var(--red); stroke: var(--red); }
+html.tb #pipe .fl-tip { position: absolute; top: 20px; left: 50%; transform: translateX(-50%) translateY(-3px); white-space: nowrap;
+  padding: .3rem .55rem; background: var(--paper); border: .75px solid var(--rule); color: var(--ink);
+  font: italic 13px/1.2 var(--serif-tb); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+html.tb #pipe .flange:hover .fl-tip { opacity: 1; transform: translateX(-50%); }
+html.tb[data-theme="dark"] #pipe, html.tb[data-theme="dark"] #pipe .pipe-end { border-color: var(--pipe-line); }
+html.tb[data-theme="dark"] #pipe .fj .pl, html.tb[data-theme="dark"] #pipe .fj .gk, html.tb[data-theme="dark"] #pipe .fj .st { stroke: var(--pipe-line); }
+html.tb[data-theme="dark"] #pipe .fj .nt { fill: var(--pipe-line); }
+@media (prefers-color-scheme: dark) {
+  html.tb:not([data-theme="light"]) #pipe, html.tb:not([data-theme="light"]) #pipe .pipe-end { border-color: var(--pipe-line); }
+  html.tb:not([data-theme="light"]) #pipe .fj .pl, html.tb:not([data-theme="light"]) #pipe .fj .gk, html.tb:not([data-theme="light"]) #pipe .fj .st { stroke: var(--pipe-line); }
+  html.tb:not([data-theme="light"]) #pipe .fj .nt { fill: var(--pipe-line); }
+}
 
-/* ---------- opener ---------- */
+/* ---------- opener: lesson number, area, title, subtitle, ornament, synopsis, facts, player ---------- */
 html.tb .opener { max-width: var(--measure); text-align: center; margin: 0 0 2.4rem; }
 html.tb .lesson-no { margin: 0; font-size: 15px; letter-spacing: .42em; text-transform: uppercase; }
 html.tb .area { margin: .45rem 0 1.5rem; font-style: italic; color: var(--ink-2); }
 html.tb .opener h1, html.tb .titlepage h1 { margin: 0; font: 400 2.35rem/1.12 var(--serif-tb); letter-spacing: .01em; color: var(--ink); text-wrap: balance; }
+html.tb .opener h1 { font-weight: 450; }
+html.tb .opener .dek-sub { margin: .7rem auto 0; max-width: 30rem; font: italic 18px/1.4 var(--serif-tb); color: var(--ink-2); text-wrap: balance; }
 html.tb .orn { display: flex; align-items: center; gap: .9rem; margin: 1.35rem auto 1.25rem; width: 60%; }
 html.tb .orn span { flex: 1; border-top: .75px solid var(--rule); }
 html.tb .orn i { font-style: normal; color: var(--red); font-size: 1.1rem; }
-html.tb .synopsis { text-align: justify; font-size: 15px; line-height: 1.5; font-style: italic; margin: 0 0 1rem; hyphens: manual; }
-html.tb .synopsis b { font-style: normal; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
+html.tb .synopsis { margin: 0 0 1.1rem; font-size: 16px; line-height: 1.55; text-align: justify; color: var(--ink); hyphens: auto; }
+html.tb .synopsis b { font-style: normal; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px; color: var(--ink); }
 html.tb .dek { margin: 0 0 1rem; font-size: 16px; }
-html.tb .facts { margin: 0 0 .35rem; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); }
-html.tb .opener .provenance { max-width: none; margin: 0; padding: 0; font: italic 13px/1.45 var(--serif-tb); color: var(--ink-2); }
+html.tb .facts { margin: 0 0 .35rem; font-size: 13px; font-weight: 450; letter-spacing: .06em; color: var(--ink-2); }
+html.tb .opener .provenance { max-width: none; margin: 0; padding: 0; font: italic 450 13px/1.45 var(--serif-tb); color: var(--ink-2); }
 html.tb .opener .provenance a { color: var(--ink-2); text-decoration-color: var(--faint); }
-html.tb .opener .listen { margin: 1.3rem auto 0; max-width: 26rem; text-align: left; background: none; border: .75px solid var(--rule);
-  border-left: .75px solid var(--rule); border-radius: 0; padding: .6rem .8rem .55rem; }
-html.tb .listen-label { font: 400 12px/1 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
-html.tb .listen-len { font: italic 13px/1 var(--serif-tb); color: var(--ink-2); }
-html.tb .listen .rate { font: italic 13px/1 var(--serif-tb); background: none; border: .75px solid var(--rule); border-radius: 0; color: var(--ink); }
+@media (min-width: 1101px) { html.tb .opener .dek, html.tb .opener .facts { margin-left: auto; margin-right: auto; } }
 
-/* contents */
+/* the episode player: one quiet line, the rule draggable */
+html.tb .ep { display: flex; align-items: center; gap: .75rem; max-width: 26rem; margin: 1rem auto 0; padding: 0;
+  font: italic 15px/1 var(--serif-tb); color: var(--ink-2); }
+html.tb .ep audio { display: none; }
+html.tb .ep-play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: .75px solid var(--rule); background: transparent;
+  color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
+html.tb .ep-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
+html.tb .ep-play:hover { background: var(--ink); color: var(--paper); }
+html.tb .ep .i-pause { display: none; }
+html.tb .ep.playing .i-play { display: none; }
+html.tb .ep.playing .i-pause { display: inline; }
+html.tb .ep.playing .ep-play svg { margin-left: 0; }
+html.tb .ep-label { flex: none; color: var(--ink); }
+html.tb .ep-bar { position: relative; flex: 1; min-width: 4rem; height: 28px; cursor: pointer; touch-action: none; }
+html.tb .ep.dragging .ep-bar { cursor: grabbing; }
+html.tb .ep-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: .75px solid var(--faint); }
+html.tb .ep-fill { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: 0; background: var(--ink); }
+html.tb .ep-fill::after { content: ""; position: absolute; right: -4.5px; top: -3.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); transition: transform .12s; }
+html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1.45); }
+html.tb .ep-time { flex: none; min-width: 6.6em; text-align: right; font-variant-numeric: lining-nums tabular-nums; font-size: 14px; }
+html.tb .ep .rate { flex: none; border: 0; background: none; padding: .3rem .1rem; font: italic 14px/1 var(--serif-tb); color: var(--ink-2); cursor: pointer; }
+html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+
+/* contents: a foldable block, open on wide screens, one line on phones */
 html.tb .contents { max-width: var(--measure); margin: 0 0 2.8rem; border-top: .75px solid var(--rule); border-bottom: .75px solid var(--rule); padding: .6rem 0 .8rem; }
 html.tb .contents p { margin: 0 0 .4rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; }
 html.tb .contents ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; font-size: 15px; }
 html.tb .contents li { break-inside: avoid; padding: .08rem 0; }
 html.tb .contents a { text-decoration: none; }
 html.tb .contents a:hover { color: var(--red); }
+html.tb details.contents > summary { list-style: none; cursor: pointer; margin: 0 0 .4rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; }
+html.tb details.contents > summary::-webkit-details-marker { display: none; }
+html.tb details.contents:not([open]) > summary { margin: 0; }
+html.tb details.contents > summary::after { content: ""; }
 
 /* ---------- the text ---------- */
 html.tb body.lesson .prose { display: block; max-width: var(--measure); margin: 0; padding: 0; position: relative; }
+html.tb body.lesson .prose::before, html.tb .consulted::before { content: none; display: none; }
 html.tb .prose > .toc { display: none; }
 html.tb .prose > p { margin: 0; text-align: justify; text-indent: 1.6em; }
 html.tb .prose > h2 + p, html.tb .prose > h2 + aside + p, html.tb .prose > figure + p, html.tb .prose > .table-wrap + p,
@@ -100,19 +214,34 @@ html.tb .prose > p.table-caption, html.tb .prose > p:first-child { text-indent: 
 html.tb .prose p.opening { text-indent: 0; }
 html.tb .prose p.opening::first-letter { float: left; font: 400 4.15em/.82 var(--serif-tb); padding: .07em .1em 0 0; color: var(--red); }
 html.tb .prose p.opening::first-line { letter-spacing: .05em; font-variant: small-caps; }
-
 html.tb .prose h2 { margin: 2.8rem 0 1.05rem; padding: 0; border: 0; text-align: center; font: 400 15.5px/1.25 var(--serif-tb); color: var(--ink); scroll-margin-top: 70px; }
 html.tb .prose h2 .secno { display: block; font-size: 14px; color: var(--red); letter-spacing: .15em; margin-bottom: .25rem; }
 html.tb .prose h2 .sectitle { letter-spacing: .26em; text-transform: uppercase; }
 html.tb .prose h3 { font: italic 17px/1.35 var(--serif-tb); color: var(--ink); margin: 1.4rem 0 .4rem; }
-html.tb .prose strong { font-weight: 700; }
+html.tb .prose strong, html.tb .prose b { font-weight: 650; }
+html.tb pre.sketch { background: transparent; color: var(--ink); border: .75px solid var(--faint); border-radius: 0; box-shadow: none; }
 
-/* shoulder notes: glossary terms and equation names, italic in the outer margin */
-html.tb .prose > aside.gloss { position: static; float: right; clear: right; width: var(--margin); margin: .25rem calc(-1 * (var(--margin) + var(--gap))) .6rem 0;
-  padding: 0; border: 0; background: none; font: italic 14px/1.38 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; top: auto; }
+/* right margin: glossary notes and equation names, placed level with their text by app.js (desktop) */
+html.tb .prose > aside.gloss { position: static; float: right; clear: right; width: var(--margin); margin: .25rem calc(-1 * var(--side)) .6rem 0;
+  padding: 0; border: 0; background: none; font: italic 450 15px/1.38 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; top: auto; }
 html.tb .prose > aside.gloss b { display: inline; font: 400 13px/1.38 var(--serif-tb); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0; }
-html.tb .prose > aside.gloss b::after { content: "  "; }
-html.tb .prose > aside.eqnote { color: var(--ink); }
+html.tb .prose > aside.gloss b::after { content: ".—"; letter-spacing: 0; text-transform: none; }
+html.tb .prose > aside.eqnote { font: italic 14.5px/1.38 var(--serif-tb); color: var(--ink-2); }
+@media (min-width: 1101px) { html.tb .prose > aside.eqnote::after { content: "."; } }
+html.tb .prose.notes-js > aside.gloss.placed { position: absolute; float: none; clear: none; margin: 0; right: calc(-1 * var(--side)); width: var(--margin); }
+
+/* left margin: "Sharpen" notes — the word, the topic (linked) and who published it */
+html.tb .prose > aside.brush { display: block; margin: .6rem 0 .9rem; padding: 0 0 0 .8rem; border-left: .75px solid var(--faint);
+  font: 400 14px/1.4 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; }
+html.tb .prose > aside.brush b { display: block; font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .24em; text-transform: uppercase; color: var(--red); margin: 0 0 .15rem; }
+html.tb .prose > aside.brush a { display: block; font-style: italic; font-size: 15.5px; line-height: 1.35; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
+html.tb .prose > aside.brush a[target="_blank"]::after { content: " \2197\FE0E"; font-size: .85em; color: var(--ink-2); text-decoration: none; }
+html.tb .prose > aside.brush .b-src { display: block; font-style: italic; font-size: 12.5px; color: var(--muted); margin-top: .15rem; }
+@media (min-width: 1101px) {
+  html.tb .prose > aside.brush { float: left; clear: left; width: var(--margin); margin: .25rem 0 .6rem calc(-1 * var(--side)); padding: 0; border: 0; text-align: right; }
+  html.tb .prose.notes-js > aside.brush.placed { position: absolute; float: none; clear: none; margin: 0; left: calc(-1 * var(--side)); width: var(--margin); }
+}
 
 /* equations: centred, numbered flush right, no boxes */
 html.tb .prose .eq, html.tb .prose .eq.math { margin: 1rem 0 1.1rem; padding: 0; background: none; border: 0; box-shadow: none; }
@@ -121,29 +250,44 @@ html.tb .prose .eq.math .katex-display { margin: .35rem 0; text-align: center; o
 html.tb .prose .eq.math .katex-display > .katex { text-align: center; }
 html.tb .prose .katex { color: var(--ink); font-size: 1.08em; }
 html.tb .prose .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 16px; }
-html.tb .prose .where { margin: .4rem 0 0; padding: 0 0 0 1.6em; border: 0; font-size: 14.5px; line-height: 1.45; }
+html.tb .prose .where { margin: .4rem 0 0; padding: 0 0 0 1.6em; border: 0; font-size: 15.5px; line-height: 1.45; }
 html.tb .prose .w-label { display: block; font: italic 14.5px/1.4 var(--serif-tb); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0; }
 html.tb .prose .w-row { display: block; padding: 0 0 0 1.2em; text-indent: -1.2em; }
 html.tb .prose .w-sym { white-space: nowrap; }
 html.tb .prose .w-unit { color: var(--ink); white-space: normal; }
 
-/* plates */
+/* plates (figures): inside the text column; Plates toggles the engraved look */
 html.tb .prose figure { margin: 2rem 0 1.8rem; text-align: center; clear: both; }
-html.tb .prose figure .plate { padding: .9rem; border: .5px solid var(--faint); background: rgba(255,252,242,.35); cursor: zoom-in; }
+@media (min-width: 1101px) { html.tb .prose figure { margin-left: auto; margin-right: auto; max-width: 100%; } }
+html.tb .prose figure img, html.tb .prose figure svg { max-width: 100%; height: auto; }
+html.tb .prose figure .plate { max-width: 100%; padding: .9rem; border: .5px solid var(--faint); background: rgba(255,252,242,.35); cursor: zoom-in; }
 html.tb .prose figure .plate svg, html.tb .prose figure .plate img { width: 100%; height: auto; display: block; max-width: none; min-width: 0; box-shadow: none; }
 html.tb .prose figure .plate svg text, html.tb .prose figure .plate svg tspan { font-family: var(--serif-tb) !important; }
 html.tb body.ink .prose figure .plate svg, html.tb body.ink .prose figure .plate img { filter: grayscale(1) sepia(.35) contrast(1.15) brightness(.97); mix-blend-mode: multiply; }
-html.tb[data-theme="dark"] .prose figure .plate { background: #EFE7D3; }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .prose figure .plate { background: #EFE7D3; } }
-html.tb .prose figcaption { margin-top: .7rem; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink); text-align: center; padding: 0 1rem; }
+html.tb body.ink .prose figure .plate svg [style*="fill: #ffffff"], html.tb body.ink .prose figure .plate svg [style*="fill:#ffffff"],
+html.tb body.ink .prose figure .plate svg [fill="#ffffff"], html.tb body.ink .prose figure .plate svg [fill="#fff"],
+html.tb body.ink .prose figure .plate svg [fill="white"] { fill-opacity: 0; }
+html.tb[data-theme="dark"] .prose figure .plate { background: #D8CFBA; filter: brightness(.9); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .prose figure .plate { background: #D8CFBA; filter: brightness(.9); } }
+html.tb .prose figcaption { margin-top: .7rem; font: italic 15.5px/1.4 var(--serif-tb); color: var(--ink); text-align: center; padding: 0 1rem; }
 html.tb .prose figcaption .figno { font-style: normal; letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
+
+/* an enlarged figure: half the screen (nearly full width on phones); process flow diagrams open large */
+html.tb #zoom { background: rgba(28,22,15,.9); }
+html.tb #zoom .zsvg { width: 50vw; max-width: 50vw; max-height: 60vh; padding: 10px; overflow: hidden; background: #F5EFDF;
+  display: flex; align-items: center; justify-content: center; }
+html.tb #zoom .zsvg svg { width: 100%; height: auto; max-height: calc(60vh - 20px); }
+html.tb #zoom img { max-width: 50vw; max-height: 60vh; object-fit: contain; }
+@media (max-width: 700px) { html.tb #zoom .zsvg, html.tb #zoom img { width: 94vw; max-width: 94vw; } }
+html.tb #zoom .zsvg.pfd { width: 92vw; max-width: 92vw; max-height: 90vh; overflow: auto; }
+html.tb #zoom .zsvg.pfd svg, html.tb #zoom .zsvg.pfd img { max-height: calc(90vh - 20px); max-width: 100%; }
 
 /* tables: rules only */
 html.tb .prose p.table-caption { margin: 1.8rem 0 .45rem !important; text-align: center; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink); }
 html.tb .prose p.table-caption .tabno { font-style: normal; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px; }
 html.tb .prose p.table-caption strong { font-weight: 400; }
 html.tb .prose .table-wrap { overflow-x: auto; margin: 0 0 1.4rem; border: 0; background: none; }
-html.tb .prose table.data { width: 100%; border-collapse: collapse; font: 14.5px/1.35 var(--serif-tb); font-variant-numeric: lining-nums tabular-nums;
+html.tb .prose table.data { width: 100%; border-collapse: collapse; font: 15.5px/1.35 var(--serif-tb); font-variant-numeric: lining-nums tabular-nums;
   border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
 html.tb .prose table.data th { font: 400 12px/1.3 var(--serif-tb); letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: .45rem .5rem .4rem;
   border-bottom: .75px solid var(--rule); background: none; color: var(--ink); vertical-align: bottom; }
@@ -171,21 +315,22 @@ html.tb .prose ul > li { position: relative; }
 html.tb .prose ul > li::before { content: "—"; position: absolute; margin-left: -1.4em; }
 html.tb .prose a.cite, html.tb .prose .cite-sep { font-size: .78em; vertical-align: .38em; line-height: 0; color: var(--red); font-weight: 400; text-decoration: none; }
 html.tb .prose a:not(.cite) { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
-html.tb .prose p[id^="ref-"] { text-indent: -1.6em; padding-left: 1.6em; font-size: 14.5px; line-height: 1.45; margin: 0 0 .35rem; text-align: left; }
+html.tb .prose p[id^="ref-"] { text-indent: -1.6em; padding-left: 1.6em; font-size: 15.5px; line-height: 1.45; margin: 0 0 .35rem; text-align: left; }
 html.tb .prose h2#references ~ ol { font-size: 14.5px; line-height: 1.45; }
 html.tb .prose .footnote { font: italic 13px/1.5 var(--serif-tb); color: var(--ink-2); border-top: .5px solid var(--rule); }
 
-/* back of the page */
+/* back of the page: sources consulted, colophon, previous/next, footer */
 html.tb .consulted { max-width: var(--measure); margin: 2.4rem 0 0; padding: 0; font: 13.5px/1.5 var(--serif-tb); color: var(--ink-2); }
 html.tb .consulted summary { font: 400 12.5px/1.4 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+html.tb .colophon { max-width: var(--measure); margin: 2.2rem auto 0; padding: .8rem 0 0; border-top: .5px solid var(--faint);
+  font: italic 14px/1.55 var(--serif-tb); color: var(--ink-2); text-align: center; }
+html.tb .colophon b { font-style: normal; font-weight: 400; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+html.tb .colophon .num { font-style: normal; font-variant-numeric: lining-nums; color: var(--ink); }
 html.tb .prevnext { max-width: var(--measure); margin: 2.4rem 0 0; padding: 0; gap: 1rem; }
 html.tb .pn { background: none; border: 0; border-top: .75px solid var(--rule); border-radius: 0; padding: .7rem 0 0; font: italic 15px/1.35 var(--serif-tb); color: var(--ink); }
 html.tb .pn span { font: 400 12px/1.3 var(--serif-tb); letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-style: normal; }
-html.tb .site-foot { max-width: var(--measure); margin: 2.4rem 0 0; padding: .9rem 0 0; border-top: .5px solid var(--rule); font: italic 13px/1.6 var(--serif-tb); color: var(--ink-2); text-align: center; }
+html.tb .site-foot { max-width: var(--measure); margin: 2.4rem auto 0; padding: .9rem 0 0; border-top: .5px solid var(--rule); font: italic 13px/1.6 var(--serif-tb); color: var(--ink-2); text-align: center; }
 html.tb .site-foot a { color: var(--ink-2); }
-html.tb #zoom { background: rgba(28,22,15,.9); }
-html.tb #zoom .zsvg { max-width: 96vw; max-height: 92vh; width: 96vw; background: #F5EFDF; padding: 12px; overflow: auto; }
-html.tb #zoom .zsvg svg { width: 100%; height: auto; }
 
 /* ---------- home: title page and table of contents ---------- */
 html.tb .titlepage { max-width: var(--measure); text-align: center; margin: 0 auto 2.6rem; }
@@ -196,17 +341,9 @@ html.tb .titlepage .el .sym { font: 400 34px/1 var(--serif-tb); margin-top: 6px;
 html.tb .titlepage .el .z { font: 400 11px/1 var(--serif-tb); top: 5px; left: 7px; }
 html.tb .titlepage h1 { font-size: 3rem; letter-spacing: .03em; }
 html.tb .tp-sub { margin: .7rem 0 0; font-style: italic; font-size: 18px; color: var(--ink-2); }
-html.tb .tp-dek { margin: 0 auto 1rem; max-width: 30rem; font-size: 16px; }
-html.tb .tp-facts { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); }
-html.tb .titlepage .byline { justify-content: center; margin: 1rem 0 0; padding: 0; border: 0; font: italic 13px/1 var(--serif-tb); color: var(--ink-2); gap: .8rem; }
-html.tb .notify-btn { font: italic 14px/1 var(--serif-tb); border: .75px solid var(--rule); background: none; color: var(--ink); border-radius: 0; }
-html.tb .notify-btn.on { color: var(--red); border-color: var(--red); }
-html.tb .notify-test, html.tb .notify-hint { font: italic 13px/1.4 var(--serif-tb); color: var(--ink-2); }
+html.tb .titlepage .tp-about { margin: .7rem 0 0; font: italic 15px/1.3 var(--serif-tb); }
+html.tb .titlepage .tp-about a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--faint); }
 html.tb .home-main { max-width: var(--measure); margin: 0 auto; padding: 0; }
-html.tb .resume { display: block; margin: 0 0 1.4rem; padding: .7rem 1rem; border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px;
-  background: none; color: var(--ink); font: 400 13px/1.3 var(--serif-tb); letter-spacing: .16em; text-transform: uppercase; text-align: center; text-decoration: none; }
-html.tb .resume[hidden] { display: none; }
-html.tb .resume small { display: block; margin-top: .25rem; font: italic 15px/1.35 var(--serif-tb); letter-spacing: 0; text-transform: none; }
 html.tb .toc-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: .75px solid var(--rule); padding-bottom: .4rem; }
 html.tb .toc-head h2 { margin: 0; font: 400 13px/1 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
 html.tb #q, html.tb #tq { flex: 1; min-width: 0; margin: 0; padding: .3rem 0; border: 0; border-radius: 0; background: none; font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: right; }
@@ -214,22 +351,24 @@ html.tb #q:focus, html.tb #tq:focus { outline: none; }
 html.tb .chips { padding: .7rem 0 .2rem; gap: .9rem; }
 html.tb .chip { background: none; border: 0; border-radius: 0; padding: .15rem 0; font: italic 15px/1.2 var(--serif-tb); color: var(--ink-2); white-space: nowrap; }
 html.tb .chip.on { background: none; color: var(--red); border-bottom: .75px solid var(--red); }
+/* the list: number, title, dotted leader, date and reading time; a short centred rule between lessons */
 html.tb .cards { display: block; list-style: none; margin: .6rem 0 0; padding: 0; }
 html.tb .cards .month { margin: 1.3rem 0 .3rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
-html.tb .card { margin: 0; }
-html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, auto) 1fr auto; align-items: baseline; column-gap: .4rem; padding: .5rem 0 .55rem;
-  background: none; border: 0; border-bottom: .5px solid color-mix(in srgb, var(--faint) 60%, transparent); border-radius: 0; color: var(--ink); text-decoration: none; }
+html.tb .card { position: relative; margin: 0; }
+html.tb .card + .card::before { content: ""; display: block; width: 4.5rem; margin: 0 auto; border-top: 1px solid var(--faint); }
+html.tb .cards .month + .card::before { display: none; }
+html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, auto) 1fr auto; align-items: baseline; column-gap: .4rem; padding: .85rem 0 .9rem;
+  background: none; border: 0; border-radius: 0; color: var(--ink); text-decoration: none; }
 html.tb .card .cno { color: var(--red); font-size: 15px; letter-spacing: .04em; }
 html.tb .card .ctitle { font-size: 17.5px; line-height: 1.3; }
 html.tb .card .lead { align-self: end; margin-bottom: .45em; border-bottom: 1.5px dotted var(--faint); min-width: 1rem; }
 html.tb .card .cmeta { font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); white-space: nowrap; font-variant-numeric: lining-nums; }
-html.tb .card .csub { grid-column: 2 / -1; margin-top: .2rem; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink-2); }
-html.tb .card .read-mark { display: none; color: var(--red); font-size: 14px; }
+html.tb .card .read-mark { display: none; margin-left: .35em; font: italic 13px/1 var(--serif-tb); color: var(--muted); letter-spacing: .02em; }
 html.tb .card.read .read-mark { display: inline; }
 html.tb .card a:hover .ctitle { color: var(--red); }
 html.tb .empty { font-style: italic; text-align: center; color: var(--ink-2); }
 
-/* ---------- index of terms and changelog ---------- */
+/* ---------- index of terms, changelog, about ---------- */
 html.tb .opener #tq { display: block; width: 100%; margin: 1rem 0 0; text-align: center; border-bottom: .75px solid var(--rule); }
 html.tb .az { max-width: var(--measure); display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; margin: 0 0 1.6rem; font-size: 15px; letter-spacing: .1em; }
 html.tb .az a { text-decoration: none; color: var(--red); }
@@ -249,430 +388,98 @@ html.tb .cl-entry h2 .sectitle { letter-spacing: .2em; text-transform: uppercase
 html.tb .cl-entry ul { list-style: none; padding-left: 1.6em; }
 html.tb .cl-entry li { position: relative; margin: .25rem 0; text-align: justify; }
 html.tb .cl-entry li::before { content: "—"; position: absolute; margin-left: -1.4em; }
-
-/* ---------- wide screens: plates span the text block and the margin ---------- */
-@media (min-width: 1101px) {
-  html.tb .prose figure { margin-right: calc(-1 * (var(--margin) + var(--gap))); }
-  html.tb .prose figure figcaption { max-width: var(--measure); margin-left: auto; margin-right: auto; }
-  html.tb .titlepage, html.tb .home-main { max-width: 42rem; }
-}
-/* ---------- narrow screens: one column; shoulder notes drop into the text ---------- */
-@media (max-width: 1100px) {
-  html.tb { --margin: 0rem; --gap: 0rem; }
-  html.tb .book { max-width: 44rem; padding: 3.2rem 2.4rem 2.4rem; }
-  html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext, html.tb .site-foot,
-  html.tb .titlepage, html.tb .home-main, html.tb .az, html.tb .index-terms, html.tb .changelog { max-width: none; }
-  html.tb .prose > aside.gloss { float: none; width: auto; margin: .5rem 0 .7rem 1.6em; padding-left: .8em; border-left: .5px solid var(--faint); font-size: 14px; }
-  html.tb .prose > aside.eqnote { margin: 1rem 0 0; padding: 0; border: 0; text-align: center; font-size: 14px; }
-}
-@media (max-width: 600px) {
-  html.tb body { font-size: 19px; line-height: 1.55; }
-  html.tb .book { margin: 0; padding: 2.2rem 1.2rem 2rem; box-shadow: none; }
-  html.tb .opener h1 { font-size: 1.85rem; }
-  html.tb .titlepage h1 { font-size: 2.4rem; }
-  html.tb .contents ol { columns: 1; }
-  html.tb .synopsis { text-align: left; }
-  html.tb .orn { width: 80%; }
-  html.tb .prose .eq-line { padding: 0 2rem 0 0; }
-  html.tb .prose table.data { font-size: 13px; }
-  html.tb .tb-sec { letter-spacing: .12em; font-size: 11.5px; }
-  html.tb .card a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
-  html.tb .card .lead { display: none; }
-  html.tb .card .cmeta { grid-column: 2 / -1; font-size: 13px; }
-  html.tb .plates-btn { display: none; }
-}
-@media print {
-  html.tb body, html.tb .book { background: #fff; box-shadow: none; margin: 0; }
-  html.tb .topbar, html.tb #pipe, html.tb .listen, html.tb .prevnext, html.tb .consulted { display: none; }
-  html.tb .prose figure, html.tb .prose aside.box, html.tb .prose table { break-inside: avoid; }
-  html.tb .prose h2 { break-after: avoid; }
-}
-
-/* ---------- refinements ---------- */
-html.tb .mini-tiles, html.tb .mt { text-transform: none; letter-spacing: -.02em; font-family: var(--serif-tb); }
-html.tb .mt-c { background: var(--paper); color: var(--ink); }
-html.tb .mt-he { background: var(--ink); color: var(--paper); }
-html.tb body.ink .prose figure .plate svg [style*="fill: #ffffff"], html.tb body.ink .prose figure .plate svg [style*="fill:#ffffff"],
-html.tb body.ink .prose figure .plate svg [fill="#ffffff"], html.tb body.ink .prose figure .plate svg [fill="#fff"],
-html.tb body.ink .prose figure .plate svg [fill="white"] { fill-opacity: 0; }
-html.tb .prose > aside.gloss b::after { content: ".—"; letter-spacing: 0; text-transform: none; }
-@media (max-width: 600px) {
-  html.tb .prose > p, html.tb .prose li, html.tb .prose aside.box p, html.tb .cl-entry li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
-  html.tb body.home .tb-tag { display: none; }
-}
-
-/* ---------- contents as a foldable block (open on wide screens, one line on phones) ---------- */
-html.tb details.contents > summary { list-style: none; cursor: pointer; margin: 0 0 .4rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; }
-html.tb details.contents > summary::-webkit-details-marker { display: none; }
-html.tb details.contents:not([open]) > summary { margin: 0; }
-html.tb details.contents > summary::after { content: ""; }
-
-/* ---------- phones: a quieter page ---------- */
-@media (max-width: 600px) {
-  /* top bar: tiles, the section you are in, the theme switch */
-  html.tb .topbar { gap: .7rem; }
-  html.tb .topbar .tb-tag, html.tb .tb-pct, html.tb .brand > span:last-child { display: none; }
-  html.tb .topbar .tb-no { text-align: left; }
-  html.tb .topbar .tb-no::before { display: none; }
-  html.tb .tb-sec { font-size: 11px; letter-spacing: .16em; color: var(--ink-2); }
-  html.tb .tb-btn { border: 0; width: 32px; height: 32px; }
-  html.tb .mt { width: 22px; height: 26px; font-size: 12px; border-width: 1px; }
-  /* slimmer pipe, lighter flanges */
-  html.tb #pipe { height: 6px; border-width: 1px; }
-  html.tb #pipe .flange { top: -3px; height: 10px; width: 3px; border-width: 1px; }
-
-  /* opener: title first, one quiet line of facts */
-  html.tb .book { padding-top: 1.8rem; }
-  html.tb .opener { margin-bottom: 1.4rem; }
-  html.tb .lesson-no { font-size: 12.5px; letter-spacing: .34em; }
-  html.tb .area { margin: .3rem 0 1rem; font-size: 15px; }
-  html.tb .orn { margin: 1rem auto .9rem; width: 46%; }
-  html.tb .synopsis { display: none; }
-  html.tb .dek { font-size: 15.5px; line-height: 1.5; margin-bottom: .8rem; color: var(--ink-2); }
-  html.tb .facts { font-size: 12px; letter-spacing: .04em; margin-bottom: .2rem; }
-  html.tb .opener .provenance { font-size: 12px; line-height: 1.45; }
-  html.tb .opener .provenance a { text-decoration: none; }
-  /* player: one slim row between two hairlines */
-  html.tb .opener .listen { display: flex; align-items: center; gap: .5rem; max-width: none; margin: 1rem 0 0; padding: .45rem 0;
-    border: 0; border-top: .5px solid var(--rule); border-bottom: .5px solid var(--rule); }
-  html.tb .opener .listen .listen-top { display: none; }
-  html.tb .opener .listen audio { flex: 1; min-width: 0; height: 36px; }
-  html.tb .opener .listen .listen-tools { margin: 0; }
-  html.tb .opener .listen .rate { border: 0; padding: .3rem .2rem; font-size: 14px; }
-
-  /* contents: one line until tapped */
-  html.tb details.contents { margin: 0 0 1.8rem; padding: .55rem 0; }
-  html.tb details.contents > summary::after { content: " +"; letter-spacing: 0; color: var(--red); }
-  html.tb details.contents[open] > summary::after { content: " –"; }
-
-  /* margin notes in the text: quieter */
-  html.tb .prose > aside.gloss { border-left: 0; padding-left: 0; margin: .35rem 0 .6rem 1.6em; font-size: 13.5px; color: var(--muted); }
-  html.tb .prose > aside.gloss b { font-size: 11.5px; color: var(--ink-2); }
-  html.tb .prose h2 { margin: 2.2rem 0 .9rem; }
-}
-@media (max-width: 600px) { html.tb .opener:has(.listen) + details.contents { border-top: 0; } }
-
-/* EB Garamond: a lighter face, so slightly heavier weights and larger small text keep it crisp on screens */
-html.tb .prose strong, html.tb .prose b { font-weight: 650; }
-html.tb .prose > aside.gloss, html.tb .facts, html.tb .opener .provenance, html.tb .tb-sec { font-weight: 450; }
-html.tb .prose > aside.gloss { font-size: 15px; }
-html.tb .prose .where, html.tb .prose table.data, html.tb .prose figcaption, html.tb .prose p[id^="ref-"] { font-size: 15.5px; }
-html.tb .opener h1 { font-weight: 450; }
-html.tb[data-theme="dark"] body { font-weight: 400; }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body { font-weight: 400; } }
-@media (max-width: 600px) { html.tb .prose > aside.gloss { font-size: 14.5px; } }
-
-html.tb .titlepage .tp-def{max-width:30em;margin:.9em auto 0;font-size:.86em;line-height:1.45;color:var(--ink-2,#5a5040);text-align:center;font-style:normal}
-html.tb .titlepage .tp-def b{font-weight:600;letter-spacing:.02em}
-@media (max-width:600px){html.tb .titlepage .tp-def{font-size:.8em;padding:0 .6em}}
-
-/* Contents: give each lesson room — more air, and a short centred rule between entries instead of a full-width hairline */
-html.tb .card a { padding: .85rem 0 .9rem; border-bottom: 0; }
-html.tb .card { position: relative; }
-html.tb .card + .card::before { content: ""; display: block; width: 4.5rem; margin: 0 auto; border-top: 1px solid var(--faint); }
-html.tb .cards .month + .card::before { display: none; }
-html.tb .card .csub { margin-top: .35rem; }
-@media (max-width: 600px) {
-  html.tb .card a { padding: .95rem 0 1rem; }
-  html.tb .card .cmeta { margin-top: .15rem; }
-}
-
-html.tb .card .read-mark { font: italic 13px/1 var(--serif-tb); color: var(--muted); letter-spacing: .02em; margin-left: .35em; }
-
-html.tb .titlepage .tp-about { margin: .7rem 0 0; font: italic 15px/1.3 var(--serif-tb); }
-html.tb .titlepage .tp-about a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--faint); }
+html.tb body.about .prose { padding: 0; }
+html.tb body.about .prose p { text-align: justify; margin: 0 0 .9rem; }
+html.tb body.about .opener { margin-bottom: 1.2rem; }
+html.tb body.about .prose > section:first-child h2 { margin-top: 1rem; }
 html.tb .prose .about-steps { padding-left: 1.6em; }
 html.tb .prose .about-steps li, html.tb .prose .about-list li { margin: .45em 0; }
 html.tb .prose table.about-nums { margin: .6em auto; min-width: 16rem; }
 html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 
-/* ---------- bell (lesson alerts) in the top bar ---------- */
-html.tb .bell-wrap { position: relative; display: inline-flex; }
-html.tb .tb-btn.bell { display: grid; place-items: center; }
-html.tb .tb-btn.bell[hidden] { display: none; }
-html.tb .bell .bell-slash { display: none; }
-html.tb .bell.blocked .bell-slash { display: inline; }
-html.tb .bell.blocked { color: var(--muted); }
-html.tb .bell.on { color: var(--red); }
-html.tb .bell.on .bell-body { fill: currentColor; }
-html.tb .bell-pop { position: absolute; top: calc(100% + 10px); right: -4px; width: min(17.5rem, calc(100vw - 2rem)); z-index: 20;
-  background: var(--paper); color: var(--ink); border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px;
-  padding: .8rem .95rem .85rem; font: 400 15px/1.45 var(--serif-tb); text-align: left; box-shadow: 0 10px 28px rgba(30,26,20,.14); }
-html.tb .bell-pop[hidden] { display: none; }
-html.tb .bell-pop p { margin: 0 0 .45rem; hyphens: none; -webkit-hyphens: none; }
-html.tb .bell-pop p:last-child { margin-bottom: 0; }
-html.tb .bell-pop .bp-head { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
-html.tb .bell-pop .bp-acts { display: flex; gap: .6rem; margin-top: .7rem; }
-html.tb .bell-pop button { font: italic 14.5px/1 var(--serif-tb); padding: .5rem .8rem; background: none; color: var(--ink); border: .75px solid var(--rule); border-radius: 0; cursor: pointer; }
-html.tb .bell-pop button[data-a="on"] { color: var(--paper); background: var(--ink); }
-html.tb .bell-pop button:disabled { opacity: .6; }
-.tb-btn + .bell-wrap, .bell-wrap + .tb-btn { margin-left: 0; }
-@media (max-width: 600px) { html.tb .bell-pop { right: -40px; } }
-html.tb .brand > span:last-child { text-transform: none; letter-spacing: .12em; font-size: 14px; }
-html.tb .tb-btn.bell svg { width: 18px; height: 18px; }
-
-/* ================= alignment rework: one centred axis on every page =================
-   The sheet is symmetric: the text column sits in the middle, and the outer margins on both
-   sides are the same width. Margin notes and equation names hang in the right margin; the
-   left margin stays empty, so headings, the opener, the contents and the footer all centre
-   on the same axis as the text. Front and back matter use the same axis. */
-html.tb { --side: calc(var(--margin) + var(--gap)); --pad-x: 3rem; --wide: 44rem;
-  --sheet: min(calc(var(--measure) + 2 * var(--side) + 2 * var(--pad-x)), calc(100vw - 2rem)); }
+/* ---------- desktop: every block on the sheet's centre line ---------- */
 @media (min-width: 1101px) {
-  html.tb .book { max-width: var(--sheet); padding-left: var(--pad-x); padding-right: var(--pad-x); }
   html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext,
-  html.tb .site-foot, html.tb .az, html.tb .index-terms, html.tb .changelog, html.tb .about .prose {
+  html.tb .az, html.tb .index-terms, html.tb .changelog, html.tb .about .prose {
     max-width: var(--measure); margin-left: auto; margin-right: auto; }
   html.tb .titlepage, html.tb .home-main { max-width: var(--wide); margin-left: auto; margin-right: auto; }
-  html.tb .opener .dek, html.tb .opener .facts { margin-left: auto; margin-right: auto; }
-  /* figures widen symmetrically into both margins */
-  html.tb .prose figure { margin-left: calc(-.5 * var(--side)); margin-right: calc(-.5 * var(--side)); }
   html.tb .prose figure figcaption { max-width: var(--measure); margin-left: auto; margin-right: auto; }
-  /* top bar edges line up with the sheet edges */
-  html.tb .topbar { padding-left: max(24px, calc((100vw - var(--sheet)) / 2)); padding-right: max(24px, calc((100vw - var(--sheet)) / 2)); }
 }
-html.tb .site-foot { margin-left: auto; margin-right: auto; }
-@media (max-width: 1100px) { html.tb .site-foot { max-width: none; } }
 
-/* margin notes placed by script (desktop): glossary notes level with their paragraph,
-   equation names level with the equation number, never overlapping */
-html.tb .prose.notes-js { position: relative; }
-html.tb .prose.notes-js > aside.gloss.placed { position: absolute; float: none; clear: none; margin: 0;
-  right: calc(-1 * var(--side)); width: var(--margin); }
-html.tb .prose > aside.eqnote { font: italic 14.5px/1.38 var(--serif-tb); color: var(--ink-2); }
+/* ---------- tablets: one column; margin notes drop into the text ---------- */
 @media (max-width: 1100px) {
-  html.tb .prose > aside.eqnote { margin: 1.1rem 0 -.6rem; text-align: center; font-size: 12px; font-style: normal;
+  html.tb { --margin: 0rem; --gap: 0rem; }
+  html.tb .book { max-width: 44rem; padding: 3.2rem 2.4rem 2.4rem; }
+  html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext, html.tb .site-foot,
+  html.tb .titlepage, html.tb .home-main, html.tb .az, html.tb .index-terms, html.tb .changelog { max-width: none; }
+  html.tb .prose > aside.gloss { float: none; width: auto; margin: .5rem 0 .7rem 1.6em; padding-left: .8em; border-left: .5px solid var(--faint); }
+}
+
+/* ---------- phones: a quieter page ---------- */
+@media (max-width: 600px) {
+  html.tb body { font-size: 19px; line-height: 1.55; }
+  html.tb .book { margin: 0; padding: 1.8rem 1.2rem 2rem; box-shadow: none; }
+  /* top bar: tiles, the section you are in, the bell and the theme switch */
+  html.tb .topbar { gap: .7rem; }
+  html.tb .topbar .tb-tag, html.tb .tb-pct, html.tb .brand > span:last-child, html.tb .plates-btn { display: none; }
+  html.tb .topbar .tb-no { text-align: left; }
+  html.tb .topbar .tb-no::before { display: none; }
+  html.tb .tb-sec { font-size: 11px; letter-spacing: .16em; color: var(--ink-2); }
+  html.tb .tb-btn { border: 0; width: 32px; height: 32px; }
+  html.tb .mt { width: 22px; height: 26px; font-size: 12px; border-width: 1px; }
+  html.tb .bell-pop { right: -40px; }
+  /* slimmer pipe and joints, no hover labels */
+  html.tb #pipe { height: 6px; }
+  html.tb #pipe .flange { top: -4.6px; width: 7.7px; height: 13.2px; margin-left: -3.85px; }
+  html.tb #pipe .pipe-end { top: -4.6px; height: 13.2px; }
+  html.tb #pipe .fl-tip { display: none; }
+  /* opener */
+  html.tb .opener { margin-bottom: 1.4rem; }
+  html.tb .opener h1 { font-size: 1.85rem; }
+  html.tb .titlepage h1 { font-size: 2.4rem; }
+  html.tb .lesson-no { font-size: 12.5px; letter-spacing: .34em; }
+  html.tb .area { margin: .3rem 0 1rem; font-size: 15px; }
+  html.tb .opener .dek-sub { font-size: 16.5px; }
+  html.tb .orn { margin: 1rem auto .9rem; width: 46%; }
+  html.tb .synopsis { font-size: 15.5px; text-align: left; }
+  html.tb .dek { font-size: 15.5px; line-height: 1.5; margin-bottom: .8rem; color: var(--ink-2); }
+  html.tb .facts { font-size: 12px; letter-spacing: .04em; margin-bottom: .2rem; }
+  html.tb .opener .provenance { font-size: 12px; line-height: 1.45; }
+  html.tb .opener .provenance a { text-decoration: none; }
+  html.tb .ep { max-width: none; gap: .6rem; margin-top: .9rem; }
+  /* contents: one line until tapped */
+  html.tb .contents ol { columns: 1; }
+  html.tb details.contents { margin: 0 0 1.8rem; padding: .55rem 0; }
+  html.tb details.contents > summary::after { content: " +"; letter-spacing: 0; color: var(--red); }
+  html.tb details.contents[open] > summary::after { content: " –"; }
+  /* text and notes */
+  html.tb .prose > p, html.tb .prose li, html.tb .prose aside.box p, html.tb .cl-entry li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  html.tb .prose h2 { margin: 2.2rem 0 .9rem; }
+  html.tb .prose .eq-line { padding: 0 2rem 0 0; }
+  html.tb .prose > aside.gloss { border-left: 0; padding-left: 0; margin: .35rem 0 .6rem 1.6em; font-size: 14.5px; color: var(--muted); }
+  html.tb .prose > aside.gloss b { font-size: 11.5px; color: var(--ink-2); }
+  html.tb .prose > aside.brush { font-size: 13.5px; margin: .4rem 0 .7rem; padding-left: .7rem; }
+  html.tb .prose > aside.brush b, html.tb .prose > aside.brush a { display: inline; }
+  html.tb .prose > aside.brush b::after { content: " · "; color: var(--muted); letter-spacing: 0; }
+  html.tb .prose > aside.brush a { margin: 0; font-size: 14.5px; }
+  html.tb .prose > aside.brush .b-src { display: none; }
+  /* home list */
+  html.tb body.home .tb-tag { display: none; }
+  html.tb .card a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; padding: .95rem 0 1rem; }
+  html.tb .card .lead { display: none; }
+  html.tb .card .cmeta { grid-column: 2 / -1; font-size: 13px; margin-top: .15rem; }
+}
+
+/* equation names in the text (tablets and phones): a small spaced heading above the equation.
+   Kept last so the phone rule for glossary notes (which share the "gloss" class) does not override it. */
+@media (max-width: 1100px) {
+  html.tb .prose > aside.eqnote { margin: 1.1rem 0 -.6rem; padding: 0; border: 0; text-align: center; font-size: 12px; font-style: normal;
     letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 }
 
-/* lesson opener: title, subtitle, ornament, synopsis, then the practical facts */
-html.tb .opener .dek-sub { margin: .7rem auto 0; max-width: 30rem; font: italic 18px/1.4 var(--serif-tb); color: var(--ink-2); text-wrap: balance; }
-html.tb .opener .synopsis { margin: 0 0 1.1rem; font-style: normal; font-size: 16px; line-height: 1.55; text-align: justify; color: var(--ink); hyphens: auto; }
-html.tb .opener .synopsis b { font-size: 12.5px; letter-spacing: .14em; color: var(--ink); }
-@media (max-width: 600px) {
-  html.tb .opener .dek-sub { font-size: 16.5px; }
-  html.tb .opener .synopsis { display: block; font-size: 15.5px; text-align: left; }
-}
-
-/* About: same text column, justification and indents as a lesson */
-html.tb body.about .prose { padding: 0; }
-html.tb body.about .prose p { text-align: justify; margin: 0 0 .9rem; }
-html.tb body.about .opener { margin-bottom: 1.2rem; }
-html.tb body.about .prose > section:first-child h2 { margin-top: 1rem; }
-/* Greek letters keep their shape in upper-case running heads (α must not become A) */
-html.tb .nt { text-transform: none; letter-spacing: 0; }
-/* equation names: the closing full stop only in the margin version */
-@media (min-width: 1101px) { html.tb .prose > aside.eqnote::after { content: "."; } }
-
-/* alerts panel: above the reading pipe, and on lesson pages it opens below the pipe, not across it */
-html.tb .topbar { z-index: 7; }
-html.tb body.lesson .bell-pop { top: calc(100% + 38px); }
-@media (max-width: 600px) { html.tb body.lesson .bell-pop { top: calc(100% + 22px); } }
-
-/* ================= dark mode: one palette everywhere =================
-   The classic stylesheet's own colour variables (and its dark-mode overrides on :root) used to leak
-   through: a blue-grey backdrop behind the lesson text, a teal sketch box, odd tiles. Every classic
-   variable is now mapped onto the paper-and-ink palette, with a selector strong enough to beat the
-   classic :root rules in both themes, so light and dark each come from one set of colours. */
-html.tb:not(.x-unused) {
-  --bg: var(--paper); --card: var(--paper); --grid: transparent; --frame: var(--rule); --kicker: var(--red);
-  --petrol: var(--ink); --petrol-ink: var(--ink); --petrol-pale: transparent; --petrol-wash: transparent;
-  --amber: var(--red); --amber-line: var(--red); --amber-wash: transparent;
-  --link: var(--ink); --th-bg: transparent; --th-ink: var(--ink); --sans: var(--serif-tb); --head: var(--serif-tb);
-}
-/* the classic grid-softening backdrop has no job on paper */
-html.tb body.lesson .prose::before, html.tb .consulted::before { content: none; display: none; }
-/* process sketches: a ruled box on the page, not a coloured panel */
-html.tb pre.sketch { background: transparent; color: var(--ink); border: .75px solid var(--faint); border-radius: 0; box-shadow: none; }
-/* title tiles and the running-head tiles follow the palette in both themes */
-html.tb:not(.x-unused) .mt, html.tb:not(.x-unused) .el { border-color: var(--rule); }
-html.tb:not(.x-unused) .mt-c, html.tb:not(.x-unused) .el-c { background: var(--paper); color: var(--ink); }
-html.tb:not(.x-unused) .mt-he, html.tb:not(.x-unused) .el-he { background: var(--ink); color: var(--paper); }
-
-/* dark only: quieter rules and pipe, plates dimmed so they sit on the page instead of glowing */
-html.tb[data-theme="dark"] { --pipe-line: #8C7F66; }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) { --pipe-line: #8C7F66; } }
-html.tb[data-theme="dark"] #pipe, html.tb[data-theme="dark"] #pipe .flange { border-color: var(--pipe-line); }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) #pipe, html.tb:not([data-theme="light"]) #pipe .flange { border-color: var(--pipe-line); } }
-html.tb[data-theme="dark"] .prose figure .plate { background: #D8CFBA; filter: brightness(.9); }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .prose figure .plate { background: #D8CFBA; filter: brightness(.9); } }
-html.tb[data-theme="dark"] .opener .listen audio { filter: invert(.88) sepia(.25) hue-rotate(-10deg); }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .opener .listen audio { filter: invert(.88) sepia(.25) hue-rotate(-10deg); } }
-
-/* pipe fluid: paper-and-ink in dark mode too (the classic teal used to win on dark devices) */
-html.tb:not(.x-unused) #pipe #progress { background-color: var(--fluid); }
-html.tb:not(.x-unused) #pipe .flange.wet { background: var(--fluid); border-color: var(--fluid); }
-
-/* ---------- the episode player: one quiet line under the facts, no box ---------- */
-html.tb .ep { display: flex; align-items: center; gap: .75rem; max-width: 26rem; margin: 1rem auto 0; padding: 0;
-  font: italic 15px/1 var(--serif-tb); color: var(--ink-2); }
-html.tb .ep audio { display: none; }
-html.tb .ep-play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: .75px solid var(--rule); background: transparent;
-  color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
-html.tb .ep-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
-html.tb .ep .i-pause { display: none; }
-html.tb .ep.playing .i-play { display: none; }
-html.tb .ep.playing .i-pause { display: inline; }
-html.tb .ep.playing .ep-play svg { margin-left: 0; }
-html.tb .ep-play:hover { background: var(--ink); color: var(--paper); }
-html.tb .ep-label { flex: none; color: var(--ink); }
-html.tb .ep-bar { position: relative; flex: 1; min-width: 4rem; height: 18px; cursor: pointer; }
-html.tb .ep-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: .75px solid var(--faint); }
-html.tb .ep-fill { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: 0; background: var(--ink); }
-html.tb .ep-fill::after { content: ""; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-html.tb .ep-time { flex: none; font-variant-numeric: lining-nums tabular-nums; font-size: 14px; }
-html.tb .ep .rate { flex: none; border: 0; background: none; padding: .3rem .1rem; font: italic 14px/1 var(--serif-tb); color: var(--ink-2); cursor: pointer; }
-html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
-@media (max-width: 600px) { html.tb .ep { max-width: none; gap: .6rem; margin-top: .9rem; } }
-
-/* ---------- left margin: "Brush up" — a quick, high-quality refresher for a prerequisite ---------- */
-html.tb .prose > aside.brush { display: block; margin: .6rem 0 .9rem; padding: 0 0 0 .8rem; border-left: .75px solid var(--faint);
-  font: 400 14px/1.4 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; }
-html.tb .prose > aside.brush b { display: block; font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 0 0 .15rem; }
-html.tb .prose > aside.brush .b-topic { display: block; font-style: italic; font-size: 15px; color: var(--ink); margin-bottom: .2rem; }
-html.tb .prose > aside.brush .b-why { display: block; margin-bottom: .3rem; }
-html.tb .prose > aside.brush a { display: block; color: var(--ink); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
-html.tb .prose > aside.brush a[target="_blank"]::after { content: " \2197\FE0E"; font-size: .85em; color: var(--ink-2); text-decoration: none; }
-html.tb .prose > aside.brush .b-src { display: block; font-style: italic; font-size: 13px; color: var(--muted); margin-top: .1rem; }
-@media (min-width: 1101px) {
-  html.tb .prose > aside.brush { float: left; clear: left; width: var(--margin); margin: .25rem 0 .6rem calc(-1 * var(--side)); padding: 0; border: 0; text-align: right; }
-  html.tb .prose.notes-js > aside.brush.placed { position: absolute; float: none; clear: none; margin: 0; left: calc(-1 * var(--side)); width: var(--margin); }
-}
-@media (max-width: 600px) {
-  /* phones: two quiet lines — "BRUSH UP · Topic" and the link */
-  html.tb .prose > aside.brush { font-size: 13.5px; margin: .4rem 0 .7rem; padding-left: .7rem; }
-  html.tb .prose > aside.brush b, html.tb .prose > aside.brush .b-topic { display: inline; }
-  html.tb .prose > aside.brush b::after { content: " · "; color: var(--muted); letter-spacing: 0; }
-  html.tb .prose > aside.brush .b-topic { font-size: 14px; }
-  html.tb .prose > aside.brush .b-why, html.tb .prose > aside.brush .b-src { display: none; }
-  html.tb .prose > aside.brush a { margin-top: .15rem; font-size: 13.5px; color: var(--ink-2); }
-}
-
-/* Sharpen notes: just the word, the topic (the link) and who published it */
-html.tb .prose > aside.brush b { letter-spacing: .24em; }
-html.tb .prose > aside.brush a { font-style: italic; font-size: 15.5px; line-height: 1.35; color: var(--ink); }
-html.tb .prose > aside.brush .b-src { font-size: 12.5px; margin-top: .15rem; }
-@media (max-width: 600px) {
-  html.tb .prose > aside.brush b, html.tb .prose > aside.brush a { display: inline; }
-  html.tb .prose > aside.brush a { font-size: 14.5px; margin: 0; }
-  html.tb .prose > aside.brush .b-src { display: none; }
-}
-
-/* colophon: the work behind the lesson */
-html.tb .colophon { max-width: var(--measure); margin: 2.2rem auto 0; padding: .8rem 0 0; border-top: .5px solid var(--faint);
-  font: italic 14px/1.55 var(--serif-tb); color: var(--ink-2); text-align: center; }
-html.tb .colophon b { font-style: normal; font-weight: 400; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
-html.tb .colophon .num { font-style: normal; font-variant-numeric: lining-nums; color: var(--ink); }
-
-/* figures sit inside the text column (the wider column no longer needs them to spill into the margins) */
-@media (min-width: 1101px) {
-  html.tb .prose figure { margin-left: auto; margin-right: auto; max-width: 100%; }
-}
-html.tb .prose figure .plate, html.tb .prose figure img, html.tb .prose figure svg { max-width: 100%; height: auto; }
-
-/* enlarged figure: a comfortable size that always fits the screen, never a full-width blow-up */
-html.tb #zoom .zsvg { width: min(760px, 92vw); max-width: 92vw; max-height: 88vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-html.tb #zoom .zsvg svg { width: 100%; height: auto; max-height: calc(88vh - 24px); }
-html.tb #zoom img { max-width: min(760px, 92vw); max-height: 88vh; object-fit: contain; }
-
-/* enlarged figure: half the screen on computers and tablets; nearly full width on phones (half a phone is too small to read) */
-html.tb #zoom .zsvg { width: 50vw; max-width: 50vw; max-height: 60vh; padding: 10px; }
-html.tb #zoom .zsvg svg { max-height: calc(60vh - 20px); }
-html.tb #zoom img { max-width: 50vw; max-height: 60vh; }
-@media (max-width: 700px) {
-  html.tb #zoom .zsvg, html.tb #zoom img { width: 94vw; max-width: 94vw; }
-}
-
-html.tb #zoom .zsvg.pfd { width: 92vw; max-width: 92vw; max-height: 90vh; overflow: auto; }
-html.tb #zoom .zsvg.pfd svg, html.tb #zoom .zsvg.pfd img { max-height: calc(90vh - 20px); max-width: 100%; }
-
-/* the episode rule is draggable: a bigger target, a knob that grows under the finger */
-html.tb .ep-bar { height: 28px; touch-action: none; }
-html.tb .ep-fill::after { width: 9px; height: 9px; right: -4.5px; top: -3.5px; transition: transform .12s; }
-html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1.45); }
-html.tb .ep.dragging .ep-bar { cursor: grabbing; }
-html.tb .ep-time { min-width: 6.6em; text-align: right; }
-
-/* ================= the reading pipe, drawn like a pipe =================
-   It runs between the sheet's edges (not the whole window), ends in a flanged inlet and outlet,
-   and each section joint is a bolted flange pair. Hover a joint to read the section; click to go there. */
-@media (min-width: 1101px) {
-  html.tb #pipe { left: calc((100vw - var(--sheet)) / 2); right: calc((100vw - var(--sheet)) / 2); height: 9px; }
-}
-html.tb #pipe { border-top-width: 1.25px; border-bottom-width: 1.25px; box-shadow: inset 0 1.5px 0 rgba(0,0,0,.06); }
-html.tb #pipe .pipe-end { position: absolute; top: -6px; width: 5px; height: 19px; z-index: 3; background: var(--paper);
-  border: 1.25px solid var(--rule); box-sizing: border-box; pointer-events: none; }
-html.tb #pipe .pipe-end.in { left: -3px; }
-html.tb #pipe .pipe-end.out { right: -3px; }
-/* a section joint: two flange plates with a gasket line between them */
-html.tb #pipe .flange { top: -6px; width: 7px; height: 19px; margin-left: -3.5px; background: transparent; border: 0;
-  pointer-events: auto; cursor: pointer; }
-html.tb #pipe .flange::before, html.tb #pipe .flange::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2.5px;
-  background: var(--paper); border: 1px solid var(--rule); box-sizing: border-box; transition: background .2s, border-color .2s; }
-html.tb #pipe .flange::before { left: 0; }
-html.tb #pipe .flange::after { right: 0; }
-html.tb:not(.x-unused) #pipe .flange.wet { background: transparent; }
-html.tb #pipe .flange.wet::before, html.tb #pipe .flange.wet::after { background: var(--fluid); border-color: var(--fluid); }
-/* a wider, invisible hit area so the joint is easy to hover or tap */
-html.tb #pipe .flange { box-shadow: 0 0 0 7px transparent; }
-html.tb #pipe .fl-tip { position: absolute; top: 24px; left: 50%; transform: translateX(-50%) translateY(-3px); white-space: nowrap;
-  padding: .3rem .55rem; background: var(--paper); border: .75px solid var(--rule); color: var(--ink);
-  font: italic 13px/1.2 var(--serif-tb); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
-html.tb #pipe .flange:hover .fl-tip { opacity: 1; transform: translateX(-50%); }
-html.tb #pipe .flange:hover::before, html.tb #pipe .flange:hover::after { border-color: var(--red); }
-@media (max-width: 600px) {
-  html.tb #pipe .flange { top: -4px; height: 12px; width: 5px; margin-left: -2.5px; }
-  html.tb #pipe .flange::before, html.tb #pipe .flange::after { width: 2px; }
-  html.tb #pipe .pipe-end { top: -4px; height: 12px; width: 4px; }
-  html.tb #pipe .fl-tip { display: none; }
-}
-html.tb[data-theme="dark"] #pipe .flange::before, html.tb[data-theme="dark"] #pipe .flange::after,
-html.tb[data-theme="dark"] #pipe .pipe-end { border-color: var(--pipe-line); }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) #pipe .flange::before, html.tb:not([data-theme="light"]) #pipe .flange::after,
-  html.tb:not([data-theme="light"]) #pipe .pipe-end { border-color: var(--pipe-line); } }
-
-/* ---- flange joints drawn from a real bolted joint (two flanges, gasket, studs and nuts) ---- */
-html.tb #pipe { top: 70px; }
-@media (max-width: 899px) { html.tb #pipe { top: 64px; } }
-html.tb #pipe .flange { top: -9.5px; width: 14px; height: 26px; margin-left: -7px; }
-html.tb #pipe .flange::before, html.tb #pipe .flange::after { content: none; }
-html.tb #pipe .fj { display: block; width: 100%; height: 100%; overflow: visible; }
-html.tb #pipe .fj .pl { fill: var(--paper); stroke: var(--rule); stroke-width: .9; transition: fill .25s, stroke .25s; }
-html.tb #pipe .fj .gk { stroke: var(--rule); stroke-width: .6; }
-html.tb #pipe .fj .st { stroke: var(--rule); stroke-width: .9; }
-html.tb #pipe .fj .nt { fill: var(--rule); }
-html.tb #pipe .flange.wet .fj .pl { fill: var(--fluid); stroke: var(--fluid); }
-html.tb #pipe .flange.wet .fj .gk { stroke: var(--paper); }
-html.tb #pipe .flange:hover .fj .pl { stroke: var(--red); }
-html.tb #pipe .flange:hover .fj .nt, html.tb #pipe .flange:hover .fj .st { fill: var(--red); stroke: var(--red); }
-html.tb #pipe .fl-tip { top: 30px; }
-html.tb #pipe .pipe-end { top: -9.5px; height: 26px; width: 4px; }
-html.tb body.lesson .bell-pop { top: calc(100% + 48px); }
-html.tb[data-theme="dark"] #pipe .fj .pl, html.tb[data-theme="dark"] #pipe .fj .gk, html.tb[data-theme="dark"] #pipe .fj .st { stroke: var(--pipe-line); }
-html.tb[data-theme="dark"] #pipe .fj .nt { fill: var(--pipe-line); }
-@media (prefers-color-scheme: dark) {
-  html.tb:not([data-theme="light"]) #pipe .fj .pl, html.tb:not([data-theme="light"]) #pipe .fj .gk, html.tb:not([data-theme="light"]) #pipe .fj .st { stroke: var(--pipe-line); }
-  html.tb:not([data-theme="light"]) #pipe .fj .nt { fill: var(--pipe-line); } }
-@media (max-width: 600px) {
-  html.tb #pipe .flange { top: -7px; width: 10px; height: 19px; margin-left: -5px; }
-  html.tb #pipe .pipe-end { top: -7px; height: 19px; }
-}
-/* the pipe hangs on the running head's rule: no gap for the page to show through, joints drawn over the bar's edge */
-html.tb #pipe { top: 62px; z-index: 8; }
-@media (max-width: 899px) { html.tb #pipe { top: 56px; } }
-html.tb body.lesson .bell-pop { top: calc(100% + 44px); }
-/* smaller joints: just proud of the pipe, like a sketch at scale */
-html.tb #pipe .flange { top: -5px; width: 9px; height: 16px; margin-left: -4.5px; }
-html.tb #pipe .pipe-end { top: -5px; height: 16px; width: 3px; }
-html.tb #pipe .fl-tip { top: 20px; }
-@media (max-width: 600px) {
-  html.tb #pipe .flange { top: -4px; width: 7px; height: 12px; margin-left: -3.5px; }
-  html.tb #pipe .pipe-end { top: -4px; height: 12px; }
-}
-/* joints 10% larger */
-html.tb #pipe .flange { top: -5.8px; width: 10px; height: 17.6px; margin-left: -5px; }
-html.tb #pipe .pipe-end { top: -5.8px; height: 17.6px; }
-@media (max-width: 600px) {
-  html.tb #pipe .flange { top: -4.6px; width: 7.7px; height: 13.2px; margin-left: -3.85px; }
-  html.tb #pipe .pipe-end { top: -4.6px; height: 13.2px; }
+@media print {
+  html.tb body, html.tb .book { background: #fff; box-shadow: none; margin: 0; }
+  html.tb .topbar, html.tb #pipe, html.tb .prevnext, html.tb .consulted { display: none; }
+  html.tb .prose figure, html.tb .prose aside.box, html.tb .prose table { break-inside: avoid; }
+  html.tb .prose h2 { break-after: avoid; }
 }

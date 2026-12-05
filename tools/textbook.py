@@ -3,7 +3,7 @@
 Renders lesson, home, changelog and index-of-terms pages in the style of a traditional engineering
 textbook: EB Garamond type, chapter-style openers, section marks, italic shoulder notes, equations numbered
 flush right, engraved plates, ruled tables. It reuses build.py's data and helpers and keeps every
-element the site script relies on (topbar ids, contents links for the section spy, player, notify slot,
+element the site script relies on (topbar ids, contents links for the section spy, player, alert bell,
 card data attributes for search and filters), so all site features work in both designs.
 The classic design is untouched: set "design": "classic" and rebuild to return to it.
 """
@@ -233,7 +233,6 @@ def lesson_page(meta, body, prev_l, next_l, B):
     kicker = re.sub(r"\s*·\s*lesson\s*\d+\s*$", "", meta.get("kicker", ""), flags=re.I)
     area = kicker.split("·")[0].strip().title() if kicker else ""
     area = area.replace(" And ", " and ").replace(" Of ", " of ").replace(" & ", " & ")
-    numbered = [t for _, t, no in contents if no]
     toc_spy = "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc)
     contents_html = "".join(f'<li><a href="#{i}">{("§ " + no + " ") if no else ""}{e(t)}</a></li>' for i, t, no in contents)
     prov = B.provenance(meta)
