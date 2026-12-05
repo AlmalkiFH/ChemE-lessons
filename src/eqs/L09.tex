@@ -1,0 +1,20 @@
+%% INLET AIR ENTHALPY (1)
+h_{a,\text{in}} \approx h_s(T_{wb})
+%% MERKEL ENERGY BALANCE (2)
+L\,c_{pw}\,dT = K a\,dV\,\big(h_s(T) - h_a\big)
+%% AIR OPERATING LINE (3)
+h_a(T) = h_{a,\text{in}} + \frac{L}{G}\,c_{pw}\,(T - T_c)
+%% MERKEL NUMBER (4)
+\text{Me} = \frac{KaV}{L} = \int_{T_c}^{T_h} \frac{c_{pw}\,dT}{h_s(T) - h_a(T)}
+%% HEAT LOAD (5)
+Q = L\,c_{pw}\,(T_h - T_c)
+%% TOWER CHARACTERISTIC (6)
+\frac{KaV}{L} = C_T\left(\frac{L}{G}\right)^{n} \qquad n \approx -0.6
+%% FAN AFFINITY (7)
+G \propto N \qquad P_\text{fan} \propto N^{3}
+%% PLANT POWER (8)
+P_\text{tot}(N) = P_\text{fan,d}\,N^{3} + P_\text{comp}\big(T_c(N)\big)
+%% EVAPORATION (9)
+E = G\,(\omega_\text{out} - \omega_\text{in})
+%% WATER BALANCE (10)
+B = \frac{E}{C-1} \qquad M = \frac{E\,C}{C-1}

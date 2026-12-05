@@ -121,5 +121,24 @@
    "bytes": 3038402,
    "seconds": 506
   }
+ },
+ {
+  "number": 9,
+  "date": "2026-12-05",
+  "date_human": "5 Dec 2026",
+  "title": "Cooling Towers and the Wet-Bulb Limit",
+  "subtitle": "Why humidity, not air temperature, sets your cold water; why the last degree of approach is the most expensive one; and why running the fans flat out is rarely the cheapest way to run a plant.",
+  "kicker": "HEAT & MASS TRANSFER · COOLING TOWERS · LESSON 09",
+  "read_min": 14,
+  "tags": [
+   "Heat transfer",
+   "Energy",
+   "Economics"
+  ],
+  "audio": {
+   "file": "audio/L09.mp3",
+   "bytes": 3492290,
+   "seconds": 582
+  }
  }
 ]

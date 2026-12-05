@@ -1,0 +1,105 @@
+{
+ "nom": [
+  [
+   "h_{a,\\text{in}},\\ h_a",
+   "enthalpy of entering air, of bulk air",
+   "kJ/kg dry air"
+  ],
+  [
+   "h_s(T)",
+   "enthalpy of saturated air at water temperature T",
+   "kJ/kg dry air"
+  ],
+  [
+   "T_{wb}",
+   "wet-bulb temperature",
+   "°C"
+  ],
+  [
+   "L,\\ G",
+   "water, dry-air mass flow",
+   "kg/s"
+  ],
+  [
+   "c_{pw}",
+   "specific heat of water",
+   "kJ/(kg·K)"
+  ],
+  [
+   "T,\\ T_c,\\ T_h",
+   "water, cold-water, hot-water temperature",
+   "°C"
+  ],
+  [
+   "K,\\ a,\\ V",
+   "mass-transfer coefficient, area per fill volume, fill volume",
+   "kg/(m²·s), m²/m³, m³"
+  ],
+  [
+   "\\text{Me}",
+   "Merkel number, KaV/L",
+   "–"
+  ],
+  [
+   "Q",
+   "heat load",
+   "MW"
+  ],
+  [
+   "C_T,\\ n",
+   "fill characteristic constant and exponent",
+   "–"
+  ],
+  [
+   "N",
+   "fan speed, fraction of design",
+   "–"
+  ],
+  [
+   "P_\\text{fan},\\ P_\\text{fan,d},\\ P_\\text{comp},\\ P_\\text{tot}",
+   "fan, design fan, compressor, total power",
+   "kW"
+  ],
+  [
+   "E,\\ B,\\ M",
+   "evaporation, blowdown, make-up",
+   "m³/h"
+  ],
+  [
+   "\\omega_\\text{in},\\ \\omega_\\text{out}",
+   "humidity ratio of entering and leaving air",
+   "kg/kg dry air"
+  ],
+  [
+   "C",
+   "cycles of concentration",
+   "–"
+  ]
+ ],
+ "gloss": [
+  [
+   "wet bulb",
+   "Temperature read by a thermometer with a wet wick in moving air; very nearly the temperature at which the air would saturate itself by evaporating water."
+  ],
+  [
+   "approach",
+   "Cold-water temperature minus the wet bulb of the entering air; the smaller it is, the bigger the tower."
+  ],
+  [
+   "Lewis factor",
+   "Heat-transfer coefficient divided by the mass-transfer coefficient times the humid specific heat; close to one for air and water."
+  ],
+  [
+   "Merkel number",
+   "Number of transfer units KaV/L a tower must provide for a given range, approach and water-to-air ratio."
+  ],
+  [
+   "Poppe method",
+   "A more rigorous cooling-tower model that keeps the evaporated water and the true outlet-air state, unlike Merkel's simplification."
+  ],
+  [
+   "cycles of concentration",
+   "Ratio of dissolved solids in the circulating water to those in the make-up water."
+  ]
+ ]
+}
