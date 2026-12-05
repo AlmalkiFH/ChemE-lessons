@@ -661,3 +661,11 @@ html.tb[data-theme="dark"] #pipe .fj .nt { fill: var(--pipe-line); }
 html.tb #pipe { top: 62px; z-index: 8; }
 @media (max-width: 899px) { html.tb #pipe { top: 56px; } }
 html.tb body.lesson .bell-pop { top: calc(100% + 44px); }
+/* smaller joints: just proud of the pipe, like a sketch at scale */
+html.tb #pipe .flange { top: -5px; width: 9px; height: 16px; margin-left: -4.5px; }
+html.tb #pipe .pipe-end { top: -5px; height: 16px; width: 3px; }
+html.tb #pipe .fl-tip { top: 20px; }
+@media (max-width: 600px) {
+  html.tb #pipe .flange { top: -4px; width: 7px; height: 12px; margin-left: -3.5px; }
+  html.tb #pipe .pipe-end { top: -4px; height: 12px; }
+}
