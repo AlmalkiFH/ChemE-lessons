@@ -524,3 +524,26 @@ html.tb .ep-time { flex: none; font-variant-numeric: lining-nums tabular-nums; f
 html.tb .ep .rate { flex: none; border: 0; background: none; padding: .3rem .1rem; font: italic 14px/1 var(--serif-tb); color: var(--ink-2); cursor: pointer; }
 html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
 @media (max-width: 600px) { html.tb .ep { max-width: none; gap: .6rem; margin-top: .9rem; } }
+
+/* ---------- left margin: "Brush up" — a quick, high-quality refresher for a prerequisite ---------- */
+html.tb .prose > aside.brush { display: block; margin: .6rem 0 .9rem; padding: 0 0 0 .8rem; border-left: .75px solid var(--faint);
+  font: 400 14px/1.4 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; }
+html.tb .prose > aside.brush b { display: block; font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 0 0 .15rem; }
+html.tb .prose > aside.brush .b-topic { display: block; font-style: italic; font-size: 15px; color: var(--ink); margin-bottom: .2rem; }
+html.tb .prose > aside.brush .b-why { display: block; margin-bottom: .3rem; }
+html.tb .prose > aside.brush a { display: block; color: var(--ink); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
+html.tb .prose > aside.brush a[target="_blank"]::after { content: " \2197\FE0E"; font-size: .85em; color: var(--ink-2); text-decoration: none; }
+html.tb .prose > aside.brush .b-src { display: block; font-style: italic; font-size: 13px; color: var(--muted); margin-top: .1rem; }
+@media (min-width: 1101px) {
+  html.tb .prose > aside.brush { float: left; clear: left; width: var(--margin); margin: .25rem 0 .6rem calc(-1 * var(--side)); padding: 0; border: 0; text-align: right; }
+  html.tb .prose.notes-js > aside.brush.placed { position: absolute; float: none; clear: none; margin: 0; left: calc(-1 * var(--side)); width: var(--margin); }
+}
+@media (max-width: 600px) {
+  /* phones: two quiet lines — "BRUSH UP · Topic" and the link */
+  html.tb .prose > aside.brush { font-size: 13.5px; margin: .4rem 0 .7rem; padding-left: .7rem; }
+  html.tb .prose > aside.brush b, html.tb .prose > aside.brush .b-topic { display: inline; }
+  html.tb .prose > aside.brush b::after { content: " · "; color: var(--muted); letter-spacing: 0; }
+  html.tb .prose > aside.brush .b-topic { font-size: 14px; }
+  html.tb .prose > aside.brush .b-why, html.tb .prose > aside.brush .b-src { display: none; }
+  html.tb .prose > aside.brush a { margin-top: .15rem; font-size: 13.5px; color: var(--ink-2); }
+}

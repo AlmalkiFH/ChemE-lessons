@@ -706,3 +706,5 @@ body.lesson .prose::before, .consulted::before {
 @keyframes flpop { 0% { transform: scaleY(1); } 40% { transform: scaleY(1.45); box-shadow: 0 0 10px #6FA3AA; } 100% { transform: scaleY(1); } }
 @keyframes fldrain { 0% { opacity: .5; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #pipe .stream.drift { animation: none; } #pipe .flange.pop, #pipe .flange.drain { animation: none; } }
+
+.prose > aside.brush { display: none; }

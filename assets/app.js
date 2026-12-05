@@ -268,21 +268,22 @@
   if (TB) (function () {
     var prose = document.querySelector('body.lesson .prose'); if (!prose) return;
     var tbNotes = [].slice.call(prose.querySelectorAll(':scope > aside.gloss'));
-    if (!tbNotes.length) return;
+    var leftNotes = [].slice.call(prose.querySelectorAll(':scope > aside.brush'));
+    if (!tbNotes.length && !leftNotes.length) return;
     var wide = matchMedia('(min-width: 1101px)');
     function target(n) {
       var a = n.nextElementSibling;
-      while (a && a.tagName === 'ASIDE' && a.classList.contains('gloss')) a = a.nextElementSibling;
+      while (a && a.tagName === 'ASIDE' && (a.classList.contains('gloss') || a.classList.contains('brush'))) a = a.nextElementSibling;
       return a;
     }
     function lay() {
       if (!wide.matches) {
         prose.classList.remove('notes-js');
-        tbNotes.forEach(function (n) { n.classList.remove('placed'); n.style.top = ''; });
+        tbNotes.concat(leftNotes).forEach(function (n) { n.classList.remove('placed'); n.style.top = ''; });
         return;
       }
       prose.classList.add('notes-js');
-      tbNotes.forEach(function (n) { n.classList.add('placed'); });
+      tbNotes.concat(leftNotes).forEach(function (n) { n.classList.add('placed'); });
       var base = prose.getBoundingClientRect().top, floor = -1e9;
       // wide figures reach into the margin: no note may sit beside one
       var blocks = [].map.call(prose.querySelectorAll(':scope > figure, :scope > .table-wrap.wide'), function (f) {
@@ -304,6 +305,16 @@
         blocks.forEach(function (bk) { if (top < bk[1] && top + h > bk[0]) top = bk[1]; });
         n.style.top = Math.round(top) + 'px';
         floor = top + n.offsetHeight + 14;
+      });
+      // left margin: brush-up notes, level with the paragraph that raises the subject
+      var lfloor = -1e9;
+      leftNotes.forEach(function (n) {
+        var a = target(n), top = a ? a.getBoundingClientRect().top - base : 0;
+        top = Math.max(top, lfloor);
+        var h = n.offsetHeight;
+        blocks.forEach(function (bk) { if (top < bk[1] && top + h > bk[0]) top = bk[1]; });
+        n.style.top = Math.round(top) + 'px';
+        lfloor = top + h + 18;
       });
     }
     var raf = 0; function soon() { cancelAnimationFrame(raf); raf = requestAnimationFrame(lay); }

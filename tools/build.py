@@ -582,6 +582,38 @@ def glossary(body, num):
     return str(soup)
 
 
+def brushups(body, num):
+    """Left-margin 'Brush up' notes: a quick, high-quality refresher for a prerequisite, placed beside the
+    paragraph where the subject first comes up. Data: src/side/LNN.json "brush": [{anchor, topic, why, title, source, url}]."""
+    f = SRC / "side" / f"L{num:02d}.json"
+    items = json.loads(f.read_text()).get("brush", []) if f.exists() else []
+    if not items or DESIGN != "textbook":
+        return body
+    e = html.escape
+    soup = BeautifulSoup(body, "html.parser")
+    blocks = [b for b in soup.find_all(["p", "li", "h3"], recursive=True)
+              if not b.find_parent(["table", "figure", "details"]) and b.find_parent("li") is None]
+    for it in items:
+        words = [re.escape(w) for w in it["anchor"].split()]
+        pat = re.compile(r"(?<![A-Za-z])" + r"\s+".join(words) + r"(?![A-Za-z])")
+        for bl in blocks:
+            if pat.search(bl.get_text(" ")):
+                anchor = bl.find_parent("aside") or (bl.find_parent(["ol", "ul"]) if bl.name == "li" else bl)
+                url = it["url"]
+                ext = url.startswith("http")
+                link = (f'<a href="{e(url, quote=True)}"' + (' target="_blank" rel="noopener noreferrer"' if ext else "")
+                        + f'>{e(it["title"])}</a>')
+                note = BeautifulSoup(
+                    f'<aside class="brush"><b>Brush up</b><span class="b-topic">{e(it["topic"])}</span>'
+                    f'<span class="b-why">{e(it["why"])}</span>{link}<span class="b-src">{e(it["source"])}</span></aside>',
+                    "html.parser")
+                anchor.insert_before(note)
+                break
+        else:
+            print(f"  brush-up anchor not found in L{num:02d}: {it['anchor']}", file=sys.stderr)
+    return str(soup)
+
+
 SUB_RE = re.compile(r"(?<![\w/.:#=-])([A-Za-zΔαβγδεηκλμνρσταφψω]{1,3})_(\{[^}]{1,12}\}|[A-Za-z0-9∞]{1,6}(?:,[A-Za-z0-9]{1,4})?)(?![\w/])")
 
 
@@ -823,6 +855,7 @@ def build():
         body = prose_subscripts(body)
         body = link_refs(body)
         body = glossary(body, num)
+        body = brushups(body, num)
         meta["_sources"] = count_sources(body)
         full = {**auto, **meta}
         full["number"] = num

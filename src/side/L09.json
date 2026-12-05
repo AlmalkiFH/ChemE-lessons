@@ -101,5 +101,47 @@
    "cycles of concentration",
    "Ratio of dissolved solids in the circulating water to those in the make-up water."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "enthalpy of moist air",
+   "topic": "Psychrometrics",
+   "why": "How the humidity, enthalpy and wet-bulb temperature of moist air are defined, per kilogram of dry air.",
+   "title": "Water vapour in air: lecture notes",
+   "source": "MIT OpenCourseWare, course 4.42J",
+   "url": "https://ocw.mit.edu/courses/4-42j-fundamentals-of-energy-in-buildings-fall-2010/a860d453697831aca223049667c430bb_MIT4_42JF10_water_vapor.pdf"
+  },
+  {
+   "anchor": "Lewis factor",
+   "topic": "Heat and mass transfer together",
+   "why": "Why evaporation and heat transfer follow the same laws, which is what lets Merkel merge them.",
+   "title": "A Heat Transfer Textbook, §11.7 Simultaneous heat and mass transfer",
+   "source": "Lienhard & Lienhard, MIT, free edition",
+   "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf"
+  },
+  {
+   "anchor": "number of transfer units",
+   "topic": "Transfer units",
+   "why": "The same idea in an ordinary heat exchanger: how many transfer units a duty needs.",
+   "title": "A Heat Transfer Textbook, §3.3 Heat exchanger effectiveness",
+   "source": "Lienhard & Lienhard, MIT, free edition",
+   "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf"
+  },
+  {
+   "anchor": "fan power with its cube",
+   "topic": "Affinity laws",
+   "why": "Where the cube law comes from, and when it misleads.",
+   "title": "Lesson I: Throttling, Static Head and the Limits of the Affinity Laws",
+   "source": "ChE Metis",
+   "url": "L01.html"
+  },
+  {
+   "anchor": "COP",
+   "topic": "Refrigeration cycle and COP",
+   "why": "How a vapour-compression cycle works and why a warmer condenser costs compressor power.",
+   "title": "Notes on Thermodynamics, §3.8.3 Vapour-compression cycles",
+   "source": "Purdue University, ME 200 (Wassgren)",
+   "url": "https://engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec35_Reading_Wassgren.pdf"
+  }
  ]
 }
