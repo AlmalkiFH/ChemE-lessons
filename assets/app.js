@@ -349,6 +349,11 @@
       var open = function () {
         var src = pl.querySelector('svg, img'); if (!src) return;
         var box = document.createElement('div'); box.className = 'zsvg'; box.appendChild(src.cloneNode(true));
+        // process flow diagrams are dense drawings: open them large, not at half the screen
+        var fig = pl.closest('figure'), cap = fig && fig.querySelector('figcaption');
+        var pfd = /process flow|flow diagram|\bPFD\b|P&ID|flowsheet|process sketch/i.test((cap ? cap.textContent : '') + ' ' + ((fig && fig.querySelector('img')) ? fig.querySelector('img').src : ''))
+          || /pfd/i.test(src.getAttribute('src') || src.id || '');
+        box.classList.toggle('pfd', pfd);
         zz.innerHTML = ''; zz.appendChild(box); zz.classList.add('on');
       };
       pl.addEventListener('click', open);
