@@ -11,7 +11,7 @@ html.tb {
   --bg: var(--paper); --card: #FAF6EA; --frame: var(--rule); --petrol: var(--ink); --kicker: var(--red);
   --serif-tb: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --head: var(--serif-tb); --sans: var(--serif-tb);
-  --measure: 34rem; --margin: 12.5rem; --gap: 2.2rem;
+  --measure: 41rem; --margin: 12.5rem; --gap: 2.2rem;
   color-scheme: light; scroll-padding-top: 70px;
 }
 @media (prefers-color-scheme: dark) {
@@ -416,7 +416,7 @@ html.tb .tb-btn.bell svg { width: 18px; height: 18px; }
    sides are the same width. Margin notes and equation names hang in the right margin; the
    left margin stays empty, so headings, the opener, the contents and the footer all centre
    on the same axis as the text. Front and back matter use the same axis. */
-html.tb { --side: calc(var(--margin) + var(--gap)); --pad-x: 3rem; --wide: 40rem;
+html.tb { --side: calc(var(--margin) + var(--gap)); --pad-x: 3rem; --wide: 44rem;
   --sheet: min(calc(var(--measure) + 2 * var(--side) + 2 * var(--pad-x)), calc(100vw - 2rem)); }
 @media (min-width: 1101px) {
   html.tb .book { max-width: var(--sheet); padding-left: var(--pad-x); padding-right: var(--pad-x); }
@@ -557,3 +557,9 @@ html.tb .prose > aside.brush .b-src { font-size: 12.5px; margin-top: .15rem; }
   html.tb .prose > aside.brush a { font-size: 14.5px; margin: 0; }
   html.tb .prose > aside.brush .b-src { display: none; }
 }
+
+/* colophon: the work behind the lesson */
+html.tb .colophon { max-width: var(--measure); margin: 2.2rem auto 0; padding: .8rem 0 0; border-top: .5px solid var(--faint);
+  font: italic 14px/1.55 var(--serif-tb); color: var(--ink-2); text-align: center; }
+html.tb .colophon b { font-style: normal; font-weight: 400; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+html.tb .colophon .num { font-style: normal; font-variant-numeric: lining-nums; color: var(--ink); }

@@ -93,3 +93,10 @@ Do not show the author's name anywhere on the site.
 ## Sharpen notes (left margin, optional; trial in Lesson 09)
 
 `src/side/LNN.json` may hold `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note shows the word Sharpen, the topic (linked) and the publisher. It sits in the left margin beside the first paragraph containing `anchor`, and points to a short refresher on a prerequisite the lesson assumes. Use only high-quality, free sources: university course notes or open textbooks from universities, standards bodies, national labs or government agencies, or an earlier ChE Metis lesson (`"url": "L01.html"`). No blogs, vendor marketing or forums. Two to five per lesson; skip it when nothing needs brushing up.
+
+## Colophon (effort ledger, required fields when available)
+
+The end of each lesson shows a Colophon counted from the lesson itself (equations, figures, terms, words) plus what the run recorded in `src/LNN.meta.json`:
+- `"sources_consulted"`: entries in `src/sources/LNN.json`.
+- `"fact_check": {"checked": N, "corrected": N, "removed": N}`: the tally from the independent fact-check.
+- `"tokens": {"fact_check": N}`: the verifier's token usage exactly as the system reports it when the verifier agent finishes (`subagent_tokens`). Add `"total"` only if the run's own total is reported by the system. Never estimate a token count; leave the field out instead.

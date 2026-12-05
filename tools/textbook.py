@@ -72,6 +72,39 @@ def topbar(home, tag, sec, extra="", pct=False):
             '</svg></button></nav>')
 
 
+def colophon(meta, body):
+    """The work behind the lesson, counted from the lesson itself and from what the run recorded in meta.json.
+    Nothing here is estimated: a figure that was not recorded is simply left out."""
+    from bs4 import BeautifulSoup as BS
+    soup = BS(body, "html.parser")
+    prose = BS(body, "html.parser")
+    for x in prose.select("aside, .eq, figure, table, h2, h3"):
+        x.decompose()
+    words = len(prose.get_text(" ").split())
+    eqs = len(soup.select("div.eq"))
+    figs = len(soup.select("figure"))
+    terms = len(soup.select("aside.gloss:not(.eqnote)"))
+    refs, further, _ = meta.get("_sources", (0, 0, None))
+    fc = meta.get("fact_check") or {}
+    tok = meta.get("tokens") or {}
+    n = lambda v: f'<span class="num">{v:,}</span>'
+    bits = []
+    if meta.get("sources_consulted"):
+        bits.append(f"{n(meta['sources_consulted'])} sources read")
+    if refs:
+        bits.append(f"{n(refs)} cited")
+    if fc.get("checked"):
+        t = f"{n(fc['checked'])} claims fact-checked"
+        extra = [f"{n(fc[k])} {w}" for k, w in (("corrected", "corrected"), ("removed", "removed")) if fc.get(k)]
+        bits.append(t + (" (" + ", ".join(extra) + ")" if extra else ""))
+    bits += [f"{n(eqs)} equations", f"{n(figs)} figures", f"{n(terms)} terms defined", f"{n(words)} words"]
+    if tok.get("total"):
+        bits.append(f"{n(tok['total'])} AI tokens to research, write and check")
+    elif tok.get("fact_check"):
+        bits.append(f"{n(tok['fact_check'])} AI tokens spent on the independent fact-check")
+    return f'<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>'
+
+
 def tb_player(meta, B):
     """A one-line episode player: play button, 'Listen', a hairline progress rule, time, speed."""
     a = meta.get("audio")
@@ -250,6 +283,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 {body}
 </main>
 {B.consulted_list(meta)}
+{colophon(meta, body)}
 <nav class="prevnext">{''.join(nav)}</nav>
 <footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
