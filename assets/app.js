@@ -502,17 +502,16 @@
     }).catch(function () {});
 })();
 
-// home: newspaper-style edition line in the top bar
+// home: today's date in the top bar
 (function () {
   var ed = document.getElementById('tb-ed'); if (!ed) return;
   var d = new Date();
   var day = d.toLocaleDateString('en-GB', { weekday: 'short' });
   var date = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  var no = String(ed.dataset.ed).padStart(2, '0');
   var short = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
   ed.innerHTML = '<span class="long"></span><span class="short"></span>';
-  ed.firstChild.textContent = day + ' ' + date + '  ·  Edition ' + no;
-  ed.lastChild.textContent = short + ' · No. ' + no;
+  ed.firstChild.textContent = day + ' ' + date;
+  ed.lastChild.textContent = short;
 })();
 
 // lesson: reading progress as a pipe. The fluid follows the page with a little inertia; the flow pattern

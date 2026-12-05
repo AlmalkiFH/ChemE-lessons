@@ -64,7 +64,7 @@ def greek_safe(html_text):
 def topbar(home, tag, sec, extra="", pct=False):
     return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true">'
             f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
-            f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>'
+            f'<span class="tb-no">' + (f'<span class="tb-tag">{tag}</span>' if tag else '') + f'<span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>'
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
             + extra + bell() +
             '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
@@ -333,7 +333,7 @@ def home_page(index, B):
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="home">
-{topbar('index.html', 'No.', f'<span class="tb-ed" id="tb-ed" data-ed="{n}"></span>')}
+{topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>')}
 <article class="book">
 <header class="titlepage">
 <div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span></div></div>
