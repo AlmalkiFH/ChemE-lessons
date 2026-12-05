@@ -630,3 +630,34 @@ html.tb[data-theme="dark"] #pipe .flange::before, html.tb[data-theme="dark"] #pi
 html.tb[data-theme="dark"] #pipe .pipe-end { border-color: var(--pipe-line); }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) #pipe .flange::before, html.tb:not([data-theme="light"]) #pipe .flange::after,
   html.tb:not([data-theme="light"]) #pipe .pipe-end { border-color: var(--pipe-line); } }
+
+/* ---- flange joints drawn from a real bolted joint (two flanges, gasket, studs and nuts) ---- */
+html.tb #pipe { top: 70px; }
+@media (max-width: 899px) { html.tb #pipe { top: 64px; } }
+html.tb #pipe .flange { top: -9.5px; width: 14px; height: 26px; margin-left: -7px; }
+html.tb #pipe .flange::before, html.tb #pipe .flange::after { content: none; }
+html.tb #pipe .fj { display: block; width: 100%; height: 100%; overflow: visible; }
+html.tb #pipe .fj .pl { fill: var(--paper); stroke: var(--rule); stroke-width: .9; transition: fill .25s, stroke .25s; }
+html.tb #pipe .fj .gk { stroke: var(--rule); stroke-width: .6; }
+html.tb #pipe .fj .st { stroke: var(--rule); stroke-width: .9; }
+html.tb #pipe .fj .nt { fill: var(--rule); }
+html.tb #pipe .flange.wet .fj .pl { fill: var(--fluid); stroke: var(--fluid); }
+html.tb #pipe .flange.wet .fj .gk { stroke: var(--paper); }
+html.tb #pipe .flange:hover .fj .pl { stroke: var(--red); }
+html.tb #pipe .flange:hover .fj .nt, html.tb #pipe .flange:hover .fj .st { fill: var(--red); stroke: var(--red); }
+html.tb #pipe .fl-tip { top: 30px; }
+html.tb #pipe .pipe-end { top: -9.5px; height: 26px; width: 4px; }
+html.tb body.lesson .bell-pop { top: calc(100% + 48px); }
+html.tb[data-theme="dark"] #pipe .fj .pl, html.tb[data-theme="dark"] #pipe .fj .gk, html.tb[data-theme="dark"] #pipe .fj .st { stroke: var(--pipe-line); }
+html.tb[data-theme="dark"] #pipe .fj .nt { fill: var(--pipe-line); }
+@media (prefers-color-scheme: dark) {
+  html.tb:not([data-theme="light"]) #pipe .fj .pl, html.tb:not([data-theme="light"]) #pipe .fj .gk, html.tb:not([data-theme="light"]) #pipe .fj .st { stroke: var(--pipe-line); }
+  html.tb:not([data-theme="light"]) #pipe .fj .nt { fill: var(--pipe-line); } }
+@media (max-width: 600px) {
+  html.tb #pipe .flange { top: -7px; width: 10px; height: 19px; margin-left: -5px; }
+  html.tb #pipe .pipe-end { top: -7px; height: 19px; }
+}
+/* the pipe hangs on the running head's rule: no gap for the page to show through, joints drawn over the bar's edge */
+html.tb #pipe { top: 62px; z-index: 8; }
+@media (max-width: 899px) { html.tb #pipe { top: 56px; } }
+html.tb body.lesson .bell-pop { top: calc(100% + 44px); }

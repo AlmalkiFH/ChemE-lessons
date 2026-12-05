@@ -512,6 +512,13 @@
   var tocLinks = [].slice.call(document.querySelectorAll('.toc a'));
   var fl = heads.map(function (h, i) {
     var s = document.createElement('span'); s.className = 'flange';
+    // a bolted flange joint, as drawn on a piping sketch: two raised-face flanges, a gasket, studs with nuts both sides
+    s.innerHTML = '<svg class="fj" viewBox="0 0 14 26" aria-hidden="true">'
+      + '<rect class="pl" x="3" y="0.5" width="3.6" height="25" rx="0.4"/><rect class="pl" x="7.4" y="0.5" width="3.6" height="25" rx="0.4"/>'
+      + '<line class="gk" x1="7" y1="1" x2="7" y2="25"/>'
+      + '<line class="st" x1="0.6" y1="3.4" x2="13.4" y2="3.4"/><line class="st" x1="0.6" y1="22.6" x2="13.4" y2="22.6"/>'
+      + '<rect class="nt" x="0.4" y="2" width="2.2" height="2.8"/><rect class="nt" x="11.4" y="2" width="2.2" height="2.8"/>'
+      + '<rect class="nt" x="0.4" y="21.2" width="2.2" height="2.8"/><rect class="nt" x="11.4" y="21.2" width="2.2" height="2.8"/></svg>';
     var t = (tocLinks[i] ? tocLinks[i].textContent : h.textContent).replace(/\s+/g, ' ').trim();
     var no = h.querySelector && h.querySelector('.secno');
     if (no && t.indexOf('§') !== 0) t = no.textContent.trim() + ' · ' + t.replace(/^\d+\s*[·.]?\s*/, '');
