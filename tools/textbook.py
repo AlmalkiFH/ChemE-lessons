@@ -57,10 +57,14 @@ def bell():
             '<span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span>')
 
 
+def greek_safe(html_text):
+    return re.sub(r"([\u0370-\u03FF]+)", r'<span class="nt">\1</span>', html_text)
+
+
 def topbar(home, tag, sec, extra="", pct=False):
     return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true">'
             f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
-            f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{sec}</span></span>'
+            f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>'
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
             + extra + bell() +
             '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
@@ -93,7 +97,7 @@ def transform_body(body, num, ROOT):
         words = label.title()
         for w in (" Of ", " And ", " The ", " In ", " To ", " At ", " For ", " Vs "):
             words = words.replace(w, w.lower())
-        note.string = words + "."
+        note.string = words
         name.replace_with(note)
         if eq is not None and no:
             first = eq.select_one(".eq-line")
@@ -193,6 +197,8 @@ def lesson_page(meta, body, prev_l, next_l, B):
         nav.append(f'<a class="pn next" href="L{next_l["number"]:02d}.html"><span>Lesson {roman(next_l["number"])} →</span>{e(next_l["title"])}</a>')
     else:
         nav.append("<span></span>")
+    syn = (meta.get("synopsis") or "").strip()
+    synopsis_html = f'<p class="synopsis"><b>Synopsis.</b>—{e(syn)}</p>\n' if syn else ""
     plates = '<button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button>'
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
@@ -215,10 +221,9 @@ def lesson_page(meta, body, prev_l, next_l, B):
 <p class="lesson-no">Lesson {roman(n)}</p>
 <p class="area">{e(area)}</p>
 <h1>{e(meta['title'])}</h1>
+<p class="dek-sub">{e(meta.get('subtitle', ''))}</p>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
-<p class="synopsis"><b>Synopsis.</b>—{e(" — ".join(numbered))}.</p>
-<p class="dek">{e(meta.get('subtitle', ''))}</p>
-<p class="facts">{" · ".join(facts)}</p>
+{synopsis_html}<p class="facts">{" · ".join(facts)}</p>
 {prov}
 {B.player(meta)}
 </header>

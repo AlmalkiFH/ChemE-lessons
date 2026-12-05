@@ -410,3 +410,56 @@ html.tb .bell-pop button:disabled { opacity: .6; }
 @media (max-width: 600px) { html.tb .bell-pop { right: -40px; } }
 html.tb .brand > span:last-child { text-transform: none; letter-spacing: .12em; font-size: 14px; }
 html.tb .tb-btn.bell svg { width: 18px; height: 18px; }
+
+/* ================= alignment rework: one centred axis on every page =================
+   The sheet is symmetric: the text column sits in the middle, and the outer margins on both
+   sides are the same width. Margin notes and equation names hang in the right margin; the
+   left margin stays empty, so headings, the opener, the contents and the footer all centre
+   on the same axis as the text. Front and back matter use the same axis. */
+html.tb { --side: calc(var(--margin) + var(--gap)); --pad-x: 3rem; --wide: 40rem;
+  --sheet: min(calc(var(--measure) + 2 * var(--side) + 2 * var(--pad-x)), calc(100vw - 2rem)); }
+@media (min-width: 1101px) {
+  html.tb .book { max-width: var(--sheet); padding-left: var(--pad-x); padding-right: var(--pad-x); }
+  html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext,
+  html.tb .site-foot, html.tb .az, html.tb .index-terms, html.tb .changelog, html.tb .about .prose {
+    max-width: var(--measure); margin-left: auto; margin-right: auto; }
+  html.tb .titlepage, html.tb .home-main { max-width: var(--wide); margin-left: auto; margin-right: auto; }
+  html.tb .opener .dek, html.tb .opener .facts { margin-left: auto; margin-right: auto; }
+  /* figures widen symmetrically into both margins */
+  html.tb .prose figure { margin-left: calc(-.5 * var(--side)); margin-right: calc(-.5 * var(--side)); }
+  html.tb .prose figure figcaption { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+  /* top bar edges line up with the sheet edges */
+  html.tb .topbar { padding-left: max(24px, calc((100vw - var(--sheet)) / 2)); padding-right: max(24px, calc((100vw - var(--sheet)) / 2)); }
+}
+html.tb .site-foot { margin-left: auto; margin-right: auto; }
+@media (max-width: 1100px) { html.tb .site-foot { max-width: none; } }
+
+/* margin notes placed by script (desktop): glossary notes level with their paragraph,
+   equation names level with the equation number, never overlapping */
+html.tb .prose.notes-js { position: relative; }
+html.tb .prose.notes-js > aside.gloss.placed { position: absolute; float: none; clear: none; margin: 0;
+  right: calc(-1 * var(--side)); width: var(--margin); }
+html.tb .prose > aside.eqnote { font: italic 14.5px/1.38 var(--serif-tb); color: var(--ink-2); }
+@media (max-width: 1100px) {
+  html.tb .prose > aside.eqnote { margin: 1.1rem 0 -.6rem; text-align: center; font-size: 12px; font-style: normal;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+}
+
+/* lesson opener: title, subtitle, ornament, synopsis, then the practical facts */
+html.tb .opener .dek-sub { margin: .7rem auto 0; max-width: 30rem; font: italic 18px/1.4 var(--serif-tb); color: var(--ink-2); text-wrap: balance; }
+html.tb .opener .synopsis { margin: 0 0 1.1rem; font-style: normal; font-size: 16px; line-height: 1.55; text-align: justify; color: var(--ink); hyphens: auto; }
+html.tb .opener .synopsis b { font-size: 12.5px; letter-spacing: .14em; color: var(--ink); }
+@media (max-width: 600px) {
+  html.tb .opener .dek-sub { font-size: 16.5px; }
+  html.tb .opener .synopsis { display: block; font-size: 15.5px; text-align: left; }
+}
+
+/* About: same text column, justification and indents as a lesson */
+html.tb body.about .prose { padding: 0; }
+html.tb body.about .prose p { text-align: justify; margin: 0 0 .9rem; }
+html.tb body.about .opener { margin-bottom: 1.2rem; }
+html.tb body.about .prose > section:first-child h2 { margin-top: 1rem; }
+/* Greek letters keep their shape in upper-case running heads (α must not become A) */
+html.tb .nt { text-transform: none; letter-spacing: 0; }
+/* equation names: the closing full stop only in the margin version */
+@media (min-width: 1101px) { html.tb .prose > aside.eqnote::after { content: "."; } }

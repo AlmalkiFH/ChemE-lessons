@@ -804,6 +804,8 @@ def build():
     lessons = []
     for mf in sorted(SRC.glob("L*.meta.json")):
         meta = json.loads(mf.read_text())
+        if DESIGN == "textbook" and not (meta.get("synopsis") or "").strip():
+            print(f"WARNING: {mf.name} has no synopsis (required, see README)")
         num = int(meta["number"])
         stem = f"L{num:02d}"
         email = SRC / f"{stem}.email.html"

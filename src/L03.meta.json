@@ -5,5 +5,6 @@
   "Separations",
   "Energy",
   "Economics"
- ]
+ ],
+ "synopsis": "When two components boil almost alike, the trays and the energy a distillation column needs both grow sharply. This lesson uses the Fenske and Underwood limits to show why, works through a propylene–propane splitter that needs about 38 MW of reboiler heat, and shows how a heat pump, compressing the overhead vapour to boil the bottoms, does the same job with about 3.5 MW of power."
 }

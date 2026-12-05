@@ -4,5 +4,6 @@
  "tags": [
   "Measurement & data",
   "Digital"
- ]
+ ],
+ "synopsis": "Every plant balance is off by a little, and blaming the least-trusted meter is a guess. This lesson shows how data reconciliation turns the balance into a weighted correction, how much it sharpens each meter, how statistical tests point to a faulty one, and why, in a C3/C4 fractionation case, a single extra tank-level measurement was what identified the culprit."
 }

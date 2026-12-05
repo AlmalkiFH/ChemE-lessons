@@ -8,7 +8,7 @@ Site: https://fahad9022.github.io/ChemE-lessons/
 
 | Path | What |
 |---|---|
-| `src/LNN.meta.json` | Lesson number, date (YYYY-MM-DD) and filter tags. Required. |
+| `src/LNN.meta.json` | Lesson number, date (YYYY-MM-DD), filter tags and a `synopsis`. Required. |
 | `src/LNN.email.html` | The lesson's HTML email body, exactly as sent. Converted automatically. |
 | `src/LNN.md` | Alternative source: Markdown with `::: eq NAME`, `::: result`, `::: note`, `::: challenge`, `::: sketch` blocks. |
 | `src/eqs/LNN.tex` | The lesson's equations in LaTeX, typeset with KaTeX at build time. One block per equation box, in page order: a line `%% EQUATION NAME (n)` followed by the TeX. Top-level `\qquad` splits a block onto separate lines on phones. |
@@ -32,7 +32,8 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 ## Adding a lesson
 
 1. Save the email body as `src/LNN.email.html` and each inline figure as `src/figs/LNN-attK.png`.
-2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "date": "2026-12-05", "tags": ["Heat transfer", "Economics"]}`.
+2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
+   **Synopsis (required):** two sentences, 55–70 words, plain prose, no equations or symbols. Sentence 1 states the lesson's puzzle or central fact; sentence 2 says what the lesson builds, names the case, and gives its headline result in numbers. Do not list the section names. It is shown under the title as "Synopsis.—". Example (Lesson 06): "Two exchangers on the same crude run 0.8 m/s apart: one loses an eighth of its duty in a year, the other barely fouls. This lesson explains the fouling threshold, why the same deposit hurts a high-coefficient exchanger most, and how the square-root law sets a cleaning interval, which for a hot-end crude exchanger comes out at about every eight to nine months at an opportunity gas value."
    Reuse existing tag names where they fit so the filter chips stay short.
 3. Write `src/eqs/LNN.tex` with one TeX block per equation box, same order and names as the email.
    The build stops if the count does not match or any TeX fails to compile; fix the .tex file, never the generated page.

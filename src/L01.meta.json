@@ -5,5 +5,6 @@
   "Fluid mechanics",
   "Energy",
   "Economics"
- ]
+ ],
+ "synopsis": "Two transfer systems need the same 50 m at 400 m³/h, yet a variable speed drive halves the power on one and saves only about a third on the other. This lesson builds the system curve from static head and friction, shows why the affinity-law “cube law” misleads whenever static head is present, and gives the speed floor and efficiency penalty to check before buying a drive."
 }

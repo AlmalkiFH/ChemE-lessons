@@ -4,5 +4,6 @@
  "tags": [
   "Process control",
   "Energy"
- ]
+ ],
+ "synopsis": "A sticky air damper keeps a heater’s oxygen swinging by almost ±1 % whatever the controller tuning. This lesson explains the stiction limit cycle, shows how to recognise it in plant data and confirm it in manual, and then prices the repair: the heater only saves fuel once the steadier loop lets the oxygen set point move closer to its limit, from 2.66 to 1.54 %."
 }

@@ -12,5 +12,6 @@
   "file": "audio/L09.mp3",
   "bytes": 3492290,
   "seconds": 582
- }
+ },
+ "synopsis": "No cooling tower can cool water below the wet bulb of the air entering it, and each degree closer costs more tower. This lesson builds Merkel’s enthalpy driving force, shows why tightening the approach from 4 K to 2 K roughly doubles the tower, and finds the fan speed that balances fan power against refrigeration-compressor power in a hot climate."
 }

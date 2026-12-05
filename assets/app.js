@@ -173,7 +173,11 @@
         if (!sec.dataset.title) sec.dataset.title = sec.textContent;
         var past = heads[0] && heads[0].getBoundingClientRect().top < 160;
         var label = past ? (document.documentElement.classList.contains('tb') ? '§ ' : '') + (cur + 1) + ' · ' + links[cur].textContent.replace(/^\s*\d+\s*/, '') : sec.dataset.title;
-        if (sec.textContent !== label) { sec.textContent = label; sec.classList.remove('flip'); void sec.offsetWidth; sec.classList.add('flip'); }
+        if (sec.textContent !== label) {
+          // keep Greek letters lower-case-shaped in the upper-case running head
+          sec.innerHTML = label.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+            .replace(/([\u0370-\u03FF]+)/g, '<span class="nt">$1</span>');
+          sec.classList.remove('flip'); void sec.offsetWidth; sec.classList.add('flip'); }
       }
     };
     window.addEventListener('scroll', function () { if (!spy) { spy = true; requestAnimationFrame(mark); } }, { passive: true });
@@ -227,6 +231,56 @@
     place(); window.addEventListener('resize', place); window.addEventListener('load', place);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   }
+
+  // textbook design, desktop: hang margin notes in the right margin. A glossary note sits level with the
+  // first line of its paragraph; an equation name sits level with the equation number. Notes never overlap:
+  // a note that would collide is pushed down below the one before it.
+  if (TB) (function () {
+    var prose = document.querySelector('body.lesson .prose'); if (!prose) return;
+    var tbNotes = [].slice.call(prose.querySelectorAll(':scope > aside.gloss'));
+    if (!tbNotes.length) return;
+    var wide = matchMedia('(min-width: 1101px)');
+    function target(n) {
+      var a = n.nextElementSibling;
+      while (a && a.tagName === 'ASIDE' && a.classList.contains('gloss')) a = a.nextElementSibling;
+      return a;
+    }
+    function lay() {
+      if (!wide.matches) {
+        prose.classList.remove('notes-js');
+        tbNotes.forEach(function (n) { n.classList.remove('placed'); n.style.top = ''; });
+        return;
+      }
+      prose.classList.add('notes-js');
+      tbNotes.forEach(function (n) { n.classList.add('placed'); });
+      var base = prose.getBoundingClientRect().top, floor = -1e9;
+      // wide figures reach into the margin: no note may sit beside one
+      var blocks = [].map.call(prose.querySelectorAll(':scope > figure, :scope > .table-wrap.wide'), function (f) {
+        var r = f.getBoundingClientRect(); return [r.top - base - 8, r.bottom - base + 8]; });
+      tbNotes.forEach(function (n) {
+        var a = target(n), top = 0;
+        var lh = parseFloat(getComputedStyle(n).lineHeight) || 20;
+        if (a) {
+          if (n.classList.contains('eqnote')) {
+            var no = a.querySelector('.eqno') || a, r = no.getBoundingClientRect();
+            top = r.top + r.height / 2 - base - lh / 2;
+          } else {
+            var ar = a.getBoundingClientRect(), alh = parseFloat(getComputedStyle(a).lineHeight) || lh;
+            top = ar.top - base + (alh - lh) / 2;
+          }
+        }
+        top = Math.max(top, floor);
+        var h = n.offsetHeight;
+        blocks.forEach(function (bk) { if (top < bk[1] && top + h > bk[0]) top = bk[1]; });
+        n.style.top = Math.round(top) + 'px';
+        floor = top + n.offsetHeight + 14;
+      });
+    }
+    var raf = 0; function soon() { cancelAnimationFrame(raf); raf = requestAnimationFrame(lay); }
+    lay(); window.addEventListener('resize', soon); window.addEventListener('load', soon);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    if ('ResizeObserver' in window) new ResizeObserver(soon).observe(prose);
+  })();
 
   // click a figure to view it full size
   var figs = document.querySelectorAll('.prose figure img');

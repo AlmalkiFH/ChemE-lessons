@@ -4,5 +4,6 @@
  "tags": [
   "Reaction engineering",
   "Process safety"
- ]
+ ],
+ "synopsis": "A runaway is decided less by the cooling failure than by how much unreacted feed the reactor holds when it happens. This lesson builds the heat balance and the worst-case temperature after a cooling failure, then shows on a 10 m³ semi-batch reactor how starting 30 K colder raises that worst case from 103 to 146 °C, and why a feed interlock buys more safety than extra cooling."
 }
