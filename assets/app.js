@@ -197,7 +197,7 @@
       if ('mediaSession' in navigator && window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: document.querySelector('h1').textContent, artist: 'Daily ChE', album: 'Lesson ' + String(n2).padStart(2, '0'),
-          artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '3000x3000', type: 'image/jpeg' }]
+          artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '1400x1400', type: 'image/jpeg' }]
         });
       }
     });
