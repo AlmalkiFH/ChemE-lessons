@@ -12,7 +12,8 @@
    "Energy",
    "Economics"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart…"
  },
  {
   "number": 2,
@@ -26,7 +27,8 @@
    "Process safety",
    "Thermodynamics"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal…"
  },
  {
   "number": 3,
@@ -41,7 +43,8 @@
    "Energy",
    "Economics"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam…"
  },
  {
   "number": 4,
@@ -55,7 +58,8 @@
    "Reaction engineering",
    "Process safety"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Heat generation grows exponentially and removal only linearly."
  },
  {
   "number": 5,
@@ -69,7 +73,8 @@
    "Process control",
    "Energy"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Retuning can't fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point."
  },
  {
   "number": 6,
@@ -88,7 +93,8 @@
    "file": "audio/L06.mp3",
    "bytes": 1628642,
    "seconds": 271
-  }
+  },
+  "teaser": "Why some exchangers foul and others do not, how to read a fouling trend, and how often cleaning pays."
  },
  {
   "number": 7,
@@ -102,7 +108,8 @@
    "Measurement & data",
    "Digital"
   ],
-  "audio": null
+  "audio": null,
+  "teaser": "Weighted least squares, the global and measurement tests, and why redundancy decides what a plant balance can tell you."
  },
  {
   "number": 8,
@@ -120,7 +127,8 @@
    "file": "audio/L08.mp3",
    "bytes": 3038402,
    "seconds": 506
-  }
+  },
+  "teaser": "The oxygen-transport physics behind CUI, two-clock remaining life for small-bore lines, and when insulation costs…"
  },
  {
   "number": 9,
@@ -139,6 +147,7 @@
    "file": "audio/L09.mp3",
    "bytes": 3492290,
    "seconds": 582
-  }
+  },
+  "teaser": "Why humidity, not air temperature, sets your cold water."
  }
 ]

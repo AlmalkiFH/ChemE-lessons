@@ -699,6 +699,7 @@ def page(meta, body, prev_l, next_l):
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Daily ChE">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">\n<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="lesson" data-lesson="{n}">
@@ -734,6 +735,14 @@ def ext_links(h):
         if "target=" in tag: return tag
         return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
     return re.sub(r'<a\s[^>]*href="https?://[^"]*"[^>]*>', fix, h)
+
+
+def teaser(sub, limit=118):
+    """One line for the lesson alert: the subtitle's first sentence or clause, cut at a word."""
+    t = re.split(r"(?<=[.!?])\s|;\s", (sub or "").strip())[0].rstrip(" .;:,")
+    if len(t) > limit:
+        t = t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return t + ("" if t.endswith(("?", "!", "…")) else ".")
 
 
 def stats_row(cells):
@@ -820,8 +829,10 @@ def build():
         prev_l = lessons[i - 1][0] if i > 0 else None
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
         (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(ext_links(page(m, body, prev_l, next_l)))
-        index.append({k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
-                                             "read_min", "tags", "audio")})
+        entry = {k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
+                                        "read_min", "tags", "audio")}
+        entry["teaser"] = m.get("teaser") or teaser(m.get("subtitle", ""))
+        index.append(entry)
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     (ROOT / "index.html").write_text(index_page(index))
     (ROOT / "changelog.html").write_text(changelog_page(index))
@@ -875,6 +886,7 @@ def changelog_page(index):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Daily ChE">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="page">
@@ -966,6 +978,7 @@ def index_page(index):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Daily ChE">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">

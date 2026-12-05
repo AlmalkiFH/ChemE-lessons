@@ -101,6 +101,16 @@ async function sendBatch(env, job) {
   return { done: false, sent: job.sent };
 }
 
+// Alert text: title = lesson number and title; body = one-line hook, then read and listen times.
+function alertFor(l, nn, env) {
+  const bits = [];
+  if (l.read_min) bits.push(`${l.read_min} min read`);
+  if (l.audio && l.audio.seconds) bits.push(`🎧 ${Math.floor(l.audio.seconds / 60)}:${String(l.audio.seconds % 60).padStart(2, '0')}`);
+  const hook = l.teaser || '';
+  return { title: `L${nn} · ${l.title}`, body: [hook, bits.join(' · ')].filter(Boolean).join('\n'),
+           url: `${env.SITE}/lessons/L${nn}.html` };
+}
+
 async function tick(env) {
   const pending = await env.SUBS.get('job', 'json');
   if (pending) return sendBatch(env, pending);                      // finish the current lesson first
@@ -113,7 +123,7 @@ async function tick(env) {
   if (latest.number <= last) return { nothing_new: last };
   const nn = String(latest.number).padStart(2, '0');
   const job = { lesson: latest.number, cursor: null, sent: 0, removed: 0,
-    payload: JSON.stringify({ title: `New lesson ${nn}`, body: latest.title, url: `${env.SITE}/lessons/L${nn}.html` }) };
+    payload: JSON.stringify(alertFor(latest, nn, env)) };
   await env.SUBS.put('last', String(latest.number));               // claim it before sending, so it is sent once
   return sendBatch(env, job);
 }

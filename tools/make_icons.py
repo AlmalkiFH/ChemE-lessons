@@ -29,15 +29,13 @@ def icon(size, path, pad=0.0, tight=False):
     S = size * 4
     im = Image.new("RGB", (S, S), PAPER)
     d = ImageDraw.Draw(im)
-    detail = size >= 120
+    detail = False                       # element names are unreadable at icon sizes
     inner = S * (1 - 2 * pad)
-    tw = inner * (0.5 if tight else 0.43)
+    tw = inner * 0.46
     th = tw * 1.18
     x0 = (S - 2 * tw) / 2
-    y0 = (S - th) / 2 - S * 0.02
+    y0 = (S - th) / 2
     tiles(d, x0, y0, tw, th, detail)
-    if not tight:
-        d.rectangle([x0, y0 + th + S * 0.05, x0 + tw * 0.8, y0 + th + S * 0.075], fill=RED)
     im.resize((size, size), Image.LANCZOS).save(path, optimize=True)
 
 
