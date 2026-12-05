@@ -574,3 +574,11 @@ html.tb .prose figure .plate, html.tb .prose figure img, html.tb .prose figure s
 html.tb #zoom .zsvg { width: min(760px, 92vw); max-width: 92vw; max-height: 88vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 html.tb #zoom .zsvg svg { width: 100%; height: auto; max-height: calc(88vh - 24px); }
 html.tb #zoom img { max-width: min(760px, 92vw); max-height: 88vh; object-fit: contain; }
+
+/* enlarged figure: half the screen on computers and tablets; nearly full width on phones (half a phone is too small to read) */
+html.tb #zoom .zsvg { width: 50vw; max-width: 50vw; max-height: 60vh; padding: 10px; }
+html.tb #zoom .zsvg svg { max-height: calc(60vh - 20px); }
+html.tb #zoom img { max-width: 50vw; max-height: 60vh; }
+@media (max-width: 700px) {
+  html.tb #zoom .zsvg, html.tb #zoom img { width: 94vw; max-width: 94vw; }
+}
