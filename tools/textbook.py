@@ -1,4 +1,4 @@
-"""Textbook design for ChE Metis (src/site.json: {"design": "textbook"}).
+"""Textbook design for ChE Mētis (src/site.json: {"design": "textbook"}).
 
 Renders lesson, home, changelog and index-of-terms pages in the style of a traditional engineering
 textbook: EB Garamond type, chapter-style openers, section marks, italic shoulder notes, equations numbered
@@ -20,7 +20,7 @@ HEAD_LINKS = """<meta name="theme-color" content="#F5EFDF" media="(prefers-color
 <link rel="manifest" href="{r}manifest.webmanifest">
 <link rel="icon" href="{r}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="ChE Metis">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
 <link rel="preload" href="{r}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>"""
 
 
@@ -35,7 +35,7 @@ def roman(n):
 
 
 def og(title, desc, url, B):
-    return (f'<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Metis">'
+    return (f'<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             f'<meta property="og:url" content="{e(B.SITE_URL + url)}">'
             f'<meta property="og:image" content="{e(B.SITE_URL)}assets/icon-512.png">'
@@ -62,8 +62,8 @@ def greek_safe(html_text):
 
 
 def topbar(home, tag, sec, extra="", pct=False):
-    return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true">'
-            f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
+    return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true">'
+            f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a>'
             f'<span class="tb-no">' + (f'<span class="tb-tag">{tag}</span>' if tag else '') + f'<span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>'
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
             + extra + bell() +
@@ -337,7 +337,8 @@ def home_page(index, B):
 <article class="book">
 <header class="titlepage">
 <div class="el-tiles" role="img" aria-label="ChE spelled with two periodic-table tiles: carbon, atomic number 6, atomic weight 12.011; helium, atomic number 2, atomic weight 4.0026"><div class="el el-c" title="Carbon · group 14, period 2 · [He] 2s² 2p²"><span class="z">6</span><span class="sym">C</span><span class="nm">Carbon</span><span class="aw">12.011</span></div><div class="el el-he" title="Helium · group 18, period 1 · 1s²"><span class="z">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="aw">4.0026</span></div></div>
-<h1>ChE Metis</h1>
+<h1>ChE Mētis</h1>
+<p class="tp-greek" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</p>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
 <p class="tp-about"><a href="about.html">About this site</a></p>
 </header>
@@ -392,8 +393,8 @@ def terms_page(index, B):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Index of Terms — {B.SITE_TITLE}</title>
-<meta name="description" content="Every term defined in the ChE Metis lessons, A to Z, with the lesson that explains it.">
-{og("Index of Terms — ChE Metis", "Every term defined in the ChE Metis lessons, A to Z.", "terms.html", B)}
+<meta name="description" content="Every term defined in the ChE Mētis lessons, A to Z, with the lesson that explains it.">
+{og("Index of Terms — ChE Mētis", "Every term defined in the ChE Mētis lessons, A to Z.", "terms.html", B)}
 {HEAD_LINKS.format(r='')}
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">
@@ -463,7 +464,7 @@ def about_page(index, B):
 
     body = "".join([
         sec(1, "What This Is", """
-<p><b>ChE Metis</b> is a set of short working lessons for chemical engineers. Each one is built around a single real industrial problem, explained from first principles, worked through with real numbers, priced in money, and finished with the judgment call an experienced engineer would make.</p>
+<p><b>ChE Mētis</b> is a set of short working lessons for chemical engineers. Each one is built around a single real industrial problem, explained from first principles, worked through with real numbers, priced in money, and finished with the judgment call an experienced engineer would make.</p>
 <p>The name comes from the Greek <i>mē·tis</i> (μῆτις): the kind of intelligence that comes only from experience. It is the knowledge of the helmsman who reads the water, or the operator who hears a pump before the alarm does: knowing how a real plant will behave, not just what the textbook says. That is the skill these lessons try to build.</p>"""),
         sec(2, "Why", """
 <p>University teaches the equations. Plants reward something else: knowing which number matters, what a decision costs, and whether an answer makes sense before anyone acts on it. That judgment usually takes years on the job to build, and how fast it comes depends a great deal on luck: which unit you land in, which senior engineer happens to explain things, and how often your daily work asks you to think rather than to fill in a form.</p>
@@ -508,7 +509,7 @@ def about_page(index, B):
 <p>The site has no analytics and no tracking. Reading progress and settings are kept only on your own device. If you turn on alerts, the only thing stored is the anonymous address your browser gives for delivering them, and turning alerts off deletes it.</p>
 <p>Changes to the site are listed in the <a href="changelog.html">Changelog</a>.</p>"""),
     ])
-    desc = "What ChE Metis is, why it exists, and how each lesson is built and checked."
+    desc = "What ChE Mētis is, why it exists, and how each lesson is built and checked."
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>
@@ -516,7 +517,7 @@ def about_page(index, B):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About — {B.SITE_TITLE}</title>
 <meta name="description" content="{e(desc)}">
-{og("About — ChE Metis", desc, "about.html", B)}
+{og("About — ChE Mētis", desc, "about.html", B)}
 {HEAD_LINKS.format(r='')}
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">

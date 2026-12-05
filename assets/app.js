@@ -1,4 +1,4 @@
-// ChE Metis — small client behaviours. Storage is per-device and optional.
+// ChE Mētis — small client behaviours. Storage is per-device and optional.
 (function () {
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -267,7 +267,7 @@
       ep.playbackRate = store.get('ej-rate') || 1;
       if ('mediaSession' in navigator && window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: document.querySelector('h1').textContent, artist: 'ChE Metis', album: 'Lesson ' + String(n2).padStart(2, '0'),
+          title: document.querySelector('h1').textContent, artist: 'ChE Mētis', album: 'Lesson ' + String(n2).padStart(2, '0'),
           artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '1400x1400', type: 'image/jpeg' }]
         });
       }
@@ -460,7 +460,7 @@
 
   function menu() {
     var st = state();
-    if (st === 'install') return open('<p class="bp-head">Lesson alerts</p><p>On iPhone, alerts work from the Home Screen app. Tap <b>Share</b>, then <b>Add to Home Screen</b>, and open ChE Metis from there.</p>');
+    if (st === 'install') return open('<p class="bp-head">Lesson alerts</p><p>On iPhone, alerts work from the Home Screen app. Tap <b>Share</b>, then <b>Add to Home Screen</b>, and open ChE Mētis from there.</p>');
     if (st === 'blocked') return open('<p class="bp-head">Alerts are blocked</p><p>Allow notifications for this site in your browser or phone settings, then come back and tap the bell.</p>');
     if (st === 'off') return open('<p class="bp-head">Lesson alerts</p><p>Get a short alert when a new lesson is published. Nothing else, and you can turn it off here any time.</p><p class="bp-acts"><button type="button" data-a="on">Turn on</button></p>');
     open('<p class="bp-head">Lesson alerts are on</p><p>You will get an alert when a new lesson is published.</p><p class="bp-acts"><button type="button" data-a="test">Send a test</button><button type="button" data-a="off">Turn off</button></p>');

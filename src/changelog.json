@@ -24,7 +24,11 @@
    "New in the left margin: Brush up notes that point to a short, high-quality refresher when a lesson relies on a prerequisite. First trial in Lesson 09.",
    "Wider text column on every page, and a Colophon at the end of each lesson counting the work behind it: sources read, claims fact-checked, equations, figures, terms and words.",
    "The reading pipe now runs between the page edges with flanged ends; each section joint is a bolted flange you can hover to see the section and click to jump there.",
-   "The pull-to-refresh gauge in the Home Screen app is now drawn as a P&ID pressure indicator, PI-101, in the textbook style."
+   "The pull-to-refresh gauge in the Home Screen app is now drawn as a P&ID pressure indicator, PI-101, in the textbook style.",
+   "Process flow diagrams redrawn in one consistent symbol set, each showing only what its lesson uses; Lesson 06 gains a proper diagram in place of its text sketch.",
+   "Home top bar now shows the date only.",
+   "The carbon and helium tiles on the title page are now full periodic-table cells: atomic number, symbol, name and atomic weight.",
+   "The name is now written ChE Mētis: the macron marks the long Greek vowel (eta) of μῆτις."
   ]
  },
  {

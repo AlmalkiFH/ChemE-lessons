@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson 05 — Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</title>
 <meta name="description" content="Retuning can&#x27;t fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Metis"><meta property="og:title" content="Lesson 05 — Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift"><meta property="og:description" content="Retuning can&#x27;t fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L05.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 05 — Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift"><meta property="og:description" content="Retuning can&#x27;t fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L05.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/favicon-64.png?v=142770ba">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
-<meta name="apple-mobile-web-app-title" content="ChE Metis">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
 <link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
 <link rel="stylesheet" href="../assets/style.css?v=be3103f9">
-<link rel="stylesheet" href="../assets/textbook.css?v=85b3f308">
+<link rel="stylesheet" href="../assets/textbook.css?v=7d202554">
 </head>
 <body class="lesson ink" data-lesson="5">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a><span class="tb-no"><span class="tb-tag">L05</span><span class="tb-sec" id="tb-sec">Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L05</span><span class="tb-sec" id="tb-sec">Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <article class="book">
 <header class="opener">
 <p class="lesson-no">Lesson V</p>
@@ -6807,6 +6807,6 @@ L 499.935898 211.08
 <nav class="prevnext"><a class="pn prev" href="L04.html"><span>← Lesson IV</span>Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</a><a class="pn next" href="L06.html"><span>Lesson VI →</span>Heat-Exchanger Fouling: The Threshold Velocity and the Square-Root Law of Cleaning</a></nav>
 <footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
-<script src="../assets/app.js?v=b2f58187" defer></script>
+<script src="../assets/app.js?v=96b88317" defer></script>
 </body>
 </html>

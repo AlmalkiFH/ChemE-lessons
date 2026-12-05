@@ -1,4 +1,4 @@
-// ChE Metis push service (Cloudflare Worker, ES module).
+// ChE Mētis push service (Cloudflare Worker, ES module).
 // Bindings: KV namespace SUBS; secrets VAPID_PUBLIC, VAPID_PRIVATE (base64url raw keys), VAPID_SUBJECT (mailto: or https: URL);
 // var SITE (https://fahad9022.github.io/ChemE-lessons). Cron trigger: daily, a few minutes after the lesson task.
 //   POST /subscribe    body = PushSubscription JSON   -> stores it
@@ -159,7 +159,7 @@ export default {
       if (!rec.metadata) return json(env, { error: 'not subscribed' }, 404);
       if (await env.SUBS.get('t:' + k)) return json(env, { error: 'wait a few minutes' }, 429);
       await env.SUBS.put('t:' + k, '1', { expirationTtl: 300 });
-      const payload = JSON.stringify({ title: 'ChE Metis', body: 'Test alert: lesson notifications are working.', url: env.SITE + '/' });
+      const payload = JSON.stringify({ title: 'ChE Mētis', body: 'Test alert: lesson notifications are working.', url: env.SITE + '/' });
       const r = await sendOne(rec.metadata, payload, env, await vapidAuth(rec.metadata.endpoint, env));
       return json(env, { ok: r.ok, status: r.status }, r.ok ? 200 : 502);
     }

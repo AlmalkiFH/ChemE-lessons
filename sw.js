@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (so new lessons appear);
 // assets are served from cache and refreshed in the background (stale-while-revalidate).
-const CACHE = 'ej-v71';
+const CACHE = 'ej-v72';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
 // Lesson alerts: show the notification and open the lesson when tapped.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'ChE Metis', {
+  e.waitUntil(self.registration.showNotification(d.title || 'ChE Mētis', {
     body: d.body || 'A new lesson is out.', icon: 'assets/icon-192.png', badge: 'assets/icon-192.png',
     tag: 'lesson', data: { url: d.url || './' },
   }));

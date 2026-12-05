@@ -49,7 +49,7 @@ def silence(s):
 # Show name, spelled for the voice (Kokoro reads "Metis" as "MEH-riz"; this gives "MEE-tis").
 SHOW_SPOKEN = "Chem-E Meetiss"
 RENAME = [("Daily Chem-E", SHOW_SPOKEN), ("Daily ChE", SHOW_SPOKEN), ("ChE Metis", SHOW_SPOKEN),
-          ("Chem-E Metis", SHOW_SPOKEN), ("See you tomorrow.", "See you in the next lesson.")]
+          ("Chem-E Metis", SHOW_SPOKEN), ("ChE Mētis", SHOW_SPOKEN), ("Chem-E Mētis", SHOW_SPOKEN), ("See you tomorrow.", "See you in the next lesson.")]
 
 
 def spoken(text):
