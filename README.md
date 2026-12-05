@@ -77,7 +77,7 @@ Do not show the author's name anywhere on the site.
 
 ## Site design (switchable)
 `src/site.json` picks the design the build uses: `"textbook"` (current) or `"classic"` (the original paper-and-grid design).
-- **Textbook** (`tools/textbook.py` + `assets/textbook.css`, Libre Caslon in `assets/fonts/`, OFL licence): chapter-style
+- **Textbook** (`tools/textbook.py` + `assets/textbook.css`, EB Garamond in `assets/fonts/`, OFL licence): chapter-style
   openers, § section marks, italic shoulder notes (glossary terms and equation names), equations numbered flush right,
   figures as engraved plates (inline SVG; readers can switch to colour), ruled tables, an Index of Terms (`terms.html`)
   built from every lesson's `src/side/LNN.json` glossary, and a home page set as a table of contents.

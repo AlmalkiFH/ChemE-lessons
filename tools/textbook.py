@@ -1,7 +1,7 @@
 """Textbook design for Daily ChE (src/site.json: {"design": "textbook"}).
 
 Renders lesson, home, changelog and index-of-terms pages in the style of a traditional engineering
-textbook: Caslon type, chapter-style openers, section marks, italic shoulder notes, equations numbered
+textbook: EB Garamond type, chapter-style openers, section marks, italic shoulder notes, equations numbered
 flush right, engraved plates, ruled tables. It reuses build.py's data and helpers and keeps every
 element the site script relies on (topbar ids, contents links for the section spy, player, notify slot,
 card data attributes for search and filters), so all site features work in both designs.
@@ -21,7 +21,7 @@ HEAD_LINKS = """<meta name="theme-color" content="#F5EFDF" media="(prefers-color
 <link rel="icon" href="{r}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Daily ChE">
-<link rel="preload" href="{r}assets/fonts/caslon-400.woff2" as="font" type="font/woff2" crossorigin>"""
+<link rel="preload" href="{r}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>"""
 
 
 def roman(n):
