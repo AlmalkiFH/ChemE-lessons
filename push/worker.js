@@ -66,7 +66,7 @@ async function sendOne(sub, payload, env, auth) {
   return fetch(sub.endpoint, {
     method: 'POST',
     headers: { Authorization: auth, 'Content-Encoding': 'aes128gcm',
-      'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'normal', Topic: 'lesson' },
+      'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Topic: 'lesson' },
     body,
   });
 }
