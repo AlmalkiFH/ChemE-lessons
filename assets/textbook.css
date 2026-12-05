@@ -669,3 +669,10 @@ html.tb #pipe .fl-tip { top: 20px; }
   html.tb #pipe .flange { top: -4px; width: 7px; height: 12px; margin-left: -3.5px; }
   html.tb #pipe .pipe-end { top: -4px; height: 12px; }
 }
+/* joints 10% larger */
+html.tb #pipe .flange { top: -5.8px; width: 10px; height: 17.6px; margin-left: -5px; }
+html.tb #pipe .pipe-end { top: -5.8px; height: 17.6px; }
+@media (max-width: 600px) {
+  html.tb #pipe .flange { top: -4.6px; width: 7.7px; height: 13.2px; margin-left: -3.85px; }
+  html.tb #pipe .pipe-end { top: -4.6px; height: 13.2px; }
+}
