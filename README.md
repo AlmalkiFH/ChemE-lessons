@@ -78,6 +78,16 @@ The email copies of charts are small 14-colour PNGs; never let those be the only
 
 Do not show the author's name anywhere on the site.
 
+## Process flow diagrams (required when a lesson has one)
+
+Draw every PFD with the `anthropic-skills:pfd-generator` skill and save its SVG as the lesson's figure 0. A lesson PFD is generic, so scope it to what the lesson needs:
+- Show only the equipment, streams and instruments the text uses. Every tag in the text appears on the drawing, and every tag on the drawing is mentioned in the text.
+- Show the internals that are the point of the main unit: the fill and spray distribution of a cooling tower, the trays or packing of a column, the tube bundle or passes of an exchanger, the bed of a reactor.
+- Leave out level, analyser and other loops, relief, isolation, standby equipment, chemical dosing and line numbers unless the lesson discusses them, and say so in a one-line note on the sheet.
+- No "NOT FOR CONSTRUCTION" stamp; mark vessel levels HH/H/L/LL rather than an NLL label.
+
+Lesson 09's CT-101 drawing is the reference example.
+
 ## Site design (switchable)
 `src/site.json` picks the design the build uses: `"textbook"` (current) or `"classic"` (the original paper-and-grid design).
 - **Textbook** (`tools/textbook.py` + `assets/textbook.css`, EB Garamond in `assets/fonts/`, OFL licence): chapter-style
