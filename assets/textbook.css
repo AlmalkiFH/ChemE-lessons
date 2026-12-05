@@ -547,3 +547,13 @@ html.tb .prose > aside.brush .b-src { display: block; font-style: italic; font-s
   html.tb .prose > aside.brush .b-why, html.tb .prose > aside.brush .b-src { display: none; }
   html.tb .prose > aside.brush a { margin-top: .15rem; font-size: 13.5px; color: var(--ink-2); }
 }
+
+/* Sharpen notes: just the word, the topic (the link) and who published it */
+html.tb .prose > aside.brush b { letter-spacing: .24em; }
+html.tb .prose > aside.brush a { font-style: italic; font-size: 15.5px; line-height: 1.35; color: var(--ink); }
+html.tb .prose > aside.brush .b-src { font-size: 12.5px; margin-top: .15rem; }
+@media (max-width: 600px) {
+  html.tb .prose > aside.brush b, html.tb .prose > aside.brush a { display: inline; }
+  html.tb .prose > aside.brush a { font-size: 14.5px; margin: 0; }
+  html.tb .prose > aside.brush .b-src { display: none; }
+}

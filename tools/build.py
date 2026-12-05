@@ -601,12 +601,11 @@ def brushups(body, num):
                 anchor = bl.find_parent("aside") or (bl.find_parent(["ol", "ul"]) if bl.name == "li" else bl)
                 url = it["url"]
                 ext = url.startswith("http")
-                link = (f'<a href="{e(url, quote=True)}"' + (' target="_blank" rel="noopener noreferrer"' if ext else "")
-                        + f'>{e(it["title"])}</a>')
-                note = BeautifulSoup(
-                    f'<aside class="brush"><b>Brush up</b><span class="b-topic">{e(it["topic"])}</span>'
-                    f'<span class="b-why">{e(it["why"])}</span>{link}<span class="b-src">{e(it["source"])}</span></aside>',
-                    "html.parser")
+                tip = f'{it["title"]}. {it.get("why", "")}'.strip()
+                link = (f'<a href="{e(url, quote=True)}" title="{e(tip, quote=True)}"'
+                        + (' target="_blank" rel="noopener noreferrer"' if ext else "") + f'>{e(it["topic"])}</a>')
+                note = BeautifulSoup(f'<aside class="brush"><b>Sharpen</b>{link}<span class="b-src">{e(it["source"])}</span></aside>',
+                                     "html.parser")
                 anchor.insert_before(note)
                 break
         else:

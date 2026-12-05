@@ -90,6 +90,6 @@ Do not show the author's name anywhere on the site.
 - Daily lessons need nothing extra for either design. Glossary terms in `src/side/LNN.json` now also feed the Index of
   Terms, so keep each definition a self-contained sentence.
 
-## Brush-up notes (left margin, optional; trial in Lesson 09)
+## Sharpen notes (left margin, optional; trial in Lesson 09)
 
-`src/side/LNN.json` may hold `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note sits in the left margin beside the first paragraph containing `anchor`, and points to a short refresher on a prerequisite the lesson assumes. Use only high-quality, free sources: university course notes or open textbooks from universities, standards bodies, national labs or government agencies, or an earlier ChE Metis lesson (`"url": "L01.html"`). No blogs, vendor marketing or forums. Two to five per lesson; skip it when nothing needs brushing up.
+`src/side/LNN.json` may hold `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note shows the word Sharpen, the topic (linked) and the publisher. It sits in the left margin beside the first paragraph containing `anchor`, and points to a short refresher on a prerequisite the lesson assumes. Use only high-quality, free sources: university course notes or open textbooks from universities, standards bodies, national labs or government agencies, or an earlier ChE Metis lesson (`"url": "L01.html"`). No blogs, vendor marketing or forums. Two to five per lesson; skip it when nothing needs brushing up.
