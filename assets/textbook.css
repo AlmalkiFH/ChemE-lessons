@@ -463,3 +463,8 @@ html.tb body.about .prose > section:first-child h2 { margin-top: 1rem; }
 html.tb .nt { text-transform: none; letter-spacing: 0; }
 /* equation names: the closing full stop only in the margin version */
 @media (min-width: 1101px) { html.tb .prose > aside.eqnote::after { content: "."; } }
+
+/* alerts panel: above the reading pipe, and on lesson pages it opens below the pipe, not across it */
+html.tb .topbar { z-index: 7; }
+html.tb body.lesson .bell-pop { top: calc(100% + 38px); }
+@media (max-width: 600px) { html.tb body.lesson .bell-pop { top: calc(100% + 22px); } }
