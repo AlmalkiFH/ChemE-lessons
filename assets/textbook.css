@@ -569,3 +569,8 @@ html.tb .colophon .num { font-style: normal; font-variant-numeric: lining-nums; 
   html.tb .prose figure { margin-left: auto; margin-right: auto; max-width: 100%; }
 }
 html.tb .prose figure .plate, html.tb .prose figure img, html.tb .prose figure svg { max-width: 100%; height: auto; }
+
+/* enlarged figure: a comfortable size that always fits the screen, never a full-width blow-up */
+html.tb #zoom .zsvg { width: min(760px, 92vw); max-width: 92vw; max-height: 88vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+html.tb #zoom .zsvg svg { width: 100%; height: auto; max-height: calc(88vh - 24px); }
+html.tb #zoom img { max-width: min(760px, 92vw); max-height: 88vh; object-fit: contain; }
