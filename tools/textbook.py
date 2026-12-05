@@ -336,7 +336,7 @@ def home_page(index, B):
 {topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>')}
 <article class="book">
 <header class="titlepage">
-<div class="el-tiles" role="img" aria-label="ChE spelled with two periodic-table tiles: carbon, atomic number 6, atomic weight 12.011; helium, atomic number 2, atomic weight 4.0026"><div class="el el-c" title="Carbon · group 14, period 2 · [He] 2s² 2p²"><span class="z">6</span><span class="sh">2<br>4</span><span class="sym">C</span><span class="nm">Carbon</span><span class="aw">12.011</span></div><div class="el el-he" title="Helium · group 18, period 1 · 1s²"><span class="z">2</span><span class="sh">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="aw">4.0026</span></div></div>
+<div class="el-tiles" role="img" aria-label="ChE spelled with two periodic-table tiles: carbon, atomic number 6, atomic weight 12.011; helium, atomic number 2, atomic weight 4.0026"><div class="el el-c" title="Carbon · group 14, period 2 · [He] 2s² 2p²"><span class="z">6</span><span class="sym">C</span><span class="nm">Carbon</span><span class="aw">12.011</span></div><div class="el el-he" title="Helium · group 18, period 1 · 1s²"><span class="z">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="aw">4.0026</span></div></div>
 <h1>ChE Metis</h1>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
 <p class="tp-about"><a href="about.html">About this site</a></p>
