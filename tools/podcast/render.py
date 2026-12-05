@@ -46,9 +46,21 @@ def silence(s):
     return np.zeros(int(SR * s), np.float32)
 
 
+# Show name, spelled for the voice (Kokoro reads "Metis" as "MEH-riz"; this gives "MEE-tis").
+SHOW_SPOKEN = "Chem-E Meetiss"
+RENAME = [("Daily Chem-E", SHOW_SPOKEN), ("Daily ChE", SHOW_SPOKEN), ("ChE Metis", SHOW_SPOKEN),
+          ("Chem-E Metis", SHOW_SPOKEN), ("See you tomorrow.", "See you in the next lesson.")]
+
+
+def spoken(text):
+    for old, new in RENAME:
+        text = text.replace(old, new)
+    return text
+
+
 def parse(path):
     turns = []
-    for n, ln in enumerate(path.read_text().splitlines(), 1):
+    for n, ln in enumerate(spoken(path.read_text()).splitlines(), 1):
         if not ln.strip():
             continue
         m = TURN.match(ln.strip())

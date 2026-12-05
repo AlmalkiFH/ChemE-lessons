@@ -20,6 +20,8 @@ Site: https://fahad9022.github.io/ChemE-lessons/
 
 Each lesson can have a two-voice episode (American English: host `af_heart`, engineer `am_michael`, Kokoro-82M on CPU).
 
+Show name: **ChE Metis** (spoken "Chem-E MEE-tis"). Write it as `Chem-E Metis` in scripts; `render.py` respells it for the voice and also converts the old name "Daily Chem-E". Close with "See you in the next lesson." (no daily wording).
+
 1. Write `src/podcast/LNN.txt`: one turn per line, `HOST: …` or `ENGINEER: …`; `HOST[1.1]: …` sets that turn's speed; `||` inserts a short pause.
 2. `bash tools/podcast/get_model.sh` (fetches the model from npm with pinned SHA-256 hashes; cached in `~/.cache/ej-tts`).
 3. `python3 tools/podcast/render.py NN --budget 500` — repeat until it prints `DONE` (it resumes where it stopped). Writes `audio/LNN.mp3` and adds `audio` to `src/LNN.meta.json`.
