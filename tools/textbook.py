@@ -268,8 +268,8 @@ def home_page(index, B):
 <header class="titlepage">
 <div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span></div></div>
 <h1>ChE Metis</h1>
-<p class="tp-sub">A Course in Chemical Engineering Judgment</p>
-<p class="tp-def"><b>mē·tis</b> <i>(Gk. μῆτις)</i>, n. — the practical intelligence that comes only from experience: knowing how a real plant will behave, not just what the textbook says.</p>
+<p class="tp-sub">Practical Judgment for Chemical Engineers</p>
+<p class="tp-def"><b>mē·tis</b> <i>(Gk. μῆτις)</i>, n. — the kind of intelligence that comes only from experience: knowing how a real plant will behave, not just what the textbook says.</p>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="tp-dek">Working lessons on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
 <p class="tp-facts">{n} lesson{'s' * (n != 1)} · {eps} with audio · {len(terms)} terms indexed{(' · latest ' + e(latest['date_human'])) if latest else ''}</p>
