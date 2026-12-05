@@ -93,10 +93,29 @@
       var a = A0 + i * (A1 - A0) / 10, major = i % 5 === 0;
       ticks += '<path d="M' + pt(a, 24) + ' L' + pt(a, major ? 18.5 : 21) + '" class="g-tick' + (major ? ' major' : '') + '"/>';
     }
+    var TBK = document.documentElement.classList.contains('tb');
+    if (TBK) {                                       // textbook design: a P&ID pressure indicator, PI-101, on its impulse line
+      ticks = '';
+      for (var j = 0; j <= 10; j++) {
+        var aj = A0 + j * (A1 - A0) / 10, mj = j % 5 === 0;
+        ticks += '<path d="M' + pt(aj, 22.5) + ' L' + pt(aj, mj ? 18.5 : 20.5) + '" class="g-tick' + (mj ? ' major' : '') + '"/>';
+      }
+      var hatch = '';
+      for (var k = 0; k <= 6; k++) { var ah = aSet + k * (A1 - aSet) / 6; hatch += '<path d="M' + pt(ah, 22.8) + ' L' + pt(ah + 3, 25.2) + '" class="g-hatch"/>'; }
+    }
     var ind = document.createElement('div');
     ind.id = 'ptr';
     ind.setAttribute('aria-hidden', 'true');
-    ind.innerHTML =
+    ind.innerHTML = TBK ?
+      '<svg viewBox="0 0 64 84" width="52" height="68">' +
+      '<line x1="32" y1="59" x2="32" y2="84" class="g-line"/>' +
+      '<circle cx="32" cy="32" r="27" class="g-face"/>' + ticks +
+      '<path d="' + arc(aSet, A1, 22.8) + '" class="g-red"/>' + hatch +
+      '<text x="32" y="44" class="g-tag">PI</text><text x="32" y="51" class="g-no">101</text>' +
+      '<g class="g-needle"><path d="M32 34 L31.3 32 L32 13.5 L32.7 32 Z"/></g>' +
+      '<circle cx="32" cy="32" r="1.6" class="g-hub"/>' +
+      '</svg><span class="g-cap">Pull to pressurise</span>'
+      :
       '<svg viewBox="0 0 64 64" width="58" height="58">' +
       '<circle cx="32" cy="32" r="29" class="g-face"/>' +
       '<path d="' + arc(A0, aSet, 24) + '" class="g-track"/>' +

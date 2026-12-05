@@ -477,6 +477,24 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
     letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 }
 
+/* pull to refresh (Home Screen app): the gauge drawn as a P&ID pressure indicator, PI-101, on its impulse line */
+html.tb #ptr svg { filter: none; }
+html.tb #ptr .g-face { fill: var(--paper); stroke: var(--rule); stroke-width: 1.3; }
+html.tb #ptr .g-line { stroke: var(--rule); stroke-width: 1.3; }
+html.tb #ptr .g-tick { stroke: var(--ink); stroke-width: .7; }
+html.tb #ptr .g-tick.major { stroke: var(--ink); stroke-width: 1.2; }
+html.tb #ptr .g-red { fill: none; stroke: var(--red); stroke-width: .8; stroke-linecap: butt; }
+html.tb #ptr .g-hatch { stroke: var(--red); stroke-width: .6; }
+html.tb #ptr .g-tag { font: 400 8.5px/1 var(--serif-tb); letter-spacing: .12em; fill: var(--ink); text-anchor: middle; }
+html.tb #ptr .g-no { font: 400 6.5px/1 var(--serif-tb); fill: var(--ink-2); text-anchor: middle; }
+html.tb #ptr .g-needle path { fill: var(--ink); }
+html.tb #ptr .g-hub { fill: var(--ink); }
+html.tb #ptr.ready .g-needle path, html.tb #ptr.ready .g-hub { fill: var(--red); }
+html.tb #ptr.ready .g-face, html.tb #ptr.ready .g-line { stroke: var(--red); }
+html.tb #ptr .g-cap { font: italic 14px/1 var(--serif-tb); letter-spacing: 0; text-transform: none; color: var(--ink-2);
+  background: var(--paper); border: .75px solid var(--faint); border-radius: 0; padding: 3px 8px; }
+html.tb #ptr.ready .g-cap { color: var(--red); }
+
 @media print {
   html.tb body, html.tb .book { background: #fff; box-shadow: none; margin: 0; }
   html.tb .topbar, html.tb #pipe, html.tb .prevnext, html.tb .consulted { display: none; }
