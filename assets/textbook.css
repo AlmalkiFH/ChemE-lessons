@@ -468,3 +468,59 @@ html.tb .nt { text-transform: none; letter-spacing: 0; }
 html.tb .topbar { z-index: 7; }
 html.tb body.lesson .bell-pop { top: calc(100% + 38px); }
 @media (max-width: 600px) { html.tb body.lesson .bell-pop { top: calc(100% + 22px); } }
+
+/* ================= dark mode: one palette everywhere =================
+   The classic stylesheet's own colour variables (and its dark-mode overrides on :root) used to leak
+   through: a blue-grey backdrop behind the lesson text, a teal sketch box, odd tiles. Every classic
+   variable is now mapped onto the paper-and-ink palette, with a selector strong enough to beat the
+   classic :root rules in both themes, so light and dark each come from one set of colours. */
+html.tb:not(.x-unused) {
+  --bg: var(--paper); --card: var(--paper); --grid: transparent; --frame: var(--rule); --kicker: var(--red);
+  --petrol: var(--ink); --petrol-ink: var(--ink); --petrol-pale: transparent; --petrol-wash: transparent;
+  --amber: var(--red); --amber-line: var(--red); --amber-wash: transparent;
+  --link: var(--ink); --th-bg: transparent; --th-ink: var(--ink); --sans: var(--serif-tb); --head: var(--serif-tb);
+}
+/* the classic grid-softening backdrop has no job on paper */
+html.tb body.lesson .prose::before, html.tb .consulted::before { content: none; display: none; }
+/* process sketches: a ruled box on the page, not a coloured panel */
+html.tb pre.sketch { background: transparent; color: var(--ink); border: .75px solid var(--faint); border-radius: 0; box-shadow: none; }
+/* title tiles and the running-head tiles follow the palette in both themes */
+html.tb:not(.x-unused) .mt, html.tb:not(.x-unused) .el { border-color: var(--rule); }
+html.tb:not(.x-unused) .mt-c, html.tb:not(.x-unused) .el-c { background: var(--paper); color: var(--ink); }
+html.tb:not(.x-unused) .mt-he, html.tb:not(.x-unused) .el-he { background: var(--ink); color: var(--paper); }
+
+/* dark only: quieter rules and pipe, plates dimmed so they sit on the page instead of glowing */
+html.tb[data-theme="dark"] { --pipe-line: #8C7F66; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) { --pipe-line: #8C7F66; } }
+html.tb[data-theme="dark"] #pipe, html.tb[data-theme="dark"] #pipe .flange { border-color: var(--pipe-line); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) #pipe, html.tb:not([data-theme="light"]) #pipe .flange { border-color: var(--pipe-line); } }
+html.tb[data-theme="dark"] .prose figure .plate { background: #D8CFBA; filter: brightness(.9); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .prose figure .plate { background: #D8CFBA; filter: brightness(.9); } }
+html.tb[data-theme="dark"] .opener .listen audio { filter: invert(.88) sepia(.25) hue-rotate(-10deg); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .opener .listen audio { filter: invert(.88) sepia(.25) hue-rotate(-10deg); } }
+
+/* pipe fluid: paper-and-ink in dark mode too (the classic teal used to win on dark devices) */
+html.tb:not(.x-unused) #pipe #progress { background-color: var(--fluid); }
+html.tb:not(.x-unused) #pipe .flange.wet { background: var(--fluid); border-color: var(--fluid); }
+
+/* ---------- the episode player: one quiet line under the facts, no box ---------- */
+html.tb .ep { display: flex; align-items: center; gap: .75rem; max-width: 26rem; margin: 1rem auto 0; padding: 0;
+  font: italic 15px/1 var(--serif-tb); color: var(--ink-2); }
+html.tb .ep audio { display: none; }
+html.tb .ep-play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: .75px solid var(--rule); background: transparent;
+  color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
+html.tb .ep-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
+html.tb .ep .i-pause { display: none; }
+html.tb .ep.playing .i-play { display: none; }
+html.tb .ep.playing .i-pause { display: inline; }
+html.tb .ep.playing .ep-play svg { margin-left: 0; }
+html.tb .ep-play:hover { background: var(--ink); color: var(--paper); }
+html.tb .ep-label { flex: none; color: var(--ink); }
+html.tb .ep-bar { position: relative; flex: 1; min-width: 4rem; height: 18px; cursor: pointer; }
+html.tb .ep-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: .75px solid var(--faint); }
+html.tb .ep-fill { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: 0; background: var(--ink); }
+html.tb .ep-fill::after { content: ""; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+html.tb .ep-time { flex: none; font-variant-numeric: lining-nums tabular-nums; font-size: 14px; }
+html.tb .ep .rate { flex: none; border: 0; background: none; padding: .3rem .1rem; font: italic 14px/1 var(--serif-tb); color: var(--ink-2); cursor: pointer; }
+html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+@media (max-width: 600px) { html.tb .ep { max-width: none; gap: .6rem; margin-top: .9rem; } }

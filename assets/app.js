@@ -188,7 +188,7 @@
   // podcast player: playback speed (remembered), resume position, lock-screen info
   var ep = document.getElementById('ep');
   if (ep) {
-    var rates = [1, 1.25, 1.5, 1.75], rb = document.querySelector('.listen .rate');
+    var rates = [1, 1.25, 1.5, 1.75], rb = document.querySelector('.listen .rate, .ep .rate');
     var r0 = store.get('ej-rate') || 1;
     function setRate(r) { ep.playbackRate = r; ep.defaultPlaybackRate = r; rb.textContent = r + '×'; store.set('ej-rate', r); }
     setRate(r0);
@@ -196,6 +196,36 @@
     var n2 = document.body.getAttribute('data-lesson'), apos = store.get('ej-apos') || {};
     ep.addEventListener('loadedmetadata', function () { if (apos[n2] && apos[n2] < ep.duration - 5) ep.currentTime = apos[n2]; });
     ep.addEventListener('timeupdate', function () { apos[n2] = Math.floor(ep.currentTime); store.set('ej-apos', apos); });
+    // one-line player (textbook design): play/pause, hairline progress rule, time
+    var box = document.querySelector('.ep');
+    if (box) {
+      var pb = box.querySelector('.ep-play'), bar = box.querySelector('.ep-bar'), fill = box.querySelector('.ep-fill'),
+          tm = box.querySelector('.ep-time'), total = tm.textContent;
+      var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      var paint = function () {
+        var d = ep.duration || +bar.getAttribute('aria-valuemax') || 1, c = ep.currentTime || 0;
+        fill.style.width = Math.min(100, 100 * c / d) + '%';
+        tm.textContent = c > 0 ? fmt(c) + ' / ' + (isFinite(ep.duration) ? fmt(ep.duration) : total) : total;
+        bar.setAttribute('aria-valuenow', Math.floor(c));
+      };
+      pb.addEventListener('click', function () { if (ep.paused) ep.play(); else ep.pause(); });
+      ep.addEventListener('play', function () { box.classList.add('playing'); pb.setAttribute('aria-label', 'Pause the episode'); });
+      ep.addEventListener('pause', function () { box.classList.remove('playing'); pb.setAttribute('aria-label', 'Play the episode'); });
+      ep.addEventListener('timeupdate', paint); ep.addEventListener('loadedmetadata', paint);
+      var seekTo = function (x) {
+        var r = bar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+        var go = function () { ep.currentTime = f * ep.duration; paint(); };
+        if (isFinite(ep.duration)) go(); else { ep.addEventListener('loadedmetadata', go, { once: true }); ep.load(); }
+      };
+      bar.addEventListener('click', function (e) { seekTo(e.clientX); });
+      bar.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault();
+          ep.currentTime = Math.max(0, (ep.currentTime || 0) + (e.key === 'ArrowRight' ? 10 : -10)); paint(); }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pb.click(); }
+      });
+      if (apos[n2]) { var d0 = +bar.getAttribute('aria-valuemax'); fill.style.width = Math.min(100, 100 * apos[n2] / d0) + '%';
+        tm.textContent = fmt(apos[n2]) + ' / ' + total; }
+    }
     ep.addEventListener('play', function () {
       ep.playbackRate = store.get('ej-rate') || 1;
       if ('mediaSession' in navigator && window.MediaMetadata) {

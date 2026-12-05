@@ -72,6 +72,23 @@ def topbar(home, tag, sec, extra="", pct=False):
             '</svg></button></nav>')
 
 
+def tb_player(meta, B):
+    """A one-line episode player: play button, 'Listen', a hairline progress rule, time, speed."""
+    a = meta.get("audio")
+    if not a:
+        return ""
+    return (f'<div class="ep" role="group" aria-label="Listen to this lesson">'
+            '<button class="ep-play" type="button" aria-label="Play the episode">'
+            '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/>'
+            '<path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button>'
+            '<span class="ep-label">Listen</span>'
+            '<span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" '
+            f'aria-valuemax="{int(a["seconds"])}" aria-valuenow="0"><span class="ep-fill"></span></span>'
+            f'<span class="ep-time">{B.mmss(a["seconds"])}</span>'
+            '<button class="rate" type="button" aria-label="Playback speed">1×</button>'
+            f'<audio id="ep" preload="none" src="../{a["file"]}"></audio></div>')
+
+
 # ------------------------------------------------------------------ lesson body
 def transform_body(body, num, ROOT):
     """Section marks, equation numbers and shoulder notes, engraved plates, roman table numbers,
@@ -225,7 +242,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 {synopsis_html}<p class="facts">{" · ".join(facts)}</p>
 {prov}
-{B.player(meta)}
+{tb_player(meta, B)}
 </header>
 <details class="contents" open><summary>Contents</summary><ol>{contents_html}</ol></details>
 <main class="prose">

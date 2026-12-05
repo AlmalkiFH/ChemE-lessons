@@ -19,7 +19,8 @@
    "New About page: what the site is, why it exists, how each lesson is built and checked, and the numbers. The home page now keeps only the title, alerts and contents.",
    "Lesson alerts moved to a bell in the top bar on every page; removed the Continue lesson box from the home page.",
    "Lessons 01–08 now open with a plain-language How It Works section and include a rough back-of-envelope estimate before the detailed case, like every new lesson.",
-   "Layout realigned: every page now shares one centre line, with margin notes and equation names level with their text in a symmetric outer margin. Each lesson opens with a written synopsis instead of a list of its sections."
+   "Layout realigned: every page now shares one centre line, with margin notes and equation names level with their text in a symmetric outer margin. Each lesson opens with a written synopsis instead of a list of its sections.",
+   "Dark mode now uses one warm paper-and-ink palette everywhere, with no blue-grey panels or teal pipe. The podcast player is a single quiet line under the lesson details instead of a large box."
   ]
  },
  {
