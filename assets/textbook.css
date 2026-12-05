@@ -585,3 +585,10 @@ html.tb #zoom img { max-width: 50vw; max-height: 60vh; }
 
 html.tb #zoom .zsvg.pfd { width: 92vw; max-width: 92vw; max-height: 90vh; overflow: auto; }
 html.tb #zoom .zsvg.pfd svg, html.tb #zoom .zsvg.pfd img { max-height: calc(90vh - 20px); max-width: 100%; }
+
+/* the episode rule is draggable: a bigger target, a knob that grows under the finger */
+html.tb .ep-bar { height: 28px; touch-action: none; }
+html.tb .ep-fill::after { width: 9px; height: 9px; right: -4.5px; top: -3.5px; transition: transform .12s; }
+html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1.45); }
+html.tb .ep.dragging .ep-bar { cursor: grabbing; }
+html.tb .ep-time { min-width: 6.6em; text-align: right; }

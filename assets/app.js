@@ -211,13 +211,31 @@
       pb.addEventListener('click', function () { if (ep.paused) ep.play(); else ep.pause(); });
       ep.addEventListener('play', function () { box.classList.add('playing'); pb.setAttribute('aria-label', 'Pause the episode'); });
       ep.addEventListener('pause', function () { box.classList.remove('playing'); pb.setAttribute('aria-label', 'Play the episode'); });
-      ep.addEventListener('timeupdate', paint); ep.addEventListener('loadedmetadata', paint);
+      ep.addEventListener('timeupdate', function () { if (!box.classList.contains('dragging')) paint(); }); ep.addEventListener('loadedmetadata', paint);
       var seekTo = function (x) {
         var r = bar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width));
         var go = function () { ep.currentTime = f * ep.duration; paint(); };
         if (isFinite(ep.duration)) go(); else { ep.addEventListener('loadedmetadata', go, { once: true }); ep.load(); }
       };
-      bar.addEventListener('click', function (e) { seekTo(e.clientX); });
+      // drag the knob (mouse, pen or finger): the rule follows the pointer, the audio jumps on release
+      var dragging = false;
+      var frac = function (x) { var r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+      var preview = function (x) {
+        var f = frac(x), d = isFinite(ep.duration) ? ep.duration : +bar.getAttribute('aria-valuemax');
+        fill.style.width = (100 * f) + '%'; tm.textContent = fmt(f * d) + ' / ' + (isFinite(ep.duration) ? fmt(ep.duration) : total);
+      };
+      bar.addEventListener('pointerdown', function (e) {
+        dragging = true; box.classList.add('dragging');
+        try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+        preview(e.clientX); e.preventDefault();
+      });
+      bar.addEventListener('pointermove', function (e) { if (dragging) preview(e.clientX); });
+      var end = function (e) {
+        if (!dragging) return; dragging = false; box.classList.remove('dragging');
+        seekTo(e.clientX);
+      };
+      bar.addEventListener('pointerup', end);
+      bar.addEventListener('pointercancel', function () { dragging = false; box.classList.remove('dragging'); paint(); });
       bar.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault();
           ep.currentTime = Math.max(0, (ep.currentTime || 0) + (e.key === 'ArrowRight' ? 10 : -10)); paint(); }
