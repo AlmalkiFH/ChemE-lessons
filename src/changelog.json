@@ -5,7 +5,10 @@
   "items": [
    "Redesigned top bar: petrol accent strip, live section name and reading gauge on lessons, and a dated edition line on the home page.",
    "Reading progress is now a pipe: fluid fills it as you read, with flanges marking each section.",
-   "The reading pipe now responds to scrolling: the flow surges when you scroll fast, runs backwards when you scroll up, and coasts to a gentle drift when you stop."
+   "The reading pipe now responds to scrolling: the flow surges when you scroll fast, runs backwards when you scroll up, and coasts to a gentle drift when you stop.",
+   "New textbook design: Caslon type, chapter openers, section marks, margin notes, numbered equations, engraved figures (switchable to colour) and ruled tables; the home page is now a table of contents.",
+   "New Index of Terms: every term defined in the lessons' margins, A to Z, searchable, with a link to the lesson that explains it.",
+   "Search on the home page now also finds glossary terms; link previews and a sitemap help the site show up properly when shared or searched."
   ]
  },
  {

@@ -64,6 +64,11 @@
         c.hidden = !ok; if (ok) shown++;
       });
       document.getElementById('empty').hidden = shown > 0;
+      [].forEach.call(document.querySelectorAll('.cards .month'), function (mh) {   // textbook contents: hide empty month heads
+        var n = mh.nextElementSibling, any = false;
+        while (n && !n.classList.contains('month')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+        mh.hidden = !any;
+      });
     }
     q.addEventListener('input', apply);
     [].forEach.call(document.querySelectorAll('.chip'), function (b) {
@@ -167,7 +172,7 @@
       if (sec) {
         if (!sec.dataset.title) sec.dataset.title = sec.textContent;
         var past = heads[0] && heads[0].getBoundingClientRect().top < 160;
-        var label = past ? (cur + 1) + ' · ' + links[cur].textContent.replace(/^\s*\d+\s*/, '') : sec.dataset.title;
+        var label = past ? (document.documentElement.classList.contains('tb') ? '§ ' : '') + (cur + 1) + ' · ' + links[cur].textContent.replace(/^\s*\d+\s*/, '') : sec.dataset.title;
         if (sec.textContent !== label) { sec.textContent = label; sec.classList.remove('flip'); void sec.offsetWidth; sec.classList.add('flip'); }
       }
     };
@@ -203,7 +208,8 @@
   if (sides.length && !matchMedia('(min-width: 1400px)').matches) [].forEach.call(sides, function (d) { d.open = false; });
 
   // margin notes: align each with the paragraph where its term first appears, without overlaps
-  var notes = [].slice.call(document.querySelectorAll('.prose > .gloss'));
+  var TB = document.documentElement.classList.contains('tb');   // textbook design: notes are laid out by CSS
+  var notes = TB ? [] : [].slice.call(document.querySelectorAll('.prose > .gloss'));
   if (notes.length) {
     var wideM = matchMedia('(min-width: 1400px)');
     var place = function () {
@@ -229,6 +235,42 @@
     z.addEventListener('click', function () { z.classList.remove('on'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
     [].forEach.call(figs, function (im) { im.addEventListener('click', function () { z.firstChild.src = im.src; z.firstChild.alt = im.alt; z.classList.add('on'); }); });
+  }
+
+  // textbook design: plates engraved or in colour (remembered); click a plate to see it large
+  var pb = document.getElementById('plates');
+  if (pb) {
+    var setInk = function (on) { document.body.classList.toggle('ink', on); pb.setAttribute('aria-pressed', on); pb.textContent = on ? 'Plates: engraved' : 'Plates: colour'; };
+    setInk(store.get('ej-ink') !== false);
+    pb.addEventListener('click', function () { var on = !document.body.classList.contains('ink'); setInk(on); store.set('ej-ink', on); });
+  }
+  var plates = document.querySelectorAll('.prose figure .plate');
+  if (plates.length && !document.getElementById('zoom')) {
+    var zz = document.createElement('div'); zz.id = 'zoom'; document.body.appendChild(zz);
+    var close = function () { zz.classList.remove('on'); zz.innerHTML = ''; };
+    zz.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    [].forEach.call(plates, function (pl) {
+      var open = function () {
+        var src = pl.querySelector('svg, img'); if (!src) return;
+        var box = document.createElement('div'); box.className = 'zsvg'; box.appendChild(src.cloneNode(true));
+        zz.innerHTML = ''; zz.appendChild(box); zz.classList.add('on');
+      };
+      pl.addEventListener('click', open);
+      pl.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+    });
+  }
+
+  // index of terms: filter as you type, hiding empty letters
+  var tq = document.getElementById('tq');
+  if (tq) {
+    var terms = [].slice.call(document.querySelectorAll('.index-terms .term'));
+    tq.addEventListener('input', function () {
+      var s = tq.value.trim().toLowerCase(), shown = 0;
+      terms.forEach(function (t) { var ok = !s || t.dataset.text.indexOf(s) >= 0; t.hidden = !ok; if (ok) shown++; });
+      [].forEach.call(document.querySelectorAll('.index-terms .letter'), function (sec) { sec.hidden = !sec.querySelector('.term:not([hidden])'); });
+      document.getElementById('tempty').hidden = shown > 0;
+    });
   }
 
   // offline support

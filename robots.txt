@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fahad9022.github.io/ChemE-lessons/sitemap.xml

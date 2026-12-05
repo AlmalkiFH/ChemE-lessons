@@ -1,0 +1,385 @@
+"""Textbook design for Daily ChE (src/site.json: {"design": "textbook"}).
+
+Renders lesson, home, changelog and index-of-terms pages in the style of a traditional engineering
+textbook: Caslon type, chapter-style openers, section marks, italic shoulder notes, equations numbered
+flush right, engraved plates, ruled tables. It reuses build.py's data and helpers and keeps every
+element the site script relies on (topbar ids, contents links for the section spy, player, notify slot,
+card data attributes for search and filters), so all site features work in both designs.
+The classic design is untouched: set "design": "classic" and rebuild to return to it.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+e = html.escape
+HEAD_LINKS = """<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="{r}manifest.webmanifest">
+<link rel="icon" href="{r}assets/favicon-64.png">
+<link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Daily ChE">
+<link rel="preload" href="{r}assets/fonts/caslon-400.woff2" as="font" type="font/woff2" crossorigin>"""
+
+
+def roman(n):
+    out = ""
+    for v, s in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+                 (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out += s
+            n -= v
+    return out
+
+
+def og(title, desc, url, B):
+    return (f'<meta property="og:type" content="article"><meta property="og:site_name" content="Daily ChE">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<meta property="og:url" content="{e(B.SITE_URL + url)}">'
+            f'<meta property="og:image" content="{e(B.SITE_URL)}assets/icon-512.png">'
+            f'<meta name="twitter:card" content="summary">')
+
+
+def topbar(home, tag, sec, extra="", pct=False):
+    return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true">'
+            f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a>'
+            f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{sec}</span></span>'
+            + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
+            + extra +
+            '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
+            '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>'
+            '</svg></button></nav>')
+
+
+# ------------------------------------------------------------------ lesson body
+def transform_body(body, num, ROOT):
+    """Section marks, equation numbers and shoulder notes, engraved plates, roman table numbers,
+    textbook box names, prose 'where' lists, citation superscripts, drop cap."""
+    s = BeautifulSoup(body, "html.parser")
+    contents = []
+    for h in s.find_all("h2"):
+        raw = h.get_text(" ", strip=True)
+        m = re.match(r"^\s*(\d+)[.)]?\s*(.*)$", raw)
+        no, txt = (m.group(1), m.group(2)) if m else (None, raw)
+        h.clear()
+        if no:
+            t = s.new_tag("span", attrs={"class": "secno"}); t.string = f"§ {no}"; h.append(t)
+        t = s.new_tag("span", attrs={"class": "sectitle"}); t.string = txt; h.append(t)
+        contents.append((h.get("id"), txt, no))
+
+    for name in s.select("div.eq-name"):
+        raw = name.get_text(" ", strip=True)
+        m = re.match(r"^(.*?)\s*\((\d+[a-z]?)\)\s*$", raw)
+        label, no = (m.group(1), m.group(2)) if m else (raw, None)
+        eq = name.find_next_sibling("div", class_="eq")
+        note = s.new_tag("aside", attrs={"class": "gloss eqnote"})
+        words = label.title()
+        for w in (" Of ", " And ", " The ", " In ", " To ", " At ", " For ", " Vs "):
+            words = words.replace(w, w.lower())
+        note.string = words + "."
+        name.replace_with(note)
+        if eq is not None and no:
+            first = eq.select_one(".eq-line")
+            t = s.new_tag("span", attrs={"class": "eqno"}); t.string = f"({no})"
+            (first or eq).append(t)
+
+    for w in s.select(".where"):
+        rows = w.select(".w-row")
+        for k, r in enumerate(rows):
+            sym, dfn, unit = r.select_one(".w-sym"), r.select_one(".w-def"), r.select_one(".w-unit")
+            u = unit.extract().get_text(" ", strip=True).strip("[]() ") if unit else ""
+            if sym:
+                sym.append(" = ")
+            if dfn:
+                dfn.string = dfn.get_text(" ", strip=True).rstrip(" ,;.")
+            if u and u not in ("-", "–", "—", "1"):
+                t = s.new_tag("span", attrs={"class": "w-unit"}); t.string = ", " + u
+                if dfn:
+                    dfn.insert_after(t)
+                else:
+                    r.append(t)
+            r.append("." if k == len(rows) - 1 else ";")
+
+    for k, fig in enumerate(s.find_all("figure")):
+        img = fig.find("img")
+        if img is not None:
+            rel = re.sub(r"\?.*$", "", img.get("src", "")).replace("../", "")
+            name = Path(rel).name
+            svgp = next((p for p in (ROOT / "src/figs" / re.sub(r"\.png$", ".svg", name),
+                                      ROOT / re.sub(r"\.png$", ".svg", rel)) if p.exists()), None)
+            if svgp is not None:
+                svg = svgp.read_text()
+                svg = re.sub(r"<\?xml[^>]*>|<!DOCTYPE[^>]*>|<!--.*?-->", "", svg, flags=re.S)
+                p = f"L{num}f{k}-"
+                svg = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', svg)
+                svg = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{p}{m.group(1)})", svg)
+                svg = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{p}{m.group(1)}"', svg)
+                svg = re.sub(r"<svg\b", f'<svg role="img" aria-label="{e(img.get("alt", ""))}"', svg, count=1)
+                img.replace_with(BeautifulSoup(f'<div class="plate" tabindex="0">{svg}</div>', "html.parser"))
+            else:
+                wrap = s.new_tag("div", attrs={"class": "plate"})
+                img.wrap(wrap)
+        cap = fig.find("figcaption")
+        if cap is not None:
+            t = cap.get_text(" ", strip=True)
+            m = re.match(r"^\s*FIG(?:URE)?\.?\s+(\d+)\s*[.:—–-]?\s*(.*)$", t, re.I)
+            if m:
+                cap.clear()
+                b = s.new_tag("span", attrs={"class": "figno"}); b.string = f"Fig. {m.group(1)}."
+                cap.append(b); cap.append("—" + m.group(2))
+
+    for tc in s.select("p.table-caption"):
+        t = tc.get_text(" ", strip=True)
+        m = re.match(r"^\s*Table\s+(\d+)\s*[.:—–-]?\s*(.*)$", t, re.I)
+        if m:
+            tc.clear()
+            b = s.new_tag("span", attrs={"class": "tabno"}); b.string = f"Table {roman(int(m.group(1)))}."
+            tc.append(b); tc.append(" " + m.group(2))
+
+    for box in s.select("aside.box"):
+        lab = box.select_one(".box-label")
+        kind = [c for c in box.get("class", []) if c != "box"]
+        if lab is not None and kind:
+            lab.string = {"result": "Result", "note": "Note", "challenge": "Exercise for the Reader"}.get(kind[0], lab.get_text())
+
+    h = s.find("h2")
+    if h is not None:
+        p = h.find_next_sibling("p")
+        if p is not None:
+            p["class"] = p.get("class", []) + ["opening"]
+
+    out = str(s)
+    out = re.sub(r'\[(<a class="cite"[^>]*>[^<]+</a>)\]', r"\1", out)
+    out = re.sub(r"(</a>)\s*(?=<a class=\"cite\")", r'\1<span class="cite-sep">,</span>', out)
+    return out, contents
+
+
+# ------------------------------------------------------------------ lesson page
+def lesson_page(meta, body, prev_l, next_l, B):
+    body, toc = B.add_ids_and_toc(body)
+    n = meta["number"]
+    body, contents = transform_body(body, n, B.ROOT)
+    kicker = re.sub(r"\s*·\s*lesson\s*\d+\s*$", "", meta.get("kicker", ""), flags=re.I)
+    area = kicker.split("·")[0].strip().title() if kicker else ""
+    area = area.replace(" And ", " and ").replace(" Of ", " of ").replace(" & ", " & ")
+    numbered = [t for _, t, no in contents if no]
+    toc_spy = "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc)
+    contents_html = "".join(f'<li><a href="#{i}">{("§ " + no + " ") if no else ""}{e(t)}</a></li>' for i, t, no in contents)
+    prov = B.provenance(meta)
+    facts = [f'Published {e(meta["date_human"])}', f'About {meta.get("read_min", 14)} minutes to read']
+    a = meta.get("audio")
+    if a:
+        facts.append(f"{B.mmss(a['seconds'])} to listen")
+    nav = []
+    if prev_l:
+        nav.append(f'<a class="pn prev" href="L{prev_l["number"]:02d}.html"><span>← Lesson {roman(prev_l["number"])}</span>{e(prev_l["title"])}</a>')
+    else:
+        nav.append("<span></span>")
+    if next_l:
+        nav.append(f'<a class="pn next" href="L{next_l["number"]:02d}.html"><span>Lesson {roman(next_l["number"])} →</span>{e(next_l["title"])}</a>')
+    else:
+        nav.append("<span></span>")
+    plates = '<button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button>'
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson {n:02d} — {e(meta['title'])}</title>
+<meta name="description" content="{e(meta.get('subtitle', ''))}">
+{og(f"Lesson {n:02d} — {meta['title']}", meta.get('subtitle', ''), f"lessons/L{n:02d}.html", B)}
+{HEAD_LINKS.format(r='../')}
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/textbook.css">
+</head>
+<body class="lesson ink" data-lesson="{n}">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+{topbar('../index.html', f'L{n:02d}', e(meta['title']), plates, pct=True)}
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson {roman(n)}</p>
+<p class="area">{e(area)}</p>
+<h1>{e(meta['title'])}</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—{e(" — ".join(numbered))}.</p>
+<p class="dek">{e(meta.get('subtitle', ''))}</p>
+<p class="facts">{" · ".join(facts)}</p>
+{prov}
+{B.player(meta)}
+</header>
+<nav class="contents" aria-label="Contents"><p>Contents</p><ol>{contents_html}</ol></nav>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol>{toc_spy}</ol></details>
+{body}
+</main>
+{B.consulted_list(meta)}
+<nav class="prevnext">{''.join(nav)}</nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ------------------------------------------------------------------ home: title page + table of contents
+def home_page(index, B):
+    tags = sorted({t for m in index for t in (m.get("tags") or [])})
+    chips = "".join(f'<button class="chip" data-tag="{e(t)}">{e(t)}</button>' for t in tags)
+    terms = gloss_terms(B)
+    by_n = {}
+    for t in terms:
+        by_n.setdefault(t["n"], []).append(t["term"].lower())
+    rows, month = [], None
+    for m in sorted(index, key=lambda x: -x["number"]):
+        mo = B.human_date(m["date"]).split(" ", 1)[1]
+        if mo != month:
+            month = mo
+            rows.append(f'<li class="month" aria-hidden="true">{e(mo)}</li>')
+        a = m.get("audio")
+        text = " ".join([m["title"], m.get("subtitle") or "", m.get("kicker") or "", " ".join(m.get("tags") or []),
+                         " ".join(by_n.get(m["number"], []))]).lower()
+        rows.append(
+            f'<li class="card" data-n="{m["number"]}" data-tags="{e("|".join(m.get("tags") or []))}" data-text="{e(text)}">'
+            f'<a href="lessons/L{m["number"]:02d}.html"><span class="cno">{roman(m["number"])}.</span>'
+            f'<span class="ctitle">{e(m["title"])}<span class="read-mark" aria-label="read"> ✓</span></span>'
+            f'<span class="lead" aria-hidden="true"></span>'
+            f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min{" · ▶ " + B.mmss(a["seconds"]) if a else ""}</span>'
+            f'<span class="csub">{e(m.get("subtitle") or "")}</span></a></li>')
+    n = len(index)
+    eps = sum(1 for m in index if m.get("audio"))
+    latest = max(index, key=lambda m: m["number"]) if index else None
+    desc = "A daily lesson in chemical engineering judgment: first principles, the numbers, the money and the judgment calls."
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{B.SITE_TITLE}</title>
+<meta name="description" content="{e(desc)}">
+{og(B.SITE_TITLE, desc, "", B)}
+{HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="home">
+{topbar('index.html', 'No.', f'<span class="tb-ed" id="tb-ed" data-ed="{n}"></span>')}
+<article class="book">
+<header class="titlepage">
+<div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span></div></div>
+<h1>Daily ChE</h1>
+<p class="tp-sub">A Daily Course in Chemical Engineering Judgment</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="tp-dek">Working lessons on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
+<p class="tp-facts">{n} lesson{'s' * (n != 1)} · {eps} with audio · {len(terms)} terms indexed{(' · latest ' + e(latest['date_human'])) if latest else ''}</p>
+<p class="byline"><span id="notify" data-url="{e(B.PUSH.get('worker_url', ''))}" data-key="{e(B.PUSH.get('vapid_public', ''))}"></span><span id="progress-count"></span></p>
+</header>
+<main class="home-main">
+<a id="resume" class="resume" hidden></a>
+<div class="toc-head"><h2>Contents</h2><input id="q" type="search" placeholder="Search lessons and terms" aria-label="Search lessons and terms" autocomplete="off"></div>
+<div class="chips"><button class="chip on" data-tag="">All</button>{chips}</div>
+<ol class="cards" reversed>{''.join(rows)}</ol>
+<p id="empty" class="empty" hidden>No lessons match.</p>
+</main>
+<footer class="site-foot"><a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+</article>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ------------------------------------------------------------------ index of terms (back matter)
+def gloss_terms(B):
+    out = []
+    for f in sorted((B.SRC / "side").glob("L*.json")):
+        n = int(re.sub(r"\D", "", f.stem))
+        if not (B.OUT_LESSONS / f"L{n:02d}.html").exists() and not any((B.SRC / f"L{n:02d}.{x}").exists() for x in ("md", "email.html")):
+            continue
+        for item in json.loads(f.read_text()).get("gloss", []):
+            if len(item) >= 2:
+                out.append({"term": item[0], "def": item[1], "n": n})
+    out.sort(key=lambda t: re.sub(r"[^a-z0-9 ]", "", t["term"].lower()))
+    return out
+
+
+def terms_page(index, B):
+    titles = {m["number"]: m["title"] for m in index}
+    terms = [t for t in gloss_terms(B) if t["n"] in titles]
+    groups, letter = [], None
+    for t in terms:
+        L = (re.sub(r"[^A-Za-z]", "", t["term"])[:1] or "#").upper()
+        if L != letter:
+            if letter is not None:
+                groups.append("</dl></section>")
+            letter = L
+            groups.append(f'<section class="letter" id="t-{L}"><h2>{L}</h2><dl>')
+        groups.append(f'<div class="term" data-text="{e((t["term"] + " " + t["def"]).lower())}"><dt>{e(t["term"])}</dt>'
+                      f'<dd>{e(t["def"])} <a href="lessons/L{t["n"]:02d}.html">Lesson {roman(t["n"])}</a></dd></div>')
+    if letter is not None:
+        groups.append("</dl></section>")
+    letters = sorted({(re.sub(r"[^A-Za-z]", "", t["term"])[:1] or "#").upper() for t in terms})
+    az = "".join(f'<a href="#t-{L}">{L}</a>' for L in letters)
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Index of Terms — {B.SITE_TITLE}</title>
+<meta name="description" content="Every term defined in the Daily ChE lessons, A to Z, with the lesson that explains it.">
+{og("Index of Terms — Daily ChE", "Every term defined in the Daily ChE lessons, A to Z.", "terms.html", B)}
+{HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="page terms">
+{topbar('index.html', 'IDX', 'Index of Terms')}
+<article class="book">
+<header class="opener"><p class="lesson-no">Back Matter</p><h1>Index of Terms</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">{len(terms)} terms defined in the margins of the lessons, with the lesson that explains each one.</p>
+<input id="tq" type="search" placeholder="Find a term" aria-label="Find a term" autocomplete="off"></header>
+<nav class="az" aria-label="Letters">{az}</nav>
+<main class="prose index-terms">{''.join(groups)}<p id="tempty" class="empty" hidden>No terms match.</p></main>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="changelog.html">Changelog</a></footer>
+</article>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ------------------------------------------------------------------ changelog
+def changelog_page(index, B):
+    log = json.loads((B.SRC / "changelog.json").read_text())
+    log.sort(key=lambda x: x["date"], reverse=True)
+    entries = "".join(
+        f'<section class="cl-entry"><h2><span class="secno">{e(B.human_date(x["date"]))}</span>'
+        f'<span class="sectitle">{e(x.get("title", ""))}</span></h2><ul>' + "".join(f"<li>{e(i)}</li>" for i in x["items"]) + "</ul></section>"
+        for x in log)
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog — {B.SITE_TITLE}</title>
+{HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="page">
+{topbar('index.html', 'LOG', 'Changelog')}
+<article class="book">
+<header class="opener"><p class="lesson-no">Notes on this Edition</p><h1>Changelog</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">Changes to the site, the podcast and how each lesson is made. The lessons themselves are listed in the contents.</p></header>
+<main class="prose changelog">{entries}</main>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Index of terms</a></footer>
+</article>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""

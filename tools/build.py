@@ -36,6 +36,9 @@ THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><sv
 AUTHOR = "Fahad Almalki"
 _pp = Path(__file__).resolve().parent.parent / "src" / "push.json"
 PUSH = json.loads(_pp.read_text()) if _pp.exists() else {}
+# Site design: "textbook" (tools/textbook.py) or "classic" (the original design, built by this file alone).
+_sp = Path(__file__).resolve().parent.parent / "src" / "site.json"
+DESIGN = (json.loads(_sp.read_text()).get("design") if _sp.exists() else None) or "classic"
 
 
 # ---------------------------------------------------------------- helpers
@@ -824,21 +827,45 @@ def build():
         full["date_human"] = human_date(full["date"])
         lessons.append((full, body))
     lessons.sort(key=lambda x: x[0]["number"])
+    B = sys.modules[__name__]
+    TB = None
+    if DESIGN == "textbook":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import textbook as TB
     index = []
     for i, (m, body) in enumerate(lessons):
         prev_l = lessons[i - 1][0] if i > 0 else None
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
-        (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(ext_links(page(m, body, prev_l, next_l)))
+        html_out = TB.lesson_page(m, body, prev_l, next_l, B) if TB else page(m, body, prev_l, next_l)
+        (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(ext_links(html_out))
         entry = {k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
                                         "read_min", "tags", "audio")}
         entry["teaser"] = m.get("teaser") or teaser(m.get("subtitle", ""))
         index.append(entry)
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
-    (ROOT / "index.html").write_text(index_page(index))
-    (ROOT / "changelog.html").write_text(changelog_page(index))
+    (ROOT / "index.html").write_text(TB.home_page(index, B) if TB else index_page(index))
+    (ROOT / "changelog.html").write_text(TB.changelog_page(index, B) if TB else changelog_page(index))
+    terms = ROOT / "terms.html"
+    if TB:
+        terms.write_text(TB.terms_page(index, B))
+    elif terms.exists():
+        terms.unlink()
+    site_maps(index)
     prefer_svg()
     bust()
     print(f"built {len(index)} lessons")
+
+
+def site_maps(index):
+    """sitemap.xml and robots.txt so search engines find every lesson as the archive grows."""
+    urls = ["", "changelog.html"] + (["terms.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index]
+    last = {f"lessons/L{m['number']:02d}.html": m["date"] for m in index}
+    newest = max((m["date"] for m in index), default=None)
+    rows = "".join(f"<url><loc>{SITE_URL}{u}</loc>" + (f"<lastmod>{last.get(u, newest)}</lastmod>" if (last.get(u) or newest) else "") + "</url>"
+                   for u in urls)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                      + rows + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 
 
 def prefer_svg():
@@ -858,7 +885,8 @@ def bust():
         f = ROOT / rel
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
     pat = re.compile(r'((?:src|href)=")((?:\.\./)?)(assets/[^"?#]+|audio/[^"?#]+)(")')
-    for page in [ROOT / "index.html", ROOT / "changelog.html", *sorted(OUT_LESSONS.glob("L*.html"))]:
+    for page in [ROOT / "index.html", ROOT / "changelog.html", *([ROOT / "terms.html"] if (ROOT / "terms.html").exists() else []),
+                 *sorted(OUT_LESSONS.glob("L*.html"))]:
         t = page.read_text()
         t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)
         page.write_text(t)

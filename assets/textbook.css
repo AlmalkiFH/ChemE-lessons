@@ -1,0 +1,304 @@
+/* Daily ChE — textbook design. Loaded after style.css on pages built with src/site.json {"design": "textbook"}.
+   Paper and ink, Libre Caslon, justified indented paragraphs, spaced small-caps heads with a rubric section mark,
+   italic shoulder notes in the outer margin, equations numbered flush right, engraved plates, ruled tables.
+   Every rule is scoped to html.tb, so the classic design is untouched. */
+@font-face { font-family: "Caslon"; src: url(fonts/caslon-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caslon"; src: url(fonts/caslon-400i.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Caslon"; src: url(fonts/caslon-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caslon Display"; src: url(fonts/caslon-display-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+html.tb {
+  --paper: #F5EFDF; --desk: #E3DBC6; --ink: #1E1A14; --ink-2: #4A4235; --muted: #6E6553; --rule: #2A241B; --faint: #B9AE95;
+  --red: #8E2B1F; --fluid: #5B4A35; --fluid-hi: #A08A66;
+  --bg: var(--paper); --card: #FAF6EA; --frame: var(--rule); --petrol: var(--ink); --kicker: var(--red);
+  --serif-tb: "Caslon", "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --head: var(--serif-tb); --sans: var(--serif-tb);
+  --measure: 34rem; --margin: 12.5rem; --gap: 2.2rem;
+  color-scheme: light; scroll-padding-top: 70px;
+}
+@media (prefers-color-scheme: dark) {
+  html.tb:not([data-theme="light"]) {
+    --paper: #221D17; --desk: #17130F; --ink: #E8DFCB; --ink-2: #C7BBA2; --muted: #A2967D; --rule: #D9CDB3; --faint: #5A5040;
+    --red: #D9876F; --fluid: #B79F78; --fluid-hi: #E3CFA5; --card: #2A241D; color-scheme: dark;
+  }
+}
+html.tb[data-theme="dark"] {
+  --paper: #221D17; --desk: #17130F; --ink: #E8DFCB; --ink-2: #C7BBA2; --muted: #A2967D; --rule: #D9CDB3; --faint: #5A5040;
+  --red: #D9876F; --fluid: #B79F78; --fluid-hi: #E3CFA5; --card: #2A241D; color-scheme: dark;
+}
+
+html.tb body { background: var(--desk); background-image: none; color: var(--ink);
+  font: 400 17.5px/1.62 var(--serif-tb); font-variant-numeric: oldstyle-nums proportional-nums;
+  hyphens: auto; -webkit-hyphens: auto; text-rendering: optimizeLegibility; }
+html.tb a { color: inherit; }
+
+/* ---------- the page ---------- */
+html.tb .book { position: relative; max-width: calc(var(--measure) + var(--margin) + var(--gap) + 8rem); margin: 2.6rem auto 3.4rem;
+  padding: 4.2rem 4rem 2.6rem; background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255,250,235,.45), rgba(0,0,0,0) 70%),
+    radial-gradient(ellipse at 0% 50%, rgba(120,95,50,.09), rgba(0,0,0,0) 22%),
+    radial-gradient(ellipse at 100% 50%, rgba(120,95,50,.07), rgba(0,0,0,0) 22%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: 0 1px 2px rgba(60,45,20,.25), 0 18px 50px -20px rgba(60,45,20,.45); }
+html.tb[data-theme="dark"] .book { background-image: none; box-shadow: 0 0 0 1px #2E271F, 0 18px 50px -20px #000; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .book { background-image: none; box-shadow: 0 0 0 1px #2E271F, 0 18px 50px -20px #000; } }
+
+/* ---------- top bar as a running head ---------- */
+html.tb .topbar { background: color-mix(in srgb, var(--desk) 92%, transparent); border-bottom: .75px solid var(--rule); border-top: 0;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.tb .brand { font: 400 13px/1 var(--serif-tb); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+html.tb .topbar .tb-no { text-align: center; }
+html.tb .tb-tag { background: none; color: var(--red); font: 400 13px/1 var(--serif-tb); letter-spacing: .12em; padding: 0; }
+html.tb .tb-sec { font: 400 12.5px/1.2 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .tb-ed { font: 400 12px/1 var(--serif-tb); letter-spacing: .2em; color: var(--ink-2); }
+html.tb .tb-pct { font: italic 13px/1 var(--serif-tb); color: var(--ink-2); }
+html.tb .tb-btn { background: none; border: .75px solid var(--rule); color: var(--ink); border-radius: 0; }
+html.tb .plates-btn { width: auto; padding: 0 .6rem; font: italic 13px/1 var(--serif-tb); }
+html.tb .mt { border-color: var(--rule); }
+
+/* the pipe, drawn in ink */
+html.tb #pipe { background: var(--paper); border-color: var(--rule); }
+html.tb #pipe #progress { background-color: var(--fluid); }
+html.tb #pipe #progress::after { background: linear-gradient(90deg, transparent, var(--fluid-hi)); box-shadow: none; }
+html.tb #pipe .flange { background: var(--paper); border-color: var(--rule); }
+html.tb #pipe .flange.wet { background: var(--fluid); border-color: var(--fluid); }
+
+/* ---------- opener ---------- */
+html.tb .opener { max-width: var(--measure); text-align: center; margin: 0 0 2.4rem; }
+html.tb .lesson-no { margin: 0; font-size: 15px; letter-spacing: .42em; text-transform: uppercase; }
+html.tb .area { margin: .45rem 0 1.5rem; font-style: italic; color: var(--ink-2); }
+html.tb .opener h1, html.tb .titlepage h1 { margin: 0; font: 400 2.35rem/1.12 "Caslon Display", var(--serif-tb); letter-spacing: .01em; color: var(--ink); text-wrap: balance; }
+html.tb .orn { display: flex; align-items: center; gap: .9rem; margin: 1.35rem auto 1.25rem; width: 60%; }
+html.tb .orn span { flex: 1; border-top: .75px solid var(--rule); }
+html.tb .orn i { font-style: normal; color: var(--red); font-size: 1.1rem; }
+html.tb .synopsis { text-align: justify; font-size: 15px; line-height: 1.5; font-style: italic; margin: 0 0 1rem; hyphens: manual; }
+html.tb .synopsis b { font-style: normal; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
+html.tb .dek { margin: 0 0 1rem; font-size: 16px; }
+html.tb .facts { margin: 0 0 .35rem; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); }
+html.tb .opener .provenance { max-width: none; margin: 0; padding: 0; font: italic 13px/1.45 var(--serif-tb); color: var(--ink-2); }
+html.tb .opener .provenance a { color: var(--ink-2); text-decoration-color: var(--faint); }
+html.tb .opener .listen { margin: 1.3rem auto 0; max-width: 26rem; text-align: left; background: none; border: .75px solid var(--rule);
+  border-left: .75px solid var(--rule); border-radius: 0; padding: .6rem .8rem .55rem; }
+html.tb .listen-label { font: 400 12px/1 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .listen-len { font: italic 13px/1 var(--serif-tb); color: var(--ink-2); }
+html.tb .listen .rate { font: italic 13px/1 var(--serif-tb); background: none; border: .75px solid var(--rule); border-radius: 0; color: var(--ink); }
+
+/* contents */
+html.tb .contents { max-width: var(--measure); margin: 0 0 2.8rem; border-top: .75px solid var(--rule); border-bottom: .75px solid var(--rule); padding: .6rem 0 .8rem; }
+html.tb .contents p { margin: 0 0 .4rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; }
+html.tb .contents ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; font-size: 15px; }
+html.tb .contents li { break-inside: avoid; padding: .08rem 0; }
+html.tb .contents a { text-decoration: none; }
+html.tb .contents a:hover { color: var(--red); }
+
+/* ---------- the text ---------- */
+html.tb body.lesson .prose { display: block; max-width: var(--measure); margin: 0; padding: 0; position: relative; }
+html.tb .prose > .toc { display: none; }
+html.tb .prose > p { margin: 0; text-align: justify; text-indent: 1.6em; }
+html.tb .prose > h2 + p, html.tb .prose > h2 + aside + p, html.tb .prose > figure + p, html.tb .prose > .table-wrap + p,
+html.tb .prose > .eq + p, html.tb .prose > aside.box + p, html.tb .prose > ol + p, html.tb .prose > ul + p,
+html.tb .prose > p.table-caption, html.tb .prose > p:first-child { text-indent: 0; }
+html.tb .prose p.opening { text-indent: 0; }
+html.tb .prose p.opening::first-letter { float: left; font: 400 4.15em/.82 "Caslon Display", var(--serif-tb); padding: .07em .1em 0 0; color: var(--red); }
+html.tb .prose p.opening::first-line { letter-spacing: .05em; font-variant: small-caps; }
+
+html.tb .prose h2 { margin: 2.8rem 0 1.05rem; padding: 0; border: 0; text-align: center; font: 400 15.5px/1.25 var(--serif-tb); color: var(--ink); scroll-margin-top: 70px; }
+html.tb .prose h2 .secno { display: block; font-size: 14px; color: var(--red); letter-spacing: .15em; margin-bottom: .25rem; }
+html.tb .prose h2 .sectitle { letter-spacing: .26em; text-transform: uppercase; }
+html.tb .prose h3 { font: italic 17px/1.35 var(--serif-tb); color: var(--ink); margin: 1.4rem 0 .4rem; }
+html.tb .prose strong { font-weight: 700; }
+
+/* shoulder notes: glossary terms and equation names, italic in the outer margin */
+html.tb .prose > aside.gloss { position: static; float: right; clear: right; width: var(--margin); margin: .25rem calc(-1 * (var(--margin) + var(--gap))) .6rem 0;
+  padding: 0; border: 0; background: none; font: italic 14px/1.38 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; top: auto; }
+html.tb .prose > aside.gloss b { display: inline; font: 400 13px/1.38 var(--serif-tb); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0; }
+html.tb .prose > aside.gloss b::after { content: "  "; }
+html.tb .prose > aside.eqnote { color: var(--ink); }
+
+/* equations: centred, numbered flush right, no boxes */
+html.tb .prose .eq, html.tb .prose .eq.math { margin: 1rem 0 1.1rem; padding: 0; background: none; border: 0; box-shadow: none; }
+html.tb .prose .eq-line { position: relative; padding: 0 2.6rem; border: 0 !important; }
+html.tb .prose .eq.math .katex-display { margin: .35rem 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
+html.tb .prose .eq.math .katex-display > .katex { text-align: center; }
+html.tb .prose .katex { color: var(--ink); font-size: 1.08em; }
+html.tb .prose .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 16px; }
+html.tb .prose .where { margin: .4rem 0 0; padding: 0 0 0 1.6em; border: 0; font-size: 14.5px; line-height: 1.45; }
+html.tb .prose .w-label { display: block; font: italic 14.5px/1.4 var(--serif-tb); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0; }
+html.tb .prose .w-row { display: block; padding: 0 0 0 1.2em; text-indent: -1.2em; }
+html.tb .prose .w-sym { white-space: nowrap; }
+html.tb .prose .w-unit { color: var(--ink); white-space: normal; }
+
+/* plates */
+html.tb .prose figure { margin: 2rem 0 1.8rem; text-align: center; clear: both; }
+html.tb .prose figure .plate { padding: .9rem; border: .5px solid var(--faint); background: rgba(255,252,242,.35); cursor: zoom-in; }
+html.tb .prose figure .plate svg, html.tb .prose figure .plate img { width: 100%; height: auto; display: block; max-width: none; min-width: 0; box-shadow: none; }
+html.tb .prose figure .plate svg text, html.tb .prose figure .plate svg tspan { font-family: var(--serif-tb) !important; }
+html.tb body.ink .prose figure .plate svg, html.tb body.ink .prose figure .plate img { filter: grayscale(1) sepia(.35) contrast(1.15) brightness(.97); mix-blend-mode: multiply; }
+html.tb[data-theme="dark"] .prose figure .plate { background: #EFE7D3; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .prose figure .plate { background: #EFE7D3; } }
+html.tb .prose figcaption { margin-top: .7rem; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink); text-align: center; padding: 0 1rem; }
+html.tb .prose figcaption .figno { font-style: normal; letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
+
+/* tables: rules only */
+html.tb .prose p.table-caption { margin: 1.8rem 0 .45rem !important; text-align: center; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink); }
+html.tb .prose p.table-caption .tabno { font-style: normal; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px; }
+html.tb .prose p.table-caption strong { font-weight: 400; }
+html.tb .prose .table-wrap { overflow-x: auto; margin: 0 0 1.4rem; border: 0; background: none; }
+html.tb .prose table.data { width: 100%; border-collapse: collapse; font: 14.5px/1.35 var(--serif-tb); font-variant-numeric: lining-nums tabular-nums;
+  border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+html.tb .prose table.data th { font: 400 12px/1.3 var(--serif-tb); letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: .45rem .5rem .4rem;
+  border-bottom: .75px solid var(--rule); background: none; color: var(--ink); vertical-align: bottom; }
+html.tb .prose table.data td { padding: .3rem .5rem; border: 0; background: none; color: var(--ink); vertical-align: top; }
+html.tb .prose table.data tr:nth-child(even) td { background: none; }
+html.tb .prose table.data .num { text-align: right; }
+html.tb .prose table.data tr.total td { border-top: .75px solid var(--rule); font-weight: 700; }
+
+/* result / note / exercise */
+html.tb .prose aside.box { margin: 1.6rem 0; padding: .9rem 1.2rem 1rem; border: 0; border-top: 3px double var(--rule); border-bottom: 3px double var(--rule);
+  border-radius: 0; background: none; font-size: inherit; }
+html.tb .prose aside.box .box-label { margin: 0 0 .45rem; text-align: center; font: 400 12.5px/1.2 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+html.tb .prose aside.box p { margin: 0 0 .5rem; text-align: justify; text-indent: 0; }
+html.tb .prose aside.box p:last-child { margin-bottom: 0; }
+html.tb .prose aside.box.note .box-label { color: var(--red); }
+html.tb .prose aside.box.challenge { border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px; margin: 1.8rem 4px; }
+html.tb .prose aside.box.challenge p { font-style: italic; }
+
+/* lists, citations, references */
+html.tb .prose ol, html.tb .prose ul { margin: .6rem 0 1rem; padding-left: 1.6em; }
+html.tb .prose li { margin: .2rem 0; text-align: justify; }
+html.tb .prose li::marker { color: var(--ink); font-family: var(--serif-tb); font-weight: 400; }
+html.tb .prose ul { list-style: none; }
+html.tb .prose ul > li { position: relative; }
+html.tb .prose ul > li::before { content: "—"; position: absolute; margin-left: -1.4em; }
+html.tb .prose a.cite, html.tb .prose .cite-sep { font-size: .78em; vertical-align: .38em; line-height: 0; color: var(--red); font-weight: 400; text-decoration: none; }
+html.tb .prose a:not(.cite) { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
+html.tb .prose p[id^="ref-"] { text-indent: -1.6em; padding-left: 1.6em; font-size: 14.5px; line-height: 1.45; margin: 0 0 .35rem; text-align: left; }
+html.tb .prose h2#references ~ ol { font-size: 14.5px; line-height: 1.45; }
+html.tb .prose .footnote { font: italic 13px/1.5 var(--serif-tb); color: var(--ink-2); border-top: .5px solid var(--rule); }
+
+/* back of the page */
+html.tb .consulted { max-width: var(--measure); margin: 2.4rem 0 0; padding: 0; font: 13.5px/1.5 var(--serif-tb); color: var(--ink-2); }
+html.tb .consulted summary { font: 400 12.5px/1.4 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+html.tb .prevnext { max-width: var(--measure); margin: 2.4rem 0 0; padding: 0; gap: 1rem; }
+html.tb .pn { background: none; border: 0; border-top: .75px solid var(--rule); border-radius: 0; padding: .7rem 0 0; font: italic 15px/1.35 var(--serif-tb); color: var(--ink); }
+html.tb .pn span { font: 400 12px/1.3 var(--serif-tb); letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-style: normal; }
+html.tb .site-foot { max-width: var(--measure); margin: 2.4rem 0 0; padding: .9rem 0 0; border-top: .5px solid var(--rule); font: italic 13px/1.6 var(--serif-tb); color: var(--ink-2); text-align: center; }
+html.tb .site-foot a { color: var(--ink-2); }
+html.tb #zoom { background: rgba(28,22,15,.9); }
+html.tb #zoom .zsvg { max-width: 96vw; max-height: 92vh; width: 96vw; background: #F5EFDF; padding: 12px; overflow: auto; }
+html.tb #zoom .zsvg svg { width: 100%; height: auto; }
+
+/* ---------- home: title page and table of contents ---------- */
+html.tb .titlepage { max-width: var(--measure); text-align: center; margin: 0 auto 2.6rem; }
+html.tb .titlepage .el-tiles { display: inline-flex; margin: 0 0 1.6rem; }
+html.tb .titlepage .el { width: 64px; height: 74px; border: 1.25px solid var(--rule); background: transparent; color: var(--ink); }
+html.tb .titlepage .el-he { background: var(--ink); color: var(--paper); }
+html.tb .titlepage .el .sym { font: 400 34px/1 "Caslon Display", var(--serif-tb); margin-top: 6px; }
+html.tb .titlepage .el .z { font: 400 11px/1 var(--serif-tb); top: 5px; left: 7px; }
+html.tb .titlepage h1 { font-size: 3rem; letter-spacing: .03em; }
+html.tb .tp-sub { margin: .7rem 0 0; font-style: italic; font-size: 18px; color: var(--ink-2); }
+html.tb .tp-dek { margin: 0 auto 1rem; max-width: 30rem; font-size: 16px; }
+html.tb .tp-facts { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); }
+html.tb .titlepage .byline { justify-content: center; margin: 1rem 0 0; padding: 0; border: 0; font: italic 13px/1 var(--serif-tb); color: var(--ink-2); gap: .8rem; }
+html.tb .notify-btn { font: italic 14px/1 var(--serif-tb); border: .75px solid var(--rule); background: none; color: var(--ink); border-radius: 0; }
+html.tb .notify-btn.on { color: var(--red); border-color: var(--red); }
+html.tb .notify-test, html.tb .notify-hint { font: italic 13px/1.4 var(--serif-tb); color: var(--ink-2); }
+html.tb .home-main { max-width: var(--measure); margin: 0 auto; padding: 0; }
+html.tb .resume { display: block; margin: 0 0 1.4rem; padding: .7rem 1rem; border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px;
+  background: none; color: var(--ink); font: 400 13px/1.3 var(--serif-tb); letter-spacing: .16em; text-transform: uppercase; text-align: center; text-decoration: none; }
+html.tb .resume[hidden] { display: none; }
+html.tb .resume small { display: block; margin-top: .25rem; font: italic 15px/1.35 var(--serif-tb); letter-spacing: 0; text-transform: none; }
+html.tb .toc-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: .75px solid var(--rule); padding-bottom: .4rem; }
+html.tb .toc-head h2 { margin: 0; font: 400 13px/1 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+html.tb #q, html.tb #tq { flex: 1; min-width: 0; margin: 0; padding: .3rem 0; border: 0; border-radius: 0; background: none; font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: right; }
+html.tb #q:focus, html.tb #tq:focus { outline: none; }
+html.tb .chips { padding: .7rem 0 .2rem; gap: .9rem; }
+html.tb .chip { background: none; border: 0; border-radius: 0; padding: .15rem 0; font: italic 15px/1.2 var(--serif-tb); color: var(--ink-2); white-space: nowrap; }
+html.tb .chip.on { background: none; color: var(--red); border-bottom: .75px solid var(--red); }
+html.tb .cards { display: block; list-style: none; margin: .6rem 0 0; padding: 0; }
+html.tb .cards .month { margin: 1.3rem 0 .3rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .card { margin: 0; }
+html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, auto) 1fr auto; align-items: baseline; column-gap: .4rem; padding: .5rem 0 .55rem;
+  background: none; border: 0; border-bottom: .5px solid color-mix(in srgb, var(--faint) 60%, transparent); border-radius: 0; color: var(--ink); text-decoration: none; }
+html.tb .card .cno { color: var(--red); font-size: 15px; letter-spacing: .04em; }
+html.tb .card .ctitle { font-size: 17.5px; line-height: 1.3; }
+html.tb .card .lead { align-self: end; margin-bottom: .45em; border-bottom: 1.5px dotted var(--faint); min-width: 1rem; }
+html.tb .card .cmeta { font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); white-space: nowrap; font-variant-numeric: lining-nums; }
+html.tb .card .csub { grid-column: 2 / -1; margin-top: .2rem; font: italic 14.5px/1.4 var(--serif-tb); color: var(--ink-2); }
+html.tb .card .read-mark { display: none; color: var(--red); font-size: 14px; }
+html.tb .card.read .read-mark { display: inline; }
+html.tb .card a:hover .ctitle { color: var(--red); }
+html.tb .empty { font-style: italic; text-align: center; color: var(--ink-2); }
+
+/* ---------- index of terms and changelog ---------- */
+html.tb .opener #tq { display: block; width: 100%; margin: 1rem 0 0; text-align: center; border-bottom: .75px solid var(--rule); }
+html.tb .az { max-width: var(--measure); display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; margin: 0 0 1.6rem; font-size: 15px; letter-spacing: .1em; }
+html.tb .az a { text-decoration: none; color: var(--red); }
+html.tb .index-terms { max-width: var(--measure); margin: 0; padding: 0; }
+html.tb .index-terms .letter h2 { margin: 1.8rem 0 .5rem; text-align: left; font: 400 1.6rem/1 "Caslon Display", var(--serif-tb); color: var(--red); border: 0; padding: 0; }
+html.tb .index-terms dl { margin: 0; }
+html.tb .index-terms .term { padding: .3rem 0; break-inside: avoid; }
+html.tb .index-terms dt { display: inline; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+html.tb .index-terms dt::after { content: ".—"; letter-spacing: 0; text-transform: none; }
+html.tb .index-terms dd { display: inline; margin: 0; font-size: 16px; }
+html.tb .index-terms dd a { font-style: italic; color: var(--red); text-decoration: none; white-space: nowrap; }
+html.tb .changelog { max-width: var(--measure); margin: 0; padding: 0; }
+html.tb .cl-entry { background: none; border: 0; padding: 0; margin: 0 0 1.2rem; }
+html.tb .cl-entry h2 { margin: 2rem 0 .6rem; text-align: center; font: 400 15.5px/1.3 var(--serif-tb); border: 0; padding: 0; }
+html.tb .cl-entry h2 .secno { display: block; color: var(--red); font-size: 14px; letter-spacing: .12em; margin-bottom: .2rem; }
+html.tb .cl-entry h2 .sectitle { letter-spacing: .2em; text-transform: uppercase; }
+html.tb .cl-entry ul { list-style: none; padding-left: 1.6em; }
+html.tb .cl-entry li { position: relative; margin: .25rem 0; text-align: justify; }
+html.tb .cl-entry li::before { content: "—"; position: absolute; margin-left: -1.4em; }
+
+/* ---------- wide screens: plates span the text block and the margin ---------- */
+@media (min-width: 1101px) {
+  html.tb .prose figure { margin-right: calc(-1 * (var(--margin) + var(--gap))); }
+  html.tb .prose figure figcaption { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+  html.tb .titlepage, html.tb .home-main { max-width: 42rem; }
+}
+/* ---------- narrow screens: one column; shoulder notes drop into the text ---------- */
+@media (max-width: 1100px) {
+  html.tb { --margin: 0rem; --gap: 0rem; }
+  html.tb .book { max-width: 44rem; padding: 3.2rem 2.4rem 2.4rem; }
+  html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext, html.tb .site-foot,
+  html.tb .titlepage, html.tb .home-main, html.tb .az, html.tb .index-terms, html.tb .changelog { max-width: none; }
+  html.tb .prose > aside.gloss { float: none; width: auto; margin: .5rem 0 .7rem 1.6em; padding-left: .8em; border-left: .5px solid var(--faint); font-size: 14px; }
+  html.tb .prose > aside.eqnote { margin: 1rem 0 0; padding: 0; border: 0; text-align: center; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  html.tb body { font-size: 17px; line-height: 1.58; }
+  html.tb .book { margin: 0; padding: 2.2rem 1.2rem 2rem; box-shadow: none; }
+  html.tb .opener h1 { font-size: 1.85rem; }
+  html.tb .titlepage h1 { font-size: 2.4rem; }
+  html.tb .contents ol { columns: 1; }
+  html.tb .synopsis { text-align: left; }
+  html.tb .orn { width: 80%; }
+  html.tb .prose .eq-line { padding: 0 2rem 0 0; }
+  html.tb .prose table.data { font-size: 13px; }
+  html.tb .tb-sec { letter-spacing: .12em; font-size: 11.5px; }
+  html.tb .card a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
+  html.tb .card .lead { display: none; }
+  html.tb .card .cmeta { grid-column: 2 / -1; font-size: 13px; }
+  html.tb .plates-btn { display: none; }
+}
+@media print {
+  html.tb body, html.tb .book { background: #fff; box-shadow: none; margin: 0; }
+  html.tb .topbar, html.tb #pipe, html.tb .listen, html.tb .prevnext, html.tb .consulted { display: none; }
+  html.tb .prose figure, html.tb .prose aside.box, html.tb .prose table { break-inside: avoid; }
+  html.tb .prose h2 { break-after: avoid; }
+}
+
+/* ---------- refinements ---------- */
+html.tb .mini-tiles, html.tb .mt { text-transform: none; letter-spacing: -.02em; font-family: var(--serif-tb); }
+html.tb .mt-c { background: var(--paper); color: var(--ink); }
+html.tb .mt-he { background: var(--ink); color: var(--paper); }
+html.tb body.ink .prose figure .plate svg [style*="fill: #ffffff"], html.tb body.ink .prose figure .plate svg [style*="fill:#ffffff"],
+html.tb body.ink .prose figure .plate svg [fill="#ffffff"], html.tb body.ink .prose figure .plate svg [fill="#fff"],
+html.tb body.ink .prose figure .plate svg [fill="white"] { fill-opacity: 0; }
+html.tb .prose > aside.gloss b::after { content: ".—"; letter-spacing: 0; text-transform: none; }
+@media (max-width: 600px) {
+  html.tb .prose > p, html.tb .prose li, html.tb .prose aside.box p, html.tb .cl-entry li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  html.tb body.home .tb-tag { display: none; }
+}

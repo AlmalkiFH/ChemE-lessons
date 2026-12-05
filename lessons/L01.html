@@ -1,57 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson 01 — Throttling, Static Head and the Limits of the Affinity Laws</title>
 <meta name="description" content="Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.">
-<meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Daily ChE"><meta property="og:title" content="Lesson 01 — Throttling, Static Head and the Limits of the Affinity Laws"><meta property="og:description" content="Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L01.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/favicon-64.png?v=152fe4c3">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f0880028">
 <meta name="apple-mobile-web-app-title" content="Daily ChE">
+<link rel="preload" href="../assets/fonts/caslon-400.woff2?v=6564df5c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
 <link rel="stylesheet" href="../assets/style.css?v=e4878834">
+<link rel="stylesheet" href="../assets/textbook.css?v=55a3230d">
 </head>
-<body class="lesson" data-lesson="1">
+<body class="lesson ink" data-lesson="1">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-tag">L01</span><span class="tb-sec" id="tb-sec">Throttling, Static Head and the Limits of the Affinity Laws</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
-<header class="masthead">
-<div class="mh-main">
-<div class="kicker">FLUID MECHANICS · PUMPING ENERGY</div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-tag">L01</span><span class="tb-sec" id="tb-sec">Throttling, Static Head and the Limits of the Affinity Laws</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson I</p>
+<p class="area">Fluid Mechanics</p>
 <h1>Throttling, Static Head and the Limits of the Affinity Laws</h1>
-<p class="subtitle">Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.</p>
-</div>
-<dl class="mh-stats"><div><dt>Lesson</dt><dd>01</dd></div><div><dt>Published</dt><dd>28 Nov 2026</dd></div><div><dt>Reading</dt><dd>~12 min</dd></div><div><dt>Topics</dt><dd>Fluid mechanics · Energy · Economics</dd></div></dl>
-</header>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—The Concept — Fundamental Principle — Engineering Intuition — Case Study: one pump, two systems — The Economic Dimension — Cross-Disciplinary Connection — Engineering Judgment — Key Takeaways — Challenge My Thinking.</p>
+<p class="dek">Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.</p>
+<p class="facts">Published 28 Nov 2026 · About 12 minutes to read</p>
 <p class="provenance"><span class="pv-plain">Sources</span><span class="pv-sep">·</span><a href="#references-further-reading">9 cited sources</a></p>
-<main class="prose">
-<details class="toc"><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#case-study-one-pump-two-systems">Case Study: one pump, two systems</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references-further-reading">References &amp; Further Reading</a></li></ol></details>
 
-<h2 id="the-concept">1. The Concept</h2>
-<p>Walk past almost any transfer pump in an operating plant and look at the control valve downstream. It often sits 25–40% open for most of its life while the motor draws close to full current. That valve is mostly converting purchased electricity into heat and noise.</p>
+</header>
+<nav class="contents" aria-label="Contents"><p>Contents</p><ol><li><a href="#the-concept">§ 1 The Concept</a></li><li><a href="#fundamental-principle">§ 2 Fundamental Principle</a></li><li><a href="#engineering-intuition">§ 3 Engineering Intuition</a></li><li><a href="#case-study-one-pump-two-systems">§ 4 Case Study: one pump, two systems</a></li><li><a href="#the-economic-dimension">§ 5 The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">§ 6 Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">§ 7 Engineering Judgment</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge-my-thinking">§ 9 Challenge My Thinking</a></li><li><a href="#references-further-reading">References &amp; Further Reading</a></li></ol></nav>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#case-study-one-pump-two-systems">Case Study: one pump, two systems</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references-further-reading">References &amp; Further Reading</a></li></ol></details>
+<h2 id="the-concept"><span class="secno">§ 1</span><span class="sectitle">The Concept</span></h2>
+<p class="opening">Walk past almost any transfer pump in an operating plant and look at the control valve downstream. It often sits 25–40% open for most of its life while the motor draws close to full current. That valve is mostly converting purchased electricity into heat and noise.</p>
 <p>The obvious fix is a variable speed drive (VSD), and the saving is usually estimated with the affinity-law "cube law". That estimate is one of the most misapplied calculations in plant energy work. Whether a VSD saves half the power or a third depends on one thing most estimates never measure: <strong>how much of the required head is static</strong>.</p>
 <p>This lesson follows one pump on two systems that look identical on paper: both need 50 m at 400 m³/h. In System A most of that head is pipe friction; in System B most of it is static lift. Throttled to 300 m³/h, both draw 73.5 kW. With a VSD, System A drops to 36.4 kW and System B only to 48.0 kW.</p>
-<h2 id="fundamental-principle">2. Fundamental Principle</h2>
+<h2 id="fundamental-principle"><span class="secno">§ 2</span><span class="sectitle">Fundamental Principle</span></h2>
 <p>A centrifugal pump delivers a head–flow curve; the operating point is where it crosses the system curve.</p>
-<div class="eq-name">SYSTEM CURVE (1)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>sys</mtext></msub><mo>=</mo><msub><mi>H</mi><mtext>st</mtext></msub><mo>+</mo><mi>k</mi><mtext> </mtext><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H_\text{sys} = H_\text{st} + k\,Q^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sys</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">st</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>sys</mtext></msub></mrow><annotation encoding="application/x-tex">H_\text{sys}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sys</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">system head required <span class="w-unit">[m]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>st</mtext></msub></mrow><annotation encoding="application/x-tex">H_\text{st}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">st</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">static head <span class="w-unit">[m]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="w-def">friction coefficient <span class="w-unit">[m/(m³/h)²]</span></span></div></div></div>
-<div class="eq-name">PUMP CHARACTERISTIC (2)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi><mtext> </mtext><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H_p = H_0 - a\,Q^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_p,\ H_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">pump head, shut-off head <span class="w-unit">[m]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><span class="w-def">pump curve coefficient <span class="w-unit">[m/(m³/h)²]</span></span></div></div></div>
-<div class="eq-name">SHAFT POWER (3)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>sh</mtext></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>Q</mi><mtext> </mtext><mi>H</mi></mrow><msub><mi>η</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">P_\text{sh} = \frac{\rho\, g\, Q\, H}{\eta_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></span><span class="w-def">volumetric flow <span class="w-unit">[m³/h]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>sh</mtext></msub></mrow><annotation encoding="application/x-tex">P_\text{sh}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">shaft power <span class="w-unit">[kW]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span><span class="w-def">liquid density <span class="w-unit">[kg/m³]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="w-def">gravitational acceleration <span class="w-unit">[m/s²]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\eta_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">pump efficiency</span></div></div></div>
-<div class="eq-name">AFFINITY LAWS (4)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∝</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">Q \propto n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∝</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H \propto n^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∝</mo><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">P \propto n^3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>=</mo><mtext>speed ratio</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n = \text{speed ratio})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">speed ratio</span></span><span class="mclose">)</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><span class="w-def">speed ratio</span></div></div></div>
+<aside class="gloss eqnote">System Curve.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>sys</mtext></msub><mo>=</mo><msub><mi>H</mi><mtext>st</mtext></msub><mo>+</mo><mi>k</mi><mtext> </mtext><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H_\text{sys} = H_\text{st} + k\,Q^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sys</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">st</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>sys</mtext></msub></mrow><annotation encoding="application/x-tex">H_\text{sys}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sys</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">system head required</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext>st</mtext></msub></mrow><annotation encoding="application/x-tex">H_\text{st}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">st</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">static head</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> = </span><span class="w-def">friction coefficient</span><span class="w-unit">, m/(m³/h)²</span>.</div></div></div>
+<aside class="gloss eqnote">Pump Characteristic.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi><mtext> </mtext><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H_p = H_0 - a\,Q^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_p,\ H_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">pump head, shut-off head</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> = </span><span class="w-def">pump curve coefficient</span><span class="w-unit">, m/(m³/h)²</span>.</div></div></div>
+<aside class="gloss eqnote">Shaft Power.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>sh</mtext></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>Q</mi><mtext> </mtext><mi>H</mi></mrow><msub><mi>η</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">P_\text{sh} = \frac{\rho\, g\, Q\, H}{\eta_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> = </span><span class="w-def">volumetric flow</span><span class="w-unit">, m³/h</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>sh</mtext></msub></mrow><annotation encoding="application/x-tex">P_\text{sh}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">shaft power</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> = </span><span class="w-def">liquid density</span><span class="w-unit">, kg/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span> = </span><span class="w-def">gravitational acceleration</span><span class="w-unit">, m/s²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\eta_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">pump efficiency</span>.</div></div></div>
+<aside class="gloss eqnote">Affinity Laws.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∝</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">Q \propto n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><span class="eqno">(4)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∝</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H \propto n^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∝</mo><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">P \propto n^3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>=</mo><mtext>speed ratio</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n = \text{speed ratio})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">speed ratio</span></span><span class="mclose">)</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> = </span><span class="w-def">speed ratio</span>.</div></div></div>
 <p><i>H</i><sub>st</sub> is head that does not depend on flow: elevation plus destination-minus-source pressure (a pressurised receiver, ship manifold back-pressure, a high tank level). k·Q² is turbulent friction.</p>
 <aside class="gloss"><b>affinity laws</b> Scaling rules for one centrifugal pump at different speeds: flow ∝ speed, head ∝ speed², power ∝ speed³.</aside><aside class="gloss"><b>static head</b> The part of required head that does not change with flow: elevation difference plus destination-minus-source pressure.</aside><p><strong>Throttling</strong> keeps the pump on its full-speed curve and burns the excess head in the valve. <strong>Speed control</strong> moves the pump curve instead. The catch: the affinity laws relate <em>similar points on the pump curve</em>. They describe the system's operating points only if the system curve passes through the origin (<i>H</i><sub>st</sub> = 0). With static head, the HI/Europump/DOE guide calls using the affinity laws to estimate savings a common mistake.</p>
-<h2 id="engineering-intuition">3. Engineering Intuition</h2>
+<h2 id="engineering-intuition"><span class="secno">§ 3</span><span class="sectitle">Engineering Intuition</span></h2>
 <ol>
 <li><strong>Throttling wastes most at low demand.</strong> As flow falls the pump climbs to higher head while the system needs less; the valve's share grows fast.</li>
 <li><strong>Throttled power is almost flat with flow.</strong> On the System A and B pump, cutting flow from 300 to 200 m³/h saves only 0.2 kW.</li>
 <li><strong>Static head sets a speed floor.</strong></li>
 </ol>
-<div class="eq-name">MINIMUM SPEED (5)</div>
+<aside class="gloss eqnote">Minimum Speed.</aside>
 <div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mtext>min</mtext></msub><mo>=</mo><msqrt><mfrac><msub><mi>H</mi><mtext>st</mtext></msub><msub><mi>H</mi><mn>0</mn></msub></mfrac></msqrt></mrow><annotation encoding="application/x-tex">n_\text{min} = \sqrt{\frac{H_\text{st}}{H_0}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.44em;vertical-align:-0.844em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.596em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">st</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.556em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg height="2.48em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 2592" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M424,2478
 c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
 c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
@@ -62,10 +68,59 @@ v40H1014.6
 s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
 c-2,6,-10,9,-24,9
 c-8,0,-12,-0.7,-12,-2z M1001 80
-h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.844em;"><span></span></span></span></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mtext>min</mtext></msub></mrow><annotation encoding="application/x-tex">n_\text{min}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">minimum speed ratio for any flow</span></div></div></div>
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.844em;"><span></span></span></span></span></span></span></span></span></span><span class="eqno">(5)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mtext>min</mtext></msub></mrow><annotation encoding="application/x-tex">n_\text{min}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">minimum speed ratio for any flow</span>.</div></div></div>
 <aside class="gloss"><b>best efficiency point</b> The flow at which a pump runs at its highest efficiency; running far from it raises wear and recirculation.</aside><p>Below it the pump turns but delivers nothing; near it, a small speed change gives a large flow change, so process gain is very high. Static head also pushes the slowed pump off its best efficiency point (BEP).</p>
-<h2 id="case-study-one-pump-two-systems">4. Case Study: one pump, two systems</h2>
-<figure><img alt="Simplified transfer system." loading="lazy" src="../assets/figs/L01-att0.svg?v=3d16e25d"/><figcaption><span class="fig-no">FIGURE 1</span> Simplified transfer system.</figcaption></figure>
+<h2 id="case-study-one-pump-two-systems"><span class="secno">§ 4</span><span class="sectitle">Case Study: one pump, two systems</span></h2>
+<figure><div class="plate" tabindex="0"><svg aria-label="Simplified transfer system." font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="470" role="img" viewbox="0 0 1200 470" width="1200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L1f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L1f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L1f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L1f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L1f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="470" width="1200"></rect>
+<path d="M 86,170 L 194,170 Q 220,170 220,196 L 220,374 Q 220,400 194,400 L 86,400 Q 60,400 60,374 L 60,196 Q 60,170 86,170 Z" fill="#f7f8fa" stroke="#343a46" stroke-linejoin="miter" stroke-width="2.2"></path>
+<path d="M 60,230 L 220,230 L 220,374 Q 220,400 194,400 L 86,400 Q 60,400 60,374 Z" fill="#dce8f5"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="66" x2="214" y1="230" y2="230"></line>
+<text fill="#111418" font-size="18.2" font-weight="bold" text-anchor="middle" x="140" y="438">TK-1</text>
+<text fill="#5a6472" font-size="13.0" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="140" y="456">SOURCE TANK</text>
+<path d="M 956,70 L 1084,70 Q 1110,70 1110,96 L 1110,204 Q 1110,230 1084,230 L 956,230 Q 930,230 930,204 L 930,96 Q 930,70 956,70 Z" fill="#f7f8fa" stroke="#343a46" stroke-linejoin="miter" stroke-width="2.2"></path>
+<path d="M 930,120 L 1110,120 L 1110,204 Q 1110,230 1084,230 L 956,230 Q 930,230 930,204 Z" fill="#dce8f5"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="936" x2="1104" y1="120" y2="120"></line>
+<text fill="#111418" font-size="18.2" font-weight="bold" text-anchor="middle" x="1020" y="268">TK-2</text>
+<text fill="#5a6472" font-size="13.0" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="1020" y="286">DESTINATION</text>
+<text fill="#5a6472" font-size="11.7" font-weight="normal" text-anchor="middle" x="1020" y="303">pressurised / elevated</text>
+<path d="M 220,330 L 386,330" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 434,330 L 622,330" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 658,330 L 850,330 L 850,190 L 930,190" fill="none" marker-end="url(#L1f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<circle cx="410" cy="330" fill="#fff" r="24" stroke="#343a46" stroke-width="1.8"></circle>
+<path d="M 400,316 L 424,330 L 400,344" fill="none" stroke="#343a46" stroke-width="1.6"></path>
+<text fill="#111418" font-size="15.6" font-weight="bold" text-anchor="middle" x="410" y="382">P-1</text>
+<text fill="#5a6472" font-size="13.0" font-weight="normal" text-anchor="middle" x="410" y="398">fixed speed or VSD</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="618" y="188"></rect>
+<circle cx="640" cy="210" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="15.0" font-weight="bold" text-anchor="middle" x="640" y="208">FIC</text>
+<text fill="#111418" font-size="13.0" font-weight="normal" text-anchor="middle" x="640" y="222">101</text>
+<circle cx="520" cy="260" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="15.0" font-weight="bold" text-anchor="middle" x="520" y="258">FT</text>
+<text fill="#111418" font-size="13.0" font-weight="normal" text-anchor="middle" x="520" y="272">101</text>
+<line stroke="#343a46" stroke-width="1.2" x1="520" x2="520" y1="327" y2="282"></line>
+<path d="M 542,260 L 600,260 L 600,210 L 618,210" fill="none" marker-end="url(#L1f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 640,232 L 640,296" fill="none" marker-end="url(#L1f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 622,318 L 622,342 L 640,330 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 658,318 L 658,342 L 640,330 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.4" x1="640" x2="640" y1="330" y2="310"></line>
+<rect fill="#ffffff" height="12" rx="6" stroke="#343a46" stroke-width="1.4" width="28" x="626" y="292"></rect>
+<text fill="#111418" font-size="13.7" font-weight="bold" text-anchor="middle" x="640" y="374">FV-101  (FC)</text>
+<circle cx="560" cy="364" fill="#B03A2E" r="12"></circle>
+<text fill="#fff" font-size="15.6" font-weight="bold" text-anchor="middle" x="560" y="369">1</text>
+<circle cx="780" cy="364" fill="#B03A2E" r="12"></circle>
+<text fill="#fff" font-size="15.6" font-weight="bold" text-anchor="middle" x="780" y="369">2</text>
+<text fill="#5a6472" font-size="13.0" font-weight="normal" text-anchor="middle" x="560" y="396">pump discharge</text>
+<text fill="#5a6472" font-size="13.0" font-weight="normal" text-anchor="middle" x="780" y="396">after valve</text>
+<text fill="#5a6472" font-size="14.3" font-weight="normal" text-anchor="middle" x="1020" y="40">static head = elevation + back-pressure</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—Simplified transfer system.</figcaption></figure>
 <p><em>Illustrative data.</em> Pump: shut-off 80 m, 65 m at 400 m³/h, BEP 400 m³/h at 78%. ρ = 850 kg/m³. Both systems need 50 m at 400 m³/h, so they look identical on paper:</p>
 <ul>
 <li><strong>System A</strong> (friction-dominated): 20 m static + 30 m friction — long transfer line, cooling-water loop.</li>
@@ -128,12 +183,638 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 </tr>
 </tbody>
 </table></div>
-<figure><img alt="Pump curves at full and reduced speed against both system curves; the orange bar is the head the valve absorbs at 300 m³/h." loading="lazy" src="../assets/figs/L01-att1.svg?v=00b85ab1"/><figcaption><span class="fig-no">FIGURE 2</span> Pump curves at full and reduced speed against both system curves; the orange bar is the head the valve absorbs at 300 m³/h.</figcaption></figure>
-<aside class="box result"><div class="box-label">RESULT</div><p><strong>The same pump saves 37 kW in System A but only 26 kW in System B.</strong> The naive cube law, (300/400)³ of design power, predicts 37 kW for both — about right for A, 46% too high for B. At 200 m³/h, System B needs 79% speed and pump efficiency falls to ~63%.</p></aside>
-<h2 id="the-economic-dimension">5. The Economic Dimension</h2>
+<figure><div class="plate" tabindex="0">
+<svg aria-label="Pump curves at full and reduced speed against both system curves; the orange bar is the head the valve absorbs at 300 m³/h." height="274.902pt" role="img" version="1.1" viewbox="0 0 583.917148 274.902" width="583.917148pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-04T13:46:42.241945</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L1f1-figure_1">
+<g id="L1f1-patch_1">
+<path d="M 0 274.902 
+L 583.917148 274.902 
+L 583.917148 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L1f1-axes_1">
+<g id="L1f1-patch_2">
+<path d="M 44.502148 190.344 
+L 302.199648 190.344 
+L 302.199648 23.758125 
+L 44.502148 23.758125 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L1f1-matplotlib.axis_1">
+<g id="L1f1-xtick_1">
+<g id="L1f1-line2d_1">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 190.344 
+L 44.502148 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L1f1-md2a4e587e1" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 205.321539)" x="44.502148" y="205.321539">0</text>
+</g>
+</g>
+<g id="L1f1-xtick_2">
+<g id="L1f1-line2d_3">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 101.76826 190.344 
+L 101.76826 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="101.76826" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 101.76826 205.321539)" x="101.76826" y="205.321539">100</text>
+</g>
+</g>
+<g id="L1f1-xtick_3">
+<g id="L1f1-line2d_5">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 159.034371 190.344 
+L 159.034371 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="159.034371" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 159.034371 205.321539)" x="159.034371" y="205.321539">200</text>
+</g>
+</g>
+<g id="L1f1-xtick_4">
+<g id="L1f1-line2d_7">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 216.300482 190.344 
+L 216.300482 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="216.300482" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 216.300482 205.321539)" x="216.300482" y="205.321539">300</text>
+</g>
+</g>
+<g id="L1f1-xtick_5">
+<g id="L1f1-line2d_9">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 273.566593 190.344 
+L 273.566593 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="273.566593" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 273.566593 205.321539)" x="273.566593" y="205.321539">400</text>
+</g>
+</g>
+<g id="L1f1-text_6">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 173.350898 220.582203)" x="173.350898" y="220.582203">Flow, Q (m³/h)</text>
+</g>
+</g>
+<g id="L1f1-matplotlib.axis_2">
+<g id="L1f1-ytick_1">
+<g id="L1f1-line2d_11">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 190.344 
+L 302.199648 190.344 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L1f1-m3160bae2f2" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-m3160bae2f2" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 194.33277)" x="37.502148" y="194.33277">0</text>
+</g>
+</g>
+<g id="L1f1-ytick_2">
+<g id="L1f1-line2d_13">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 153.324917 
+L 302.199648 153.324917 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-m3160bae2f2" y="153.324917"></use>
+</g>
+</g>
+<g id="L1f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 157.313686)" x="37.502148" y="157.313686">20</text>
+</g>
+</g>
+<g id="L1f1-ytick_3">
+<g id="L1f1-line2d_15">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 116.305833 
+L 302.199648 116.305833 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-m3160bae2f2" y="116.305833"></use>
+</g>
+</g>
+<g id="L1f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 120.294603)" x="37.502148" y="120.294603">40</text>
+</g>
+</g>
+<g id="L1f1-ytick_4">
+<g id="L1f1-line2d_17">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 79.28675 
+L 302.199648 79.28675 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-m3160bae2f2" y="79.28675"></use>
+</g>
+</g>
+<g id="L1f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 83.27552)" x="37.502148" y="83.27552">60</text>
+</g>
+</g>
+<g id="L1f1-ytick_5">
+<g id="L1f1-line2d_19">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 42.267667 
+L 302.199648 42.267667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f1-m3160bae2f2" y="42.267667"></use>
+</g>
+</g>
+<g id="L1f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 46.256436)" x="37.502148" y="46.256436">80</text>
+</g>
+</g>
+<g id="L1f1-text_12">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 107.051062)" x="17.378203" y="107.051062">Head, H (m)</text>
+</g>
+</g>
+<g id="L1f1-line2d_21">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 42.267667 
+L 58.746734 42.375034 
+L 72.991319 42.697135 
+L 87.235905 43.23397 
+L 101.48049 43.98554 
+L 115.725076 44.951844 
+L 129.969661 46.132882 
+L 144.214246 47.528654 
+L 158.458832 49.13916 
+L 172.703417 50.964401 
+L 186.948003 53.004376 
+L 201.192588 55.259085 
+L 215.437174 57.728528 
+L 229.681759 60.412705 
+L 243.926344 63.311616 
+L 258.17093 66.425262 
+L 272.415515 69.753642 
+L 286.660101 73.296756 
+L 300.904686 77.054604 
+L 302.199648 77.406875 
+L 302.199648 77.406875 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_22">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 107.051062 
+L 58.746734 107.15843 
+L 72.991319 107.480531 
+L 87.235905 108.017366 
+L 101.48049 108.768936 
+L 115.725076 109.73524 
+L 129.969661 110.916278 
+L 144.214246 112.31205 
+L 158.458832 113.922556 
+L 172.703417 115.747797 
+L 186.948003 117.787772 
+L 201.192588 120.042481 
+L 215.437174 122.511924 
+L 229.681759 125.196101 
+L 243.926344 128.095012 
+L 258.17093 131.208658 
+L 272.415515 134.537038 
+L 286.660101 138.080152 
+L 300.904686 141.838 
+L 302.199648 142.190271 
+L 302.199648 142.190271 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.6"></path>
+</g>
+<g id="L1f1-line2d_23">
+<path clip-path="url(#L1f1-pa2e80eeaa1)" d="M 44.502148 153.324917 
+L 54.861847 153.211338 
+L 65.221545 152.870603 
+L 75.581244 152.302711 
+L 85.940942 151.507662 
+L 96.300641 150.485456 
+L 106.660339 149.236094 
+L 117.020038 147.759575 
+L 127.379736 146.055898 
+L 137.739435 144.125065 
+L 148.099133 141.967076 
+L 158.458832 139.581929 
+L 168.81853 136.969626 
+L 179.178229 134.130165 
+L 189.537927 131.063548 
+L 199.897626 127.769774 
+L 210.257324 124.248844 
+L 220.617023 120.500756 
+L 230.976721 116.525512 
+L 241.33642 112.323111 
+L 251.696118 107.893553 
+L 262.055817 103.236838 
+L 272.415515 98.352966 
+L 282.775214 93.241938 
+L 293.134912 87.903752 
+L 302.199648 83.046501 
+L 302.199648 83.046501 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_24">
+<defs>
+<path d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" id="L1f1-md2826d049c" style="stroke: #1f1d1a"></path>
+</defs>
+<g clip-path="url(#L1f1-pa2e80eeaa1)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="216.300482" xlink:href="#L1f1-md2826d049c" y="57.885092"></use>
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="216.300482" xlink:href="#L1f1-md2826d049c" y="122.090065"></use>
+</g>
+</g>
+<g id="L1f1-patch_3">
+<path d="M 44.502148 190.344 
+L 44.502148 23.758125 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-patch_4">
+<path d="M 44.502148 190.344 
+L 302.199648 190.344 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-patch_5">
+<path d="M 216.300482 62.123647 
+Q 216.300482 89.988434 216.300482 117.853221 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+<path d="M 214.100482 66.523647 
+L 216.300482 62.123647 
+L 218.500482 66.523647 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+<path d="M 218.500482 113.453221 
+L 216.300482 117.853221 
+L 214.100482 113.453221 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+</g>
+<g id="L1f1-text_13">
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(220.881771 86.244356)">valve</text>
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(220.881771 99.446505)">35 m</text>
+</g>
+<g id="L1f1-text_14">
+<text style="font-weight: 700; font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b5e6b" transform="rotate(-0 173.350898 17.758125)" x="173.350898" y="17.758125">System A: static head 20 m</text>
+</g>
+</g>
+<g id="L1f1-axes_2">
+<g id="L1f1-patch_6">
+<path d="M 317.579648 190.344 
+L 575.277148 190.344 
+L 575.277148 23.758125 
+L 317.579648 23.758125 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L1f1-matplotlib.axis_3">
+<g id="L1f1-xtick_6">
+<g id="L1f1-line2d_25">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 190.344 
+L 317.579648 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 317.579648 205.321539)" x="317.579648" y="205.321539">0</text>
+</g>
+</g>
+<g id="L1f1-xtick_7">
+<g id="L1f1-line2d_27">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 374.84576 190.344 
+L 374.84576 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="374.84576" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 374.84576 205.321539)" x="374.84576" y="205.321539">100</text>
+</g>
+</g>
+<g id="L1f1-xtick_8">
+<g id="L1f1-line2d_29">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 432.111871 190.344 
+L 432.111871 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="432.111871" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 432.111871 205.321539)" x="432.111871" y="205.321539">200</text>
+</g>
+</g>
+<g id="L1f1-xtick_9">
+<g id="L1f1-line2d_31">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 489.377982 190.344 
+L 489.377982 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="489.377982" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 489.377982 205.321539)" x="489.377982" y="205.321539">300</text>
+</g>
+</g>
+<g id="L1f1-xtick_10">
+<g id="L1f1-line2d_33">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 546.644093 190.344 
+L 546.644093 23.758125 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="546.644093" xlink:href="#L1f1-md2a4e587e1" y="190.344"></use>
+</g>
+</g>
+<g id="L1f1-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 546.644093 205.321539)" x="546.644093" y="205.321539">400</text>
+</g>
+</g>
+<g id="L1f1-text_20">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 446.428398 220.582203)" x="446.428398" y="220.582203">Flow, Q (m³/h)</text>
+</g>
+</g>
+<g id="L1f1-matplotlib.axis_4">
+<g id="L1f1-ytick_6">
+<g id="L1f1-line2d_35">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 190.344 
+L 575.277148 190.344 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-m3160bae2f2" y="190.344"></use>
+</g>
+</g>
+</g>
+<g id="L1f1-ytick_7">
+<g id="L1f1-line2d_37">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 153.324917 
+L 575.277148 153.324917 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-m3160bae2f2" y="153.324917"></use>
+</g>
+</g>
+</g>
+<g id="L1f1-ytick_8">
+<g id="L1f1-line2d_39">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 116.305833 
+L 575.277148 116.305833 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_40">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-m3160bae2f2" y="116.305833"></use>
+</g>
+</g>
+</g>
+<g id="L1f1-ytick_9">
+<g id="L1f1-line2d_41">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 79.28675 
+L 575.277148 79.28675 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_42">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-m3160bae2f2" y="79.28675"></use>
+</g>
+</g>
+</g>
+<g id="L1f1-ytick_10">
+<g id="L1f1-line2d_43">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 42.267667 
+L 575.277148 42.267667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_44">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="317.579648" xlink:href="#L1f1-m3160bae2f2" y="42.267667"></use>
+</g>
+</g>
+</g>
+</g>
+<g id="L1f1-line2d_45">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 42.267667 
+L 331.824234 42.375034 
+L 346.068819 42.697135 
+L 360.313405 43.23397 
+L 374.55799 43.98554 
+L 388.802576 44.951844 
+L 403.047161 46.132882 
+L 417.291746 47.528654 
+L 431.536332 49.13916 
+L 445.780917 50.964401 
+L 460.025503 53.004376 
+L 474.270088 55.259085 
+L 488.514674 57.728528 
+L 502.759259 60.412705 
+L 517.003844 63.311616 
+L 531.24843 66.425262 
+L 545.493015 69.753642 
+L 559.737601 73.296756 
+L 573.982186 77.054604 
+L 575.277148 77.406875 
+L 575.277148 77.406875 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_46">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 85.861339 
+L 331.824234 85.968706 
+L 346.068819 86.290808 
+L 360.313405 86.827643 
+L 374.55799 87.579213 
+L 388.802576 88.545516 
+L 403.047161 89.726554 
+L 417.291746 91.122327 
+L 431.536332 92.732833 
+L 445.780917 94.558074 
+L 460.025503 96.598048 
+L 474.270088 98.852757 
+L 488.514674 101.3222 
+L 502.759259 104.006378 
+L 517.003844 106.905289 
+L 531.24843 110.018935 
+L 545.493015 113.347314 
+L 559.737601 116.890428 
+L 573.982186 120.648277 
+L 575.277148 121.000547 
+L 575.277148 121.000547 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.6"></path>
+</g>
+<g id="L1f1-line2d_47">
+<path clip-path="url(#L1f1-p176e10d225)" d="M 317.579648 107.051062 
+L 342.183932 106.944287 
+L 366.788216 106.62396 
+L 391.3925 106.090083 
+L 415.996784 105.342654 
+L 440.601068 104.381674 
+L 465.205352 103.207143 
+L 489.809636 101.819061 
+L 514.41392 100.217428 
+L 539.018204 98.402244 
+L 563.622488 96.373509 
+L 575.277148 95.337993 
+L 575.277148 95.337993 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-line2d_48">
+<g clip-path="url(#L1f1-p176e10d225)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="489.377982" xlink:href="#L1f1-md2826d049c" y="57.885092"></use>
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="489.377982" xlink:href="#L1f1-md2826d049c" y="101.845254"></use>
+</g>
+</g>
+<g id="L1f1-patch_7">
+<path d="M 317.579648 190.344 
+L 317.579648 23.758125 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-patch_8">
+<path d="M 317.579648 190.344 
+L 575.277148 190.344 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-patch_9">
+<path d="M 489.377982 62.120081 
+Q 489.377982 79.86452 489.377982 97.608958 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+<path d="M 487.177982 66.520081 
+L 489.377982 62.120081 
+L 491.577982 66.520081 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+<path d="M 491.577982 93.208958 
+L 489.377982 97.608958 
+L 487.177982 93.208958 
+" style="fill: none; stroke: #d9822b; stroke-width: 2; stroke-linecap: round"></path>
+</g>
+<g id="L1f1-text_21">
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(493.959271 76.121951)">valve</text>
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(493.959271 89.324099)">24 m</text>
+</g>
+<g id="L1f1-text_22">
+<text style="font-weight: 700; font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b5e6b" transform="rotate(-0 446.428398 17.758125)" x="446.428398" y="17.758125">System B: static head 45 m</text>
+</g>
+</g>
+<g id="L1f1-legend_1">
+<g id="L1f1-line2d_49">
+<path d="M 52.530078 255.864539 
+L 63.030078 255.864539 
+L 73.530078 255.864539 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-text_23">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 81.930078 259.539539)" x="81.930078" y="259.539539">pump, full speed</text>
+</g>
+<g id="L1f1-line2d_50">
+<path d="M 191.062813 255.864539 
+L 201.562813 255.864539 
+L 212.062813 255.864539 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.6"></path>
+</g>
+<g id="L1f1-text_24">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 220.462813 259.539539)" x="220.462813" y="259.539539">pump, reduced speed (75 % / 84 %)</text>
+</g>
+<g id="L1f1-line2d_51">
+<path d="M 431.268359 255.864539 
+L 441.768359 255.864539 
+L 452.268359 255.864539 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f1-text_25">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 460.668359 259.539539)" x="460.668359" y="259.539539">system curve</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L1f1-pa2e80eeaa1">
+<rect height="166.585875" width="257.6975" x="44.502148" y="23.758125"></rect>
+</clippath>
+<clippath id="L1f1-p176e10d225">
+<rect height="166.585875" width="257.6975" x="317.579648" y="23.758125"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Pump curves at full and reduced speed against both system curves; the orange bar is the head the valve absorbs at 300 m³/h.</figcaption></figure>
+<aside class="box result"><div class="box-label">Result</div><p><strong>The same pump saves 37 kW in System A but only 26 kW in System B.</strong> The naive cube law, (300/400)³ of design power, predicts 37 kW for both — about right for A, 46% too high for B. At 200 m³/h, System B needs 79% speed and pump efficiency falls to ~63%.</p></aside>
+<h2 id="the-economic-dimension"><span class="secno">§ 5</span><span class="sectitle">The Economic Dimension</span></h2>
 <p>Pumping accounts for nearly 20% of the world's electric-motor energy and 25–50% of electricity in some industrial plants. The Saudi industrial grid tariff rises from 20 to 23 halalas/kWh on 1 January 2027, plus 2 halalas/kWh for establishments not eligible for the intensive-consumption tariff. Use your site's actual marginal cost.</p>
-<div class="eq-name">ANNUAL SAVING &amp; PAYBACK (6)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>el</mtext></msub><mtext> </mtext><mi>t</mi><mtext> </mtext><mi>c</mi></mrow><annotation encoding="application/x-tex">S = \Delta P_\text{el}\, t\, c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">el</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>SPB</mtext><mo>=</mo><mfrac><msub><mi>C</mi><mtext>inst</mtext></msub><mi>S</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{SPB} = \frac{C_\text{inst}}{S}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">SPB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">inst</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><span class="w-def">annual saving <span class="w-unit">[SAR/y]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span><span class="w-def">operating hours <span class="w-unit">[h/y]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span><span class="w-def">electricity price <span class="w-unit">[SAR/kWh]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>SPB</mtext></mrow><annotation encoding="application/x-tex">\text{SPB}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">SPB</span></span></span></span></span></span><span class="w-def">simple payback <span class="w-unit">[y]</span></span></div></div></div>
+<aside class="gloss eqnote">Annual Saving &amp; Payback.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>el</mtext></msub><mtext> </mtext><mi>t</mi><mtext> </mtext><mi>c</mi></mrow><annotation encoding="application/x-tex">S = \Delta P_\text{el}\, t\, c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">el</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span></span><span class="eqno">(6)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>SPB</mtext><mo>=</mo><mfrac><msub><mi>C</mi><mtext>inst</mtext></msub><mi>S</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{SPB} = \frac{C_\text{inst}}{S}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">SPB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">inst</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> = </span><span class="w-def">annual saving</span><span class="w-unit">, SAR/y</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> = </span><span class="w-def">operating hours</span><span class="w-unit">, h/y</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> = </span><span class="w-def">electricity price</span><span class="w-unit">, SAR/kWh</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>SPB</mtext></mrow><annotation encoding="application/x-tex">\text{SPB}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">SPB</span></span></span></span></span> = </span><span class="w-def">simple payback</span><span class="w-unit">, y</span>.</div></div></div>
 <div class="table-wrap"><table class="data">
 <thead>
 <tr>
@@ -160,13 +841,508 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 </tr>
 </tbody>
 </table></div>
-<figure><img alt="Electrical power vs flow. Throttled power is nearly flat; the System B VSD curve flattens toward its 75% speed floor. Dashed: naive cube-law estimate." loading="lazy" src="../assets/figs/L01-att2.svg?v=6edc6fd4"/><figcaption><span class="fig-no">FIGURE 3</span> Electrical power vs flow. Throttled power is nearly flat; the System B VSD curve flattens toward its 75% speed floor. Dashed: naive cube-law estimate.</figcaption></figure>
-<aside class="gloss"><b>impeller trim</b> Machining a pump impeller to a smaller diameter so it delivers less head permanently.</aside><aside class="box note"><div class="box-label">NOTE</div><p><strong>Check cheaper options before buying a drive.</strong> Impeller trim for steady duty (System A would need a ~25% cut, which points to a smaller impeller or pump — confirm with the OEM); right-sizing (the 30% head margin is the root cause); or pump staging for static-dominated systems with wide demand swings. Base the case on a duty-cycle histogram and a measured static/friction split.</p></aside>
-<h2 id="cross-disciplinary-connection">6. Cross-Disciplinary Connection</h2>
+<figure><div class="plate" tabindex="0">
+<svg aria-label="Electrical power vs flow. Throttled power is nearly flat; the System B VSD curve flattens toward its 75% speed floor. Dashed: naive cube-law estimate." height="274.320898pt" role="img" version="1.1" viewbox="0 0 511.914336 274.320898" width="511.914336pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-04T13:46:42.296845</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L1f2-figure_1">
+<g id="L1f2-patch_1">
+<path d="M 0 274.320898 
+L 511.914336 274.320898 
+L 511.914336 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L1f2-axes_1">
+<g id="L1f2-patch_2">
+<path d="M 44.502148 232.68 
+L 493.253398 232.68 
+L 493.253398 12.62877 
+L 44.502148 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L1f2-matplotlib.axis_1">
+<g id="L1f2-xtick_1">
+<g id="L1f2-line2d_1">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 232.68 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L1f2-m8d2f2c7109" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 247.657539)" x="44.502148" y="247.657539">150</text>
+</g>
+</g>
+<g id="L1f2-xtick_2">
+<g id="L1f2-line2d_3">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 134.252398 232.68 
+L 134.252398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="134.252398" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 134.252398 247.657539)" x="134.252398" y="247.657539">200</text>
+</g>
+</g>
+<g id="L1f2-xtick_3">
+<g id="L1f2-line2d_5">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 224.002648 232.68 
+L 224.002648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="224.002648" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 224.002648 247.657539)" x="224.002648" y="247.657539">250</text>
+</g>
+</g>
+<g id="L1f2-xtick_4">
+<g id="L1f2-line2d_7">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 313.752898 232.68 
+L 313.752898 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="313.752898" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 313.752898 247.657539)" x="313.752898" y="247.657539">300</text>
+</g>
+</g>
+<g id="L1f2-xtick_5">
+<g id="L1f2-line2d_9">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 403.503148 232.68 
+L 403.503148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="403.503148" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 403.503148 247.657539)" x="403.503148" y="247.657539">350</text>
+</g>
+</g>
+<g id="L1f2-xtick_6">
+<g id="L1f2-line2d_11">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 493.253398 232.68 
+L 493.253398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="493.253398" xlink:href="#L1f2-m8d2f2c7109" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 493.253398 247.657539)" x="493.253398" y="247.657539">400</text>
+</g>
+</g>
+<g id="L1f2-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 268.877773 262.918203)" x="268.877773" y="262.918203">Flow, Q (m³/h)</text>
+</g>
+</g>
+<g id="L1f2-matplotlib.axis_2">
+<g id="L1f2-ytick_1">
+<g id="L1f2-line2d_13">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 232.68 
+L 493.253398 232.68 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L1f2-mff302e09ea" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="232.68"></use>
+</g>
+</g>
+<g id="L1f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 236.66877)" x="37.502148" y="236.66877">0</text>
+</g>
+</g>
+<g id="L1f2-ytick_2">
+<g id="L1f2-line2d_15">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 208.229863 
+L 493.253398 208.229863 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="208.229863"></use>
+</g>
+</g>
+<g id="L1f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 212.218633)" x="37.502148" y="212.218633">10</text>
+</g>
+</g>
+<g id="L1f2-ytick_3">
+<g id="L1f2-line2d_17">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 183.779727 
+L 493.253398 183.779727 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="183.779727"></use>
+</g>
+</g>
+<g id="L1f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 187.768496)" x="37.502148" y="187.768496">20</text>
+</g>
+</g>
+<g id="L1f2-ytick_4">
+<g id="L1f2-line2d_19">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 159.32959 
+L 493.253398 159.32959 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="159.32959"></use>
+</g>
+</g>
+<g id="L1f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 163.318359)" x="37.502148" y="163.318359">30</text>
+</g>
+</g>
+<g id="L1f2-ytick_5">
+<g id="L1f2-line2d_21">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 134.879453 
+L 493.253398 134.879453 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="134.879453"></use>
+</g>
+</g>
+<g id="L1f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 138.868223)" x="37.502148" y="138.868223">40</text>
+</g>
+</g>
+<g id="L1f2-ytick_6">
+<g id="L1f2-line2d_23">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 110.429316 
+L 493.253398 110.429316 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="110.429316"></use>
+</g>
+</g>
+<g id="L1f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 114.418086)" x="37.502148" y="114.418086">50</text>
+</g>
+</g>
+<g id="L1f2-ytick_7">
+<g id="L1f2-line2d_25">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 85.97918 
+L 493.253398 85.97918 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="85.97918"></use>
+</g>
+</g>
+<g id="L1f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 89.967949)" x="37.502148" y="89.967949">60</text>
+</g>
+</g>
+<g id="L1f2-ytick_8">
+<g id="L1f2-line2d_27">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 61.529043 
+L 493.253398 61.529043 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="61.529043"></use>
+</g>
+</g>
+<g id="L1f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 65.517813)" x="37.502148" y="65.517813">70</text>
+</g>
+</g>
+<g id="L1f2-ytick_9">
+<g id="L1f2-line2d_29">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 37.078906 
+L 493.253398 37.078906 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="37.078906"></use>
+</g>
+</g>
+<g id="L1f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 41.067676)" x="37.502148" y="41.067676">80</text>
+</g>
+</g>
+<g id="L1f2-ytick_10">
+<g id="L1f2-line2d_31">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 12.62877 
+L 493.253398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L1f2-mff302e09ea" y="12.62877"></use>
+</g>
+</g>
+<g id="L1f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 16.617539)" x="37.502148" y="16.617539">90</text>
+</g>
+</g>
+<g id="L1f2-text_18">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 122.654385)" x="17.378203" y="122.654385">Electrical power (kW)</text>
+</g>
+</g>
+<g id="L1f2-line2d_33">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 36.461928 
+L 51.267243 38.757464 
+L 58.032337 40.82131 
+L 64.797431 42.67915 
+L 71.562525 44.352922 
+L 80.582651 46.330491 
+L 89.602777 48.051818 
+L 98.622902 49.54825 
+L 107.643028 50.846003 
+L 118.918185 52.222122 
+L 130.193342 53.358005 
+L 141.468499 54.283154 
+L 154.998687 55.149267 
+L 168.528876 55.781539 
+L 182.059064 56.208088 
+L 197.844284 56.476155 
+L 213.629504 56.524958 
+L 231.669755 56.342495 
+L 249.710006 55.932691 
+L 270.005289 55.227178 
+L 290.300572 54.285893 
+L 310.595854 53.126945 
+L 333.146169 51.5999 
+L 355.696483 49.832773 
+L 378.246797 47.832841 
+L 400.797111 45.602944 
+L 423.347425 43.141915 
+L 445.897739 40.444798 
+L 468.448053 37.502902 
+L 488.743336 34.635636 
+L 493.253398 33.96902 
+L 493.253398 33.96902 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_34">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 145.152749 
+L 58.032337 145.069563 
+L 71.562525 144.755422 
+L 87.347745 144.136466 
+L 103.132965 143.27891 
+L 118.918185 142.208755 
+L 136.958436 140.74986 
+L 154.998687 139.059239 
+L 173.038939 137.151716 
+L 191.07919 135.037571 
+L 211.374473 132.420579 
+L 231.669755 129.556392 
+L 251.965038 126.447432 
+L 272.260321 123.09349 
+L 292.555603 119.492217 
+L 312.850886 115.639471 
+L 330.891137 111.99913 
+L 348.931388 108.150721 
+L 366.97164 104.08857 
+L 385.011891 99.806283 
+L 403.052142 95.296784 
+L 421.092393 90.552344 
+L 439.132645 85.564595 
+L 457.172896 80.324544 
+L 472.958116 75.524986 
+L 488.743336 70.518066 
+L 493.253398 69.048432 
+L 493.253398 69.048432 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_35">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 197.58177 
+L 62.5424 195.656272 
+L 80.582651 193.512196 
+L 98.622902 191.148213 
+L 116.663153 188.560715 
+L 134.703405 185.744455 
+L 152.743656 182.692976 
+L 170.783907 179.398904 
+L 188.824158 175.854165 
+L 204.609378 172.540123 
+L 220.394598 169.021513 
+L 236.179818 165.292073 
+L 251.965038 161.345369 
+L 267.750258 157.174824 
+L 283.535478 152.773739 
+L 299.320697 148.13532 
+L 315.105917 143.252685 
+L 330.891137 138.118883 
+L 346.676357 132.726904 
+L 362.461577 127.069688 
+L 378.246797 121.140132 
+L 391.776985 115.835487 
+L 405.307174 110.321 
+L 418.837362 104.592147 
+L 432.36755 98.644389 
+L 445.897739 92.47318 
+L 459.427927 86.073963 
+L 472.958116 79.442177 
+L 486.488304 72.573251 
+L 493.253398 69.048432 
+L 493.253398 69.048432 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-line2d_36">
+<path clip-path="url(#L1f2-p9c88211d17)" d="M 44.502148 221.64958 
+L 60.287368 219.593597 
+L 76.072588 217.296804 
+L 91.857808 214.745866 
+L 105.387996 212.34696 
+L 118.918185 209.743139 
+L 132.448373 206.926005 
+L 145.978562 203.887159 
+L 159.50875 200.618204 
+L 173.038939 197.11074 
+L 186.569127 193.356372 
+L 200.099316 189.346699 
+L 213.629504 185.073324 
+L 227.159692 180.527848 
+L 238.434849 176.526039 
+L 249.710006 172.324578 
+L 260.985164 167.918607 
+L 272.260321 163.303266 
+L 283.535478 158.473693 
+L 294.810635 153.42503 
+L 306.085792 148.152416 
+L 317.360949 142.650991 
+L 328.636106 136.915894 
+L 339.911263 130.942267 
+L 351.18642 124.725249 
+L 362.461577 118.259979 
+L 373.736734 111.541599 
+L 385.011891 104.565247 
+L 396.287048 97.326064 
+L 407.562205 89.81919 
+L 418.837362 82.039764 
+L 430.112519 73.982927 
+L 441.387676 65.643818 
+L 452.662833 57.017578 
+L 463.93799 48.099346 
+L 475.213147 38.884263 
+L 486.488304 29.367468 
+L 493.253398 23.510548 
+L 493.253398 23.510548 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.8"></path>
+</g>
+<g id="L1f2-patch_3">
+<path d="M 44.502148 232.68 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-patch_4">
+<path d="M 44.502148 232.68 
+L 493.253398 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-legend_1">
+<g id="L1f2-line2d_37">
+<path d="M 53.952148 26.382129 
+L 64.452148 26.382129 
+L 74.952148 26.382129 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 83.352148 30.057129)" x="83.352148" y="30.057129">throttled (A and B)</text>
+</g>
+<g id="L1f2-line2d_38">
+<path d="M 53.952148 42.132949 
+L 64.452148 42.132949 
+L 74.952148 42.132949 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 83.352148 45.807949)" x="83.352148" y="45.807949">VSD, System B</text>
+</g>
+<g id="L1f2-line2d_39">
+<path d="M 202.254805 26.382129 
+L 212.754805 26.382129 
+L 223.254805 26.382129 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L1f2-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 231.654805 30.057129)" x="231.654805" y="30.057129">VSD, System A</text>
+</g>
+<g id="L1f2-line2d_40">
+<path d="M 202.254805 42.132949 
+L 212.754805 42.132949 
+L 223.254805 42.132949 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.8"></path>
+</g>
+<g id="L1f2-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 231.654805 45.807949)" x="231.654805" y="45.807949">naive cube law</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L1f2-p9c88211d17">
+<rect height="220.05123" width="448.75125" x="44.502148" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Electrical power vs flow. Throttled power is nearly flat; the System B VSD curve flattens toward its 75% speed floor. Dashed: naive cube-law estimate.</figcaption></figure>
+<aside class="gloss"><b>impeller trim</b> Machining a pump impeller to a smaller diameter so it delivers less head permanently.</aside><aside class="box note"><div class="box-label">Note</div><p><strong>Check cheaper options before buying a drive.</strong> Impeller trim for steady duty (System A would need a ~25% cut, which points to a smaller impeller or pump — confirm with the OEM); right-sizing (the 30% head margin is the root cause); or pump staging for static-dominated systems with wide demand swings. Base the case on a duty-cycle histogram and a measured static/friction split.</p></aside>
+<h2 id="cross-disciplinary-connection"><span class="secno">§ 6</span><span class="sectitle">Cross-Disciplinary Connection</span></h2>
 <p><strong>Mechanical:</strong> off-BEP operation raises radial loads and recirculation, shortening seal and bearing life; a VSD can sweep through structural resonances (hence skip-frequency bands).</p>
 <aside class="gloss"><b>IEEE 519</b> IEEE standard limiting the harmonic distortion that equipment such as VFDs may inject into the power system.</aside><p><strong>Electrical:</strong> VFD harmonics (IEEE 519 limits), bearing currents from PWM switching, lower motor efficiency at light load.</p>
 <p><strong>I&amp;C:</strong> a valve needs authority to control; in System B flow is very sensitive to speed near the 75% floor, so a loop tuned at high flow can go unstable at low flow.</p>
-<h2 id="engineering-judgment">7. Engineering Judgment</h2>
+<h2 id="engineering-judgment"><span class="secno">§ 7</span><span class="sectitle">Engineering Judgment</span></h2>
 <p><strong>Scenario:</strong> a vendor proposes a VFD on a marine loading pump whose valve runs ~35% open, claiming "70% flow → 0.7³ = 34% power". A competent review would:</p>
 <ol>
 <li><strong>Build the real system curve</strong> from logged pressures, flow and valve ΔP at 2–3 flows; split static and friction head.</li>
@@ -176,7 +1352,7 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 <li><strong>Check the valve's other duty:</strong> closure times are set for surge protection; any change needs a surge re-check.</li>
 <li><strong>Check minimums:</strong> minimum stable flow, NPSH margin, and minimum speed against the highest static head.</li>
 </ol>
-<h2 id="key-takeaways">8. Key Takeaways</h2>
+<h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2>
 <ol>
 <li><strong>Valve pressure drop on a throttled pump is purchased energy</strong> — up to half the pump's output at part load.</li>
 <li><strong>The cube law holds only without static head.</strong> Use the system curve; naive estimates can be ~50% too high.</li>
@@ -184,15 +1360,15 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 <li><strong>Turning down a throttled pump saves almost nothing.</strong></li>
 <li><strong>Low tariffs stretch paybacks</strong> — check trim, right-sizing and staging first.</li>
 </ol>
-<h2 id="challenge-my-thinking">9. Challenge My Thinking</h2>
-<aside class="box challenge"><div class="box-label">CHALLENGE</div><p>Two identical pumps (H₀ = 80 m) run in parallel into System B (~48 m required). A VFD is fitted to <strong>one</strong> pump only; the other stays at full speed.</p>
+<h2 id="challenge-my-thinking"><span class="secno">§ 9</span><span class="sectitle">Challenge My Thinking</span></h2>
+<aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>Two identical pumps (H₀ = 80 m) run in parallel into System B (~48 m required). A VFD is fitted to <strong>one</strong> pump only; the other stays at full speed.</p>
 <ol>
 <li>At roughly what speed does the VFD pump stop delivering flow, and what is it physically doing below that speed?</li>
 <li>Two days after commissioning, maintenance reports high casing temperature and vibration on the VFD pump at low demand, while the DCS shows healthy total flow. What happened, and what protection or control logic should the design have included?</li>
 <li>Was a VFD on one of two parallel pumps the right concept? What would you propose instead?</li>
 </ol>
 <p>Reply with your attempt and we will work through it.</p></aside>
-<h2 id="references-further-reading">References &amp; Further Reading</h2>
+<h2 id="references-further-reading"><span class="sectitle">References &amp; Further Reading</span></h2>
 <ol>
 <li>Hydraulic Institute, Europump &amp; US DOE (2004). <em>Variable Speed Pumping: A Guide to Successful Applications</em>, Executive Summary — <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/variable_speed_pumping.pdf" target="_blank" rel="noopener noreferrer">free PDF</a>. Read the system-characteristics section and the refinery transfer-pump example.</li>
 <li>US DOE &amp; HI (2006). <em>Improving Pumping System Performance: A Sourcebook for Industry</em>, 2nd ed. Fact sheets on ASDs, impeller trimming and multiple pumps. <a class="find" href="https://scholar.google.com/scholar?q=Improving+Pumping+System+Performance%3A+A+Sourcebook+for+Industry" rel="noopener" target="_blank">Find source ↗</a></li>
@@ -206,8 +1382,9 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 </ol>
 </main>
 
-<nav class="prevnext"><span></span><a class="pn next" href="L02.html"><span>Lesson 02 →</span>Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</a></nav>
-<footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · Daily ChE</footer>
-<script src="../assets/app.js?v=6db8804c" defer></script>
+<nav class="prevnext"><span></span><a class="pn next" href="L02.html"><span>Lesson II →</span>Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</a></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=1f6772f7" defer></script>
 </body>
 </html>

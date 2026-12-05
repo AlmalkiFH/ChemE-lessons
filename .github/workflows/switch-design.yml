@@ -1,0 +1,33 @@
+name: Switch site design
+on:
+  workflow_dispatch:
+    inputs:
+      design:
+        description: "Site design to build"
+        type: choice
+        options: [textbook, classic]
+        default: textbook
+permissions:
+  contents: write
+concurrency: site-build
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Set design and rebuild
+        run: |
+          pip install -q beautifulsoup4 markdown
+          printf '{\n "design": "%s"\n}\n' "${{ inputs.design }}" > src/site.json
+          python3 tools/build.py
+          V=$(grep -o "ej-v[0-9]*" sw.js | head -1 | tr -dc 0-9); sed -i "s/ej-v$V/ej-v$((V+1))/" sw.js
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!tools/node_modules'
+          git commit -m "Switch site design to ${{ inputs.design }}" || { echo "already on ${{ inputs.design }}"; exit 0; }
+          git push

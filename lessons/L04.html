@@ -1,60 +1,683 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson 04 — Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</title>
 <meta name="description" content="Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.">
-<meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Daily ChE"><meta property="og:title" content="Lesson 04 — Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors"><meta property="og:description" content="Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L04.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/favicon-64.png?v=152fe4c3">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f0880028">
 <meta name="apple-mobile-web-app-title" content="Daily ChE">
+<link rel="preload" href="../assets/fonts/caslon-400.woff2?v=6564df5c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
 <link rel="stylesheet" href="../assets/style.css?v=e4878834">
+<link rel="stylesheet" href="../assets/textbook.css?v=55a3230d">
 </head>
-<body class="lesson" data-lesson="4">
+<body class="lesson ink" data-lesson="4">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-tag">L04</span><span class="tb-sec" id="tb-sec">Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
-<header class="masthead">
-<div class="mh-main">
-<div class="kicker">REACTION ENGINEERING · PROCESS SAFETY</div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-tag">L04</span><span class="tb-sec" id="tb-sec">Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson IV</p>
+<p class="area">Reaction Engineering</p>
 <h1>Why Colder Can Be Deadlier: Accumulation and Thermal Runaway in Semi-Batch Reactors</h1>
-<p class="subtitle">Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.</p>
-</div>
-<dl class="mh-stats"><div><dt>Lesson</dt><dd>04</dd></div><div><dt>Published</dt><dd>30 Nov 2026</dd></div><div><dt>Reading</dt><dd>~14 min</dd></div><div><dt>Topics</dt><dd>Reaction engineering · Process safety</dd></div></dl>
-</header>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—The Concept — Fundamental Principle — Engineering Intuition — Industrial Application: Case Study — The Economic Dimension — Cross-Disciplinary Connection — Engineering Judgment — Key Takeaways — Challenge My Thinking.</p>
+<p class="dek">Heat generation grows exponentially and removal only linearly. In a semi-batch reactor the real safety variable is the unreacted feed on board, and running colder adds to it.</p>
+<p class="facts">Published 30 Nov 2026 · About 14 minutes to read</p>
 <p class="provenance"><span class="pv-plain">Sources</span><span class="pv-sep">·</span><a href="#references">10 cited sources</a> · 7 for further reading</p>
-<main class="prose">
-<details class="toc"><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
 
-<h2 id="the-concept">1  The Concept</h2>
-<aside class="gloss"><b>accumulation</b> Feed that has entered a semi-batch reactor but not yet reacted; stored chemical energy.</aside><p>Most engineers picture a runaway as a cooling failure: the water stops, the reactor overheats. That is the trigger, not the cause. The cause is that the reactor held enough unreacted chemical energy to take the mass somewhere dangerous once cooling stopped. In a semi-batch reactor, where one reactant is fed into a heel of the other, that stored energy is set by one number: how much of the feed has entered but not yet reacted, the <em>accumulation</em>.</p>
-<aside class="gloss"><b>interlock</b> An automatic trip that blocks an action, here dosing, unless permissive conditions are met.</aside><p>This produces the counterintuitive result of this lesson. Run the reactor colder and the reaction slows while the feed pump keeps going, so accumulation rises. A colder semi-batch reactor can therefore be much more dangerous than a hotter one. The 2008 Bayer CropScience explosion in Institute, West Virginia, is a textbook case. Operators fed methomyl residue into a vessel that had not reached its minimum decomposition temperature, after bypassing the interlock meant to prevent exactly that. The vessel ended up holding a methomyl solution of up to about 20 %, against a design value below 1 %, and it ruptured violently, killing two workers [<a class="cite" href="#ref-2">2</a>].</p>
+</header>
+<nav class="contents" aria-label="Contents"><p>Contents</p><ol><li><a href="#the-concept">§ 1 The Concept</a></li><li><a href="#fundamental-principle">§ 2 Fundamental Principle</a></li><li><a href="#engineering-intuition">§ 3 Engineering Intuition</a></li><li><a href="#industrial-application-case-study">§ 4 Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">§ 5 The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">§ 6 Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">§ 7 Engineering Judgment</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge-my-thinking">§ 9 Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></nav>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-concept"><span class="secno">§ 1</span><span class="sectitle">The Concept</span></h2>
+<aside class="gloss"><b>accumulation</b> Feed that has entered a semi-batch reactor but not yet reacted; stored chemical energy.</aside><p class="opening">Most engineers picture a runaway as a cooling failure: the water stops, the reactor overheats. That is the trigger, not the cause. The cause is that the reactor held enough unreacted chemical energy to take the mass somewhere dangerous once cooling stopped. In a semi-batch reactor, where one reactant is fed into a heel of the other, that stored energy is set by one number: how much of the feed has entered but not yet reacted, the <em>accumulation</em>.</p>
+<aside class="gloss"><b>interlock</b> An automatic trip that blocks an action, here dosing, unless permissive conditions are met.</aside><p>This produces the counterintuitive result of this lesson. Run the reactor colder and the reaction slows while the feed pump keeps going, so accumulation rises. A colder semi-batch reactor can therefore be much more dangerous than a hotter one. The 2008 Bayer CropScience explosion in Institute, West Virginia, is a textbook case. Operators fed methomyl residue into a vessel that had not reached its minimum decomposition temperature, after bypassing the interlock meant to prevent exactly that. The vessel ended up holding a methomyl solution of up to about 20 %, against a design value below 1 %, and it ruptured violently, killing two workers <a class="cite" href="#ref-2">2</a>.</p>
 <p>This lesson follows an illustrative 10 m³ semi-batch reactor running a generic exothermic coupling, A + B → P, with A dosed over 3 h into a heel of B. At its normal 80 °C about 15 % of the feed is unreacted at the end of dosing; started cold at 50 °C, about 64 % is.</p>
-<h2 id="fundamental-principle">2  Fundamental Principle</h2>
-<aside class="gloss"><b>Semenov</b> Thermal-explosion theory comparing exponential heat generation with linear heat removal.</aside><p>Semenov's thermal-explosion analysis [<a class="cite" href="#ref-9">9</a>] compares two curves. Heat generation follows Arrhenius kinetics and rises exponentially with temperature. Heat removal through a jacket is linear in the temperature difference:</p>
-<div class="eq-name">HEAT GENERATION (1)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>gen</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>k</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>E</mi><mi mathvariant="normal">/</mi><mi>R</mi><mi>T</mi></mrow></msup><mtext> </mtext><msub><mi>C</mi><mi>A</mi></msub><mtext> </mtext><msub><mi>C</mi><mi>B</mi></msub><mtext> </mtext><mi>V</mi></mrow><annotation encoding="application/x-tex">q_\text{gen} = (-\Delta H_r)\, k_0\, e^{-E/RT}\, C_A\, C_B\, V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">gen</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.188em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>gen</mtext></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>q</mi><mtext>rem</mtext></msub></mrow><annotation encoding="application/x-tex">q_\text{gen},\ q_\text{rem}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">gen</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">rem</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">heat generated, removed <span class="w-unit">[kW]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Delta H_r</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">heat of reaction <span class="w-unit">[kJ/mol]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo separator="true">,</mo><mtext> </mtext><mi>E</mi></mrow><annotation encoding="application/x-tex">k_0,\ E</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="w-def">pre-exponential factor, activation energy <span class="w-unit">[–, kJ/mol]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>C</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_A,\ C_B</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">reactant concentrations <span class="w-unit">[mol/m³]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span><span class="w-def">liquid volume <span class="w-unit">[m³]</span></span></div></div></div>
-<div class="eq-name">HEAT REMOVAL (2)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>rem</mtext></msub><mo>=</mo><mi>U</mi><mi>A</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_\text{rem} = U A\,(T - T_j)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">rem</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">U A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal">A</span></span></span></span></span><span class="w-def">jacket conductance <span class="w-unit">[kW/K]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mi>j</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">T,\ T_j,\ T_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">reactor, jacket, process temperature <span class="w-unit">[°C]</span></span></div></div></div>
+<h2 id="fundamental-principle"><span class="secno">§ 2</span><span class="sectitle">Fundamental Principle</span></h2>
+<aside class="gloss"><b>Semenov</b> Thermal-explosion theory comparing exponential heat generation with linear heat removal.</aside><p>Semenov's thermal-explosion analysis <a class="cite" href="#ref-9">9</a> compares two curves. Heat generation follows Arrhenius kinetics and rises exponentially with temperature. Heat removal through a jacket is linear in the temperature difference:</p>
+<aside class="gloss eqnote">Heat Generation.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>gen</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>k</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>E</mi><mi mathvariant="normal">/</mi><mi>R</mi><mi>T</mi></mrow></msup><mtext> </mtext><msub><mi>C</mi><mi>A</mi></msub><mtext> </mtext><msub><mi>C</mi><mi>B</mi></msub><mtext> </mtext><mi>V</mi></mrow><annotation encoding="application/x-tex">q_\text{gen} = (-\Delta H_r)\, k_0\, e^{-E/RT}\, C_A\, C_B\, V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">gen</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.188em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>gen</mtext></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>q</mi><mtext>rem</mtext></msub></mrow><annotation encoding="application/x-tex">q_\text{gen},\ q_\text{rem}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">gen</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">rem</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">heat generated, removed</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Delta H_r</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">heat of reaction</span><span class="w-unit">, kJ/mol</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo separator="true">,</mo><mtext> </mtext><mi>E</mi></mrow><annotation encoding="application/x-tex">k_0,\ E</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> = </span><span class="w-def">pre-exponential factor, activation energy</span><span class="w-unit">, –, kJ/mol</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>C</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_A,\ C_B</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">reactant concentrations</span><span class="w-unit">, mol/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> = </span><span class="w-def">liquid volume</span><span class="w-unit">, m³</span>.</div></div></div>
+<aside class="gloss eqnote">Heat Removal.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>rem</mtext></msub><mo>=</mo><mi>U</mi><mi>A</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_\text{rem} = U A\,(T - T_j)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">rem</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">U A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">jacket conductance</span><span class="w-unit">, kW/K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mi>j</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">T,\ T_j,\ T_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">reactor, jacket, process temperature</span><span class="w-unit">, °C</span>.</div></div></div>
 <p>A steady operating point is stable only if, when T rises slightly, removal rises faster than generation. At the tangency between the two curves the reactor-to-coolant difference reaches its critical value, which to a good approximation depends only on the kinetics:</p>
-<div class="eq-name">CRITICAL TEMPERATURE DIFFERENCE (3)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>crit</mtext></msub><mo>≈</mo><mfrac><mrow><mi>R</mi><mtext> </mtext><msup><mi>T</mi><mn>2</mn></msup></mrow><mi>E</mi></mfrac><mo>=</mo><mfrac><mrow><mn>8.314</mn><mo>×</mo><msup><mn>353</mn><mn>2</mn></msup></mrow><mrow><mn>100</mn><mtext> </mtext><mn>000</mn></mrow></mfrac><mo>=</mo><mn>10.4</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">\Delta T_\text{crit} \approx \frac{R\,T^2}{E} = \frac{8.314 \times 353^2}{100\,000} = 10.4\ \text{K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">crit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8.314</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">35</span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">10.4</span><span class="mspace"> </span><span class="mord text"><span class="mord">K</span></span></span></span></span></span></div></div>
+<aside class="gloss eqnote">Critical Temperature Difference.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>crit</mtext></msub><mo>≈</mo><mfrac><mrow><mi>R</mi><mtext> </mtext><msup><mi>T</mi><mn>2</mn></msup></mrow><mi>E</mi></mfrac><mo>=</mo><mfrac><mrow><mn>8.314</mn><mo>×</mo><msup><mn>353</mn><mn>2</mn></msup></mrow><mrow><mn>100</mn><mtext> </mtext><mn>000</mn></mrow></mfrac><mo>=</mo><mn>10.4</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">\Delta T_\text{crit} \approx \frac{R\,T^2}{E} = \frac{8.314 \times 353^2}{100\,000} = 10.4\ \text{K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">crit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8.314</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">35</span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">10.4</span><span class="mspace"> </span><span class="mord text"><span class="mord">K</span></span></span></span></span></span><span class="eqno">(3)</span></div></div>
 <p>With E = 100 kJ/mol at 80 °C, the rate doubles every 7.2 K. For the cooling-failure case Stoessel's method [<a class="cite" href="#ref-3">3</a>, <a class="cite" href="#ref-4">4</a>] replaces the dynamics with one number. If cooling stops, the worst temperature the desired reaction can reach is the process temperature plus the adiabatic rise of whatever has accumulated:</p>
-<div class="eq-name">MAXIMUM TEMPERATURE OF THE SYNTHESIS REACTION (4)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>MTSR</mtext><mo>=</mo><msub><mi>T</mi><mi>p</mi></msub><mo>+</mo><msub><mi>X</mi><mtext>ac</mtext></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\text{MTSR} = T_p + X_\text{ac}\,\Delta T_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MTSR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ac</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>n</mi><mi>A</mi></msub></mrow><mrow><mi>m</mi><mtext> </mtext><msub><mi>c</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta T_\text{ad} = \frac{(-\Delta H_r)\, n_A}{m\, c_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">−</span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>MTSR</mtext></mrow><annotation encoding="application/x-tex">\text{MTSR}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MTSR</span></span></span></span></span></span><span class="w-def">maximum temperature of synthesis reaction <span class="w-unit">[°C]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext>ac</mtext></msub></mrow><annotation encoding="application/x-tex">X_\text{ac}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ac</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">accumulation (unreacted fraction)</span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta T_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">adiabatic temperature rise <span class="w-unit">[K]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>m</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>c</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">n_A,\ m,\ c_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">moles fed, mass, specific heat <span class="w-unit">[mol, kg, kJ/(kg·K)]</span></span></div></div></div>
-<aside class="gloss"><b>MTT</b> Maximum technical temperature: usually the boiling point at the vent pressure, where evaporation can absorb heat.</aside><p>The MTSR is then compared with two other temperatures. The first is the <strong>MTT</strong>, the maximum technical temperature, usually the boiling point at the vent pressure, where evaporation can temper the rise. The second is <strong>T<sub>D24</sub></strong>, the temperature at which a secondary decomposition reaches its maximum rate within 24 h under adiabatic conditions. The adiabatic time to maximum rate follows Townsend and Tou [<a class="cite" href="#ref-8">8</a>]:</p>
-<div class="eq-name">ADIABATIC TIME TO MAXIMUM RATE (5)</div>
-<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>TMR</mtext><mtext>ad</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mi>p</mi></msub><mtext> </mtext><mi>R</mi><mtext> </mtext><msubsup><mi>T</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>q</mi><mn>0</mn><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msubsup><mtext> </mtext><msub><mi>E</mi><mi>d</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{TMR}_\text{ad} = \frac{c_p\, R\, T_0^2}{q'_0\, E_d}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">TMR</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4434em;vertical-align:-0.9523em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7337em;"><span style="top:-2.4337em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4519em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9523em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span><span class="w-def">gas constant <span class="w-unit">[J/(mol·K)]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>TMR</mtext><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\text{TMR}_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">TMR</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">adiabatic time to maximum rate <span class="w-unit">[h]</span></span></div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>0</mn><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msubsup><mo separator="true">,</mo><mtext> </mtext><msub><mi>E</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">q'_0,\ E_d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.2481em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="w-def">decomposition heat rate, activation energy <span class="w-unit">[W/kg, kJ/mol]</span></span></div></div></div>
+<aside class="gloss eqnote">Maximum Temperature of the Synthesis Reaction.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>MTSR</mtext><mo>=</mo><msub><mi>T</mi><mi>p</mi></msub><mo>+</mo><msub><mi>X</mi><mtext>ac</mtext></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\text{MTSR} = T_p + X_\text{ac}\,\Delta T_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MTSR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ac</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(4)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>n</mi><mi>A</mi></msub></mrow><mrow><mi>m</mi><mtext> </mtext><msub><mi>c</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta T_\text{ad} = \frac{(-\Delta H_r)\, n_A}{m\, c_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">−</span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>MTSR</mtext></mrow><annotation encoding="application/x-tex">\text{MTSR}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MTSR</span></span></span></span></span> = </span><span class="w-def">maximum temperature of synthesis reaction</span><span class="w-unit">, °C</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext>ac</mtext></msub></mrow><annotation encoding="application/x-tex">X_\text{ac}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ac</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">accumulation (unreacted fraction)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta T_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">adiabatic temperature rise</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>m</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>c</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">n_A,\ m,\ c_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">moles fed, mass, specific heat</span><span class="w-unit">, mol, kg, kJ/(kg·K</span>.</div></div></div>
+<aside class="gloss"><b>MTT</b> Maximum technical temperature: usually the boiling point at the vent pressure, where evaporation can absorb heat.</aside><p>The MTSR is then compared with two other temperatures. The first is the <strong>MTT</strong>, the maximum technical temperature, usually the boiling point at the vent pressure, where evaporation can temper the rise. The second is <strong>T<sub>D24</sub></strong>, the temperature at which a secondary decomposition reaches its maximum rate within 24 h under adiabatic conditions. The adiabatic time to maximum rate follows Townsend and Tou <a class="cite" href="#ref-8">8</a>:</p>
+<aside class="gloss eqnote">Adiabatic Time to Maximum Rate.</aside>
+<div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>TMR</mtext><mtext>ad</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mi>p</mi></msub><mtext> </mtext><mi>R</mi><mtext> </mtext><msubsup><mi>T</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>q</mi><mn>0</mn><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msubsup><mtext> </mtext><msub><mi>E</mi><mi>d</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{TMR}_\text{ad} = \frac{c_p\, R\, T_0^2}{q'_0\, E_d}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">TMR</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4434em;vertical-align:-0.9523em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7337em;"><span style="top:-2.4337em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4519em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9523em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(5)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">gas constant</span><span class="w-unit">, J/(mol·K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>TMR</mtext><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\text{TMR}_\text{ad}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">TMR</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">adiabatic time to maximum rate</span><span class="w-unit">, h</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>0</mn><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msubsup><mo separator="true">,</mo><mtext> </mtext><msub><mi>E</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">q'_0,\ E_d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.2481em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">decomposition heat rate, activation energy</span><span class="w-unit">, W/kg, kJ/mol</span>.</div></div></div>
 <aside class="gloss"><b>criticality classes</b> Stoessel's five-level ranking from the order of process temperature, MTSR, MTT and TD24.</aside><p>The ordering of T<sub>p</sub>, MTSR, MTT and T<sub>D24</sub> gives five criticality classes. In classes 1 and 2 the MTSR stays below the boiling point. In class 3 boiling must be handled. In classes 4 and 5 the desired reaction alone pushes the mass into decomposition, so safety rests on the boiling barrier, or on nothing [<a class="cite" href="#ref-3">3</a>, <a class="cite" href="#ref-4">4</a>].</p>
-<h2 id="engineering-intuition">3  Engineering Intuition</h2>
-<p><strong>Scale works against you.</strong> A 1 L round flask has about 48 m² of wall per m³ of liquid, while a 10 m³ vessel holding 8 m³ has 2.0 m²/m³, about 24 times less. T2 Laboratories found this out at full scale: its 1 L development reactor never needed cooling, while the 2,450 gal production reactor had an unexpected exotherm on its very first batch [<a class="cite" href="#ref-1">1</a>].</p>
+<h2 id="engineering-intuition"><span class="secno">§ 3</span><span class="sectitle">Engineering Intuition</span></h2>
+<p><strong>Scale works against you.</strong> A 1 L round flask has about 48 m² of wall per m³ of liquid, while a 10 m³ vessel holding 8 m³ has 2.0 m²/m³, about 24 times less. T2 Laboratories found this out at full scale: its 1 L development reactor never needed cooling, while the 2,450 gal production reactor had an unexpected exotherm on its very first batch <a class="cite" href="#ref-1">1</a>.</p>
 <p><strong>Semi-batch converts a kinetics problem into a feed problem, but only if the reaction keeps up.</strong> When the reaction is fast relative to the feed, heat release equals feed rate times heat of reaction, and the reactor behaves like a controlled burner. When it is slow, feed builds up and the reactor drifts back towards a batch reactor with all its energy on board.</p>
 <p><strong>The temperature controller is a safety function.</strong> At the end of dosing in the 10 m³ reactor, the reaction generates 138 kW at 80 °C with the jacket at about 56 °C. At frozen composition, generation rises at 13 kW/K against removal of 5.7 kW/K, so the operating point is open-loop unstable (Figure 1). Only consumption of the small remaining inventory and the controller keep the excursion small. With the cold-start inventory, the generation curve shifts up by more than an order of magnitude.</p>
-<figure><img alt="Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal." loading="lazy" src="../assets/figs/L04-att0.svg?v=1f7cabb4"/><figcaption><span class="fig-no">FIGURE 1</span> Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal.</figcaption></figure>
-<h2 id="industrial-application-case-study">4  Industrial Application: Case Study</h2>
+<figure><div class="plate" tabindex="0">
+<svg aria-label="Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal." height="274.32pt" role="img" version="1.1" viewbox="0 0 509.947836 274.32" width="509.947836pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-04T13:46:46.154265</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L4f0-figure_1">
+<g id="L4f0-patch_1">
+<path d="M 0 274.32 
+L 509.947836 274.32 
+L 509.947836 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f0-axes_1">
+<g id="L4f0-patch_2">
+<path d="M 49.620898 232.68 
+L 491.286898 232.68 
+L 491.286898 8.64 
+L 49.620898 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f0-matplotlib.axis_1">
+<g id="L4f0-xtick_1">
+<g id="L4f0-line2d_1">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 232.68 
+L 49.620898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L4f0-meefb79e62b" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="49.620898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 49.620898 247.657539)" x="49.620898" y="247.657539">55</text>
+</g>
+</g>
+<g id="L4f0-xtick_2">
+<g id="L4f0-line2d_3">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 98.694898 232.68 
+L 98.694898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="98.694898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 98.694898 247.657539)" x="98.694898" y="247.657539">60</text>
+</g>
+</g>
+<g id="L4f0-xtick_3">
+<g id="L4f0-line2d_5">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 147.768898 232.68 
+L 147.768898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="147.768898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 147.768898 247.657539)" x="147.768898" y="247.657539">65</text>
+</g>
+</g>
+<g id="L4f0-xtick_4">
+<g id="L4f0-line2d_7">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 196.842898 232.68 
+L 196.842898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="196.842898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 196.842898 247.657539)" x="196.842898" y="247.657539">70</text>
+</g>
+</g>
+<g id="L4f0-xtick_5">
+<g id="L4f0-line2d_9">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 245.916898 232.68 
+L 245.916898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="245.916898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 245.916898 247.657539)" x="245.916898" y="247.657539">75</text>
+</g>
+</g>
+<g id="L4f0-xtick_6">
+<g id="L4f0-line2d_11">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 294.990898 232.68 
+L 294.990898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="294.990898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 294.990898 247.657539)" x="294.990898" y="247.657539">80</text>
+</g>
+</g>
+<g id="L4f0-xtick_7">
+<g id="L4f0-line2d_13">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 344.064898 232.68 
+L 344.064898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="344.064898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 344.064898 247.657539)" x="344.064898" y="247.657539">85</text>
+</g>
+</g>
+<g id="L4f0-xtick_8">
+<g id="L4f0-line2d_15">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 393.138898 232.68 
+L 393.138898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="393.138898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 393.138898 247.657539)" x="393.138898" y="247.657539">90</text>
+</g>
+</g>
+<g id="L4f0-xtick_9">
+<g id="L4f0-line2d_17">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 442.212898 232.68 
+L 442.212898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="442.212898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 442.212898 247.657539)" x="442.212898" y="247.657539">95</text>
+</g>
+</g>
+<g id="L4f0-xtick_10">
+<g id="L4f0-line2d_19">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 491.286898 232.68 
+L 491.286898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="491.286898" xlink:href="#L4f0-meefb79e62b" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 491.286898 247.657539)" x="491.286898" y="247.657539">100</text>
+</g>
+</g>
+<g id="L4f0-text_11">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 270.453898 262.917305)" x="270.453898" y="262.917305">Reactor temperature (°C)</text>
+</g>
+</g>
+<g id="L4f0-matplotlib.axis_2">
+<g id="L4f0-ytick_1">
+<g id="L4f0-line2d_21">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 232.68 
+L 491.286898 232.68 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_22">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L4f0-mc841c3807d" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="49.620898" xlink:href="#L4f0-mc841c3807d" y="232.68"></use>
+</g>
+</g>
+<g id="L4f0-text_12">
+<g style="fill: #4a5561" transform="translate(24.140898 237.5625)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">1</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_2">
+<g id="L4f0-line2d_23">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 164.810274 
+L 491.286898 164.810274 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="49.620898" xlink:href="#L4f0-mc841c3807d" y="164.810274"></use>
+</g>
+</g>
+<g id="L4f0-text_13">
+<g style="fill: #4a5561" transform="translate(24.140898 169.745274)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">2</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_3">
+<g id="L4f0-line2d_25">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 96.940549 
+L 491.286898 96.940549 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="49.620898" xlink:href="#L4f0-mc841c3807d" y="96.940549"></use>
+</g>
+</g>
+<g id="L4f0-text_14">
+<g style="fill: #4a5561" transform="translate(24.140898 101.875549)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">3</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_4">
+<g id="L4f0-line2d_27">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 29.070823 
+L 491.286898 29.070823 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="49.620898" xlink:href="#L4f0-mc841c3807d" y="29.070823"></use>
+</g>
+</g>
+<g id="L4f0-text_15">
+<g style="fill: #4a5561" transform="translate(24.140898 33.953323)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">4</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_5">
+<g id="L4f0-line2d_29">
+<defs>
+<path d="M 0 0 
+L -2 0 
+" id="L4f0-mb6ed92d674" style="stroke: #4a5561; stroke-width: 0.6"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="212.249177"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_6">
+<g id="L4f0-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="200.297911"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_7">
+<g id="L4f0-line2d_31">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="191.818354"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_8">
+<g id="L4f0-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="185.241098"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_9">
+<g id="L4f0-line2d_33">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="179.867088"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_10">
+<g id="L4f0-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="175.323428"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_11">
+<g id="L4f0-line2d_35">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="171.38753"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_12">
+<g id="L4f0-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="167.915823"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_13">
+<g id="L4f0-line2d_37">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="144.379451"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_14">
+<g id="L4f0-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="132.428186"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_15">
+<g id="L4f0-line2d_39">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="123.948628"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_16">
+<g id="L4f0-line2d_40">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="117.371372"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_17">
+<g id="L4f0-line2d_41">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="111.997363"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_18">
+<g id="L4f0-line2d_42">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="107.453702"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_19">
+<g id="L4f0-line2d_43">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="103.517805"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_20">
+<g id="L4f0-line2d_44">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="100.046097"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_21">
+<g id="L4f0-line2d_45">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="76.509726"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_22">
+<g id="L4f0-line2d_46">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="64.55846"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_23">
+<g id="L4f0-line2d_47">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="56.078902"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_24">
+<g id="L4f0-line2d_48">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="49.501646"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_25">
+<g id="L4f0-line2d_49">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="44.127637"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_26">
+<g id="L4f0-line2d_50">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="39.583977"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_27">
+<g id="L4f0-line2d_51">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="35.648079"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_28">
+<g id="L4f0-line2d_52">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="32.176372"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-ytick_29">
+<g id="L4f0-line2d_53">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="49.620898" xlink:href="#L4f0-mb6ed92d674" y="8.64"></use>
+</g>
+</g>
+</g>
+<g id="L4f0-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 120.66)" x="17.378203" y="120.66">Heat rate (kW)</text>
+</g>
+</g>
+<g id="L4f0-line2d_54">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 147.005631 
+L 82.912305 135.952376 
+L 116.203713 125.123 
+L 151.714547 113.810847 
+L 187.225381 102.737922 
+L 222.736215 91.896716 
+L 258.247049 81.280031 
+L 295.97731 70.238095 
+L 333.707572 59.433897 
+L 371.437833 48.859842 
+L 409.168094 38.508654 
+L 449.117783 27.783745 
+L 489.067471 17.292954 
+L 491.286898 16.716843 
+L 491.286898 16.716843 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_55">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 231.854167 
+L 82.912305 220.800913 
+L 116.203713 209.971536 
+L 151.714547 198.659383 
+L 187.225381 187.586458 
+L 222.736215 176.745252 
+L 258.247049 166.128567 
+L 295.97731 155.086631 
+L 333.707572 144.282433 
+L 371.437833 133.708378 
+L 409.168094 123.35719 
+L 449.117783 112.632281 
+L 489.067471 102.14149 
+L 491.286898 101.565379 
+L 491.286898 101.565379 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_56">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 62.023606 275.32 
+L 62.937461 268.424874 
+L 65.156888 257.811968 
+L 67.376316 250.025091 
+L 69.595743 243.871394 
+L 71.81517 238.783177 
+L 74.034597 234.445364 
+L 76.254024 230.664801 
+L 78.473451 227.314477 
+L 80.692878 224.306397 
+L 82.912305 221.577074 
+L 85.131733 219.079198 
+L 87.35116 216.776564 
+L 91.790014 212.649486 
+L 96.228868 209.029936 
+L 100.667723 205.806645 
+L 105.106577 202.901348 
+L 109.545431 200.256899 
+L 113.984285 197.830291 
+L 120.642567 194.528245 
+L 127.300848 191.559133 
+L 133.95913 188.861924 
+L 140.617411 186.39097 
+L 149.49512 183.388886 
+L 158.372828 180.664499 
+L 167.250537 178.170757 
+L 178.347672 175.323825 
+L 189.444808 172.72781 
+L 200.541944 170.342043 
+L 213.858506 167.712759 
+L 227.175069 165.298926 
+L 242.711059 162.711936 
+L 260.466476 160.009196 
+L 278.221893 157.533602 
+L 298.196738 154.976503 
+L 320.391009 152.373439 
+L 344.804707 149.752887 
+L 371.437833 147.137081 
+L 400.290386 144.542972 
+L 431.362366 141.983165 
+L 464.653773 139.466771 
+L 491.286898 137.597726 
+L 491.286898 137.597726 
+" style="fill: none; stroke: #4a5561; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-line2d_57">
+<path clip-path="url(#L4f0-p7ce7a0c858)" d="M 49.620898 148.996892 
+L 76.254024 146.444539 
+L 105.106577 143.908151 
+L 136.178557 141.400631 
+L 169.469964 138.931476 
+L 207.200225 136.362391 
+L 247.149914 133.866113 
+L 291.538456 131.319887 
+L 340.365853 128.7518 
+L 393.632104 126.183996 
+L 451.33721 123.633531 
+L 491.286898 121.988813 
+L 491.286898 121.988813 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.8"></path>
+</g>
+<g id="L4f0-line2d_58">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L4f0-me9b5bee7e5" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L4f0-p7ce7a0c858)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="294.990898" xlink:href="#L4f0-me9b5bee7e5" y="155.372249"></use>
+</g>
+</g>
+<g id="L4f0-patch_3">
+<path d="M 49.620898 232.68 
+L 49.620898 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-patch_4">
+<path d="M 49.620898 232.68 
+L 491.286898 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f0-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 118.324498 112.96294)" x="118.324498" y="112.96294">generation, 64 % on board</text>
+</g>
+<g id="L4f0-text_18">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 137.954098 224.946696)" x="137.954098" y="224.946696">generation, 15 % on board</text>
+</g>
+<g id="L4f0-text_19">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #d9822b" transform="rotate(-0 59.435698 138.387364)" x="59.435698" y="138.387364">removal, 25 °C water</text>
+</g>
+<g id="L4f0-text_20">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 373.509298 161.683108)" x="373.509298" y="161.683108">removal, jacket 56 °C</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L4f0-p7ce7a0c858">
+<rect height="224.04" width="441.666" x="49.620898" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—Semenov diagram for the case-study reactor at the end of dosing, frozen composition (log heat scale). Generation with 15 % and with 64 % of the feed unreacted is compared with jacket removal.</figcaption></figure>
+<h2 id="industrial-application-case-study"><span class="secno">§ 4</span><span class="sectitle">Industrial Application: Case Study</span></h2>
 <p><strong>Process.</strong> An illustrative jacketed 10 m³ semi-batch reactor runs a generic exothermic coupling A + B → P. B is charged with solvent, and A is fed from a day tank through a dosing valve over a fixed time. The jacket uses 25 °C cooling water. Two temperature elements and an agitator-speed signal feed a dosing interlock:</p>
 <pre class="sketch">TK-1 (feed A) ──FV──▶ R-1 (10 m³, agitated, jacketed)
                       ▲    │ TT×2 ─▶ interlock: stop FV if
@@ -116,17 +739,907 @@
 </ol>
 <h3>Worked Calculation</h3>
 <p>Integrating the balances over the batch: at 80 °C the reaction keeps pace with the feed. Accumulation peaks at 15 % of the charge at the end of the 3 h dose, and heat release peaks at 212 kW against 311 kW of jacket capacity. At 50 °C the rate constant is 24 times lower, heat release peaks at only 105 kW, and the feed piles up to 64 %. To a board operator the cold batch looks calmer, because it is storing the energy instead of releasing it.</p>
-<div class="eq-name">WORKED MTSR (6)</div>
+<aside class="gloss eqnote">Worked Mtsr.</aside>
 <div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable columnalign="right left" columnspacing="0em" rowspacing="0.25em"><mtr><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mtext>MTSR</mtext><mo stretchy="false">(</mo><mn>80</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mn>80</mn><mo>+</mo><mn>0.152</mn><mo>×</mo><mn>150</mn><mo>=</mo><mn>102.7</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mtext>MTSR</mtext><mo stretchy="false">(</mo><mn>50</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mn>50</mn><mo>+</mo><mn>0.640</mn><mo>×</mo><mn>150</mn><mo>=</mo><mn>146.0</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \text{MTSR}(80\,^\circ\text{C}) &amp;= 80 + 0.152 \times 150 = 102.7\,^\circ\text{C}\\
 \text{MTSR}(50\,^\circ\text{C}) &amp;= 50 + 0.640 \times 150 = 146.0\,^\circ\text{C}
-\end{aligned}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.7em;vertical-align:-1.1em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTSR</span></span><span class="mopen">(</span><span class="mord">80</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span><span class="mclose">)</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTSR</span></span><span class="mopen">(</span><span class="mord">50</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">80</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.152</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">150</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">102.7</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.640</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">150</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">146.0</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span></span></span></span></span></span></span></div></div>
+\end{aligned}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.7em;vertical-align:-1.1em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTSR</span></span><span class="mopen">(</span><span class="mord">80</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span><span class="mclose">)</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTSR</span></span><span class="mopen">(</span><span class="mord">50</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">80</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.152</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">150</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">102.7</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.640</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">150</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">146.0</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(6)</span></div></div>
 <p>Repeating this over a range of temperatures and dosing times gives a U-shaped curve (Figure 2). For a 3 h dose the lowest MTSR, 103 °C, occurs near 82 °C. Below that, accumulation dominates; above it, the higher starting point dominates. An all-in batch at 80 °C would have an MTSR of 230 °C.</p>
-<figure><img alt="MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case." loading="lazy" src="../assets/figs/L04-att1.svg?v=c3b41d4b"/><figcaption><span class="fig-no">FIGURE 2</span> MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case.</figcaption></figure>
+<figure><div class="plate" tabindex="0">
+<svg aria-label="MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case." height="274.32pt" role="img" version="1.1" viewbox="0 0 506.098687 274.32" width="506.098687pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-04T13:46:46.276114</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L4f1-figure_1">
+<g id="L4f1-patch_1">
+<path d="M 0 274.32 
+L 506.098687 274.32 
+L 506.098687 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f1-axes_1">
+<g id="L4f1-patch_2">
+<path d="M 51.181875 232.68 
+L 487.43775 232.68 
+L 487.43775 8.64 
+L 51.181875 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f1-matplotlib.axis_1">
+<g id="L4f1-xtick_1">
+<g id="L4f1-line2d_1">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 90.8415 232.68 
+L 90.8415 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L4f1-me9c80aa9df" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="90.8415" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 90.8415 247.657539)" x="90.8415" y="247.657539">50</text>
+</g>
+</g>
+<g id="L4f1-xtick_2">
+<g id="L4f1-line2d_3">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 170.16075 232.68 
+L 170.16075 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="170.16075" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 170.16075 247.657539)" x="170.16075" y="247.657539">60</text>
+</g>
+</g>
+<g id="L4f1-xtick_3">
+<g id="L4f1-line2d_5">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 249.48 232.68 
+L 249.48 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="249.48" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 249.48 247.657539)" x="249.48" y="247.657539">70</text>
+</g>
+</g>
+<g id="L4f1-xtick_4">
+<g id="L4f1-line2d_7">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 328.79925 232.68 
+L 328.79925 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="328.79925" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 328.79925 247.657539)" x="328.79925" y="247.657539">80</text>
+</g>
+</g>
+<g id="L4f1-xtick_5">
+<g id="L4f1-line2d_9">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 408.1185 232.68 
+L 408.1185 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="408.1185" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 408.1185 247.657539)" x="408.1185" y="247.657539">90</text>
+</g>
+</g>
+<g id="L4f1-xtick_6">
+<g id="L4f1-line2d_11">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 487.43775 232.68 
+L 487.43775 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="487.43775" xlink:href="#L4f1-me9c80aa9df" y="232.68"></use>
+</g>
+</g>
+<g id="L4f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 487.43775 247.657539)" x="487.43775" y="247.657539">100</text>
+</g>
+</g>
+<g id="L4f1-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 269.309813 262.917305)" x="269.309813" y="262.917305">Process temperature (°C)</text>
+</g>
+</g>
+<g id="L4f1-matplotlib.axis_2">
+<g id="L4f1-ytick_1">
+<g id="L4f1-line2d_13">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 218.6775 
+L 487.43775 218.6775 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L4f1-mdc94f67847" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="218.6775"></use>
+</g>
+</g>
+<g id="L4f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 222.66627)" x="44.181875" y="222.66627">90</text>
+</g>
+</g>
+<g id="L4f1-ytick_2">
+<g id="L4f1-line2d_15">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 190.6725 
+L 487.43775 190.6725 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="190.6725"></use>
+</g>
+</g>
+<g id="L4f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 194.66127)" x="44.181875" y="194.66127">100</text>
+</g>
+</g>
+<g id="L4f1-ytick_3">
+<g id="L4f1-line2d_17">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 162.6675 
+L 487.43775 162.6675 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="162.6675"></use>
+</g>
+</g>
+<g id="L4f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 166.65627)" x="44.181875" y="166.65627">110</text>
+</g>
+</g>
+<g id="L4f1-ytick_4">
+<g id="L4f1-line2d_19">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 134.6625 
+L 487.43775 134.6625 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="134.6625"></use>
+</g>
+</g>
+<g id="L4f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 138.65127)" x="44.181875" y="138.65127">120</text>
+</g>
+</g>
+<g id="L4f1-ytick_5">
+<g id="L4f1-line2d_21">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 106.6575 
+L 487.43775 106.6575 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="106.6575"></use>
+</g>
+</g>
+<g id="L4f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 110.64627)" x="44.181875" y="110.64627">130</text>
+</g>
+</g>
+<g id="L4f1-ytick_6">
+<g id="L4f1-line2d_23">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 78.6525 
+L 487.43775 78.6525 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="78.6525"></use>
+</g>
+</g>
+<g id="L4f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 82.64127)" x="44.181875" y="82.64127">140</text>
+</g>
+</g>
+<g id="L4f1-ytick_7">
+<g id="L4f1-line2d_25">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 50.6475 
+L 487.43775 50.6475 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="50.6475"></use>
+</g>
+</g>
+<g id="L4f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 54.63627)" x="44.181875" y="54.63627">150</text>
+</g>
+</g>
+<g id="L4f1-ytick_8">
+<g id="L4f1-line2d_27">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 22.6425 
+L 487.43775 22.6425 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f1-mdc94f67847" y="22.6425"></use>
+</g>
+</g>
+<g id="L4f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 26.63127)" x="44.181875" y="26.63127">160</text>
+</g>
+</g>
+<g id="L4f1-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.377305 120.66)" x="17.377305" y="120.66">MTSR (°C)</text>
+</g>
+</g>
+<g id="L4f1-line2d_29">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 0.813447 
+L 71.011687 12.95154 
+L 90.8415 27.538892 
+L 110.671312 44.025105 
+L 130.501125 61.635123 
+L 150.330938 79.474098 
+L 170.16075 96.666161 
+L 189.990562 112.484614 
+L 209.820375 126.435397 
+L 229.650187 138.27683 
+L 249.48 147.983329 
+L 269.309812 155.677022 
+L 289.139625 161.555191 
+L 308.969437 165.834534 
+L 328.79925 168.720022 
+L 348.629062 170.393657 
+L 368.458875 171.013613 
+L 388.288687 170.716668 
+L 408.1185 169.62104 
+L 427.948312 167.828941 
+L 447.778125 165.428799 
+L 467.607937 162.497169 
+L 487.43775 159.10039 
+" style="fill: none; stroke: #4a5561; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_30">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 27.912703 
+L 71.011687 43.808438 
+L 90.8415 61.3864 
+L 110.671312 79.751673 
+L 130.501125 97.940478 
+L 150.330938 115.076227 
+L 170.16075 130.494779 
+L 189.990562 143.804215 
+L 209.820375 154.873487 
+L 229.650187 163.769834 
+L 249.48 170.676805 
+L 269.309812 175.822145 
+L 289.139625 179.431706 
+L 308.969437 181.709278 
+L 328.79925 182.832383 
+L 348.629062 182.954214 
+L 368.458875 182.206772 
+L 388.288687 180.703824 
+L 408.1185 178.54347 
+L 427.948312 175.810368 
+L 447.778125 172.577635 
+L 467.607937 168.908479 
+L 487.43775 164.857609 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_31">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 50.245603 
+L 71.011687 68.178747 
+L 90.8415 86.934235 
+L 110.671312 105.503846 
+L 130.501125 122.972466 
+L 150.330938 138.652349 
+L 170.16075 152.14547 
+L 189.990562 163.328491 
+L 209.820375 172.283261 
+L 229.650187 179.208372 
+L 249.48 184.343514 
+L 269.309812 187.922917 
+L 289.139625 190.156224 
+L 308.969437 191.225286 
+L 328.79925 191.286618 
+L 348.629062 190.474793 
+L 368.458875 188.905547 
+L 388.288687 186.678477 
+L 408.1185 183.879354 
+L 427.948312 180.582111 
+L 447.778125 176.850541 
+L 467.607937 172.739749 
+L 487.43775 168.297389 
+" style="fill: none; stroke: #8a939c; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_32">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 84.926032 
+L 71.011687 104.286545 
+L 90.8415 123.052993 
+L 110.671312 140.335752 
+L 130.501125 155.531372 
+L 150.330938 168.353669 
+L 170.16075 178.785502 
+L 189.990562 186.98675 
+L 209.820375 193.199632 
+L 229.650187 197.680409 
+L 249.48 200.665178 
+L 269.309812 202.360095 
+L 289.139625 202.942388 
+L 308.969437 202.563985 
+L 328.79925 201.355123 
+L 348.629062 199.427503 
+L 368.458875 196.876994 
+L 388.288687 193.785953 
+L 408.1185 190.225197 
+L 427.948312 186.255691 
+L 447.778125 181.929979 
+L 467.607937 177.293403 
+L 487.43775 172.385144 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-line2d_33">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 106.6575 
+L 487.43775 106.6575 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L4f1-line2d_34">
+<path clip-path="url(#L4f1-p8a8a161e56)" d="M 51.181875 162.6675 
+L 487.43775 162.6675 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.4"></path>
+</g>
+<g id="L4f1-line2d_35">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L4f1-m501d36c7ab" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L4f1-p8a8a161e56)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="90.8415" xlink:href="#L4f1-m501d36c7ab" y="61.3864"></use>
+</g>
+</g>
+<g id="L4f1-line2d_36">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L4f1-m0a6f5c4e77" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L4f1-p8a8a161e56)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="328.79925" xlink:href="#L4f1-m0a6f5c4e77" y="182.832383"></use>
+</g>
+</g>
+<g id="L4f1-patch_3">
+<path d="M 51.181875 232.68 
+L 51.181875 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-patch_4">
+<path d="M 51.181875 232.68 
+L 487.43775 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f1-text_17">
+<g id="L4f1-patch_5">
+<path d="M 154.100092 83.164028 
+L 173.54603 83.164028 
+L 173.54603 70.183169 
+L 154.100092 70.183169 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 155.090092 79.53145)" x="155.090092" y="79.53145">2 h</text>
+</g>
+<g id="L4f1-text_18">
+<g id="L4f1-patch_6">
+<path d="M 154.100092 118.766156 
+L 175.393686 118.766156 
+L 175.393686 105.785297 
+L 154.100092 105.785297 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 155.090092 115.133578)" x="155.090092" y="115.133578">3 h</text>
+</g>
+<g id="L4f1-text_19">
+<g id="L4f1-patch_7">
+<path d="M 154.100092 142.342279 
+L 173.54603 142.342279 
+L 173.54603 129.361419 
+L 154.100092 129.361419 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #8a939c" transform="rotate(-0 155.090092 138.709701)" x="155.090092" y="138.709701">4 h</text>
+</g>
+<g id="L4f1-text_20">
+<g id="L4f1-patch_8">
+<path d="M 154.100092 172.043599 
+L 173.54603 172.043599 
+L 173.54603 159.06274 
+L 154.100092 159.06274 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #6fa3aa" transform="rotate(-0 155.090092 168.411021)" x="155.090092" y="168.411021">6 h</text>
+</g>
+<g id="L4f1-text_21">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 312.9354 102.45675)" x="312.9354" y="102.45675">decomposition onset T_D24 130 °C</text>
+</g>
+<g id="L4f1-text_22">
+<g id="L4f1-patch_9">
+<path d="M 58.1138 161.869094 
+L 191.359112 161.869094 
+L 191.359112 149.868313 
+L 58.1138 149.868313 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #d9822b" transform="rotate(-0 59.1138 158.46675)" x="59.1138" y="158.46675">boiling point (MTT) 110 °C</text>
+</g>
+<g id="L4f1-text_23">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 106.70535 55.7854)" x="106.70535" y="55.7854">cold start 146 °C</text>
+</g>
+<g id="L4f1-text_24">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 336.731175 199.635383)" x="336.731175" y="199.635383">base 103 °C</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L4f1-p8a8a161e56">
+<rect height="224.04" width="436.255875" x="51.181875" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—MTSR against process temperature for four dosing times. Below the minimum of each curve, running colder raises the worst case.</figcaption></figure>
 <p>Three cooling failures (Figure 3): <strong>A.</strong> Cooling fails halfway through dosing at 80 °C and the interlock stops the feed; the mass rises only to 89 °C. <strong>B.</strong> The same failure with the feed left running; every kilogram fed now reacts adiabatically, and the decomposition runs away about 4.5 h later. <strong>C.</strong> Cooling fails at the end of a cold-start batch; the stored feed alone reaches 146 °C, where TMR<sub>ad</sub> is 6.6 h, and runaway follows after about 7.8 h.</p>
-<figure><img alt="Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped." loading="lazy" src="../assets/figs/L04-att2.svg?v=3c20ec9d"/><figcaption><span class="fig-no">FIGURE 3</span> Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped.</figcaption></figure>
-<aside class="box result"><div class="box-label">RESULT</div><p><strong>3 h dose at 80 °C: MTSR 103 °C (class 1). The same recipe at 50 °C: MTSR 146 °C (class 4).</strong> A 30 K colder process gives a 43 K hotter worst case. Stopping the feed on loss of cooling caps the excursion at 89 °C; leaving it on leads to runaway in about 4.5 h.</p></aside>
-<h2 id="the-economic-dimension">5  The Economic Dimension</h2>
+<figure><div class="plate" tabindex="0">
+<svg aria-label="Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped." height="274.320898pt" role="img" version="1.1" viewbox="0 0 511.9125 274.320898" width="511.9125pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-04T13:46:46.406428</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L4f2-figure_1">
+<g id="L4f2-patch_1">
+<path d="M 0 274.320898 
+L 511.9125 274.320898 
+L 511.9125 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f2-axes_1">
+<g id="L4f2-patch_2">
+<path d="M 51.181875 232.68 
+L 496.591875 232.68 
+L 496.591875 8.64 
+L 51.181875 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L4f2-matplotlib.axis_1">
+<g id="L4f2-xtick_1">
+<g id="L4f2-line2d_1">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 232.68 
+L 51.181875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L4f2-m0daa01b523" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.181875 247.657539)" x="51.181875" y="247.657539">0</text>
+</g>
+</g>
+<g id="L4f2-xtick_2">
+<g id="L4f2-line2d_3">
+<path clip-path="url(#L4f2-p771575864a)" d="M 125.416875 232.68 
+L 125.416875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="125.416875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 125.416875 247.657539)" x="125.416875" y="247.657539">2</text>
+</g>
+</g>
+<g id="L4f2-xtick_3">
+<g id="L4f2-line2d_5">
+<path clip-path="url(#L4f2-p771575864a)" d="M 199.651875 232.68 
+L 199.651875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="199.651875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 199.651875 247.657539)" x="199.651875" y="247.657539">4</text>
+</g>
+</g>
+<g id="L4f2-xtick_4">
+<g id="L4f2-line2d_7">
+<path clip-path="url(#L4f2-p771575864a)" d="M 273.886875 232.68 
+L 273.886875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="273.886875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 273.886875 247.657539)" x="273.886875" y="247.657539">6</text>
+</g>
+</g>
+<g id="L4f2-xtick_5">
+<g id="L4f2-line2d_9">
+<path clip-path="url(#L4f2-p771575864a)" d="M 348.121875 232.68 
+L 348.121875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="348.121875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 348.121875 247.657539)" x="348.121875" y="247.657539">8</text>
+</g>
+</g>
+<g id="L4f2-xtick_6">
+<g id="L4f2-line2d_11">
+<path clip-path="url(#L4f2-p771575864a)" d="M 422.356875 232.68 
+L 422.356875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="422.356875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 422.356875 247.657539)" x="422.356875" y="247.657539">10</text>
+</g>
+</g>
+<g id="L4f2-xtick_7">
+<g id="L4f2-line2d_13">
+<path clip-path="url(#L4f2-p771575864a)" d="M 496.591875 232.68 
+L 496.591875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.591875" xlink:href="#L4f2-m0daa01b523" y="232.68"></use>
+</g>
+</g>
+<g id="L4f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.591875 247.657539)" x="496.591875" y="247.657539">12</text>
+</g>
+</g>
+<g id="L4f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 273.886875 262.918203)" x="273.886875" y="262.918203">Hours after cooling failure</text>
+</g>
+</g>
+<g id="L4f2-matplotlib.axis_2">
+<g id="L4f2-ytick_1">
+<g id="L4f2-line2d_15">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 198.638717 
+L 496.591875 198.638717 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L4f2-m9f128137ed" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f2-m9f128137ed" y="198.638717"></use>
+</g>
+</g>
+<g id="L4f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 202.627487)" x="44.181875" y="202.627487">100</text>
+</g>
+</g>
+<g id="L4f2-ytick_2">
+<g id="L4f2-line2d_17">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 150.923424 
+L 496.591875 150.923424 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f2-m9f128137ed" y="150.923424"></use>
+</g>
+</g>
+<g id="L4f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 154.912194)" x="44.181875" y="154.912194">200</text>
+</g>
+</g>
+<g id="L4f2-ytick_3">
+<g id="L4f2-line2d_19">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 103.208132 
+L 496.591875 103.208132 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f2-m9f128137ed" y="103.208132"></use>
+</g>
+</g>
+<g id="L4f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 107.196901)" x="44.181875" y="107.196901">300</text>
+</g>
+</g>
+<g id="L4f2-ytick_4">
+<g id="L4f2-line2d_21">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 55.492839 
+L 496.591875 55.492839 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L4f2-m9f128137ed" y="55.492839"></use>
+</g>
+</g>
+<g id="L4f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 59.481608)" x="44.181875" y="59.481608">400</text>
+</g>
+</g>
+<g id="L4f2-text_13">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.377305 120.66)" x="17.377305" y="120.66">Temperature (°C)</text>
+</g>
+</g>
+<g id="L4f2-line2d_23">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 208.181776 
+L 53.017129 206.930944 
+L 54.873004 205.391976 
+L 56.728879 203.577821 
+L 61.677879 198.4501 
+L 63.533754 196.88875 
+L 66.008254 195.088202 
+L 70.338629 192.242541 
+L 77.143504 188.063893 
+L 85.804254 183.031331 
+L 96.939504 176.845531 
+L 104.981629 172.588494 
+L 106.837504 171.805546 
+L 108.074754 171.465975 
+L 110.549254 171.183302 
+L 119.828629 170.508952 
+L 138.387379 169.103869 
+L 151.997129 167.84762 
+L 163.132379 166.59812 
+L 172.411754 165.332408 
+L 179.835254 164.105785 
+L 186.021504 162.873296 
+L 190.970504 161.690635 
+L 195.300879 160.451583 
+L 199.012629 159.173535 
+L 202.105754 157.890426 
+L 204.580254 156.660532 
+L 207.054754 155.16932 
+L 208.910629 153.802217 
+L 210.766504 152.114722 
+L 212.003754 150.725857 
+L 213.241004 149.016356 
+L 214.478254 146.802903 
+L 215.096879 145.399064 
+L 215.715504 143.685719 
+L 216.334129 141.496483 
+L 216.952754 138.485 
+L 217.571379 133.720715 
+L 218.190004 122.554687 
+L 218.808629 18.823636 
+L 496.571254 18.823636 
+L 496.571254 18.823636 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_24">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 222.496364 
+L 54.873004 221.240411 
+L 57.347504 220.194097 
+L 59.822004 218.890208 
+L 61.677879 217.656041 
+L 62.915129 216.650686 
+L 64.152379 215.431865 
+L 65.389629 213.896077 
+L 66.626879 211.846691 
+L 67.245504 210.510925 
+L 67.864129 208.844263 
+L 68.482754 206.663503 
+L 69.101379 203.604757 
+L 69.720004 198.85261 
+L 70.957254 181.787729 
+L 71.575879 178.680369 
+L 72.194504 177.768753 
+L 72.813129 177.378825 
+L 74.050379 177.028834 
+L 76.524879 176.752865 
+L 82.092504 176.484276 
+L 101.269879 175.906557 
+L 146.429504 174.50401 
+L 177.979379 173.302627 
+L 203.961629 172.096728 
+L 224.994879 170.909065 
+L 242.316379 169.723255 
+L 257.163379 168.489042 
+L 269.535879 167.236108 
+L 279.433879 166.019313 
+L 287.476004 164.827512 
+L 294.280879 163.61493 
+L 299.848504 162.42445 
+L 304.797504 161.151897 
+L 309.127879 159.799671 
+L 312.839629 158.380304 
+L 315.932754 156.924709 
+L 318.407254 155.494221 
+L 320.263129 154.193683 
+L 322.119004 152.605293 
+L 323.356254 151.31438 
+L 324.593504 149.749257 
+L 325.830754 147.768885 
+L 327.068004 145.088245 
+L 327.686629 143.297387 
+L 328.305254 140.982104 
+L 328.923879 137.731854 
+L 329.542504 132.356308 
+L 330.161129 116.957265 
+L 330.779754 18.823636 
+L 496.571254 18.823636 
+L 496.571254 18.823636 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_25">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 208.181776 
+L 53.635754 206.631206 
+L 55.491629 205.683296 
+L 57.347504 204.975949 
+L 59.203379 204.497924 
+L 61.677879 204.129488 
+L 64.771004 203.921813 
+L 70.338629 203.816736 
+L 91.990504 203.793915 
+L 496.571254 203.750378 
+L 496.571254 203.750378 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-line2d_26">
+<path clip-path="url(#L4f2-p771575864a)" d="M 51.181875 184.324129 
+L 496.591875 184.324129 
+" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L4f2-patch_3">
+<path d="M 51.181875 232.68 
+L 51.181875 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-patch_4">
+<path d="M 51.181875 232.68 
+L 496.591875 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-text_14">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 385.239375 179.5526)" x="385.239375" y="179.5526">T_D24 130 °C</text>
+</g>
+<g id="L4f2-legend_1">
+<g id="L4f2-line2d_27">
+<path d="M 318.400312 103.962129 
+L 328.900312 103.962129 
+L 339.400312 103.962129 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 347.800312 107.637129)" x="347.800312" y="107.637129">B  feed continues</text>
+</g>
+<g id="L4f2-line2d_28">
+<path d="M 318.400312 119.712949 
+L 328.900312 119.712949 
+L 339.400312 119.712949 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 347.800312 123.387949)" x="347.800312" y="123.387949">C  cold start, feed stopped</text>
+</g>
+<g id="L4f2-line2d_29">
+<path d="M 318.400312 135.46377 
+L 328.900312 135.46377 
+L 339.400312 135.46377 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L4f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 347.800312 139.13877)" x="347.800312" y="139.13877">A  feed stopped</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L4f2-p771575864a">
+<rect height="224.04" width="445.41" x="51.181875" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Reactor temperature after loss of cooling. Stopping the feed (A) separates a mild excursion from a runaway (B); a cold start (C) runs away even with the feed stopped.</figcaption></figure>
+<aside class="box result"><div class="box-label">Result</div><p><strong>3 h dose at 80 °C: MTSR 103 °C (class 1). The same recipe at 50 °C: MTSR 146 °C (class 4).</strong> A 30 K colder process gives a 43 K hotter worst case. Stopping the feed on loss of cooling caps the excursion at 89 °C; leaving it on leads to runaway in about 4.5 h.</p></aside>
+<h2 id="the-economic-dimension"><span class="secno">§ 5</span><span class="sectitle">The Economic Dimension</span></h2>
 <p>The commercial pressure is always to dose faster. With 7 h of fixed batch time and an illustrative contribution margin of $3,000 per batch, cutting dosing from 3 h to 2 h adds 87 batches a year. Annualised costs below use 10 % over 15 years (CRF 0.131). Chiller power is priced at the Saudi industrial tariff of 0.23 SAR/kWh, which applies from 2027.</p>
 <div class="table-wrap"><table class="data">
 <thead>
@@ -183,36 +1696,36 @@
 </tbody>
 </table></div>
 <p>Dosing in 2 h with the existing jacket uses 100 % of the cooling capacity, which leaves the controller no margin. A 450 kW chilled-glycol system at 5 °C raises capacity to 424 kW and nets about $230k/y, including about $12k/y of electricity ($11k/y at the 2026 tariff of 0.20 SAR/kWh). But the MTSR stays at 108 °C, only 2 K below boiling.</p>
-<aside class="box result"><div class="box-label">RESULT</div><p><strong>More cooling buys throughput, not safety.</strong> A feed interlock at about $80k installed ($11k/y annualised) is the cheapest measure that changes the outcome of a cooling failure. Paired with a 2.5 h dose it nets about $113k/y with an MTSR of 105 °C.</p></aside>
-<aside class="box note"><div class="box-label">NOTE</div><p>All costs are order-of-magnitude assumptions; the chiller uses a large-system benchmark of about $300/kW-th [<a class="cite" href="#ref-10">10</a>], and small units cost more per kW. Cheaper alternatives come before hardware. Dosing can be paced by the heat-flow signal instead of a clock, or fed in pulses with a hold so accumulation is checked before more is added. For high-volume products, a continuous flow reactor holds litres instead of cubic metres. An interlock is only as good as its bypass management; the Bayer interlock existed [<a class="cite" href="#ref-2">2</a>].</p></aside>
-<h2 id="cross-disciplinary-connection">6  Cross-Disciplinary Connection</h2>
+<aside class="box result"><div class="box-label">Result</div><p><strong>More cooling buys throughput, not safety.</strong> A feed interlock at about $80k installed ($11k/y annualised) is the cheapest measure that changes the outcome of a cooling failure. Paired with a 2.5 h dose it nets about $113k/y with an MTSR of 105 °C.</p></aside>
+<aside class="box note"><div class="box-label">Note</div><p>All costs are order-of-magnitude assumptions; the chiller uses a large-system benchmark of about $300/kW-th <a class="cite" href="#ref-10">10</a>, and small units cost more per kW. Cheaper alternatives come before hardware. Dosing can be paced by the heat-flow signal instead of a clock, or fed in pulses with a hold so accumulation is checked before more is added. For high-volume products, a continuous flow reactor holds litres instead of cubic metres. An interlock is only as good as its bypass management; the Bayer interlock existed <a class="cite" href="#ref-2">2</a>.</p></aside>
+<h2 id="cross-disciplinary-connection"><span class="secno">§ 6</span><span class="sectitle">Cross-Disciplinary Connection</span></h2>
 <p><strong>Instrumentation &amp; control.</strong> The dosing permissive must use measurements that show the reaction can proceed, not only that equipment is energised. It should combine temperature above a minimum, temperature below a maximum, and proof of agitation from shaft speed or motor power. A motor-contactor status is not enough, because a sheared coupling leaves the motor running. Use two diverse temperature elements, since a thermowell in a vapour pocket reads low and invites more feed. The interlock belongs in the safety instrumented system with a controlled bypass procedure. A heat-balance accumulation estimate, comparing jacket flow × ΔT with the heat expected from the feed fed so far, gives operators a live X<sub>ac</sub> trend.</p>
-<p><strong>Mechanical &amp; relief design.</strong> Loss of agitation is the classic accumulation trap. Feed layers on an unmixed heel, and restarting the agitator mixes the whole inventory at once. At T2 the jacket ran on city water that boiled to atmosphere, scale was a credible cause of failure, and the cooling system had single-point failures with no backup [<a class="cite" href="#ref-1">1</a>]. The 400 psig rupture disk was sized for normal hydrogen evolution. CSB testing found that a disk set at 75 psig would probably have vented during the first exotherm and tempered the batch by boiling, before the sodium–diglyme decomposition started [<a class="cite" href="#ref-1">1</a>]. In criticality-class terms, the relief set pressure decides the MTT.</p>
-<h2 id="engineering-judgment">7  Engineering Judgment</h2>
+<p><strong>Mechanical &amp; relief design.</strong> Loss of agitation is the classic accumulation trap. Feed layers on an unmixed heel, and restarting the agitator mixes the whole inventory at once. At T2 the jacket ran on city water that boiled to atmosphere, scale was a credible cause of failure, and the cooling system had single-point failures with no backup <a class="cite" href="#ref-1">1</a>. The 400 psig rupture disk was sized for normal hydrogen evolution. CSB testing found that a disk set at 75 psig would probably have vented during the first exotherm and tempered the batch by boiling, before the sodium–diglyme decomposition started <a class="cite" href="#ref-1">1</a>. In criticality-class terms, the relief set pressure decides the MTT.</p>
+<h2 id="engineering-judgment"><span class="secno">§ 7</span><span class="sectitle">Engineering Judgment</span></h2>
 <p><em>Scenario.</em> A semi-batch reactor is "slow to light off" on winter nights. Operators start dosing a few degrees below the procedure's start temperature, since the reaction heat will "bring it up". There has been no incident in two years, and the shift log calls the practice normal. Treat it as a near-miss pattern:</p>
 <aside class="gloss"><b>ARC</b> Accelerating rate calorimeter: measures adiabatic self-heating to find onset temperatures and times to maximum rate.</aside><ol>
 <li><strong>Quantify accumulation for the real practice.</strong> Rebuild the heat balance from DCS history (jacket flow, inlet and outlet temperature, feed totaliser) for cold-start batches and compare heat released with heat expected.</li>
 <li><strong>Recalculate the MTSR</strong> at the actual start temperature with Eq. (4). Compare it with the MTT at the actual vent pressure and with T<sub>D24</sub> from current DSC or ARC data on the real mixture.</li>
-<li><strong>Find why heat-up is slow:</strong> heating-medium supply temperature, trap or pump performance, jacket fouling. Bayer's heater was known to be undersized, and that drove the workaround [<a class="cite" href="#ref-2">2</a>].</li>
+<li><strong>Find why heat-up is slow:</strong> heating-medium supply temperature, trap or pump performance, jacket fouling. Bayer's heater was known to be undersized, and that drove the workaround <a class="cite" href="#ref-2">2</a>.</li>
 <li><strong>Audit the interlocks:</strong> the minimum-temperature permissive, its trip and bypass history, and whether its temperature element is validated.</li>
 <li><strong>Challenge the normalisation.</strong> The practice has passed only because accumulation stayed under a threshold nobody calculated. Raise it through management of change.</li>
 <li><strong>Fix the cause:</strong> restore heating capacity or lengthen the hold, enforce the permissive, and put the accumulation trend on the operator display.</li>
 </ol>
-<h2 id="key-takeaways">8  Key Takeaways</h2>
+<h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2>
 <ol>
 <li><strong>The hazard is the energy on board, not the cooling.</strong> Cooling failure triggers a runaway; accumulation decides how far it goes.</li>
 <li><strong>Colder is not automatically safer.</strong> Here 30 K colder gave a 43 K hotter worst case, and the MTSR curve has a minimum.</li>
 <li><strong>A cooled exothermic reactor's real margin is about RT²/E, roughly 10 K here.</strong> Large reactors often run at open-loop-unstable points, so temperature control is safety-relevant.</li>
 <li><strong>Extra cooling buys throughput; feed interlocks buy safety.</strong> A chiller lets you dose faster but leaves the MTSR unchanged.</li>
-<li><strong>Every recipe change is a new hazard study.</strong> T2 raised its batch size by one-third without new analysis, and the 175th batch exploded [<a class="cite" href="#ref-1">1</a>].</li>
+<li><strong>Every recipe change is a new hazard study.</strong> T2 raised its batch size by one-third without new analysis, and the 175th batch exploded <a class="cite" href="#ref-1">1</a>.</li>
 </ol>
-<h2 id="challenge-my-thinking">9  Challenge My Thinking</h2>
-<aside class="box challenge"><div class="box-label">CHALLENGE</div><p>A semi-batch reaction has ΔT<sub>ad</sub> = 120 K for the full charge, T<sub>p</sub> = 70 °C, MTT = 100 °C and T<sub>D24</sub> = 125 °C. Dosing is planned over 4 h. Heat-flow calorimetry shows that halfway through dosing, the cumulative heat released is only 35 % of the heat expected for the whole charge.</p>
+<h2 id="challenge-my-thinking"><span class="secno">§ 9</span><span class="sectitle">Challenge My Thinking</span></h2>
+<aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>A semi-batch reaction has ΔT<sub>ad</sub> = 120 K for the full charge, T<sub>p</sub> = 70 °C, MTT = 100 °C and T<sub>D24</sub> = 125 °C. Dosing is planned over 4 h. Heat-flow calorimetry shows that halfway through dosing, the cumulative heat released is only 35 % of the heat expected for the whole charge.</p>
 <p>(a) What are the accumulation and the MTSR at that moment, and which criticality class applies?<br/>
 (b) A colleague proposes raising T<sub>p</sub> to 80 °C to cut accumulation. What else changes, and what data would you need before agreeing?<br/>
 (c) If you could change only the dosing, what instantaneous accumulation limit keeps the MTSR below MTT throughout, and how would you enforce it on the plant?</p>
 <p><strong>Reply with your attempt and we will work through it.</strong></p></aside>
-<h2 id="references">References</h2>
+<h2 id="references"><span class="sectitle">References</span></h2>
 <ol>
 <li id="ref-1">CSB, 2009. <em>T2 Laboratories, Inc. Runaway Reaction</em>, Report 2008-3-I-FL. <a href="https://www.csb.gov/assets/1/20/T2_Final_Copy_9_17_09.pdf" target="_blank" rel="noopener noreferrer">csb.gov</a></li>
 <li id="ref-2">CSB, 2011. <em>Bayer CropScience Pesticide Waste Tank Explosion</em>, Report 2008-08-I-WV. <a href="https://www.csb.gov/assets/1/20/Final_Report1.pdf" target="_blank" rel="noopener noreferrer">csb.gov</a></li>
@@ -225,7 +1738,7 @@
 <li id="ref-9">Semenov, N.N., 1928. Zur Theorie des Verbrennungsprozesses. <em>Zeitschrift für Physik</em> 48, 571–582. <a class="find" href="https://scholar.google.com/scholar?q=Zeitschrift+f%C3%BCr+Physik" rel="noopener" target="_blank">Find source ↗</a></li>
 <li class="refs" id="ref-10">Thunder Said Energy, 2024. Industrial cooling: chillers and evaporators (cost model). <a href="https://thundersaidenergy.com/downloads/industrial-cooling-chillers-and-evaporators/" target="_blank" rel="noopener noreferrer">thundersaidenergy.com</a></li>
 </ol>
-<h2 id="further-reading">Further Reading</h2>
+<h2 id="further-reading"><span class="sectitle">Further Reading</span></h2>
 <div class="table-wrap"><table class="data">
 <thead>
 <tr>
@@ -267,8 +1780,9 @@
 <p class="footnote">The full Technical Note (TN-2026-L04) with the calculation summary and nomenclature is in the Claude app. Case-study data are illustrative; incident facts are from the CSB reports cited.</p>
 </main>
 
-<nav class="prevnext"><a class="pn prev" href="L03.html"><span>← Lesson 03</span>When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</a><a class="pn next" href="L05.html"><span>Lesson 05 →</span>Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</a></nav>
-<footer class="site-foot"><a href="../index.html">All lessons</a> · <a href="../changelog.html">Changelog</a> · Daily ChE</footer>
-<script src="../assets/app.js?v=6db8804c" defer></script>
+<nav class="prevnext"><a class="pn prev" href="L03.html"><span>← Lesson III</span>When α Approaches 1: Minimum Reflux, the C3 Splitter and the Heat Pump</a><a class="pn next" href="L05.html"><span>Lesson V →</span>Why Loops Oscillate: Valve Stiction, Limit Cycles and the Squeeze-and-Shift</a></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=1f6772f7" defer></script>
 </body>
 </html>

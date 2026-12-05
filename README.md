@@ -74,3 +74,15 @@ Lessons that went through the independent fact-check get `"fact_checked": true` 
 The email copies of charts are small 14-colour PNGs; never let those be the only version. For every chart or drawing, also save a full-quality **SVG** from the same plotting script as `src/figs/LNN-attK.svg` (same K as the email attachment). Use `tools/figstyle.py` (`import figstyle; figstyle.apply()` then `figstyle.save(fig, path)`) so text stays real text and colours match the site. The build serves the SVG on the site automatically and keeps the PNG for the email.
 
 Do not show the author's name anywhere on the site.
+
+## Site design (switchable)
+`src/site.json` picks the design the build uses: `"textbook"` (current) or `"classic"` (the original paper-and-grid design).
+- **Textbook** (`tools/textbook.py` + `assets/textbook.css`, Libre Caslon in `assets/fonts/`, OFL licence): chapter-style
+  openers, § section marks, italic shoulder notes (glossary terms and equation names), equations numbered flush right,
+  figures as engraved plates (inline SVG; readers can switch to colour), ruled tables, an Index of Terms (`terms.html`)
+  built from every lesson's `src/side/LNN.json` glossary, and a home page set as a table of contents.
+- **Classic**: built by `tools/build.py` alone, byte-for-byte the design as it was on 5 Dec 2026.
+- To switch: GitHub → Actions → **Switch site design** → Run workflow → pick the design. Or edit `src/site.json` and run
+  `python3 tools/build.py`. A frozen copy of the classic site is also kept on the `design-classic` branch.
+- Daily lessons need nothing extra for either design. Glossary terms in `src/side/LNN.json` now also feed the Index of
+  Terms, so keep each definition a self-contained sentence.
