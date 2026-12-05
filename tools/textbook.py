@@ -76,7 +76,7 @@ def transform_body(body, num, ROOT):
     contents = []
     for h in s.find_all("h2"):
         raw = h.get_text(" ", strip=True)
-        m = re.match(r"^\s*(\d+)[.)]?\s*(.*)$", raw)
+        m = re.match(r"^\s*(\d+)[.)]?\s*(?:·\s*)?(.*)$", raw)
         no, txt = (m.group(1), m.group(2)) if m else (None, raw)
         h.clear()
         if no:
