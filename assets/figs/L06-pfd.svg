@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="640" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="600" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">HOT END OF A CRUDE PREHEAT TRAIN: E-H1 AND FURNACE F-1</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Crude on the tube side, residue on the shell side, counter-current  |  illustrative data</text>
+<path d="M 172.7,330.0 L 340.0,330.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 700.0,330.0 L 900,330.0 L 900,385.0 L 965.0,385.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1195.0,332.5 L 1287.3,332.5" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 837.3,190.0 L 596.7,190 L 596.7,273.9" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 428.5,374.3 L 428.5,470 L 172.7,470.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 1080.0,560 L 1080.0,415.0" fill="none" stroke="#3f7a4d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aGreen)"/>
+<g id="E-H1" data-iso="HX-2">
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M11,4L111,4C117.08,4,122,10.72,122,19C122,27.28,117.08,34,111,34L11,34C4.92,34,0,27.28,0,19C0,10.72,4.92,4,11,4Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M11,4L111,4C117.08,4,122,10.72,122,19C122,27.28,117.08,34,111,34L11,34C4.92,34,0,27.28,0,19C0,10.72,4.92,4,11,4Z" fill="none" stroke="#343a46" stroke-width="0.542" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M18,4V34" fill="none" stroke="#343a46" stroke-width="0.542" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M104,4V34" fill="none" stroke="#343a46" stroke-width="0.542" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M18,12H104M18,15.5H104M18,19H104M18,22.5H104M18,26H104" fill="none" stroke="#343a46" stroke-width="0.344" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(520,330) rotate(0) scale(2.9508,2.9508) translate(-61.00,-19.00)" d="M84,4V0M90,4V0M82,0H92" fill="none" stroke="#343a46" stroke-width="0.542" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="400" y="228" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">E-H1</text>
+<text x="400" y="245" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4">CRUDE / RESIDUE EXCHANGER</text>
+<text x="400" y="261" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle">shell &amp; tube, 700 m²</text>
+<g id="F-1" data-iso="FH-1">
+<path transform="translate(1080,290) rotate(0) scale(2.5000,2.5000) translate(-46.00,-50.00)" d="M16,100V42L34,26V0H58V26L76,42V100Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1080,290) rotate(0) scale(2.5000,2.5000) translate(-46.00,-50.00)" d="M16,100V42L34,26V0H58V26L76,42V100Z" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,290) rotate(0) scale(2.5000,2.5000) translate(-46.00,-50.00)" d="M0,88H60L34,81H60L34,74H60L34,67H92" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1200" y="470" font-size="13" font-weight="bold" fill="#111418" text-anchor="start">F-1</text>
+<text x="1200" y="487" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start" letter-spacing="0.4">CRUDE FURNACE</text>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(130,330) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(130,330) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(130,330) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.182" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(130,330) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(880,190) rotate(0) scale(-1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(880,190) rotate(0) scale(-1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(880,190) rotate(0) scale(-1.8571,1.8571) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.182" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(880,190) rotate(0) scale(-1.8571,1.8571) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(130,470) rotate(0) scale(-1.8571,1.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(130,470) rotate(0) scale(-1.8571,1.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(130,470) rotate(0) scale(-1.8571,1.8571) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.182" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(130,470) rotate(0) scale(-1.8571,1.8571) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1330,332.5) rotate(0) scale(1.8571,1.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1330,332.5) rotate(0) scale(1.8571,1.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,332.5) rotate(0) scale(1.8571,1.8571) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.182" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,332.5) rotate(0) scale(1.8571,1.8571) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.862" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="130" y="304" font-size="11" font-weight="bold" fill="#111418" text-anchor="start">CRUDE IN  220 °C</text>
+<text x="170" y="352" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">120 kg/s</text>
+<text x="888" y="318.0" font-size="11" font-weight="bold" fill="#111418" text-anchor="end">258 °C</text>
+<text x="880" y="172" font-size="11" font-weight="bold" fill="#111418" text-anchor="end">RESIDUE IN  330 °C</text>
+<text x="880" y="214" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">50 kg/s</text>
+<text x="130" y="498" font-size="11" font-weight="bold" fill="#111418" text-anchor="start">RESIDUE OUT  245 °C</text>
+<text x="1330" y="314.5" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="end">to crude column</text>
+<text x="1090.0" y="556" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="start">FUEL GAS</text>
+<text x="1090.0" y="159.0" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="start">flue gas</text>
+<text x="650" y="406" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">Fouling builds inside the tubes (crude side):</text>
+<text x="650" y="422" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">1.2 m/s tube velocity, 260 °C film temperature</text>
+<text x="1200" y="514" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">fires harder to make up</text>
+<text x="1200" y="529" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">every kW E-H1 loses</text>
+<text x="700" y="584" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Design basis (illustrative): clean U 380 W/m²·K, 700 m², counter-current; furnace efficiency 0.88.  Simplified PFD: no bypass, cleaning isolation, instruments or line numbers.</text>
+<line x1="60" y1="612" x2="105" y2="612" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="115" y="617" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Crude</text>
+<line x1="260" y1="612" x2="305" y2="612" stroke="#a34a28" stroke-width="2.8"/>
+<text x="315" y="617" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Residue</text>
+<line x1="460" y1="612" x2="505" y2="612" stroke="#3f7a4d" stroke-width="2.8"/>
+<text x="515" y="617" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Fuel gas</text>
+<text x="1345" y="616" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Lesson 06  |  Rev B</text>
+</svg>

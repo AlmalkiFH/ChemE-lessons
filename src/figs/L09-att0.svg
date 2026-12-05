@@ -10,17 +10,17 @@
 <rect x="20" y="20" width="1360" height="900" fill="none" stroke="#b8bec7" stroke-width="1"/>
 <text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">CT-101 COOLING WATER CIRCUIT</text>
 <text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">4-cell counterflow induced-draught tower  |  Cold-water temperature control by common fan speed (illustrative)</text>
-<path d="M 676.0,626.0 L 700,626.0 L 700,720 L 737.0,720.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M 783.0,720.4 L 1250,720 L 1250,480" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M 1250,480 L 1115.0,480.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
-<path d="M 1250,600 L 1115.0,600.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
-<path d="M 1045.0,600.0 L 960,600 L 960,406" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M 1045.0,480.0 L 960,480" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 676.0,626.0 L 700,626.0 L 700,743 L 737.0,743.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 798.3,720.0 L 1250,720 L 1250,480" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 1250,480 L 1135.0,480.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
+<path d="M 1250,600 L 1135.0,600.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
+<path d="M 1025.0,600.0 L 960,600 L 960,406" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 1025.0,480.0 L 960,480" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round"/>
 <path d="M 960,406 L 632.0,406.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
 <path d="M 60,626.0 L 324.0,626.0" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
 <path d="M 1010,720 L 1010,790 L 1360,790" fill="none" stroke="#2a7f8f" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aCyan)"/>
 <path d="M 1080.0,150 L 1080.0,445.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
-<path d="M 1080.0,515.0 L 1080.0,555.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 1080.0,515.0 L 1080.0,540.0 L 1000,540.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
 <path d="M 276,560 L 324,560" fill="none" stroke="#3f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#aGreen)"/>
 <path d="M 724,560 L 676,560" fill="none" stroke="#3f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#aGreen)"/>
 <path d="M 532,228 L 532,148" fill="none" stroke="#3f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#aGreen)"/>
@@ -53,26 +53,34 @@
 <path transform="translate(500,185) rotate(0) scale(1.1997,1.1997) translate(-35.44,-35.43)" d="M49.61,35.43C49.61,43.26,43.27,49.6,35.44,49.6C27.61,49.6,21.26,43.26,21.26,35.43C21.26,27.6,27.61,21.26,35.44,21.26C43.27,21.26,49.61,27.6,49.61,35.43" fill="none" stroke="#343a46" stroke-width="1.334" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="499.99" y="189.76" font-size="20.7" fill="#111418" text-anchor="middle">M</text>
 </g>
-<g id="E-101" data-iso="X8079">
-<path transform="translate(1080,480) rotate(0) scale(1.2348,1.2348) translate(-49.61,-49.61)" d="M77.95,49.61C77.95,65.27,65.26,77.95,49.61,77.95C33.95,77.95,21.26,65.27,21.26,49.61C21.26,33.95,33.95,21.26,49.61,21.26C65.26,21.26,77.95,33.95,77.95,49.61" fill="none" stroke="#343a46" stroke-width="1.296" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1080,480) rotate(0) scale(1.2348,1.2348) translate(-49.61,-49.61)" d="M21.26,49.61L35.43,49.61L49.61,35.43L49.61,63.78L63.78,49.61L77.95,49.61" fill="none" stroke="#343a46" stroke-width="1.296" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="E-101" data-iso="HX-1">
+<path transform="translate(1080,480) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1080,480) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,480) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,480) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,480) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <text x="1128" y="434" font-size="13" font-weight="bold" fill="#111418" text-anchor="start">E-101</text>
 <text x="1128" y="451" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start" letter-spacing="0.4">REFRIGERANT CONDENSER</text>
-<g id="E-102" data-iso="X8079">
-<path transform="translate(1080,600) rotate(0) scale(1.2348,1.2348) translate(-49.61,-49.61)" d="M77.95,49.61C77.95,65.27,65.26,77.95,49.61,77.95C33.95,77.95,21.26,65.27,21.26,49.61C21.26,33.95,33.95,21.26,49.61,21.26C65.26,21.26,77.95,33.95,77.95,49.61" fill="none" stroke="#343a46" stroke-width="1.296" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1080,600) rotate(0) scale(1.2348,1.2348) translate(-49.61,-49.61)" d="M21.26,49.61L35.43,49.61L49.61,35.43L49.61,63.78L63.78,49.61L77.95,49.61" fill="none" stroke="#343a46" stroke-width="1.296" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="E-102" data-iso="HX-1">
+<path transform="translate(1080,600) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1080,600) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,600) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,600) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,600) rotate(0) scale(2.5000,2.5000) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <text x="1268" y="634" font-size="13" font-weight="bold" fill="#111418" text-anchor="start">E-102</text>
 <text x="1268" y="651" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start" letter-spacing="0.4">PROCESS COOLERS</text>
 <text x="1268" y="667" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="start">(combined)</text>
-<g id="P-101A/B" data-iso="2322">
-<path transform="translate(760,720) rotate(0) scale(1.0818,1.0818) translate(-42.52,-21.26)" d="M63.79,21.26C63.79,33.01,54.27,42.52,42.52,42.52C30.78,42.52,21.27,33.01,21.27,21.26C21.27,9.52,30.78,-0,42.52,-0C54.27,-0,63.79,9.52,63.79,21.26" fill="none" stroke="#343a46" stroke-width="1.479" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(760,720) rotate(0) scale(1.0818,1.0818) translate(-42.52,-21.26)" d="M42.52,-0L63.79,21.26L42.52,42.52" fill="none" stroke="#343a46" stroke-width="1.479" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(760,720) rotate(0) scale(1.0818,1.0818) translate(-42.52,-21.26)" d="M21.27,21.26L63.79,21.26" fill="none" stroke="#343a46" stroke-width="1.479" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="P-101A/B" data-iso="PM-1">
+<path transform="translate(760,743) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)" d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(760,743) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)" d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="none" stroke="#343a46" stroke-width="0.835" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(760,743) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)" d="M0,12H24" fill="none" stroke="#343a46" stroke-width="0.835" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(760,743) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)" d="M12,0H32" fill="none" stroke="#343a46" stroke-width="0.835" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(760,743) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)" d="M6,22.4L2,28H22L18,22.4" fill="none" stroke="#343a46" stroke-width="0.835" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<text x="760" y="772" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">P-101A/B</text>
-<text x="760" y="789" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4">CW PUMPS (one shown)</text>
+<text x="760" y="796" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">P-101A/B</text>
+<text x="760" y="813" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4">CW PUMPS (one shown)</text>
 <clipPath id="fillclip"><path d="M 357.5,468 L 642.5,468 L 660.5,540 L 339.5,540 Z"/></clipPath>
 <path d="M 357.5,468 L 642.5,468 L 660.5,540 L 339.5,540 Z" fill="#f3f5f7" stroke="#343a46" stroke-width="1.1"/>
 <path d="M 250,540 L 322,468 M 262,540 L 334,468 M 274,540 L 346,468 M 286,540 L 358,468 M 298,540 L 370,468 M 310,540 L 382,468 M 322,540 L 394,468 M 334,540 L 406,468 M 346,540 L 418,468 M 358,540 L 430,468 M 370,540 L 442,468 M 382,540 L 454,468 M 394,540 L 466,468 M 406,540 L 478,468 M 418,540 L 490,468 M 430,540 L 502,468 M 442,540 L 514,468 M 454,540 L 526,468 M 466,540 L 538,468 M 478,540 L 550,468 M 490,540 L 562,468 M 502,540 L 574,468 M 514,540 L 586,468 M 526,540 L 598,468 M 538,540 L 610,468 M 550,540 L 622,468 M 562,540 L 634,468 M 574,540 L 646,468 M 586,540 L 658,468 M 598,540 L 670,468 M 610,540 L 682,468 M 622,540 L 694,468 M 634,540 L 706,468 M 646,540 L 718,468 M 658,540 L 730,468 M 670,540 L 742,468 M 682,540 L 754,468 M 694,540 L 766,468 M 706,540 L 778,468 M 718,540 L 790,468 M 730,540 L 802,468 M 742,540 L 814,468 M 754,540 L 826,468 " stroke="#8a929c" stroke-width=".8" fill="none" clip-path="url(#fillclip)"/>
@@ -103,18 +111,30 @@
 <circle cx="870" cy="346" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
 <text x="870" y="344" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">TI</text>
 <text x="870" y="358" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">104</text>
-<text x="560" y="128" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="middle">WARM SATURATED AIR + EVAPORATION + DRIFT (7)</text>
+<text x="560" y="128" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="middle">WARM SATURATED AIR + EVAPORATION + DRIFT</text>
 <text x="290" y="546" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">AMBIENT AIR</text>
 <text x="714" y="546" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">AMBIENT AIR</text>
-<text x="60" y="613.98" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">MAKE-UP (5)</text>
-<text x="1360" y="778" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="end">BLOWDOWN (6)</text>
-<text x="902" y="692" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">COLD WATER SUPPLY (1)</text>
+<text x="60" y="613.98" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">MAKE-UP</text>
+<text x="1360" y="778" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="end">BLOWDOWN</text>
+<text x="902" y="692" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">COLD WATER SUPPLY</text>
 <text x="902" y="708" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">8,000 m³/h  |  33 °C design</text>
-<text x="650" y="394" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">HOT WATER RETURN (4)  43 °C</text>
-<text x="1262" y="470" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">(2)</text>
-<text x="1262" y="590" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">(3)</text>
-<text x="1090.01" y="166" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">REFRIGERANT VAPOUR</text>
-<text x="1090.01" y="549.0" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">LIQUID</text>
+<text x="650" y="394" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">HOT WATER RETURN  43 °C</text>
+<path d="M 832.98,380.0 L 842.98,390 L 832.98,400.0 L 822.98,390 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="832.98" y="393.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">4</text>
+<path d="M 721.2,114.0 L 731.2,124 L 721.2,134.0 L 711.2,124 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="721.2" y="127.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">7</text>
+<path d="M 126.82,599.98 L 136.82,609.98 L 126.82,619.98 L 116.82,609.98 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="126.82" y="613.58" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">5</text>
+<path d="M 1273.92,764.0 L 1283.92,774 L 1273.92,784.0 L 1263.92,774 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1273.92" y="777.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">6</text>
+<path d="M 1041.42,678.0 L 1051.42,688 L 1041.42,698.0 L 1031.42,688 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1041.42" y="691.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">1</text>
+<path d="M 1272,452.0 L 1282.0,462 L 1272,472.0 L 1262.0,462 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1272" y="465.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">2</text>
+<path d="M 1272,572.0 L 1282.0,582 L 1272,592.0 L 1262.0,582 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1272" y="585.6" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">3</text>
+<text x="1090.0" y="166" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">REFRIGERANT VAPOUR</text>
+<text x="1022" y="532.0" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">LIQUID</text>
 <text x="700" y="868" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Design basis (illustrative): 8,000 m³/h circulating, 43 → 33 °C (10 K range), design wet bulb 29 °C (4 K approach), L/G 1.3, duty ≈ 92 MW.</text>
 <text x="700" y="884" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Simplified PFD: only what the lesson uses is shown (no level or blowdown control, relief, isolation, standby pump, chemical dosing or line numbers).</text>
 <line x1="60" y1="906" x2="105" y2="906" stroke="#2a7f8f" stroke-width="2.8"/>
@@ -125,5 +145,5 @@
 <text x="575" y="911" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Refrigerant</text>
 <line x1="750" y1="906" x2="795" y2="906" stroke="#50565f" stroke-width="1.6" stroke-dasharray="7,5.5"/>
 <text x="805" y="911" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Instrument signal</text>
-<text x="1345" y="910" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Lesson 09  |  Rev B</text>
+<text x="1345" y="910" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Lesson 09  |  Rev C</text>
 </svg>
