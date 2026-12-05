@@ -302,3 +302,54 @@ html.tb .prose > aside.gloss b::after { content: ".—"; letter-spacing: 0; text
   html.tb .prose > p, html.tb .prose li, html.tb .prose aside.box p, html.tb .cl-entry li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   html.tb body.home .tb-tag { display: none; }
 }
+
+/* ---------- contents as a foldable block (open on wide screens, one line on phones) ---------- */
+html.tb details.contents > summary { list-style: none; cursor: pointer; margin: 0 0 .4rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; }
+html.tb details.contents > summary::-webkit-details-marker { display: none; }
+html.tb details.contents:not([open]) > summary { margin: 0; }
+html.tb details.contents > summary::after { content: ""; }
+
+/* ---------- phones: a quieter page ---------- */
+@media (max-width: 600px) {
+  /* top bar: tiles, the section you are in, the theme switch */
+  html.tb .topbar { gap: .7rem; }
+  html.tb .topbar .tb-tag, html.tb .tb-pct, html.tb .brand > span:last-child { display: none; }
+  html.tb .topbar .tb-no { text-align: left; }
+  html.tb .topbar .tb-no::before { display: none; }
+  html.tb .tb-sec { font-size: 11px; letter-spacing: .16em; color: var(--ink-2); }
+  html.tb .tb-btn { border: 0; width: 32px; height: 32px; }
+  html.tb .mt { width: 22px; height: 26px; font-size: 12px; border-width: 1px; }
+  /* slimmer pipe, lighter flanges */
+  html.tb #pipe { height: 6px; border-width: 1px; }
+  html.tb #pipe .flange { top: -3px; height: 10px; width: 3px; border-width: 1px; }
+
+  /* opener: title first, one quiet line of facts */
+  html.tb .book { padding-top: 1.8rem; }
+  html.tb .opener { margin-bottom: 1.4rem; }
+  html.tb .lesson-no { font-size: 12.5px; letter-spacing: .34em; }
+  html.tb .area { margin: .3rem 0 1rem; font-size: 15px; }
+  html.tb .orn { margin: 1rem auto .9rem; width: 46%; }
+  html.tb .synopsis { display: none; }
+  html.tb .dek { font-size: 15.5px; line-height: 1.5; margin-bottom: .8rem; color: var(--ink-2); }
+  html.tb .facts { font-size: 12px; letter-spacing: .04em; margin-bottom: .2rem; }
+  html.tb .opener .provenance { font-size: 12px; line-height: 1.45; }
+  html.tb .opener .provenance a { text-decoration: none; }
+  /* player: one slim row between two hairlines */
+  html.tb .opener .listen { display: flex; align-items: center; gap: .5rem; max-width: none; margin: 1rem 0 0; padding: .45rem 0;
+    border: 0; border-top: .5px solid var(--rule); border-bottom: .5px solid var(--rule); }
+  html.tb .opener .listen .listen-top { display: none; }
+  html.tb .opener .listen audio { flex: 1; min-width: 0; height: 36px; }
+  html.tb .opener .listen .listen-tools { margin: 0; }
+  html.tb .opener .listen .rate { border: 0; padding: .3rem .2rem; font-size: 14px; }
+
+  /* contents: one line until tapped */
+  html.tb details.contents { margin: 0 0 1.8rem; padding: .55rem 0; }
+  html.tb details.contents > summary::after { content: " +"; letter-spacing: 0; color: var(--red); }
+  html.tb details.contents[open] > summary::after { content: " –"; }
+
+  /* margin notes in the text: quieter */
+  html.tb .prose > aside.gloss { border-left: 0; padding-left: 0; margin: .35rem 0 .6rem 1.6em; font-size: 13.5px; color: var(--muted); }
+  html.tb .prose > aside.gloss b { font-size: 11.5px; color: var(--ink-2); }
+  html.tb .prose h2 { margin: 2.2rem 0 .9rem; }
+}
+@media (max-width: 600px) { html.tb .opener:has(.listen) + details.contents { border-top: 0; } }

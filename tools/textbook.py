@@ -210,7 +210,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 {prov}
 {B.player(meta)}
 </header>
-<nav class="contents" aria-label="Contents"><p>Contents</p><ol>{contents_html}</ol></nav>
+<details class="contents" open><summary>Contents</summary><ol>{contents_html}</ol></details>
 <main class="prose">
 <details class="toc" hidden><summary>Contents</summary><ol>{toc_spy}</ol></details>
 {body}

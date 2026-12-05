@@ -261,6 +261,11 @@
     });
   }
 
+  // textbook design on phones: contents folded to one line until tapped
+  var tc = document.querySelector('details.contents');
+  if (tc && matchMedia('(max-width: 600px)').matches) tc.open = false;
+  if (tc) tc.addEventListener('click', function (e) { if (e.target.tagName === 'A' && matchMedia('(max-width: 600px)').matches) tc.open = false; });
+
   // index of terms: filter as you type, hiding empty letters
   var tq = document.getElementById('tq');
   if (tq) {
