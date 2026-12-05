@@ -285,62 +285,83 @@
   }
 })();
 
-// ---------- lesson alerts (Web Push; Apple's push service on iPhone) ----------
+// ---------- lesson alerts (Web Push; Apple's push service on iPhone): a bell in the top bar ----------
 (function () {
-  var slot = document.getElementById('notify');
-  if (!slot || !slot.dataset.url || !slot.dataset.key) return;
-  var api = slot.dataset.url.replace(/\/$/, ''), key = slot.dataset.key;
+  var bell = document.getElementById('bell'), pop = document.getElementById('bell-pop');
+  if (!bell || !pop || !bell.dataset.url || !bell.dataset.key) return;
+  var api = bell.dataset.url.replace(/\/$/, ''), key = bell.dataset.key;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  var sub = null, busy = false;
+  if (!supported && !(ios && !standalone)) return;   // nothing we can offer: keep the bar clean
+  bell.hidden = false;
+
   function b2u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
     return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
-  function btn(label, cls, fn) {
-    slot.innerHTML = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'notify-btn ' + (cls || '');
-    b.innerHTML = label; if (fn) b.addEventListener('click', fn); else b.disabled = true; slot.appendChild(b); return b;
-  }
-  function hint(text) { slot.innerHTML = '<span class="notify-hint">' + text + '</span>'; }
-  if (ios && !standalone) { hint('🔔 For lesson alerts: Share → Add to Home Screen, then open it from there'); return; }
-  if (!supported) return;
-  if (Notification.permission === 'denied') { hint('🔕 Alerts blocked in settings'); return; }
   function post(path, body) {
     return fetch(api + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
-  function render(sub) {
-    if (sub) {
-      btn('🔔 Lesson alerts on', 'on', off);
-      var t = document.createElement('button'); t.type = 'button'; t.className = 'notify-test'; t.textContent = 'Send me a test';
-      t.addEventListener('click', function () {
-        t.disabled = true; t.textContent = 'Sending…';
-        post('/test', { endpoint: sub.endpoint }).then(function () { t.textContent = 'Sent'; })
-          .catch(function () { t.textContent = 'Try again in a few minutes'; t.disabled = false; });
-      });
-      slot.appendChild(t);
-    }
-    function off() {
-      btn('Turning off…', 'on');
-      post('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}).then(function () { return sub.unsubscribe(); })
-        .then(function () { render(null); });
-    }
-    if (!sub) btn('🔔 Notify me when a lesson is out', '', subscribe);
+  function state() {
+    if (ios && !standalone) return 'install';
+    if (Notification.permission === 'denied') return 'blocked';
+    return sub ? 'on' : 'off';
   }
+  function paint() {
+    var st = state();
+    bell.className = 'tb-btn bell ' + st;
+    bell.setAttribute('aria-label', { on: 'Lesson alerts are on', off: 'Get lesson alerts', blocked: 'Lesson alerts are blocked', install: 'Lesson alerts' }[st]);
+    bell.title = bell.getAttribute('aria-label');
+  }
+  function open(html) {
+    pop.innerHTML = html; pop.hidden = false; bell.setAttribute('aria-expanded', 'true');
+  }
+  function close() { pop.hidden = true; bell.setAttribute('aria-expanded', 'false'); }
+  document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== bell && !bell.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  function menu() {
+    var st = state();
+    if (st === 'install') return open('<p class="bp-head">Lesson alerts</p><p>On iPhone, alerts work from the Home Screen app. Tap <b>Share</b>, then <b>Add to Home Screen</b>, and open ChE Metis from there.</p>');
+    if (st === 'blocked') return open('<p class="bp-head">Alerts are blocked</p><p>Allow notifications for this site in your browser or phone settings, then come back and tap the bell.</p>');
+    if (st === 'off') return open('<p class="bp-head">Lesson alerts</p><p>Get a short alert when a new lesson is published. Nothing else, and you can turn it off here any time.</p><p class="bp-acts"><button type="button" data-a="on">Turn on</button></p>');
+    open('<p class="bp-head">Lesson alerts are on</p><p>You will get an alert when a new lesson is published.</p><p class="bp-acts"><button type="button" data-a="test">Send a test</button><button type="button" data-a="off">Turn off</button></p>');
+  }
+  pop.addEventListener('click', function (e) {
+    var t = e.target.closest('button[data-a]'); if (!t || busy) return;
+    var a = t.dataset.a;
+    if (a === 'on') { busy = true; t.textContent = 'Turning on…'; subscribe(); }
+    if (a === 'off') { busy = true; t.textContent = 'Turning off…';
+      post('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}).then(function () { return sub.unsubscribe(); })
+        .then(function () { sub = null; busy = false; paint(); close(); }); }
+    if (a === 'test') { t.disabled = true; t.textContent = 'Sending…';
+      post('/test', { endpoint: sub.endpoint }).then(function () { t.textContent = 'Sent'; })
+        .catch(function () { t.textContent = 'Try again shortly'; t.disabled = false; }); }
+  });
+  bell.addEventListener('click', function (e) { e.stopPropagation(); if (!pop.hidden) return close(); menu(); });
+
   function subscribe() {
-    btn('Turning on…');
     Notification.requestPermission().then(function (p) {
-      if (p !== 'granted') { hint(p === 'denied' ? '🔕 Alerts blocked in settings' : ''); if (p !== 'denied') render(null); return; }
+      if (p !== 'granted') { busy = false; paint(); menu(); return; }
       return navigator.serviceWorker.ready.then(function (reg) {
         return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b2u(key) });
-      }).then(function (sub) { return post('/subscribe', sub.toJSON()).then(function () { try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} render(sub); }); });
-    }).catch(function () { btn('Could not turn on alerts · try again', '', subscribe); });
+      }).then(function (s) { return post('/subscribe', s.toJSON()).then(function () {
+        try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {}
+        sub = s; busy = false; paint(); menu(); }); });
+    }).catch(function () { busy = false; open('<p class="bp-head">Could not turn on alerts</p><p>Please try again in a moment.</p>'); });
   }
+
+  paint();
+  if (!supported || (ios && !standalone)) return;
   navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
-    .then(function (sub) {
+    .then(function (s) {
+      sub = s;
       // re-send the subscription at most once a week, so the server copy stays fresh without using up free-plan writes
       var last = 0; try { last = +localStorage.getItem('pushSync') || 0; } catch (_) {}
-      if (sub && Date.now() - last > 7 * 864e5) post('/subscribe', sub.toJSON()).then(function () {
+      if (s && Date.now() - last > 7 * 864e5) post('/subscribe', s.toJSON()).then(function () {
         try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} }).catch(function () {});
-      render(sub);
+      paint();
     }).catch(function () {});
 })();
 

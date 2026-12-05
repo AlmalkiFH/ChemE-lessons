@@ -16,7 +16,8 @@
    "Contents page: more space between lessons, with a short rule dividing each entry.",
    "Contents page shows lesson titles only; each summary now waits inside its lesson.",
    "Removed emoji and listening times across the site and lesson alerts; only reading time is shown. The alert bell stays.",
-   "New About page: what the site is, why it exists, how each lesson is built and checked, and the numbers. The home page now keeps only the title, alerts and contents."
+   "New About page: what the site is, why it exists, how each lesson is built and checked, and the numbers. The home page now keeps only the title, alerts and contents.",
+   "Lesson alerts moved to a bell in the top bar on every page; removed the Continue lesson box from the home page."
   ]
  },
  {

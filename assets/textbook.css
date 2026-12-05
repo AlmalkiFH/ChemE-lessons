@@ -385,3 +385,28 @@ html.tb .prose .about-steps { padding-left: 1.6em; }
 html.tb .prose .about-steps li, html.tb .prose .about-list li { margin: .45em 0; }
 html.tb .prose table.about-nums { margin: .6em auto; min-width: 16rem; }
 html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- bell (lesson alerts) in the top bar ---------- */
+html.tb .bell-wrap { position: relative; display: inline-flex; }
+html.tb .tb-btn.bell { display: grid; place-items: center; }
+html.tb .tb-btn.bell[hidden] { display: none; }
+html.tb .bell .bell-slash { display: none; }
+html.tb .bell.blocked .bell-slash { display: inline; }
+html.tb .bell.blocked { color: var(--muted); }
+html.tb .bell.on { color: var(--red); }
+html.tb .bell.on .bell-body { fill: currentColor; }
+html.tb .bell-pop { position: absolute; top: calc(100% + 10px); right: -4px; width: min(17.5rem, calc(100vw - 2rem)); z-index: 20;
+  background: var(--paper); color: var(--ink); border: .75px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 3px;
+  padding: .8rem .95rem .85rem; font: 400 15px/1.45 var(--serif-tb); text-align: left; box-shadow: 0 10px 28px rgba(30,26,20,.14); }
+html.tb .bell-pop[hidden] { display: none; }
+html.tb .bell-pop p { margin: 0 0 .45rem; hyphens: none; -webkit-hyphens: none; }
+html.tb .bell-pop p:last-child { margin-bottom: 0; }
+html.tb .bell-pop .bp-head { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .bell-pop .bp-acts { display: flex; gap: .6rem; margin-top: .7rem; }
+html.tb .bell-pop button { font: italic 14.5px/1 var(--serif-tb); padding: .5rem .8rem; background: none; color: var(--ink); border: .75px solid var(--rule); border-radius: 0; cursor: pointer; }
+html.tb .bell-pop button[data-a="on"] { color: var(--paper); background: var(--ink); }
+html.tb .bell-pop button:disabled { opacity: .6; }
+.tb-btn + .bell-wrap, .bell-wrap + .tb-btn { margin-left: 0; }
+@media (max-width: 600px) { html.tb .bell-pop { right: -40px; } }
+html.tb .brand > span:last-child { text-transform: none; letter-spacing: .12em; font-size: 14px; }
+html.tb .tb-btn.bell svg { width: 18px; height: 18px; }

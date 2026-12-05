@@ -832,6 +832,7 @@ def build():
     if DESIGN == "textbook":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import textbook as TB
+        TB.PUSH = PUSH
     index = []
     for i, (m, body) in enumerate(lessons):
         prev_l = lessons[i - 1][0] if i > 0 else None

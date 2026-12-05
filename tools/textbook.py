@@ -42,12 +42,27 @@ def og(title, desc, url, B):
             f'<meta name="twitter:card" content="summary">')
 
 
+PUSH = {}  # set by build.py: worker_url, vapid_public
+
+BELL = ('<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'
+        '<path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/>'
+        '<path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg>')
+
+
+def bell():
+    if not (PUSH.get("worker_url") and PUSH.get("vapid_public")):
+        return ""
+    return (f'<span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" '
+            f'aria-label="Lesson alerts" data-url="{e(PUSH["worker_url"])}" data-key="{e(PUSH["vapid_public"])}">{BELL}</button>'
+            '<span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span>')
+
+
 def topbar(home, tag, sec, extra="", pct=False):
     return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true">'
             f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
             f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{sec}</span></span>'
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
-            + extra +
+            + extra + bell() +
             '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
             '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>'
             '</svg></button></nav>')
@@ -270,10 +285,8 @@ def home_page(index, B):
 <h1>ChE Metis</h1>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
 <p class="tp-about"><a href="about.html">About this site</a></p>
-<p class="byline"><span id="notify" data-url="{e(B.PUSH.get('worker_url', ''))}" data-key="{e(B.PUSH.get('vapid_public', ''))}"></span><span id="progress-count"></span></p>
 </header>
 <main class="home-main">
-<a id="resume" class="resume" hidden></a>
 <div class="toc-head"><h2>Contents</h2><input id="q" type="search" placeholder="Search lessons and terms" aria-label="Search lessons and terms" autocomplete="off"></div>
 <div class="chips"><button class="chip on" data-tag="">All</button>{chips}</div>
 <ol class="cards" reversed>{''.join(rows)}</ol>
