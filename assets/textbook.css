@@ -1,4 +1,4 @@
-/* Daily ChE — textbook design. Loaded after style.css on pages built with src/site.json {"design": "textbook"}.
+/* ChE Metis — textbook design. Loaded after style.css on pages built with src/site.json {"design": "textbook"}.
    Paper and ink, EB Garamond, justified indented paragraphs, spaced small-caps heads with a rubric section mark,
    italic shoulder notes in the outer margin, equations numbered flush right, engraved plates, ruled tables.
    Every rule is scoped to html.tb, so the classic design is untouched. */
@@ -361,3 +361,7 @@ html.tb .opener h1 { font-weight: 450; }
 html.tb[data-theme="dark"] body { font-weight: 400; }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body { font-weight: 400; } }
 @media (max-width: 600px) { html.tb .prose > aside.gloss { font-size: 14.5px; } }
+
+html.tb .titlepage .tp-def{max-width:30em;margin:.9em auto 0;font-size:.86em;line-height:1.45;color:var(--ink-2,#5a5040);text-align:center;font-style:normal}
+html.tb .titlepage .tp-def b{font-weight:600;letter-spacing:.02em}
+@media (max-width:600px){html.tb .titlepage .tp-def{font-size:.8em;padding:0 .6em}}

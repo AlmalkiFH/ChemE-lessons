@@ -1,7 +1,7 @@
 {
-  "name": "Daily ChE",
-  "short_name": "Daily ChE",
-  "description": "A daily lesson in chemical engineering judgment.",
+  "name": "ChE Metis",
+  "short_name": "ChE Metis",
+  "description": "Practical judgment for chemical engineers, one real problem at a time.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

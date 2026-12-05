@@ -1,4 +1,4 @@
-# Daily ChE — daily ChemE lessons
+# ChE Metis — practical judgment for chemical engineers
 
 Phone-friendly archive of daily chemical-engineering lessons, served by GitHub Pages from the repository root.
 

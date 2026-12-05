@@ -29,9 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT_LESSONS = ROOT / "lessons"
 OUT_FIGS = ROOT / "assets" / "figs"
-SITE_TITLE = "Daily ChE"
+SITE_TITLE = "ChE Metis"
 SITE_URL = "https://fahad9022.github.io/ChemE-lessons/"
-BRAND = '<a href="{home}" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a>'
+BRAND = '<a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
 THEME_BTN = '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
 AUTHOR = "Fahad Almalki"
 _pp = Path(__file__).resolve().parent.parent / "src" / "push.json"
@@ -702,12 +702,12 @@ def page(meta, body, prev_l, next_l):
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Daily ChE">
+<meta name="apple-mobile-web-app-title" content="ChE Metis">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">\n<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="lesson" data-lesson="{n}">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-tag">L{n:02d}</span><span class="tb-sec" id="tb-sec">{e(meta['title'])}</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a><span class="tb-no"><span class="tb-tag">L{n:02d}</span><span class="tb-sec" id="tb-sec">{e(meta['title'])}</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead">
 <div class="mh-main">
 <div class="kicker">{e(re.sub(r'\s*·\s*lesson\s*\d+\s*$', '', meta.get('kicker', ''), flags=re.I))}</div>
@@ -914,7 +914,7 @@ def changelog_page(index):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Daily ChE">
+<meta name="apple-mobile-web-app-title" content="ChE Metis">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="page">
@@ -923,7 +923,7 @@ def changelog_page(index):
 <div class="mh-main">
 <div class="kicker">SITE NOTES · WHAT CHANGED</div>
 <h1>Changelog</h1>
-<p class="subtitle">Changes to the site, the podcast and how each lesson is made. Daily lessons themselves are listed on the home page.</p>
+<p class="subtitle">Changes to the site, the podcast and how each lesson is made. The lessons themselves are listed on the home page.</p>
 </div>
 {stats_row(cells)}
 </header>
@@ -965,7 +965,7 @@ def feed(index):
 <link>{SITE_URL}</link>
 <atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>
 <language>en-us</language>
-<description>A daily chemical engineering lesson: first principles, the numbers, the money and the judgment calls. Case-study data are illustrative unless a source is cited.</description>
+<description>Practical judgment for chemical engineers: first principles, the numbers, the money and the judgment calls. Case-study data are illustrative unless a source is cited.</description>
 <itunes:author>{AUTHOR}</itunes:author>
 <itunes:owner><itunes:name>{AUTHOR}</itunes:name></itunes:owner>
 <itunes:image href="{SITE_URL}assets/podcast-cover.jpg"/>
@@ -1000,23 +1000,23 @@ def index_page(index):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{SITE_TITLE}</title>
-<meta name="description" content="A daily lesson in chemical engineering judgment.">
+<meta name="description" content="Practical judgment for chemical engineers, one real problem at a time.">
 <meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Daily ChE">
+<meta name="apple-mobile-web-app-title" content="ChE Metis">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home">
-<nav class="topbar"><a href="index.html" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a><span class="tb-no"><span class="tb-ed" id="tb-ed" data-ed="{len(index)}"></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="index.html" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a><span class="tb-no"><span class="tb-ed" id="tb-ed" data-ed="{len(index)}"></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <header class="masthead home-mh">
 <div class="mh-brand"><div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span><span class="nm">Carbon</span><span class="am">12.011</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="am">4.0026</span></div></div>
 <div class="mh-main">
-<div class="kicker">CHEMICAL ENGINEERING · DAILY EDITION</div>
+<div class="kicker">CHEMICAL ENGINEERING JUDGMENT</div>
 <h1>{SITE_TITLE}</h1>
-<p class="subtitle">A daily working lesson on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
+<p class="subtitle">Working lessons on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
 </div></div>
 {stats_row(home_stats(index))}
 </header>

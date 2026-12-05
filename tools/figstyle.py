@@ -1,4 +1,4 @@
-"""Shared chart style for Daily ChE site figures (sharp SVG, real text)."""
+"""Shared chart style for ChE Metis site figures (sharp SVG, real text)."""
 import matplotlib
 matplotlib.use("Agg")
 import logging

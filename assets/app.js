@@ -1,4 +1,4 @@
-// Daily ChE — small client behaviours. Storage is per-device and optional.
+// ChE Metis — small client behaviours. Storage is per-device and optional.
 (function () {
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -196,7 +196,7 @@
       ep.playbackRate = store.get('ej-rate') || 1;
       if ('mediaSession' in navigator && window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: document.querySelector('h1').textContent, artist: 'Daily ChE', album: 'Lesson ' + String(n2).padStart(2, '0'),
+          title: document.querySelector('h1').textContent, artist: 'ChE Metis', album: 'Lesson ' + String(n2).padStart(2, '0'),
           artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '1400x1400', type: 'image/jpeg' }]
         });
       }

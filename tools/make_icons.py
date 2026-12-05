@@ -1,4 +1,4 @@
-"""Draw the Daily ChE icon: 'CHe' spelled with two periodic-table tiles, carbon (6) and helium (2).
+"""Draw the ChE Metis icon: 'CHe' spelled with two periodic-table tiles, carbon (6) and helium (2).
 
 Each tile takes a full half of the icon, edge to edge: carbon in ink on paper (left), helium in paper on ink
 (right), set in EB Garamond like the site, with the atomic numbers in the top corners (rubric red on the

@@ -1,4 +1,4 @@
-"""Textbook design for Daily ChE (src/site.json: {"design": "textbook"}).
+"""Textbook design for ChE Metis (src/site.json: {"design": "textbook"}).
 
 Renders lesson, home, changelog and index-of-terms pages in the style of a traditional engineering
 textbook: EB Garamond type, chapter-style openers, section marks, italic shoulder notes, equations numbered
@@ -20,7 +20,7 @@ HEAD_LINKS = """<meta name="theme-color" content="#F5EFDF" media="(prefers-color
 <link rel="manifest" href="{r}manifest.webmanifest">
 <link rel="icon" href="{r}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Daily ChE">
+<meta name="apple-mobile-web-app-title" content="ChE Metis">
 <link rel="preload" href="{r}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>"""
 
 
@@ -35,7 +35,7 @@ def roman(n):
 
 
 def og(title, desc, url, B):
-    return (f'<meta property="og:type" content="article"><meta property="og:site_name" content="Daily ChE">'
+    return (f'<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Metis">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             f'<meta property="og:url" content="{e(B.SITE_URL + url)}">'
             f'<meta property="og:image" content="{e(B.SITE_URL)}assets/icon-512.png">'
@@ -43,8 +43,8 @@ def og(title, desc, url, B):
 
 
 def topbar(home, tag, sec, extra="", pct=False):
-    return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="Daily ChE home"><span class="mini-tiles" aria-hidden="true">'
-            f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>Daily ChE</span></a>'
+    return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Metis home"><span class="mini-tiles" aria-hidden="true">'
+            f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Metis</span></a>'
             f'<span class="tb-no"><span class="tb-tag">{tag}</span><span class="tb-sec" id="tb-sec">{sec}</span></span>'
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
             + extra +
@@ -252,7 +252,7 @@ def home_page(index, B):
     n = len(index)
     eps = sum(1 for m in index if m.get("audio"))
     latest = max(index, key=lambda m: m["number"]) if index else None
-    desc = "A daily lesson in chemical engineering judgment: first principles, the numbers, the money and the judgment calls."
+    desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>
@@ -270,8 +270,9 @@ def home_page(index, B):
 <article class="book">
 <header class="titlepage">
 <div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span></div></div>
-<h1>Daily ChE</h1>
-<p class="tp-sub">A Daily Course in Chemical Engineering Judgment</p>
+<h1>ChE Metis</h1>
+<p class="tp-sub">A Course in Chemical Engineering Judgment</p>
+<p class="tp-def"><b>mē·tis</b> <i>(Gk. μῆτις)</i>, n. — the practical intelligence that comes only from experience: knowing how a real plant will behave, not just what the textbook says.</p>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="tp-dek">Working lessons on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
 <p class="tp-facts">{n} lesson{'s' * (n != 1)} · {eps} with audio · {len(terms)} terms indexed{(' · latest ' + e(latest['date_human'])) if latest else ''}</p>
@@ -329,8 +330,8 @@ def terms_page(index, B):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Index of Terms — {B.SITE_TITLE}</title>
-<meta name="description" content="Every term defined in the Daily ChE lessons, A to Z, with the lesson that explains it.">
-{og("Index of Terms — Daily ChE", "Every term defined in the Daily ChE lessons, A to Z.", "terms.html", B)}
+<meta name="description" content="Every term defined in the ChE Metis lessons, A to Z, with the lesson that explains it.">
+{og("Index of Terms — ChE Metis", "Every term defined in the ChE Metis lessons, A to Z.", "terms.html", B)}
 {HEAD_LINKS.format(r='')}
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">
