@@ -376,3 +376,5 @@ html.tb .card .csub { margin-top: .35rem; }
   html.tb .card a { padding: .95rem 0 1rem; }
   html.tb .card .cmeta { margin-top: .15rem; }
 }
+
+html.tb .card .read-mark { font: italic 13px/1 var(--serif-tb); color: var(--muted); letter-spacing: .02em; margin-left: .35em; }

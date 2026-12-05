@@ -169,9 +169,6 @@ def lesson_page(meta, body, prev_l, next_l, B):
     contents_html = "".join(f'<li><a href="#{i}">{("§ " + no + " ") if no else ""}{e(t)}</a></li>' for i, t, no in contents)
     prov = B.provenance(meta)
     facts = [f'Published {e(meta["date_human"])}', f'About {meta.get("read_min", 14)} minutes to read']
-    a = meta.get("audio")
-    if a:
-        facts.append(f"{B.mmss(a['seconds'])} to listen")
     nav = []
     if prev_l:
         nav.append(f'<a class="pn prev" href="L{prev_l["number"]:02d}.html"><span>← Lesson {roman(prev_l["number"])}</span>{e(prev_l["title"])}</a>')
@@ -245,9 +242,9 @@ def home_page(index, B):
         rows.append(
             f'<li class="card" data-n="{m["number"]}" data-tags="{e("|".join(m.get("tags") or []))}" data-text="{e(text)}">'
             f'<a href="lessons/L{m["number"]:02d}.html"><span class="cno">{roman(m["number"])}.</span>'
-            f'<span class="ctitle">{e(m["title"])}<span class="read-mark" aria-label="read"> ✓</span></span>'
+            f'<span class="ctitle">{e(m["title"])}<span class="read-mark"> read</span></span>'
             f'<span class="lead" aria-hidden="true"></span>'
-            f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min{" · ▶\ufe0e " + B.mmss(a["seconds"]) if a else ""}</span>'
+            f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min read</span>'
             '</a></li>')
     n = len(index)
     eps = sum(1 for m in index if m.get("audio"))

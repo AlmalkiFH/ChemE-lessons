@@ -105,7 +105,6 @@ async function sendBatch(env, job) {
 function alertFor(l, nn, env) {
   const bits = [];
   if (l.read_min) bits.push(`${l.read_min} min read`);
-  if (l.audio && l.audio.seconds) bits.push(`🎧 ${Math.floor(l.audio.seconds / 60)}:${String(l.audio.seconds % 60).padStart(2, '0')}`);
   const hook = l.teaser || '';
   return { title: `L${nn} · ${l.title}`, body: [hook, bits.join(' · ')].filter(Boolean).join('\n'),
            url: `${env.SITE}/lessons/L${nn}.html` };

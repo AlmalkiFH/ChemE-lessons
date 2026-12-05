@@ -313,7 +313,7 @@
       var t = document.createElement('button'); t.type = 'button'; t.className = 'notify-test'; t.textContent = 'Send me a test';
       t.addEventListener('click', function () {
         t.disabled = true; t.textContent = 'Sending…';
-        post('/test', { endpoint: sub.endpoint }).then(function () { t.textContent = 'Sent ✓'; })
+        post('/test', { endpoint: sub.endpoint }).then(function () { t.textContent = 'Sent'; })
           .catch(function () { t.textContent = 'Try again in a few minutes'; t.disabled = false; });
       });
       slot.appendChild(t);

@@ -537,7 +537,7 @@ def provenance(meta):
     bits = [f'<a href="#{anchor}">{refs} cited source{"s" * (refs != 1)}</a>']
     if further:
         bits.append(f"{further} for further reading")
-    check = ('<span class="pv-check">✓ Independently fact-checked</span>' if meta.get("fact_checked")
+    check = ('<span class="pv-check">Independently fact-checked</span>' if meta.get("fact_checked")
              else '<span class="pv-plain">Sources</span>')
     consulted = meta.get("sources_consulted")
     if consulted:
