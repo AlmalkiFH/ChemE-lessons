@@ -214,7 +214,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 </main>
 {B.consulted_list(meta)}
 <nav class="prevnext">{''.join(nav)}</nav>
-<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
 <script src="../assets/app.js" defer></script>
 </body>
@@ -269,10 +269,7 @@ def home_page(index, B):
 <div class="el-tiles" role="img" aria-label="ChE spelled with carbon and helium tiles"><div class="el el-c"><span class="z">6</span><span class="sym">C</span></div><div class="el el-he"><span class="z">2</span><span class="sym">He</span></div></div>
 <h1>ChE Metis</h1>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
-<p class="tp-def"><b>mē·tis</b> <i>(Gk. μῆτις)</i>, n. — the kind of intelligence that comes only from experience: knowing how a real plant will behave, not just what the textbook says.</p>
-<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
-<p class="tp-dek">Working lessons on how plants really behave: first principles, the numbers, the money, and the judgment calls.</p>
-<p class="tp-facts">{n} lesson{'s' * (n != 1)} · {eps} with audio · {len(terms)} terms indexed{(' · latest ' + e(latest['date_human'])) if latest else ''}</p>
+<p class="tp-about"><a href="about.html">About this site</a></p>
 <p class="byline"><span id="notify" data-url="{e(B.PUSH.get('worker_url', ''))}" data-key="{e(B.PUSH.get('vapid_public', ''))}"></span><span id="progress-count"></span></p>
 </header>
 <main class="home-main">
@@ -282,7 +279,7 @@ def home_page(index, B):
 <ol class="cards" reversed>{''.join(rows)}</ol>
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </main>
-<footer class="site-foot"><a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="about.html">About</a> · <a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -342,7 +339,7 @@ def terms_page(index, B):
 <input id="tq" type="search" placeholder="Find a term" aria-label="Find a term" autocomplete="off"></header>
 <nav class="az" aria-label="Letters">{az}</nav>
 <main class="prose index-terms">{''.join(groups)}<p id="tempty" class="empty" hidden>No terms match.</p></main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -375,7 +372,95 @@ def changelog_page(index, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">Changes to the site, the podcast and how each lesson is made. The lessons themselves are listed in the contents.</p></header>
 <main class="prose changelog">{entries}</main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Index of terms</a></footer>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="terms.html">Index of terms</a></footer>
+</article>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ------------------------------------------------------------------ about (front matter)
+def about_page(index, B):
+    n = len(index)
+    eps = sum(1 for m in index if m.get("audio"))
+    terms = len([t for t in gloss_terms(B) if t["n"] in {m["number"] for m in index}])
+    mins = sum((m.get("read_min") or 14) for m in index)
+    by_date = sorted(index, key=lambda m: (m["date"], m["number"]))
+    first = by_date[0]["date_human"] if index else ""
+    latest = by_date[-1]["date_human"] if index else ""
+
+    def sec(no, title, html):
+        return (f'<section id="s{no}"><h2><span class="secno">§ {no}</span><span class="sectitle">{title}</span></h2>{html}</section>')
+
+    body = "".join([
+        sec(1, "What This Is", """
+<p><b>ChE Metis</b> is a set of short working lessons for chemical engineers. Each one is built around a single real industrial problem, explained from first principles, worked through with real numbers, priced in money, and finished with the judgment call an experienced engineer would make.</p>
+<p>The name comes from the Greek <i>mē·tis</i> (μῆτις): the kind of intelligence that comes only from experience. It is the knowledge of the helmsman who reads the water, or the operator who hears a pump before the alarm does: knowing how a real plant will behave, not just what the textbook says. That is the skill these lessons try to build.</p>"""),
+        sec(2, "Why", """
+<p>University teaches the equations. Plants reward something else: knowing which number matters, what a decision costs, and whether an answer makes sense before anyone acts on it. That judgment usually takes years on the job to build, and how fast it comes depends a great deal on luck: which unit you land in, which senior engineer happens to explain things, and how often your daily work asks you to think rather than to fill in a form.</p>
+<p>These lessons are a way to practise that judgment on purpose instead of waiting for it. One problem at a time, each one a small repetition of the same habit: start from physics, put a number on it, put a price on it, then decide.</p>"""),
+        sec(3, "How a Lesson Is Built", """
+<p>Every lesson follows the same path, from plain language to the full analysis, so nothing is used before it has been introduced:</p>
+<ol class="about-steps">
+<li><b>How It Works.</b> The working principle in plain words, with an everyday analogy and no equations.</li>
+<li><b>The Concept.</b> Opens with a puzzle taken from the lesson's own case: two things that look the same but behave very differently.</li>
+<li><b>Fundamental Principle.</b> The physics and the governing equations, each one numbered and named in the margin.</li>
+<li><b>Engineering Intuition.</b> What the equations mean in practice, and the rules of thumb that follow from them.</li>
+<li><b>Case Study.</b> A worked industrial example with a calibrated model and a stated result.</li>
+<li><b>Economics.</b> What the decision is worth in money, and when the answer changes.</li>
+<li><b>Cross-Disciplinary.</b> Where mechanical, electrical, instrument or materials engineering changes the picture.</li>
+<li><b>Judgment.</b> A realistic situation with incomplete information, and how to reason through it.</li>
+<li><b>Takeaways.</b> The few things worth remembering.</li>
+<li><b>Exercise for the Reader.</b> A challenge question. Try it before you look anything up.</li>
+</ol>"""),
+        sec(4, "How Lessons Are Made", """
+<p>Lessons are drafted with the help of an AI model and then checked by a second, independent reviewer against the sources before they are published. Every number in a case study comes from a calculation in that lesson's own model, and every figure is drawn from that model rather than copied from elsewhere. Sources are listed at the end of each lesson, split into references cited in the text and further reading.</p>
+<p>The audio version of each lesson is a two-voice conversation generated from the checked lesson, with no new facts added.</p>"""),
+        sec(5, "Reading the Pages", """
+<ul class="about-list">
+<li><b>Margin notes</b> define each new term where it first appears; all of them are collected in the <a href="terms.html">Index of Terms</a>.</li>
+<li><b>Equations</b> are numbered on the right and named in the margin, the way a textbook does it.</li>
+<li><b>Plates</b> switches the figures between clean charts and an engraved, printed look.</li>
+<li><b>The pipe</b> at the top of a lesson fills as you read, and flows with your scrolling.</li>
+<li><b>Notify me</b> on the contents page sends a phone or browser alert when a new lesson is published.</li>
+<li><b>Dark mode</b> is the half-filled circle in the top bar.</li>
+</ul>"""),
+        sec(6, "By the Numbers", f"""
+<table class="data about-nums"><tbody>
+<tr><td>Lessons published</td><td>{n}</td></tr>
+<tr><td>With an audio episode</td><td>{eps}</td></tr>
+<tr><td>Terms indexed</td><td>{terms}</td></tr>
+<tr><td>Total reading time</td><td>about {round(mins / 60, 1):g} hours</td></tr>
+<tr><td>First lesson</td><td>{e(first)}</td></tr>
+<tr><td>Latest lesson</td><td>{e(latest)}</td></tr>
+</tbody></table>"""),
+        sec(7, "Fine Print", """
+<p>Case-study data are illustrative unless a source is cited. The lessons teach reasoning; they are not engineering advice for a specific plant, and no confidential or site-specific data from any company is used.</p>
+<p>The site has no analytics and no tracking. Reading progress and settings are kept only on your own device. If you turn on alerts, the only thing stored is the anonymous address your browser gives for delivering them, and turning alerts off deletes it.</p>
+<p>Changes to the site are listed in the <a href="changelog.html">Changelog</a>.</p>"""),
+    ])
+    desc = "What ChE Metis is, why it exists, and how each lesson is built and checked."
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — {B.SITE_TITLE}</title>
+<meta name="description" content="{e(desc)}">
+{og("About — ChE Metis", desc, "about.html", B)}
+{HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="page about">
+{topbar('index.html', 'PREF', 'About')}
+<article class="book">
+<header class="opener"><p class="lesson-no">Front Matter</p><h1>About</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">What this is, why it exists, and how each lesson is built.</p></header>
+<main class="prose">{body}</main>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>

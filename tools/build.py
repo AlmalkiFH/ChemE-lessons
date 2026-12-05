@@ -848,8 +848,11 @@ def build():
     terms = ROOT / "terms.html"
     if TB:
         terms.write_text(TB.terms_page(index, B))
-    elif terms.exists():
-        terms.unlink()
+        (ROOT / "about.html").write_text(TB.about_page(index, B))
+    else:
+        for f in (terms, ROOT / "about.html"):
+            if f.exists():
+                f.unlink()
     site_maps(index)
     prefer_svg()
     bust()
@@ -858,7 +861,7 @@ def build():
 
 def site_maps(index):
     """sitemap.xml and robots.txt so search engines find every lesson as the archive grows."""
-    urls = ["", "changelog.html"] + (["terms.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index]
+    urls = ["", "changelog.html"] + (["terms.html", "about.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index]
     last = {f"lessons/L{m['number']:02d}.html": m["date"] for m in index}
     newest = max((m["date"] for m in index), default=None)
     rows = "".join(f"<url><loc>{SITE_URL}{u}</loc>" + (f"<lastmod>{last.get(u, newest)}</lastmod>" if (last.get(u) or newest) else "") + "</url>"
@@ -885,7 +888,7 @@ def bust():
         f = ROOT / rel
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
     pat = re.compile(r'((?:src|href)=")((?:\.\./)?)(assets/[^"?#]+|audio/[^"?#]+)(")')
-    for page in [ROOT / "index.html", ROOT / "changelog.html", *([ROOT / "terms.html"] if (ROOT / "terms.html").exists() else []),
+    for page in [ROOT / "index.html", ROOT / "changelog.html", *([ROOT / "terms.html"] if (ROOT / "terms.html").exists() else []), *([ROOT / "about.html"] if (ROOT / "about.html").exists() else []),
                  *sorted(OUT_LESSONS.glob("L*.html"))]:
         t = page.read_text()
         t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)
