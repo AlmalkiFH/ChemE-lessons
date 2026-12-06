@@ -1,0 +1,51 @@
+HOST[1.08]: Here's a puzzle. || A steel storage tank, properly earthed, sits within a few volts of the ground. And the liquid inside it, a few metres away, is at thirty thousand volts. || How is that even possible?
+ENGINEER: Nothing is broken. The earthing works perfectly. It just can't reach the charge, because the charge is sitting inside a liquid that barely conducts.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson ten: static charge in low-conductivity liquids. || Let's start simple. Where does the charge even come from?
+ENGINEER: Every time a liquid flows past a solid surface, a pipe wall, a pump, a filter, the two swap a little electric charge. The wall keeps one sign, and the moving liquid carries away the other. That's static electricity.
+HOST[1.1]: And then what happens to it?
+ENGINEER: Water and alcohols conduct well, so the charge flows straight back to the earthed pipe. || But clean hydrocarbons, naphtha, toluene, conduct so poorly that the charge rides into the tank and gathers there. The surface climbs to a high voltage, and a discharge can jump to metal above it and ignite the vapour.
+HOST[1.08]: Give me a picture I can hold on to.
+ENGINEER: A rubbed balloon, lying on a metal table. It stays charged for minutes, because the charge has to creep through the rubber to reach the metal, and rubber barely lets it move. || A poorly conducting liquid is the same. The earthed steel touches it all the way round. But the charge has to drain through the liquid itself.
+HOST[1.06]: So what are the words I need?
+ENGINEER: Conductivity: how easily charge moves, in picosiemens per metre. Relaxation time: how long the liquid takes to lose about two thirds of its charge. A static accumulator holds charge long enough to matter, roughly below fifty picosiemens per metre. And the minimum ignition energy: the smallest spark that lights a given vapour.
+HOST[1.1]: Okay, meet the tank.
+ENGINEER: It's an illustrative fixed-roof tank, twelve metres across and twelve metres high. It receives a solvent at a hundred and fifty cubic metres an hour, through a fine cartridge filter, then twenty metres of six-inch pipe into a bottom inlet. The solvent's conductivity is one picosiemens per metre. And the level is read by a float on a tape.
+HOST[1.08]: And this isn't just a classroom worry.
+ENGINEER: Not at all. On the seventeenth of July, two thousand seven, a fifteen-thousand-gallon tank at Barton Solvents in Valley Center, Kansas, exploded while it was being filled with a naphtha of three picosiemens per metre. || The U-S Chemical Safety Board found a flammable headspace, stop-start pumping, and a loose level float that most likely sparked. About six thousand residents were evacuated. || Bonding and grounding were reportedly in place. The lesson: for a nonconductive liquid, that may not be enough.
+HOST[1.06]: So how do you think about it?
+ENGINEER: As a chain with three links. Charge is generated, mostly in filters and pumps. It relaxes on the way to the tank. And it accumulates in the tank. || Every precaution breaks one link. The first question an experienced engineer asks is: which one?
+HOST[1.1]: Let's do the physics. Relaxation first.
+ENGINEER: Charge leaks out by ordinary conduction. For a hydrocarbon, the relaxation time is about eighteen seconds divided by the conductivity in picosiemens per metre. || So eighteen seconds at one. One point eight at ten. About a third of a second at fifty.
+HOST[1.08]: And the charge just fades away exponentially?
+ENGINEER: Exactly. After one relaxation time, thirty-seven percent is left. After three, about five percent. || That's why industry guidance asks for at least thirty seconds between a fine filter and a tank, and longer for very low conductivity. Filters are prolific charge generators. A filter can raise the charge on a fuel a hundredfold or more!
+HOST[1.1]: Then the tank itself.
+ENGINEER: A simple balance. Charge pours in with the liquid and leaks away at the relaxation rate. After about three relaxation times the two match. || The surprise: that steady charge doesn't depend on how full the tank is. A long fill reaches it in about a minute.
+HOST[1.08]: And how do you get from charge to voltage?
+ENGINEER: First guess: a flat charged layer between an earthed floor and roof. More charge, spread deeper, means a higher surface voltage. The real earthed walls pull it down further.
+HOST[1.06]: When does a voltage become dangerous?
+ENGINEER: Two kinds of discharge. A brush discharge jumps from the charged liquid to an earthed metal projection. It carries up to about three and a half millijoules, plenty to light hydrocarbon vapour. Guidance puts the danger line for a liquid surface at about twenty-five kilovolts. || The worse case is a loose piece of metal: a float, a dropped can. It dumps all its stored energy at once. And many hydrocarbon vapours light at about zero point two millijoules.
+HOST[1.1]: Intuition time. What should my gut say?
+ENGINEER: Three things. || One: it's a time ratio. At one picosiemens per metre, nine seconds of pipe removes only about forty percent of the charge. At fifty, it removes essentially all of it. || Two: earthing removes charge from metal, not from the liquid. || Three: faster flow means more charge, and less time to relax.
+HOST[1.08]: Give me the rough number first.
+ENGINEER: Relaxation time, about eighteen seconds. Nine seconds of pipe, so about ninety microcoulombs per cubic metre arrive at the tank. || Hold that for eighteen seconds at the flow rate, and the tank carries about sixty-eight microcoulombs. || Spread through four metres of liquid on a hundred-and-thirteen-square-metre floor, the flat-layer estimate says about fifty-four kilovolts. || That's about twice the guide value. Walls will lower it. But this transfer clearly needs attention!
+HOST[1.06]: Now the detailed case.
+ENGINEER: We solved the electric field over the real tank shape at every liquid depth. || At four metres, the walls take the surface from fifty-three kilovolts down to about twenty-nine point six. The rough number was the right order, but about one point eight times too high.
+HOST[1.1]: And when is it worst?
+ENGINEER: At about one third full. || So the result: at a hundred and fifty cubic metres an hour, with nine seconds of pipe after the filter, the liquid surface peaks at about thirty kilovolts. Above the twenty-five kilovolt guide. || And a loose ten-picofarad float at that voltage would carry about four point four millijoules. Twenty times what it takes to ignite the vapour!
+HOST[1.08]: So what does it cost to fix?
+ENGINEER: Four options. || One: a relaxation volume, about zero point nine cubic metres, or forty-seven metres of extra pipe, so the liquid takes thirty seconds to reach the tank. That drops the peak to nine kilovolts, for about seven thousand three hundred dollars a year. || Two: halve the flow. That drops it to four and a half kilovolts, but adds two thousand hours a year of line time. If an hour of line time is worth more than about three dollars sixty, that's dearer than the relaxation volume.
+HOST[1.1]: And the other two?
+ENGINEER: Three: an additive to lift conductivity to fifty. The charge is gone almost instantly, for about twenty thousand dollars a year. || Four: a nitrogen blanket. It doesn't lower the voltage at all; it removes the flammable mixture. About sixty-one thousand a year.
+HOST[1.08]: So the relaxation volume wins?
+ENGINEER: On cost, yes. || But here's the catch! At nine kilovolts, a loose ten-picofarad float still carries about zero point four millijoules, twice the ignition energy. Bonding the float costs almost nothing. Do it whatever else you choose.
+HOST[1.06]: Where does this touch the other disciplines?
+ENGINEER: Electrical. For static, an item counts as earthed if its charge drains in under about a tenth of a second. The shell, even through a poor million-ohm path, drains in a millisecond and rises less than four volts. || But a perfect earth still does nothing for the thirty kilovolts on the liquid.
+HOST[1.1]: And the contrast case?
+ENGINEER: A second Barton incident, in Des Moines, also two thousand seven. A conductive solvent, top-filled into a steel tote with an unbonded nozzle, hose and steel weight. A spark, and the warehouse was destroyed. || For a conductive liquid, bonding is the cure. For an accumulator, it's necessary but not sufficient.
+HOST[1.08]: Judgment scenario!
+ENGINEER: A terminal swaps a coarse strainer for a ten-micron cartridge filter, as a like-for-like change. Two months later a more refined grade starts arriving. Then a gauger reports a crack and a faint blue flash at the dip hatch. Nothing ignites.
+HOST[1.1]: What do you do?
+ENGINEER: Make it safe: stop gauging around receipts and check bonding. || Measure the new product's conductivity. Find the new charge generator, that filter, and recompute the residence time. || Inspect the float and anything loose. Check how receipts start: slow until the inlet is covered. Look for switch loading. || And record it, so the next like-for-like swap gets caught.
+HOST[1.06]: The challenge, then.
+ENGINEER: The tank now has the relaxation volume. Operations want two hundred cubic metres an hour, for a product that arrives at fifty picosiemens per metre but sometimes reaches the line at just one. || Using the lesson's assumptions, estimate the peak surface voltage at that rate in the worst case, and decide whether an unbonded twenty-picofarad float could ignite the vapour. || Then tell us which single control you'd insist on before approving, and why it isn't the cheapest one.
+HOST: Send in your attempt, and we'll work through it together. This has been Chem-E Metis. See you in the next lesson.

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 10 — Earthed but Not Discharged: Static Charge in Low-Conductivity Liquids</title>
+<meta name="description" content="Why the liquid, not the tank, holds the charge; why the danger is set in the seconds after a filter; and why thirty seconds of pipe can do what no amount of earthing can.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 10 — Earthed but Not Discharged: Static Charge in Low-Conductivity Liquids"><meta property="og:description" content="Why the liquid, not the tank, holds the charge; why the danger is set in the seconds after a filter; and why thirty seconds of pipe can do what no amount of earthing can."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L10.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=7d202554">
+</head>
+<body class="lesson ink" data-lesson="10">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L10</span><span class="tb-sec" id="tb-sec">Earthed but Not Discharged: Static Charge in Low-Conductivity Liquids</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson X</p>
+<p class="area">Process Safety</p>
+<h1>Earthed but Not Discharged: Static Charge in Low-Conductivity Liquids</h1>
+<p class="dek-sub">Why the liquid, not the tank, holds the charge; why the danger is set in the seconds after a filter; and why thirty seconds of pipe can do what no amount of earthing can.</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—An earthed steel tank can sit within a few volts of ground while the liquid inside it reaches tens of kilovolts, because a poorly conducting liquid holds its charge for many seconds. This lesson builds the relaxation and charge-balance model for TK-201, an illustrative tank filled at 150 m³/h, and shows that thirty seconds of pipe after the filter cuts its peak surface potential from 30 kV to 9 kV.</p>
+<p class="facts">Published 6 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 16 sources consulted</a> · <a href="#references">9 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/><path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button><span class="ep-label">Listen</span><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="630" aria-valuenow="0"><span class="ep-fill"></span></span><span class="ep-time">10:30</span><button class="rate" type="button" aria-label="Playback speed">1×</button><audio id="ep" preload="none" src="../audio/L10.mp3?v=bca25742"></audio></div>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#how-it-works">§ 1 How It Works</a></li><li><a href="#the-concept">§ 2 The Concept</a></li><li><a href="#fundamental-principle">§ 3 Fundamental Principle</a></li><li><a href="#engineering-intuition">§ 4 Engineering Intuition</a></li><li><a href="#industrial-application-case-study">§ 5 Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">§ 6 The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">§ 7 Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">§ 8 Engineering Judgment</a></li><li><a href="#key-takeaways">§ 9 Key Takeaways</a></li><li><a href="#challenge-my-thinking">§ 10 Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="how-it-works"><span class="secno">§ 1</span><span class="sectitle">How It Works</span></h2><p class="opening">When a liquid flows past a solid surface (a pipe wall, a pump, a filter), the two exchange electric charge: the wall keeps one sign and the moving liquid carries away the other. This is <strong>static electricity</strong>.</p><p>Water and alcohols conduct well, so the charge flows straight back to the pipe, which is earthed (wired to the ground). Clean hydrocarbons such as naphtha and toluene conduct so poorly that the charge rides into the tank and gathers there, lifting the liquid surface to a high voltage. High enough, and a discharge can jump from the liquid to metal above it and ignite a flammable vapour.</p><p>Think of a balloon rubbed on a wool jumper and laid on a metal table. It stays charged for minutes: the charge must creep through the rubber to reach the metal, and rubber barely lets it move. A poorly conducting liquid is the same: the earthed steel touches it all round, but the charge drains through the liquid itself.</p><aside class="gloss"><b>static accumulator</b> A liquid whose conductivity is so low, roughly below 50 pS/m, that it holds electric charge long enough to create a hazard.</aside><aside class="gloss"><b>relaxation time</b> The time a charged liquid takes to lose about 63 % of its charge by its own conduction, equal to its permittivity divided by its conductivity.</aside><aside class="gloss"><b>minimum ignition energy</b> The smallest spark energy that can ignite the most easily ignited mixture of a given vapour with air, about 0.2 mJ for many hydrocarbons.</aside><p>Four terms carry the lesson. <strong>Conductivity</strong> is how easily charge moves through the liquid, in picosiemens per metre (pS/m). The <strong>relaxation time</strong> is how long the liquid takes to lose about two thirds of its charge. A <strong>static accumulator</strong> is a liquid that holds charge long enough to matter, roughly anything below 50 pS/m. The <strong>minimum ignition energy</strong> is the smallest spark that can ignite a given vapour–air mixture. The rest of the lesson shows how high the voltage gets and which precautions really lower it.</p><h2 id="the-concept"><span class="secno">§ 2</span><span class="sectitle">The Concept</span></h2><p>Here is the paradox. While the storage tank TK-201 is being filled, its earthed steel shell sits within a few volts of earth, yet the surface of the liquid a few metres inside it reaches about 30,000 V. Nothing is broken: the earthing works perfectly, it simply cannot reach the charge, because the charge is inside a liquid that barely conducts. And the cure is not more copper. Adding about 47 m of ordinary pipe between the filter and the tank, so that the liquid takes 30 s instead of 9 s to get from one to the other, brings the surface down to about 9,000 V.</p><p>TK-201 is an illustrative fixed-roof storage tank, 12 m in diameter and 12 m high, receiving a low-conductivity flammable solvent at 150 m³/h through a fine cartridge filter, F-201, and then 20 m of 6-inch (DN150) pipe into a bottom inlet. The solvent has a conductivity of 1 pS/m, and its vapour space can hold a flammable mixture during filling. The tank level is read by a float-and-tape gauge, LG-201.</p><p>This is not a hypothetical worry. On 17 July 2007 a 15,000-gallon tank at Barton Solvents in Valley Center, Kansas, exploded while being filled with VM&amp;P naphtha (varnish makers' and painters' naphtha), a solvent with a conductivity of 3 pS/m <a class="cite" href="#ref-1">1</a>. The U.S. Chemical Safety and Hazard Investigation Board (CSB) found a flammable mixture in the headspace, stop-start pumping with air in the line, and a level-gauge float with a loose linkage that most likely sparked; about 6,000 residents were evacuated and twelve people received medical treatment <a class="cite" href="#ref-1">1</a>. Witnesses said bonding and grounding were in place, and the CSB's central lesson was that for a nonconductive liquid they may not be enough; its formal recommendations asked the U.S. Occupational Safety and Health Administration and industry associations to make safety data sheets warn about this <a class="cite" href="#ref-1">1</a>.</p><p>Static charge in liquids is a chain with three links: charge is generated (mostly in filters and pumps), it relaxes on the way to the tank, and it accumulates in the tank. Each link has its own physics and its own controls, and an experienced engineer always asks which link a proposed precaution actually breaks.</p><h2 id="fundamental-principle"><span class="secno">§ 3</span><span class="sectitle">Fundamental Principle</span></h2><p><strong>Relaxation.</strong> A charged liquid loses charge to its earthed surroundings by ordinary conduction. The more conductive it is, the faster the charge leaks away; the more it can store charge (its permittivity), the slower. The ratio of the two is a time, the relaxation time:</p><aside class="gloss eqnote">Relaxation Time</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mi>r</mi></msub><mtext> </mtext><msub><mi>ε</mi><mn>0</mn></msub></mrow><mi>κ</mi></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{\varepsilon_r\,\varepsilon_0}{\kappa}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">κ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> = </span><span class="w-def">relaxation time of the liquid</span><span class="w-unit">, s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>r</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>ε</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\varepsilon_r,\ \varepsilon_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">relative permittivity; permittivity of free space (8.854×10⁻¹²)</span><span class="w-unit">, –; F/m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">κ</span></span></span></span> = </span><span class="w-def">electrical conductivity of the liquid</span><span class="w-unit">, S/m (1 pS/m = 10⁻¹² S/m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span> = </span><span class="w-def">local permittivity (liquid or vapour)</span><span class="w-unit">, F/m</span>.</div></div></div><p>Here τ is the relaxation time in seconds, <i>ε</i><sub>r</sub> is the liquid's relative permittivity (about 2 for hydrocarbons), ε₀ = 8.854 × 10⁻¹² F/m is the permittivity of free space, and κ is the conductivity in S/m (1 pS/m = 10⁻¹² S/m). For a hydrocarbon this collapses to τ ≈ 18/κ seconds with κ in pS/m: 18 s at 1 pS/m, 1.8 s at 10 pS/m, 0.35 s at 50 pS/m <a class="cite" href="#ref-6">6</a>, <a class="cite" href="#ref-4">4</a>. The formula assumes the liquid's measured at-rest conductivity applies; for very poorly conducting fuels carrying a lot of charge, the decay is observed to be faster than it predicts <a class="cite" href="#ref-6">6</a>, so it errs on the safe side.</p><p>With the charge source switched off, the charge density falls exponentially:</p><aside class="gloss eqnote">Charge Decay</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q(t) = q_0\,e^{-t/\tau}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1324em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">t</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.1132em;">τ</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">q,\ q_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">charge density in the liquid; its starting value</span><span class="w-unit">, µC/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> = </span><span class="w-def">time since the charge source stopped</span><span class="w-unit">, s</span>.</div></div></div><p>where q is the charge per unit volume of liquid (µC/m³) and q₀ its starting value. After one relaxation time 37 % remains; after three, 5 %. This is why industry guidance asks for at least 30 s of residence time between a microfilter and a tank, and longer for liquids below about 2 pS/m <a class="cite" href="#ref-4">4</a>.</p><p><strong>What reaches the tank.</strong> A filter acts as a charge generator: published guidance calls microfilters and filter-separators "prolific generators" of charge <a class="cite" href="#ref-4">4</a>, and a literature survey of fuel systems reports that a filter can raise the charge on a fuel a hundredfold or more compared with flow through the pipe alone <a class="cite" href="#ref-6">6</a>. If the liquid leaves the filter with charge density <i>q</i><sub>f</sub> and then spends <i>t</i><sub>res</sub> in the downstream pipe, what arrives at the tank is:</p><aside class="gloss eqnote">Charge Reaching the Tank</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>q</mi><mi>f</mi></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mtext>res</mtext></msub><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q_\text{in} = q_f\,e^{-t_\text{res}/\tau}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2241em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord text mtight"><span class="mord mtight">res</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.1132em;">τ</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext>res</mtext></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>p</mi></msub><mover accent="true"><mi>V</mi><mo>˙</mo></mover></mfrac></mrow><annotation encoding="application/x-tex">t_\text{res} = \frac{V_p}{\dot V}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">res</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1705em;vertical-align:-0.8102em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.1898em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8102em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>f</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>q</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">q_f,\ q_\text{in}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">charge density leaving the filter; arriving at the tank</span><span class="w-unit">, µC/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext>res</mtext></msub></mrow><annotation encoding="application/x-tex">t_\text{res}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">res</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">residence time between filter and tank</span><span class="w-unit">, s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">V_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">volume of pipe or vessel between filter and tank</span><span class="w-unit">, m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>V</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9202em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">volumetric flow</span><span class="w-unit">, m³/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> = </span><span class="w-def">potential</span><span class="w-unit">, V</span>.</div></div></div><p>where <i>V</i><sub>p</sub> is the volume of pipe (or relaxation vessel) between filter and tank and V̇ is the volumetric flow.</p><p><strong>Accumulation.</strong> The tank receives charge at a rate <i>q</i><sub>in</sub> V̇ (a current, in amperes) and the liquid already inside loses it at a rate Q/τ, where Q is the total charge held in the liquid. This is a stirred-tank balance, the same as for any substance with first-order decay:</p><aside class="gloss eqnote">Tank Charge Balance</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>q</mi><mtext>in</mtext></msub><mtext> </mtext><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mo>−</mo><mfrac><mi>Q</mi><mi>τ</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{dQ}{dt} = q_\text{in}\,\dot V - \frac{Q}{\tau}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">Q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1146em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(4)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mtext>ss</mtext></msub><mo>=</mo><msub><mi>q</mi><mtext>in</mtext></msub><mtext> </mtext><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mtext> </mtext><mi>τ</mi></mrow><annotation encoding="application/x-tex">Q_\text{ss} = q_\text{in}\,\dot V\,\tau</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ss</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1146em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mtext>ss</mtext></msub></mrow><annotation encoding="application/x-tex">Q,\ Q_\text{ss}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ss</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">charge held in the tank liquid; its steady value</span><span class="w-unit">, µC</span>.</div></div></div><p>After about three relaxation times the charge stops growing and settles at <i>Q</i><sub>ss</sub>. The striking consequence, if the charge mixes through the liquid, is that the charge held in the tank does not depend on how much liquid is already in it: a long, low-conductivity fill reaches a steady state in a minute, and from then on the charge is spread through more and more liquid.</p><p><strong>From charge to voltage.</strong> Charge in the liquid creates a voltage between the liquid surface and the earthed roof, floor and walls. For a first estimate, ignore the walls and treat the liquid as a flat layer of depth h in a tank of height H and floor area A, with earthed floor and roof. Gauss's law (charge enclosed produces an electric field through the surface around it) then gives the surface potential:</p><aside class="gloss eqnote">Surface Potential, Flat Slab</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mi>Q</mi><mtext> </mtext><mi>h</mi></mrow><mrow><mn>2</mn><mtext> </mtext><msub><mi>ε</mi><mi>r</mi></msub><msub><mi>ε</mi><mn>0</mn></msub><mtext> </mtext><mi>A</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mi>H</mi><mo>−</mo><mi>h</mi></mrow><mrow><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo><mo>+</mo><mi>h</mi><mi mathvariant="normal">/</mi><msub><mi>ε</mi><mi>r</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_s = \frac{Q\,h}{2\,\varepsilon_r\varepsilon_0\,A}\cdot\frac{H-h}{(H-h) + h/\varepsilon_r}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2074em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(5)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">liquid-surface potential</span><span class="w-unit">, kV</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo separator="true">,</mo><mtext> </mtext><mi>H</mi></mrow><annotation encoding="application/x-tex">h,\ H</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> = </span><span class="w-def">liquid depth; tank height</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">tank floor area</span><span class="w-unit">, m²</span>.</div></div></div><p>In words: the charge pushes field lines down into the earthed floor and up through the vapour to the earthed roof. The first bracket is the surface potential if all the field went down through the liquid (roof far away); it grows with the charge and with the depth it is spread over. The second factor is the share left after some field escapes upward to the roof: 0.8 when the tank is one third full, falling to zero as the liquid nears the roof. Real tanks also have earthed walls, which pull field lines sideways and lower the surface potential further.</p><aside class="gloss"><b>brush discharge</b> A discharge from a charged insulating surface, such as a liquid, to an earthed metal projection, releasing up to a few millijoules.</aside><p><strong>When is a voltage dangerous?</strong> Two kinds of discharge matter. A <strong>brush discharge</strong> jumps from a charged insulating surface (here the liquid) to an earthed metal projection; it releases up to about 3.6 mJ and can ignite hydrocarbon vapours <a class="cite" href="#ref-3">3</a>, <a class="cite" href="#ref-7">7</a>. Published guidance puts the liquid-surface potential at which incendive discharges become possible at about 25 kV <a class="cite" href="#ref-3">3</a>, <a class="cite" href="#ref-6">6</a>; for charged insulating surfaces in general about 20 kV is quoted <a class="cite" href="#ref-7">7</a>, and some older work allowed up to 40 kV <a class="cite" href="#ref-6">6</a>. A spark from an isolated conductor (a loose float, a dropped can, an unbonded sample thief) is worse, because a metal object gives up all its stored energy at once:</p><aside class="gloss eqnote">Spark Energy</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi>C</mi><mtext> </mtext><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W = \tfrac{1}{2}\,C\,V^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2091em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(6)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span> = </span><span class="w-def">spark energy</span><span class="w-unit">, mJ</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> = </span><span class="w-def">capacitance of an isolated conductor to earth</span><span class="w-unit">, pF</span>.</div></div></div><p>with C the object's capacitance to earth (a few to tens of picofarads for small loose items <a class="cite" href="#ref-3">3</a>) and V its potential. Many hydrocarbon vapours have minimum ignition energies around 0.2 mJ <a class="cite" href="#ref-3">3</a>; the Barton naphtha was estimated at 0.22 mJ <a class="cite" href="#ref-1">1</a>.</p><h2 id="engineering-intuition"><span class="secno">§ 4</span><span class="sectitle">Engineering Intuition</span></h2><p>Three things follow, and each runs against a common instinct.</p><aside class="gloss"><b>static dissipater additive</b> A trace fuel additive that raises electrical conductivity so that charge relaxes in a fraction of a second.</aside><p>First, the hazard is set by a time ratio, not by the liquid's "danger". What matters is the relaxation time compared with the time the liquid spends between the charge generator and the tank. At 1 pS/m, 9 s of pipe lets only about 40 % of the charge leak away; at 50 pS/m the same 9 s removes essentially all of it. A clean, highly refined hydrocarbon is the risky one, because its conductivity comes from trace ionic impurities <a class="cite" href="#ref-4">4</a> and deep refining tends to remove them. Diesel specifications now set a minimum conductivity of 25 pS/m at delivery for the common grades and warn that ultra-low-sulphur diesel can have very low conductivity before a static dissipater additive is added <a class="cite" href="#ref-5">5</a>.</p><p>Second, earthing removes charge from metal, not from the liquid. An earthed shell keeps the walls at earth potential; the liquid inside keeps its charge until its own conductivity lets it go. Earthing is still essential, because it stops the tank, the pipe and every metal part from charging up as isolated conductors, but it is not a control on the liquid. A loose metal object inside the tank, such as an unbonded float, is a separate and much more dangerous problem: it can collect charge from the liquid and spark.</p><p>Third, flow rate works twice. A faster transfer pushes more charge per second into the tank and also, usually, makes the filter generate more charge per cubic metre <a class="cite" href="#ref-4">4</a>. If the generated charge density rises roughly in proportion to velocity, the charge held in the tank rises with the square of the flow, and faster still, because a faster flow also spends less time relaxing in the pipe.</p><p><strong>A rough number first.</strong> Take TK-201 with the numbers from Section 2 and an illustrative charge of 150 µC/m³ leaving F-201. The relaxation time is τ = 2 × 8.85 × 10⁻¹² / 10⁻¹² ≈ 18 s; the 20 m of DN150 pipe holds about 0.37 m³, so at 150 m³/h (0.042 m³/s) the liquid spends 9 s in it and arrives with 150 × e^(−9/18) ≈ 90 µC/m³. The charge held in the tank is then about 90 × 10⁻⁶ × 0.042 × 18 ≈ 68 µC. With 4 m of liquid on a 113 m² floor (π × 6²), the flat-slab relation gives 68 × 10⁻⁶ × 4 / (2 × 2 × 8.85 × 10⁻¹² × 113) ≈ 68 kV, times a gap factor of 8/(8 + 2) = 0.8, so roughly 54 kV. That is about twice the 25 kV guide value and above even the 40 kV figure. The walls will lower it, but the order of magnitude says this transfer needs attention.</p><h2 id="industrial-application-case-study"><span class="secno">§ 5</span><span class="sectitle">Industrial Application: Case Study</span></h2><p>Now to TK-201 in detail. Figure 1 shows the receipt line: the transfer pump P-201 sends the solvent through the fine cartridge filter F-201, then through 20 m of DN150 pipe to a bottom inlet on TK-201. A conductivity analyser, AI-201, sits on the line after the filter. RV-201, a small relaxation vessel, is the option studied below and is not existing plant.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L10f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L10f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L10f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L10f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L10f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">TK-201 RECEIPT OF A LOW-CONDUCTIVITY FLAMMABLE LIQUID</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Where the charge is made (F-201), where it relaxes (pipe, RV-201) and where it accumulates (TK-201)</text>
+<path d="M 160.71,590.0 L 227.0,590.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 288.33,567.0 L 328.33,567.0 L 328.33,500.0 L 450,500.0 L 450.0,540.0" fill="none" marker-end="url(#L10f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 450.0,630.01 L 450,700 L 625.0,700.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 775.0,700.0 L 880,700.0 L 880,610.0 L 935.0,610.0" fill="none" marker-end="url(#L10f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1150.0,334.05 L 1150.14,297.01" fill="none" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="PI-1" id="L10f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(95,590) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(95,590) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.118" transform="translate(95,590) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(95,590) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PM-1" id="L10f0-P-201">
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="#ffffff" stroke="none" transform="translate(250,590) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(250,590) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M0,12H24" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(250,590) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M12,0H32" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(250,590) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M6,22.4L2,28H22L18,22.4" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(250,590) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="250.0" y="641.0">P-201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="250.0" y="658.0">TRANSFER PUMP</text>
+<g data-iso="X8116" id="L10f0-F-201">
+<path d="M21.26,21.26L0,21.26L0,92.13L42.52,92.13L42.52,21.26L21.26,21.26" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.260" transform="translate(450,585) rotate(0) scale(1.2701,1.2701) translate(-21.26,-56.69)"></path>
+<path d="M0,56.69L42.52,56.69" fill="none" stroke="#343a46" stroke-dasharray="7.54,7.54" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.260" transform="translate(450,585) rotate(0) scale(1.2701,1.2701) translate(-21.26,-56.69)"></path>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="start" x="490" y="560">F-201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" letter-spacing="0.4" text-anchor="start" x="490" y="577">FINE CARTRIDGE FILTER</text>
+<g data-iso="VS-2" id="L10f0-RV-201">
+<path d="M10.00,0.00L60.00,0.00C65.52,0.00,70.00,5.85,70.00,13.07C70.00,20.29,65.52,26.13,60.00,26.13L10.00,26.13C4.48,26.13,0.00,20.29,0.00,13.07C0.00,5.85,4.48,0.00,10.00,0.00Z" fill="#ffffff" stroke="none" transform="translate(700,700) rotate(0) scale(2.1429,2.1429) translate(-35.00,-13.07)"></path>
+<path d="M10.00,0.00L60.00,0.00C65.52,0.00,70.00,5.85,70.00,13.07C70.00,20.29,65.52,26.13,60.00,26.13L10.00,26.13C4.48,26.13,0.00,20.29,0.00,13.07C0.00,5.85,4.48,0.00,10.00,0.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(700,700) rotate(0) scale(2.1429,2.1429) translate(-35.00,-13.07)"></path>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="700" y="758">RV-201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="700" y="775">RELAXATION VOLUME (OPTION O1)</text>
+<g data-iso="TK-1" id="L10f0-TK-201">
+<path d="M0.00,51.20V8.00C0.00,3.00,9.00,0.00,20.00,0.00C31.00,0.00,40.00,3.00,40.00,8.00V51.20Z" fill="#ffffff" stroke="none" transform="translate(1060,480) rotate(0) scale(6.2500,6.2500) translate(-20.00,-25.60)"></path>
+<clippath id="L10f0-isoclip1"><path d="M 935.0,370.0 L 936.64,361.01 L 941.4,352.8 L 949.01,345.42 L 959.2,338.9 L 971.72,333.28 L 986.3,328.6 L 1002.68,324.89 L 1020.6,322.2 L 1039.79,320.56 L 1060.0,320.0 L 1080.21,320.56 L 1099.4,322.2 L 1117.32,324.89 L 1133.7,328.6 L 1148.28,333.28 L 1160.8,338.9 L 1170.99,345.42 L 1178.6,352.8 L 1183.36,361.01 L 1185.0,370.0 L 1185.0,640.0 L 935.0,640.0 Z"></path></clippath>
+<rect clip-path="url(#L10f0-isoclip1)" fill="#dce8f5" height="105.60000000000002" width="250.0" x="935.0" y="534.4"></rect>
+<path d="M0.00,51.20V8.00C0.00,3.00,9.00,0.00,20.00,0.00C31.00,0.00,40.00,3.00,40.00,8.00V51.20Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.256" transform="translate(1060,480) rotate(0) scale(6.2500,6.2500) translate(-20.00,-25.60)"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="940.0" x2="1180.0" y1="534.4" y2="534.4"></line>
+<line stroke="#5a6472" stroke-width="1.2" x1="1167.7750677506774" x2="1177.7750677506774" y1="352.0" y2="352.0"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1164.7750677506774" y="355.2">HH</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1175.0" x2="1185.0" y1="377.6" y2="377.6"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1172.0" y="380.8">H</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1175.0" x2="1185.0" y1="588.8" y2="588.8"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1172.0" y="592.0">L</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1175.0" x2="1185.0" y1="611.2" y2="611.2"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1172.0" y="614.4000000000001">LL</text>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="1060" y="690">TK-201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="1060" y="707">FIXED-ROOF STORAGE TANK</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="middle" x="1060" y="723">12 m dia × 12 m  |  steel, earthed</text>
+<g data-iso="X8088" id="L10f0-breather_valve">
+<path d="M35.43,10.62L49.6,3.54L49.6,17.71L21.25,3.54L21.25,17.71L35.43,10.62" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.945" transform="translate(1150,285) rotate(-90) scale(0.8467,0.8467) translate(-35.44,-10.46)"></path>
+<path d="M24.8,3.54C24.8,5.5,23.21,7.08,21.25,7.08C19.3,7.08,17.71,5.5,17.71,3.54C17.71,1.58,19.3,0,21.25,0C23.21,0,24.8,1.58,24.8,3.54" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.945" transform="translate(1150,285) rotate(-90) scale(0.8467,0.8467) translate(-35.44,-10.46)"></path>
+<path d="M53.14,17.36C53.14,19.32,51.56,20.9,49.6,20.9C47.64,20.9,46.06,19.32,46.06,17.36C46.06,15.4,47.64,13.82,49.6,13.82C51.56,13.82,53.14,15.4,53.14,17.36" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.945" transform="translate(1150,285) rotate(-90) scale(0.8467,0.8467) translate(-35.44,-10.46)"></path>
+</g>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="95" y="556">FROM SHIP / TRUCK</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="515" y="724">20 m DN150 to TK-201: ≈ 9 s residence</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="890" y="660">bottom inlet</text>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="start" x="1170" y="262">PVRV</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1060" y="420">vapour space</text>
+<text fill="#b02418" font-size="10.5" font-weight="normal" text-anchor="middle" x="1060" y="436">may be flammable</text>
+<text fill="#111418" font-size="10.5" font-weight="normal" text-anchor="middle" x="1060" y="600">charged liquid</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="1060" y="616">(relaxes with time constant τ)</text>
+<line stroke="#343a46" stroke-dasharray="3,3" stroke-width="1.2" x1="990" x2="990" y1="327.76" y2="527.4"></line>
+<rect fill="#ffffff" height="12" rx="3" stroke="#343a46" stroke-width="1.6" width="28" x="976" y="527.4"></rect>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1010" y="520.4">float + tape</text>
+<line stroke="#343a46" stroke-width="1.2" x1="990" x2="990" y1="327.76" y2="250"></line>
+<circle cx="990" cy="228" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="990" y="226">LG</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="990" y="240">201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="960" y="232">bond the float</text>
+<line stroke="#343a46" stroke-width="1.2" x1="565" x2="565" y1="700" y2="642"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="543" y="598"></rect>
+<circle cx="565" cy="620" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="565" y="618">AI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="565" y="632">201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="595" y="624">conductivity, pS/m</text>
+<line stroke="#343a46" stroke-width="1.4" x1="1165.0" x2="1165.0" y1="640.0" y2="656.0"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="1153.0" x2="1177.0" y1="656.0" y2="656.0"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="1157.0" x2="1173.0" y1="660.0" y2="660.0"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="1161.0" x2="1169.0" y1="664.0" y2="664.0"></line>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1183.0" y="666.0">earthed shell</text>
+<line stroke="#343a46" stroke-width="1.4" x1="420" x2="420" y1="640" y2="656"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="408" x2="432" y1="656" y2="656"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="412" x2="428" y1="660" y2="660"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="416" x2="424" y1="664" y2="664"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="420" x2="423.0" y1="640" y2="640"></line>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="800">Basis (illustrative): 150 m³/h, 2.2 m/s in DN150  |  liquid conductivity 1 pS/m, relaxation time ≈ 18 s  |  charge leaving F-201 ≈ 150 µC/m³</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="818">Conceptual PFD: isolation, relief beyond the PVRV, other instruments and line numbers are not shown. RV-201 is the option studied, not existing plant.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="115" y="891">Process liquid</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="290" x2="335" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="345" y="891">Vapour / vent</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="520" x2="565" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="575" y="891">DCS signal / lead</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="890">Rev A  |  conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—TK-201 receipt line: charge generated in F-201, relaxing in the pipe (and, as an option, in RV-201), accumulating in TK-201.</figcaption></figure><p class="table-caption"><span class="tabno">Table I.</span> TK-201 case basis (illustrative)</p><div class="table-wrap"><table class="data"><tr><th>Item</th><th class="num">Value</th><th class="num">Basis</th></tr><tr><td>Tank TK-201</td><td class="num">12 m diameter × 12 m high, fixed roof, floor area 113 m²</td><td class="num">illustrative</td></tr><tr><td>Flow</td><td class="num">150 m³/h (0.0417 m³/s); 2.23 m/s in DN150 Sch 40 (ID 154 mm)</td><td class="num">illustrative</td></tr><tr><td>Pipe after F-201</td><td class="num">20 m, 0.373 m³, residence 9.0 s</td><td class="num">illustrative</td></tr><tr><td>Conductivity κ</td><td class="num">1 pS/m; <i>ε</i><sub>r</sub> = 2; τ = 17.7 s</td><td class="num">typical of clean paraffinic solvents <a class="cite" href="#ref-3">3</a></td></tr><tr><td>Charge density leaving F-201, <i>q</i><sub>f</sub></td><td class="num">150 µC/m³ at 150 m³/h, assumed proportional to flow</td><td class="num">illustrative; measured values in fuel transfers reach tens of µC/m³ or more <a class="cite" href="#ref-8">8</a></td></tr><tr><td>Surface-potential guide value</td><td class="num">25 kV</td><td class="num"><a class="cite" href="#ref-3">3</a></td></tr><tr><td>Minimum ignition energy</td><td class="num">0.22 mJ</td><td class="num">as estimated for the Barton naphtha <a class="cite" href="#ref-1">1</a></td></tr></table></div><p><strong>Basis &amp; Assumptions.</strong></p><ol><li>All plant data are illustrative, not from any real site.</li><li>Charge leaving the filter is a single number, <i>q</i><sub>f</sub>, proportional to flow; in reality it depends on the filter medium, its condition, water content and additives.</li><li>Charge in the tank is spread uniformly through the liquid (ρ = Q/(A h)), the usual first assumption in tank-filling calculations.</li><li>The roof is treated as flat and earthed; the floor and wall are earthed; the cone of the roof and any internal structures are ignored.</li><li>The fill is long compared with τ (reaching 4 m takes about three hours), so Q has reached its steady value <i>Q</i><sub>ss</sub>. The start of filling, before the inlet is covered and while the liquid may jet or splash, is a separate case, handled by keeping the inlet velocity low until the inlet is well covered.</li><li>Charge generated inside the tank by settling water or entrained air is ignored. Both make matters worse <a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-4">4</a>.</li></ol><p><strong>Worked calculation.</strong></p><p>Step 1, relaxation time, Eq. (1): τ = 2 × 8.854 × 10⁻¹² / (1 × 10⁻¹²) = 17.7 s.</p><p>Step 2, charge reaching the tank, Eq. (3): <i>t</i><sub>res</sub> = 0.373 / 0.0417 = 9.0 s; <i>q</i><sub>in</sub> = 150 × e^(−9.0/17.7) = 90.5 µC/m³. The charging current into the tank is <i>q</i><sub>in</sub> V̇ = 90.5 × 10⁻⁶ × 0.0417 = 3.77 µA.</p><p>Step 3, charge held in the liquid, Eq. (4): <i>Q</i><sub>ss</sub> = 3.77 × 10⁻⁶ × 17.7 = 66.8 µC, reached within about 3τ ≈ 53 s of the start.</p><p>Step 4, flat-slab potential, Eq. (5), at h = 4 m: Q h / (2 <i>ε</i><sub>r</sub> ε₀ A) = 66.8 × 10⁻⁶ × 4 / (2 × 2 × 8.854 × 10⁻¹² × 113.1) = 66.7 kV; gap factor 8/(8 + 4/2) = 0.80; <i>V</i><sub>s</sub> = 53.3 kV.</p><p>Step 5, the real tank shape. To include the walls we solve Poisson's equation, the general law relating charge density to potential, over the actual tank shape:</p><aside class="gloss eqnote">Poisson'S Equation</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mo>⋅</mo><mrow><mo fence="true">(</mo><mi>ε</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mi>V</mi><mo fence="true">)</mo></mrow><mo>=</mo><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\nabla\cdot\left(\varepsilon\,\nabla V\right) = -\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">∇</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∇</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord mathnormal">ρ</span></span></span></span></span><span class="eqno">(7)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mi>Q</mi><mrow><mi>A</mi><mtext> </mtext><mi>h</mi></mrow></mfrac><mtext> (liquid)</mtext><mo separator="true">,</mo><mtext>  </mtext><mn>0</mn><mtext> (vapour)</mtext></mrow><annotation encoding="application/x-tex">\rho = \frac{Q}{A\,h}\ \text{(liquid)},\ \ 0\ \text{(vapour)}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace"> </span><span class="mord text"><span class="mord">(liquid)</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mspace"> </span><span class="mord text"><span class="mord">(vapour)</span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> = </span><span class="w-def">volume charge density</span><span class="w-unit">, C/m³</span>.</div></div></div><p>where V is the potential and ε the local permittivity (liquid or vapour). Eq. (7) was solved numerically on an axisymmetric grid of the tank (60 radial × 120 vertical cells), with <i>ε</i><sub>r</sub> = 2 below the surface, 1 above, and all walls at zero volts, for liquid depths from 0.5 m to 11.5 m. Two checks: for a very wide tank (300 m diameter) the solver reproduces the flat-slab value to within 0.2 %, and doubling the grid changes the TK-201 result by 0.2 %. Figure 2 shows the result.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.915273 281.520898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-06T03:49:45.164614</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L10f1-figure_1">
+<g id="L10f1-patch_1">
+<path d="M 0 281.520898 
+L 511.915273 281.520898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L10f1-axes_1">
+<g id="L10f1-patch_2">
+<path d="M 44.502148 239.88 
+L 496.594648 239.88 
+L 496.594648 8.64 
+L 44.502148 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L10f1-matplotlib.axis_1">
+<g id="L10f1-xtick_1">
+<g id="L10f1-line2d_1">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 239.88 
+L 44.502148 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L10f1-mf07d1557ae" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 254.857539)" x="44.502148" y="254.857539">0</text>
+</g>
+</g>
+<g id="L10f1-xtick_2">
+<g id="L10f1-line2d_3">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 119.850898 239.88 
+L 119.850898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="119.850898" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 119.850898 254.857539)" x="119.850898" y="254.857539">2</text>
+</g>
+</g>
+<g id="L10f1-xtick_3">
+<g id="L10f1-line2d_5">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 195.199648 239.88 
+L 195.199648 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="195.199648" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 195.199648 254.857539)" x="195.199648" y="254.857539">4</text>
+</g>
+</g>
+<g id="L10f1-xtick_4">
+<g id="L10f1-line2d_7">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 270.548398 239.88 
+L 270.548398 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="270.548398" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 270.548398 254.857539)" x="270.548398" y="254.857539">6</text>
+</g>
+</g>
+<g id="L10f1-xtick_5">
+<g id="L10f1-line2d_9">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 345.897148 239.88 
+L 345.897148 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="345.897148" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 345.897148 254.857539)" x="345.897148" y="254.857539">8</text>
+</g>
+</g>
+<g id="L10f1-xtick_6">
+<g id="L10f1-line2d_11">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 421.245898 239.88 
+L 421.245898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="421.245898" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 421.245898 254.857539)" x="421.245898" y="254.857539">10</text>
+</g>
+</g>
+<g id="L10f1-xtick_7">
+<g id="L10f1-line2d_13">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 496.594648 239.88 
+L 496.594648 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.594648" xlink:href="#L10f1-mf07d1557ae" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.594648 254.857539)" x="496.594648" y="254.857539">12</text>
+</g>
+</g>
+<g id="L10f1-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 270.548398 270.118203)" x="270.548398" y="270.118203">Liquid depth in TK-201, m</text>
+</g>
+</g>
+<g id="L10f1-matplotlib.axis_2">
+<g id="L10f1-ytick_1">
+<g id="L10f1-line2d_15">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 239.88 
+L 496.594648 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L10f1-m991a571f8c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="239.88"></use>
+</g>
+</g>
+<g id="L10f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 243.86877)" x="37.502148" y="243.86877">0</text>
+</g>
+</g>
+<g id="L10f1-ytick_2">
+<g id="L10f1-line2d_17">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 207.763333 
+L 496.594648 207.763333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="207.763333"></use>
+</g>
+</g>
+<g id="L10f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 211.752103)" x="37.502148" y="211.752103">10</text>
+</g>
+</g>
+<g id="L10f1-ytick_3">
+<g id="L10f1-line2d_19">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 175.646667 
+L 496.594648 175.646667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="175.646667"></use>
+</g>
+</g>
+<g id="L10f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 179.635436)" x="37.502148" y="179.635436">20</text>
+</g>
+</g>
+<g id="L10f1-ytick_4">
+<g id="L10f1-line2d_21">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 143.53 
+L 496.594648 143.53 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="143.53"></use>
+</g>
+</g>
+<g id="L10f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 147.51877)" x="37.502148" y="147.51877">30</text>
+</g>
+</g>
+<g id="L10f1-ytick_5">
+<g id="L10f1-line2d_23">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 111.413333 
+L 496.594648 111.413333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="111.413333"></use>
+</g>
+</g>
+<g id="L10f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 115.402103)" x="37.502148" y="115.402103">40</text>
+</g>
+</g>
+<g id="L10f1-ytick_6">
+<g id="L10f1-line2d_25">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 79.296667 
+L 496.594648 79.296667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="79.296667"></use>
+</g>
+</g>
+<g id="L10f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 83.285436)" x="37.502148" y="83.285436">50</text>
+</g>
+</g>
+<g id="L10f1-ytick_7">
+<g id="L10f1-line2d_27">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 47.18 
+L 496.594648 47.18 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="47.18"></use>
+</g>
+</g>
+<g id="L10f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 51.16877)" x="37.502148" y="51.16877">60</text>
+</g>
+</g>
+<g id="L10f1-ytick_8">
+<g id="L10f1-line2d_29">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 15.063333 
+L 496.594648 15.063333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L10f1-m991a571f8c" y="15.063333"></use>
+</g>
+</g>
+<g id="L10f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 19.052103)" x="37.502148" y="19.052103">70</text>
+</g>
+</g>
+<g id="L10f1-text_17">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Liquid-surface potential, kV</text>
+</g>
+</g>
+<g id="L10f1-patch_3">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 175.646667 
+L 496.594648 175.646667 
+L 496.594648 111.413333 
+L 44.502148 111.413333 
+z
+" style="fill: #f6e3cf; opacity: 0.6"></path>
+</g>
+<g id="L10f1-line2d_31">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 44.502148 159.588333 
+L 496.594648 159.588333 
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.2"></path>
+</g>
+<g id="L10f1-line2d_32">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 63.339336 213.686163 
+L 82.176523 188.680705 
+L 101.013711 164.94285 
+L 119.850898 142.559026 
+L 138.688086 121.6237 
+L 157.525273 102.240336 
+L 176.362461 84.522493 
+L 195.199648 68.595085 
+L 214.036836 54.595837 
+L 232.874023 42.676973 
+L 251.711211 33.007172 
+L 270.548398 25.773856 
+L 289.385586 21.185868 
+L 308.222773 19.476617 
+L 327.059961 20.907808 
+L 345.897148 25.773856 
+L 364.734336 34.407169 
+L 383.571523 47.184471 
+L 402.408711 64.534451 
+L 421.245898 86.94704 
+L 440.083086 114.98475 
+L 458.920273 149.296632 
+L 477.757461 190.635587 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L10f1-line2d_33">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 63.339336 214.691037 
+L 82.176523 192.767667 
+L 101.013711 174.845447 
+L 119.850898 161.4826 
+L 138.688086 152.516652 
+L 157.525273 147.269307 
+L 176.362461 144.909265 
+L 195.199648 144.665493 
+L 214.036836 145.90638 
+L 232.874023 148.149166 
+L 251.711211 151.041918 
+L 270.548398 154.338892 
+L 289.385586 157.878012 
+L 308.222773 161.563514 
+L 327.059961 165.354548 
+L 345.897148 169.259944 
+L 364.734336 173.339733 
+L 383.571523 177.715169 
+L 402.408711 182.591531 
+L 421.245898 188.303633 
+L 440.083086 195.408298 
+L 458.920273 204.886844 
+L 477.757461 218.628429 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_34">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 63.339336 232.206218 
+L 82.176523 225.527294 
+L 101.013711 220.067315 
+L 119.850898 215.996342 
+L 138.688086 213.264879 
+L 157.525273 211.666283 
+L 176.362461 210.947299 
+L 195.199648 210.873034 
+L 214.036836 211.251069 
+L 232.874023 211.93433 
+L 251.711211 212.815603 
+L 270.548398 213.820022 
+L 289.385586 214.89821 
+L 308.222773 216.020993 
+L 327.059961 217.175926 
+L 345.897148 218.365699 
+L 364.734336 219.608601 
+L 383.571523 220.941572 
+L 402.408711 222.427148 
+L 421.245898 224.167332 
+L 440.083086 226.331759 
+L 458.920273 229.219384 
+L 477.757461 233.405739 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-line2d_35">
+<path clip-path="url(#L10f1-pb7fc4c80d8)" d="M 63.339336 236.081682 
+L 82.176523 232.775792 
+L 101.013711 230.073248 
+L 119.850898 228.058225 
+L 138.688086 226.706223 
+L 157.525273 225.914961 
+L 176.362461 225.559083 
+L 195.199648 225.522324 
+L 214.036836 225.709441 
+L 232.874023 226.047637 
+L 251.711211 226.483844 
+L 270.548398 226.981004 
+L 289.385586 227.514678 
+L 308.222773 228.070426 
+L 327.059961 228.642087 
+L 345.897148 229.230994 
+L 364.734336 229.846197 
+L 383.571523 230.505982 
+L 402.408711 231.241303 
+L 421.245898 232.102648 
+L 440.083086 233.173981 
+L 458.920273 234.603279 
+L 477.757461 236.675413 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 2.2"></path>
+</g>
+<g id="L10f1-patch_4">
+<path d="M 44.502148 239.88 
+L 44.502148 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-patch_5">
+<path d="M 44.502148 239.88 
+L 496.594648 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #9a5a14" transform="rotate(-0 489.059773 155.734333)" x="489.059773" y="155.734333">25 kV guide value</text>
+</g>
+<g id="L10f1-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #9a5a14" transform="rotate(-0 489.059773 119.121333)" x="489.059773" y="119.121333">published thresholds 20–40 kV</text>
+</g>
+<g id="L10f1-legend_1">
+<g id="L10f1-line2d_36">
+<path d="M 53.052148 21.083516 
+L 62.552148 21.083516 
+L 72.052148 21.083516 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L10f1-text_20">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 24.408516)" x="79.652148" y="24.408516">Base, flat-slab estimate (no walls)</text>
+</g>
+<g id="L10f1-line2d_37">
+<path d="M 53.052148 35.334258 
+L 62.552148 35.334258 
+L 72.052148 35.334258 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 38.659258)" x="79.652148" y="38.659258">Base: 150 m³/h, 9 s after F-201</text>
+</g>
+<g id="L10f1-line2d_38">
+<path d="M 53.052148 49.585 
+L 62.552148 49.585 
+L 72.052148 49.585 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f1-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 52.91)" x="79.652148" y="52.91">O1: 30 s residence (RV-201)</text>
+</g>
+<g id="L10f1-line2d_39">
+<path d="M 53.052148 63.835742 
+L 62.552148 63.835742 
+L 72.052148 63.835742 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 2.2"></path>
+</g>
+<g id="L10f1-text_23">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 67.160742)" x="79.652148" y="67.160742">O2: 75 m³/h</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L10f1-pb7fc4c80d8">
+<rect height="231.24" width="452.0925" x="44.502148" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Liquid-surface potential in TK-201 against liquid depth, for the base case and two options, with the flat-slab estimate for comparison.</figcaption></figure><p>The walls matter a great deal: at 4 m depth they bring the surface potential down from the slab's 53.3 kV to 29.6 kV, a factor of 0.56. For a shallow layer the charge sits close to the earthed floor, which dominates, so the slab is close at low levels; once the liquid depth becomes comparable with the tank radius, the walls take over and the slab is far off. The detailed peak, 29.6 kV, occurs at about one third full (3.5–4.5 m of liquid). Below that the charge is packed into a shallow layer close to the earthed floor; above it the charge is spread through more liquid and the roof gets closer.</p><aside class="box result"><div class="box-label">Result</div><p>At 150 m³/h with 9 s of pipe after F-201, TK-201's liquid surface peaks at about 30 kV at one third full, above the 25 kV guide value. The rough flat-slab number (about 53 kV) had the right order of magnitude but overstated the peak by a factor of 1.8, because it ignored the earthed walls. A loose 10 pF float at 30 kV would carry ½ × 10 × 10⁻¹² × (29,650)² = 4.4 mJ, twenty times the 0.22 mJ minimum ignition energy.</p></aside><h2 id="the-economic-dimension"><span class="secno">§ 6</span><span class="sectitle">The Economic Dimension</span></h2><p>Four options are on the table, and they break different links of the chain. O1 adds a relaxation volume (RV-201, or about 47 m of extra DN150 pipe; 0.88 m³ either way) so that the liquid spends 30 s between F-201 and the tank. O2 halves the transfer rate to 75 m³/h. O3 doses a static dissipater additive to raise conductivity to 50 pS/m. O4 blankets the tank with nitrogen so the vapour space is never flammable, leaving the charge untouched. Costs are annualised with a capital recovery factor:</p><aside class="gloss eqnote">Annualised Cost</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext>ann</mtext></msub><mo>=</mo><mtext>CRF</mtext><mo>⋅</mo><mtext>CAPEX</mtext><mo>+</mo><mtext>OPEX</mtext></mrow><annotation encoding="application/x-tex">C_\text{ann} = \text{CRF}\cdot\text{CAPEX} + \text{OPEX}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ann</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">CRF</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">CAPEX</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">OPEX</span></span></span></span></span></span><span class="eqno">(8)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CRF</mtext><mo>=</mo><mfrac><mrow><mi>i</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{CRF} = \frac{i\,(1+i)^n}{(1+i)^n - 1}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">CRF</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">i</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">i</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext>ann</mtext></msub></mrow><annotation encoding="application/x-tex">C_\text{ann}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">ann</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">annualised cost</span><span class="w-unit">, USD/y</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CRF</mtext><mo separator="true">,</mo><mtext> </mtext><mi>i</mi><mo separator="true">,</mo><mtext> </mtext><mi>n</mi></mrow><annotation encoding="application/x-tex">\text{CRF},\ i,\ n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">CRF</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span> = </span><span class="w-def">capital recovery factor; discount rate; life</span><span class="w-unit">, –; –; years</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CAPEX</mtext><mo separator="true">,</mo><mtext> OPEX</mtext></mrow><annotation encoding="application/x-tex">\text{CAPEX},\ \text{OPEX}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">CAPEX</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">OPEX</span></span></span></span></span> = </span><span class="w-def">capital cost; operating cost per year</span><span class="w-unit">, USD; USD/y</span>.</div></div></div><p>With i = 10 % and n = 15 years, CRF = 0.131. The tank receives 300,000 m³ a year (2,000 h of pumping at 150 m³/h).</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="267.120898pt" role="img" version="1.1" viewbox="0 0 511.913398 267.120898" width="511.913398pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-06T03:49:45.222120</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L10f2-figure_1">
+<g id="L10f2-patch_1">
+<path d="M 0 267.120898 
+L 511.913398 267.120898 
+L 511.913398 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L10f2-axes_1">
+<g id="L10f2-patch_2">
+<path d="M 51.182773 225.48 
+L 496.592773 225.48 
+L 496.592773 12.62877 
+L 51.182773 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L10f2-matplotlib.axis_1">
+<g id="L10f2-xtick_1">
+<g id="L10f2-line2d_1">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 225.48 
+L 51.182773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L10f2-md800c584b4" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.182773 240.457539)" x="51.182773" y="240.457539">0</text>
+</g>
+</g>
+<g id="L10f2-xtick_2">
+<g id="L10f2-line2d_3">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 125.417773 225.48 
+L 125.417773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="125.417773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 125.417773 240.457539)" x="125.417773" y="240.457539">10</text>
+</g>
+</g>
+<g id="L10f2-xtick_3">
+<g id="L10f2-line2d_5">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 199.652773 225.48 
+L 199.652773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="199.652773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 199.652773 240.457539)" x="199.652773" y="240.457539">20</text>
+</g>
+</g>
+<g id="L10f2-xtick_4">
+<g id="L10f2-line2d_7">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 273.887773 225.48 
+L 273.887773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="273.887773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 273.887773 240.457539)" x="273.887773" y="240.457539">30</text>
+</g>
+</g>
+<g id="L10f2-xtick_5">
+<g id="L10f2-line2d_9">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 348.122773 225.48 
+L 348.122773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="348.122773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 348.122773 240.457539)" x="348.122773" y="240.457539">40</text>
+</g>
+</g>
+<g id="L10f2-xtick_6">
+<g id="L10f2-line2d_11">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 422.357773 225.48 
+L 422.357773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="422.357773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 422.357773 240.457539)" x="422.357773" y="240.457539">50</text>
+</g>
+</g>
+<g id="L10f2-xtick_7">
+<g id="L10f2-line2d_13">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 496.592773 225.48 
+L 496.592773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.592773" xlink:href="#L10f2-md800c584b4" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.592773 240.457539)" x="496.592773" y="240.457539">60</text>
+</g>
+</g>
+<g id="L10f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 273.887773 255.718203)" x="273.887773" y="255.718203">Residence time between filter and tank, s</text>
+</g>
+</g>
+<g id="L10f2-matplotlib.axis_2">
+<g id="L10f2-ytick_1">
+<g id="L10f2-line2d_15">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 225.48 
+L 496.592773 225.48 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L10f2-m455ef59e36" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="225.48"></use>
+</g>
+</g>
+<g id="L10f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 229.46877)" x="44.182773" y="229.46877">0</text>
+</g>
+</g>
+<g id="L10f2-ytick_2">
+<g id="L10f2-line2d_17">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 182.909754 
+L 496.592773 182.909754 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="182.909754"></use>
+</g>
+</g>
+<g id="L10f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 186.898523)" x="44.182773" y="186.898523">20</text>
+</g>
+</g>
+<g id="L10f2-ytick_3">
+<g id="L10f2-line2d_19">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 140.339508 
+L 496.592773 140.339508 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="140.339508"></use>
+</g>
+</g>
+<g id="L10f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 144.328277)" x="44.182773" y="144.328277">40</text>
+</g>
+</g>
+<g id="L10f2-ytick_4">
+<g id="L10f2-line2d_21">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 97.769262 
+L 496.592773 97.769262 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="97.769262"></use>
+</g>
+</g>
+<g id="L10f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 101.758031)" x="44.182773" y="101.758031">60</text>
+</g>
+</g>
+<g id="L10f2-ytick_5">
+<g id="L10f2-line2d_23">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 55.199016 
+L 496.592773 55.199016 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="55.199016"></use>
+</g>
+</g>
+<g id="L10f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 59.187785)" x="44.182773" y="59.187785">80</text>
+</g>
+</g>
+<g id="L10f2-ytick_6">
+<g id="L10f2-line2d_25">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 12.62877 
+L 496.592773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L10f2-m455ef59e36" y="12.62877"></use>
+</g>
+</g>
+<g id="L10f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 16.617539)" x="44.182773" y="16.617539">100</text>
+</g>
+</g>
+<g id="L10f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 119.054385)" x="17.378203" y="119.054385">Charge still on the liquid, %</text>
+</g>
+</g>
+<g id="L10f2-line2d_27">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 12.62877 
+L 56.764352 21.477227 
+L 62.345931 29.957845 
+L 67.92751 38.085914 
+L 73.509089 45.876091 
+L 79.090668 53.342421 
+L 85.788563 61.893457 
+L 92.486458 70.019714 
+L 99.184352 77.742295 
+L 105.882247 85.081253 
+L 112.580142 92.055643 
+L 119.278037 98.683576 
+L 125.975931 104.982263 
+L 132.673826 110.968059 
+L 139.371721 116.656507 
+L 146.069616 122.062378 
+L 152.76751 127.199709 
+L 159.465405 132.08184 
+L 166.1633 136.721449 
+L 173.97751 141.843842 
+L 181.791721 146.670615 
+L 189.605931 151.218827 
+L 197.420142 155.504554 
+L 205.234352 159.542946 
+L 213.048563 163.348276 
+L 221.979089 167.42906 
+L 230.909616 171.241821 
+L 239.840142 174.804161 
+L 248.770668 178.132528 
+L 257.701194 181.242289 
+L 267.748037 184.497309 
+L 277.794879 187.512823 
+L 287.841721 190.306456 
+L 299.004879 193.170076 
+L 310.168037 195.800557 
+L 322.44751 198.447417 
+L 334.726984 200.858226 
+L 348.122773 203.24367 
+L 361.518563 205.398004 
+L 376.030668 207.49698 
+L 390.542773 209.37657 
+L 406.171194 211.181644 
+L 422.915931 212.891736 
+L 440.776984 214.491016 
+L 459.754352 215.968233 
+L 480.964352 217.385522 
+L 496.592773 218.292852 
+L 496.592773 218.292852 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_28">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 12.62877 
+L 54.531721 28.290406 
+L 57.880668 42.799655 
+L 61.229616 56.241311 
+L 64.578563 68.693928 
+L 67.92751 80.230278 
+L 71.276458 90.917782 
+L 74.625405 100.818897 
+L 77.974352 109.991485 
+L 81.3233 118.489153 
+L 84.672247 126.361561 
+L 88.021194 133.654716 
+L 91.370142 140.411238 
+L 94.719089 146.670615 
+L 98.068037 152.469425 
+L 101.416984 157.841558 
+L 104.765931 162.818408 
+L 108.114879 167.42906 
+L 111.463826 171.70046 
+L 114.812773 175.657569 
+L 118.161721 179.323514 
+L 121.510668 182.719717 
+L 124.859616 185.866027 
+L 129.324879 189.703968 
+L 133.790142 193.170076 
+L 138.255405 196.300375 
+L 142.720668 199.127399 
+L 147.185931 201.680532 
+L 151.651194 203.986308 
+L 156.116458 206.068692 
+L 161.698037 208.390297 
+L 167.279616 210.434237 
+L 172.861194 212.23372 
+L 178.442773 213.817983 
+L 185.140668 215.471032 
+L 191.838563 216.889766 
+L 199.652773 218.292852 
+L 207.466984 219.466765 
+L 216.39751 220.575489 
+L 226.444352 221.580408 
+L 237.60751 222.457414 
+L 249.886984 223.196116 
+L 264.399089 223.84001 
+L 282.260142 224.389021 
+L 303.470142 224.807644 
+L 331.378037 225.12437 
+L 371.565405 225.337868 
+L 440.776984 225.45071 
+L 496.592773 225.471806 
+L 496.592773 225.471806 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_29">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 12.62877 
+L 53.415405 45.876091 
+L 55.648037 73.930187 
+L 57.880668 97.602239 
+L 60.1133 117.576721 
+L 62.345931 134.431192 
+L 64.578563 148.652999 
+L 66.811194 160.653362 
+L 69.043826 170.77927 
+L 71.276458 179.323514 
+L 73.509089 186.533148 
+L 75.741721 192.616639 
+L 77.974352 197.74989 
+L 80.206984 202.081328 
+L 82.439616 205.736196 
+L 84.672247 208.820174 
+L 86.904879 211.422436 
+L 89.13751 213.618225 
+L 91.370142 215.471032 
+L 93.602773 217.034431 
+L 95.835405 218.353627 
+L 98.068037 219.466765 
+L 101.416984 220.819123 
+L 104.765931 221.86734 
+L 108.114879 222.679817 
+L 112.580142 223.486273 
+L 117.045405 224.060469 
+L 122.626984 224.551581 
+L 129.324879 224.92222 
+L 139.371721 225.220259 
+L 153.883826 225.393881 
+L 182.908037 225.470533 
+L 357.0533 225.48 
+L 496.592773 225.48 
+L 496.592773 225.48 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_30">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 51.182773 12.62877 
+L 52.299089 86.268468 
+L 53.415405 134.431192 
+L 54.531721 165.931159 
+L 55.648037 186.533148 
+L 56.764352 200.007509 
+L 57.880668 208.820174 
+L 58.996984 214.583939 
+L 60.1133 218.353627 
+L 61.229616 220.819123 
+L 62.345931 222.431637 
+L 63.462247 223.486273 
+L 64.578563 224.176039 
+L 65.694879 224.627167 
+L 67.92751 225.115194 
+L 70.160142 225.323951 
+L 74.625405 225.451447 
+L 90.253826 225.479925 
+L 496.592773 225.48 
+L 496.592773 225.48 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-line2d_31">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 117.994273 225.48 
+L 117.994273 12.62877 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L10f2-line2d_32">
+<path clip-path="url(#L10f2-p53d1ef1263)" d="M 273.887773 225.48 
+L 273.887773 12.62877 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L10f2-patch_3">
+<path d="M 51.182773 225.48 
+L 51.182773 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-patch_4">
+<path d="M 51.182773 225.48 
+L 496.592773 225.48 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-text_16">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 123.933073 29.656868)" x="123.933073" y="29.656868">9 s: existing pipe</text>
+</g>
+<g id="L10f2-text_17">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 279.826573 29.656868)" x="279.826573" y="29.656868">30 s: common minimum</text>
+</g>
+<g id="L10f2-legend_1">
+<g id="L10f2-text_18">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 393.928203 93.021045)" x="393.928203" y="93.021045">Conductivity</text>
+</g>
+<g id="L10f2-line2d_33">
+<path d="M 359.528555 103.946787 
+L 369.028555 103.946787 
+L 378.528555 103.946787 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.128555 107.271787)" x="386.128555" y="107.271787">1 pS/m  (τ = 17.7 s)</text>
+</g>
+<g id="L10f2-line2d_34">
+<path d="M 359.528555 118.197529 
+L 369.028555 118.197529 
+L 378.528555 118.197529 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-text_20">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.128555 121.522529)" x="386.128555" y="121.522529">3 pS/m  (τ = 5.9 s)</text>
+</g>
+<g id="L10f2-line2d_35">
+<path d="M 359.528555 132.448271 
+L 369.028555 132.448271 
+L 378.528555 132.448271 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.128555 135.773271)" x="386.128555" y="135.773271">10 pS/m  (τ = 1.8 s)</text>
+</g>
+<g id="L10f2-line2d_36">
+<path d="M 359.528555 146.699014 
+L 369.028555 146.699014 
+L 378.528555 146.699014 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L10f2-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.128555 150.024014)" x="386.128555" y="150.024014">50 pS/m  (τ = 0.35 s)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L10f2-p53d1ef1263">
+<rect height="212.85123" width="445.41" x="51.182773" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Charge still on the liquid against residence time between filter and tank, for four conductivities: at 1 pS/m even 30 s leaves 18 %; at 10 pS/m and above, 9 s is ample.</figcaption></figure><p class="table-caption"><span class="tabno">Table II.</span> Options compared (illustrative prices)</p><div class="table-wrap"><table class="data"><tr><th>Option</th><th class="num">What it changes</th><th class="num">Peak surface potential, kV</th><th class="num">10 pF float, mJ</th><th class="num">CAPEX, USD</th><th class="num">OPEX, USD/y</th><th class="num">Annualised, USD/y</th></tr><tr><td>Base</td><td class="num">—</td><td class="num">29.6</td><td class="num">4.4</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr><tr><td>O1 Relaxation volume, 30 s</td><td class="num">charge relaxes before the tank</td><td class="num">9.0</td><td class="num">0.41</td><td class="num">40,000</td><td class="num">2,000</td><td class="num">7,300</td></tr><tr><td>O2 Rate cut to 75 m³/h</td><td class="num">less charge made and delivered</td><td class="num">4.5</td><td class="num">0.10</td><td class="num">0</td><td class="num">+2,000 h/y of line time</td><td class="num">breakeven ≈ 3.6 USD per hour of line time vs O1</td></tr><tr><td>O3 Additive to 50 pS/m</td><td class="num">relaxation time 0.35 s</td><td class="num">≈ 0</td><td class="num">≈ 0</td><td class="num">15,000</td><td class="num">18,000</td><td class="num">20,000</td></tr><tr><td>O4 Nitrogen blanket</td><td class="num">removes the flammable atmosphere</td><td class="num">29.6</td><td class="num">4.4</td><td class="num">60,000</td><td class="num">53,500</td><td class="num">61,400</td></tr></table></div><p>Illustrative prices: O1 installed cost 40,000 USD plus 2,000 USD/y upkeep; O3 additive at 2 g/m³ and 25 USD/kg (15,000 USD/y) plus 3,000 USD/y testing and a 15,000 USD dosing skid; O4 nitrogen at 1.1 Nm³ per m³ withdrawn (including breathing) and 0.15 USD/Nm³ plus 4,000 USD/y for oxygen analysers, with 60,000 USD CAPEX. All are assumptions for comparison, not quotes.</p><aside class="box result"><div class="box-label">Result</div><p>The relaxation volume (O1) is the cheapest control that removes the hazard at source: about 7,300 USD a year, a third of the additive and an eighth of the nitrogen blanket. Halving the rate (O2) costs no money but adds 2,000 hours a year of line occupancy; if an hour of line time is worth more than about 3.6 USD, O2 is the dearer option, so it only makes sense where the line is idle most of the time.</p></aside><aside class="gloss"><b>switch loading</b> Loading a less volatile product into a tank or compartment that still holds vapour from a more volatile one, which can create a flammable headspace.</aside><aside class="box note"><div class="box-label">Note</div><p>Cost is not the whole story. O1 leaves the surface at 9 kV, safe for brush discharges but not for a loose 10 pF float, which would still carry 0.41 mJ, about twice the minimum ignition energy; bonding or removing the float costs almost nothing and is needed whatever else is chosen. O3 may be unacceptable to solvent customers, additive is depleted in storage, a specification minimum reduces the risk without eliminating it <a class="cite" href="#ref-5">5</a>, and at low dose an additive can raise charge generation: one study found charging increased as conductivity rose to about 40 pS/m <a class="cite" href="#ref-6">6</a>, uncomfortably close to the 50 pS/m target, so an underdosed or depleted product can be worse than an untreated one. O4 does not lower the voltage at all; it removes the fuel–air mixture, which makes it the right answer for products whose headspace is likely to sit in the flammable range (intermediate-volatility naphthas and solvents, warm low-flash products, switch loading) when the receipt rate cannot be controlled. Very volatile products often keep a headspace too rich to burn in a fixed-roof tank, but not reliably during the first fill.</p></aside><h2 id="cross-disciplinary-connection"><span class="secno">§ 7</span><span class="sectitle">Cross-Disciplinary Connection</span></h2><p><strong>Electrical: what "earthed" means for static.</strong> For static electricity, an item counts as earthed when its charge leaks away quickly: guidance treats a time constant (resistance to earth times capacitance) below about 0.1 s as adequate <a class="cite" href="#ref-3">3</a>. The time constant of a connection is</p><aside class="gloss eqnote">Earthing Time Constant</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>e</mi></msub><mo>=</mo><msub><mi>R</mi><mi>e</mi></msub><mtext> </mtext><msub><mi>C</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">\tau_e = R_e\,C_e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(9)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>e</mi></msub><mo>=</mo><mi>I</mi><mtext> </mtext><msub><mi>R</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">V_e = I\,R_e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">\tau_e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">earthing time constant</span><span class="w-unit">, s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>e</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>C</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">R_e,\ C_e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">resistance to earth; capacitance of the item</span><span class="w-unit">, Ω; F</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>e</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>I</mi></mrow><annotation encoding="application/x-tex">V_e,\ I</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> = </span><span class="w-def">potential rise of the item; charging current</span><span class="w-unit">, V; A</span>.</div></div></div><p>where <i>R</i><sub>e</sub> is the resistance to earth, <i>C</i><sub>e</sub> the capacitance of the item and I the charging current. TK-201's shell, with an illustrative capacitance of 1 nF and even a poor 1 MΩ to earth, has <i>τ</i><sub>e</sub> = 1 ms and rises only 3.8 V above earth when carrying the full 3.77 µA charging current. That is why static earthing needs nothing like the low resistance of a power-system earth, and also why a perfect earth does nothing for the 30 kV on the liquid.</p><p>The contrast with a conductive liquid is instructive. In a second 2007 incident at Barton Solvents, in Des Moines, Iowa, a steel tote was being top-filled with ethyl acetate, a conductive solvent. The nozzle, hose, pump and a steel weight hung on the nozzle were not bonded to the earthed tote, and a static spark between them most likely ignited the vapour; the warehouse was destroyed <a class="cite" href="#ref-2">2</a>. For a conductive liquid, bonding every metal part is the cure. For a static accumulator it is necessary but not sufficient.</p><p><strong>Instrumentation.</strong> The level gauge is part of the static design. A float on a tape or wire, like TK-201's LG-201, becomes an isolated conductor the moment its bonding is lost, and the CSB urged companies to replace or modify loose-linkage floats and bond them <a class="cite" href="#ref-1">1</a>. A conductivity analyser such as AI-201, using one of the standard test methods for fuels <a class="cite" href="#ref-9">9</a>, turns "is this product an accumulator today?" into a measured number, but conductivity depends strongly on temperature and on additive depletion, so it should be read at delivery conditions <a class="cite" href="#ref-5">5</a>. Gauging or sampling through a roof hatch introduces a conductor into the vapour space; guidance calls for a waiting time, which for a low-conductivity liquid after mixing or settling can be as long as 30 minutes <a class="cite" href="#ref-3">3</a>.</p><h2 id="engineering-judgment"><span class="secno">§ 8</span><span class="sectitle">Engineering Judgment</span></h2><p><strong>Scenario.</strong> A terminal replaces a coarse strainer on a solvent receipt line with a 10-micron cartridge filter to meet a customer's cleanliness specification. It is handled as a like-for-like maintenance change. Two months later the same line starts receiving a more highly refined grade from a new supplier. One morning a gauger, dipping a tank about ten minutes after a receipt stops, reports a sharp crack and a faint blue flash at the dip hatch. Nothing ignites. How do you investigate?</p><ol><li><strong>Make it safe first.</strong> Stop gauging and sampling on the affected tanks during and after receipts until the cause is known; check that the dip tape, sample can and gauger's footwear are bonded or earthed.</li><li><strong>Measure the liquid, not the paperwork.</strong> Take conductivity on the new grade at the delivery temperature, on several cargoes; compare with the old grade. A drop from tens of pS/m to a few pS/m changes the relaxation time tenfold.</li><li><strong>Find the new charge generator.</strong> List everything that changed between source and tank: the new fine filter, any new pump, a new hose. Treat a filter change as a change in charge generation, not in cleanliness alone.</li><li><strong>Recompute the residence time</strong> between the filter and every tank it can feed, at the maximum transfer rate, and compare it with the 30 s minimum <a class="cite" href="#ref-4">4</a> and with three relaxation times of the measured conductivity.</li><li><strong>Inspect the tank internals.</strong> Check the float, its tape and its bonding; look for loose items, unbonded sample cages, or a floating can or debris on the liquid. Any isolated conductor turns a few kilovolts into a spark above the minimum ignition energy.</li><li><strong>Review how receipts start.</strong> Confirm the line is liquid-full before the transfer starts, that there is no air in the line or stop-start pumping, and that the rate stays low until the inlet is well covered: the CSB quotes about 1 m/s from NFPA 77 and API RP 2003 when the static risk is high <a class="cite" href="#ref-1">1</a>, and NFPA 77's figure for bottom-filling portable tanks until the dip pipe is submerged is also 1 m/s <a class="cite" href="#ref-2">2</a>. Check for water bottoms being stirred up by the inlet jet.</li><li><strong>Look for switch loading</strong>, where a high-flash-point product such as diesel is loaded into a tank or compartment still holding vapour from a previous, more volatile product, creating a flammable headspace that neither product would make alone. Tank-truck accident analyses attribute 80 % of static-initiated explosions to switch loading or splash filling <a class="cite" href="#ref-4">4</a>.</li><li><strong>Decide controls by link.</strong> Generation (filter type and location, rate), relaxation (residence volume, additive) and accumulation (bonded internals, inerting). Record the decision as a management-of-change item so the next "like-for-like" filter swap is caught.</li></ol><h2 id="key-takeaways"><span class="secno">§ 9</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Earthing protects metal, not liquid.</strong> An earthed tank holding a low-conductivity liquid can sit at a few volts while the liquid surface reaches tens of kilovolts.</li><li><strong>The ratio of residence time to relaxation time sets the hazard.</strong> At 1 pS/m the relaxation time is about 18 s; thirty seconds of pipe after a filter cut TK-201's peak from about 30 kV to 9 kV.</li><li><strong>The charge in a tank reaches a steady value within about three relaxation times,</strong> independent of how full the tank is; the peak surface potential in TK-201 came at about one third full.</li><li><strong>Isolated conductors are the sharpest threat.</strong> A 10 pF loose float needs only about 6.6 kV to exceed a 0.22 mJ minimum ignition energy, so bonding internals matters even when the liquid's potential is "safe" for brush discharges.</li><li><strong>Choose controls by the link they break.</strong> A relaxation volume, a lower rate and an additive reduce charge; a nitrogen blanket removes the fuel; they are not interchangeable.</li></ul><h2 id="challenge-my-thinking"><span class="secno">§ 10</span><span class="sectitle">Challenge My Thinking</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>TK-201 now has RV-201 installed (0.88 m³ in addition to the 20 m of pipe). Operations want to raise the receipt rate to 200 m³/h for a product that arrives at 50 pS/m but loses additive in storage and sometimes reaches the line at only 1 pS/m. Using the lesson's assumptions (charge leaving F-201 proportional to flow, 150 µC/m³ at 150 m³/h; peak surface potential proportional to the steady charge held in the tank, 29.6 kV for 66.8 µC), estimate the peak surface potential at 200 m³/h for the 1 pS/m case, and say whether an unbonded 20 pF float would then be a credible ignition source for a 0.22 mJ vapour. Then argue which single control you would insist on before approving the rate increase, and why it is not the cheapest one.</p><p>Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] U.S. Chemical Safety and Hazard Investigation Board, <em>Static Spark Ignites Explosion Inside Flammable Liquid Storage Tank</em> (Barton Solvents, Valley Center, Kansas), Case Study No. 2007-06-I-KS, June 2008. <a href="https://www.csb.gov/assets/1/20/CSB_Study_Barton_Final.pdf?13738" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/20/CSB_Study_Barton_Final.pdf?13738</a></p><p id="ref-2">[2] U.S. Chemical Safety and Hazard Investigation Board, <em>Static Spark Ignites Flammable Liquid during Portable Tank Filling Operation</em> (Barton Solvents, Des Moines, Iowa), Case Study No. 2008-02-I-IA, September 2008. <a href="https://www.csb.gov/assets/1/20/Barton_Case_Study_-_9_18_2008.pdf?13740" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/20/Barton_Case_Study_-_9_18_2008.pdf?13740</a></p><p id="ref-3">[3] J. Smallwood, "IEC/TS 60079-32-1: The new standard on avoidance of electrostatic hazards", IChemE Hazards 25, Symposium Series No. 160, 2015. <a href="https://www.icheme.org/media/8515/xxv-paper-44.pdf" target="_blank" rel="noopener noreferrer">https://www.icheme.org/media/8515/xxv-paper-44.pdf</a></p><p id="ref-4">[4] ASTM D4865-23, <em>Standard Guide for Generation and Dissipation of Static Electricity in Petroleum Fuel Systems</em>, ASTM International, 2023. <a href="https://cdn.standards.iteh.ai/samples/116650/686445be7165480280a7736e96b6b2ed/ASTM-D4865-23.pdf" target="_blank" rel="noopener noreferrer">https://cdn.standards.iteh.ai/samples/116650/686445be7165480280a7736e96b6b2ed/ASTM-D4865-23.pdf</a></p><p id="ref-5">[5] ASTM D975-24, <em>Standard Specification for Diesel Fuel</em>, ASTM International, 2024 (Table 1 conductivity requirement and Appendix X1.16). <a href="https://cdn.ncwm.com/userfiles/files/Meetings/Interim/Pub%2015%20Archive/2025/LR%20Supporting%20Docs/MOS-25_1-FAL-25_1-ASTM%20D975-24.pdf" target="_blank" rel="noopener noreferrer">https://cdn.ncwm.com/userfiles/files/Meetings/Interim/Pub%2015%20Archive/2025/LR%20Supporting%20Docs/MOS-25_1-FAL-25_1-ASTM%20D975-24.pdf</a></p><p id="ref-6">[6] J. T. Leonard, <em>Generation of Electrostatic Charge in Fuel Handling Systems: A Literature Survey</em>, NRL Report 8484, Naval Research Laboratory, 1981. <a href="https://apps.dtic.mil/sti/pdfs/ADA106056.pdf" target="_blank" rel="noopener noreferrer">https://apps.dtic.mil/sti/pdfs/ADA106056.pdf</a></p><p id="ref-7">[7] G. L. Hearn, "Electrostatic ignition hazards arising from fuel flow in plastic pipelines", <em>Journal of Loss Prevention in the Process Industries</em> 15 (2002) 105–109. <a href="https://eprints.soton.ac.uk/259215/1/JLossPrev_15_%25282002%2529_105-109.pdf" target="_blank" rel="noopener noreferrer">https://eprints.soton.ac.uk/259215/1/JLossPrev_15_%25282002%2529_105-109.pdf</a></p><p id="ref-8">[8] Li Liangliang, Li Yipeng, Gao Xin, Liu Quanzhen, "Experimental study on the electrostatic risk factors in the process of refueling and uploading meanwhile at filling stations", Proc. ESA Annual Meeting on Electrostatics, 2017. <a href="https://electrostatics.org/wp-content/uploads/2023/08/2017_P4.pdf" target="_blank" rel="noopener noreferrer">https://electrostatics.org/wp-content/uploads/2023/08/2017_P4.pdf</a></p><p id="ref-9">[9] ASTM D2624-24, <em>Standard Test Methods for Electrical Conductivity of Aviation and Distillate Fuels</em>, ASTM International, 2024 (since superseded by D2624-26). <a href="https://store.astm.org/d2624-24.html" target="_blank" rel="noopener noreferrer">https://store.astm.org/d2624-24.html</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ol><li><strong>CSB, Barton Solvents Explosions and Fire (investigation page and video).</strong> The CSB's ten-minute safety video, with animation, "Static Sparks Explosion in Kansas", walks through the incident and its lessons. <a href="https://www.csb.gov/investigations/detail.aspx?SID=58" target="_blank" rel="noopener noreferrer">https://www.csb.gov/investigations/detail.aspx?SID=58</a></li><li><strong>IEC TS 60079-32-1:2013 (amended 2017), Explosive atmospheres – Part 32-1: Electrostatic hazards, guidance.</strong> The reference document for liquid classification, filling-rate limits for tanks and filter residence times; read clause 7 and Annex B. <a href="https://standards.iteh.ai/catalog/standards/iec/34deb2d5-8a31-49ed-9841-f5847440d1bb/iec-ts-60079-32-1-2013" target="_blank" rel="noopener noreferrer">https://standards.iteh.ai/catalog/standards/iec/34deb2d5-8a31-49ed-9841-f5847440d1bb/iec-ts-60079-32-1-2013</a></li><li><strong>J. T. Leonard, NRL Report 8484 (1981).</strong> A dense literature survey of fuel-charging measurements, filter charging, relaxation and additives; the best free source of the original data. <a href="https://apps.dtic.mil/sti/pdfs/ADA106056.pdf" target="_blank" rel="noopener noreferrer">https://apps.dtic.mil/sti/pdfs/ADA106056.pdf</a></li><li><strong>J. Smallwood, IChemE Hazards 25 paper (2015).</strong> A short practitioner's tour of the IEC guidance, with ignition energies and the earthing criteria. <a href="https://www.icheme.org/media/8515/xxv-paper-44.pdf" target="_blank" rel="noopener noreferrer">https://www.icheme.org/media/8515/xxv-paper-44.pdf</a></li><li><strong>M. H. Holness, "Electrostatic Hazards in Ships' Fuel Systems", Journal of Naval Engineering (1980).</strong> A clear account of charge generation in fuel systems, relaxation tanks and charge measurement, written for marine engineers. <a href="https://library.imarest.org/record/9006/files/v26b1p11a.pdf" target="_blank" rel="noopener noreferrer">https://library.imarest.org/record/9006/files/v26b1p11a.pdf</a></li><li><strong>Pall Corporation, Electrostatic Charge Generation in Hydraulic and Lubrication Systems (2017).</strong> The same physics in lube and hydraulic oil filters, where static discharges burn filter media and degrade the oil rather than ignite vapour. <a href="https://author-pall-prod.pall.com/content/dam/pall/power-&amp;-utilities/literature-library/gated/electrostatic-charge-generation-technical-white-paper.pdf" target="_blank" rel="noopener noreferrer">https://author-pall-prod.pall.com/content/dam/pall/power-&amp;-utilities/literature-library/gated/electrostatic-charge-generation-technical-white-paper.pdf</a></li></ol><p class="footnote">Fact-checked by an independent reviewer before publication.</p>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 16 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.csb.gov/assets/1/20/CSB_Study_Barton_Final.pdf?13738" target="_blank" rel="noopener">CSB Case Study: Static Spark Ignites Explosion Inside Flammable Liquid Storage Tank (Barton Solvents, Valley Center, KS), Report 2007-06-I-KS</a></li><li><a href="https://www.csb.gov/investigations/detail.aspx?SID=58" target="_blank" rel="noopener">CSB: Barton Solvents Explosions and Fire (investigation page)</a></li><li><a href="https://www.csb.gov/csb-issues-final-report-on-barton-solvents-explosion-calls-on-osha-and-trade-associations-to-improve-material-safety-data-sheets-for-nonconductive-flammable-liquids-safety-video-with-animation-released/" target="_blank" rel="noopener">CSB news release: Final report on Barton Solvents explosion (26 June 2008)</a></li><li><a href="https://www.csb.gov/assets/1/20/Barton_Case_Study_-_9_18_2008.pdf?13740" target="_blank" rel="noopener">CSB Safety Advisory Case Study: Static Spark Ignites Flammable Liquid during Portable Tank Filling Operation (2008-02-I-IA)</a></li><li><a href="https://author-pall-prod.pall.com/content/dam/pall/power-&amp;-utilities/literature-library/gated/electrostatic-charge-generation-technical-white-paper.pdf" target="_blank" rel="noopener">Pall Corporation: Electrostatic Charge Generation in Hydraulic and Lubrication Systems (white paper, 2017)</a></li><li><a href="https://apps.dtic.mil/sti/pdfs/ADA106056.pdf" target="_blank" rel="noopener">Leonard, J.T., Generation of Electrostatic Charge in Fuel Handling Systems: A Literature Survey, NRL Report 8484 (1981)</a></li><li><a href="https://store.astm.org/d2624-24.html" target="_blank" rel="noopener">ASTM D2624-24 Standard Test Methods for Electrical Conductivity of Aviation and Distillate Fuels</a></li><li><a href="https://library.imarest.org/record/9006/files/v26b1p11a.pdf" target="_blank" rel="noopener">Holness, M.H., Electrostatic Hazards in Ships&#x27; Fuel Systems, Journal of Naval Engineering 26(1), 1980</a></li><li><a href="https://cdn.standards.iteh.ai/samples/19510/09fe578401484abca57b7209097cb049/IEC-TS-60079-32-1-2013.pdf" target="_blank" rel="noopener">IEC TS 60079-32-1:2013 Explosive atmospheres - Part 32-1: Electrostatic hazards, guidance (preview)</a></li><li><a href="https://eprints.soton.ac.uk/259215/1/JLossPrev_15_%25282002%2529_105-109.pdf" target="_blank" rel="noopener">Hearn, G.L., Electrostatic ignition hazards arising from fuel flow in plastic pipelines, J. Loss Prev. Process Ind. 15 (2002) 105-109</a></li><li><a href="https://www.icheme.org/media/8515/xxv-paper-44.pdf" target="_blank" rel="noopener">Smallwood, J., IEC/TS 60079-32-1: The new standard on avoidance of electrostatic hazards, IChemE Hazards 25, Symposium Series 160 (2015)</a></li><li><a href="https://www.amspecgroup.com/wp-content/uploads/2020/07/AmSpec-TECHTALK-ELECTRICAL-CONDUCTIVITY-2020-Jul-annotated.pdf" target="_blank" rel="noopener">AmSpec TechTalk: Electrical Conductivity</a></li><li><a href="https://cdn.ncwm.com/userfiles/files/Meetings/Interim/Pub%2015%20Archive/2025/LR%20Supporting%20Docs/MOS-25_1-FAL-25_1-ASTM%20D975-24.pdf" target="_blank" rel="noopener">ASTM D975-24 Standard Specification for Diesel Fuel (NCWM supporting document copy)</a></li><li><a href="https://electrostatics.org/wp-content/uploads/2023/08/2017_P4.pdf" target="_blank" rel="noopener">Li Liangliang et al., Experimental study on the electrostatic risk factors in the process of refueling and uploading meanwhile at filling stations, ESA Annual Meeting 2017</a></li><li><a href="https://cdn.standards.iteh.ai/samples/116650/686445be7165480280a7736e96b6b2ed/ASTM-D4865-23.pdf" target="_blank" rel="noopener">ASTM D4865-23 Standard Guide for Generation and Dissipation of Static Electricity in Petroleum Fuel Systems (preview)</a></li><li><a href="https://standards.iteh.ai/catalog/standards/iec/34deb2d5-8a31-49ed-9841-f5847440d1bb/iec-ts-60079-32-1-2013" target="_blank" rel="noopener">IEC TS 60079-32-1:2013 Explosive atmospheres - Part 32-1: Electrostatic hazards, guidance (iTeh catalogue page)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">16</span> sources read · <span class="num">9</span> cited · <span class="num">94</span> claims fact-checked (<span class="num">26</span> corrected, <span class="num">1</span> removed) · <span class="num">9</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">4,048</span> words · <span class="num">97,605</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L09.html"><span>← Lesson IX</span>Cooling Towers and the Wet-Bulb Limit</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=96b88317" defer></script>
+</body>
+</html>

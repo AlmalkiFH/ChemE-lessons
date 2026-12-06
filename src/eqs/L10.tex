@@ -1,0 +1,18 @@
+%% RELAXATION TIME (1)
+\tau = \frac{\varepsilon_r\,\varepsilon_0}{\kappa}
+%% CHARGE DECAY (2)
+q(t) = q_0\,e^{-t/\tau}
+%% CHARGE REACHING THE TANK (3)
+q_\text{in} = q_f\,e^{-t_\text{res}/\tau} \qquad t_\text{res} = \frac{V_p}{\dot V}
+%% TANK CHARGE BALANCE (4)
+\frac{dQ}{dt} = q_\text{in}\,\dot V - \frac{Q}{\tau} \qquad Q_\text{ss} = q_\text{in}\,\dot V\,\tau
+%% SURFACE POTENTIAL, FLAT SLAB (5)
+V_s = \frac{Q\,h}{2\,\varepsilon_r\varepsilon_0\,A}\cdot\frac{H-h}{(H-h) + h/\varepsilon_r}
+%% SPARK ENERGY (6)
+W = \tfrac{1}{2}\,C\,V^2
+%% POISSON'S EQUATION (7)
+\nabla\cdot\left(\varepsilon\,\nabla V\right) = -\rho \qquad \rho = \frac{Q}{A\,h}\ \text{(liquid)},\ \ 0\ \text{(vapour)}
+%% ANNUALISED COST (8)
+C_\text{ann} = \text{CRF}\cdot\text{CAPEX} + \text{OPEX} \qquad \text{CRF} = \frac{i\,(1+i)^n}{(1+i)^n - 1}
+%% EARTHING TIME CONSTANT (9)
+\tau_e = R_e\,C_e \qquad V_e = I\,R_e

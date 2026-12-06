@@ -1,0 +1,25 @@
+{
+ "number": 10,
+ "date": "2026-12-06",
+ "tags": [
+  "Process safety",
+  "Electrical",
+  "Economics"
+ ],
+ "synopsis": "An earthed steel tank can sit within a few volts of ground while the liquid inside it reaches tens of kilovolts, because a poorly conducting liquid holds its charge for many seconds. This lesson builds the relaxation and charge-balance model for TK-201, an illustrative tank filled at 150 m³/h, and shows that thirty seconds of pipe after the filter cuts its peak surface potential from 30 kV to 9 kV.",
+ "fact_checked": true,
+ "sources_consulted": 16,
+ "fact_check": {
+  "checked": 94,
+  "corrected": 26,
+  "removed": 1
+ },
+ "tokens": {
+  "fact_check": 97605
+ },
+ "audio": {
+  "file": "audio/L10.mp3",
+  "bytes": 3783458,
+  "seconds": 630
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "nom": [
+  [
+   "\\tau",
+   "relaxation time of the liquid",
+   "s"
+  ],
+  [
+   "\\varepsilon_r,\\ \\varepsilon_0",
+   "relative permittivity; permittivity of free space (8.854×10⁻¹²)",
+   "–; F/m"
+  ],
+  [
+   "\\kappa",
+   "electrical conductivity of the liquid",
+   "S/m (1 pS/m = 10⁻¹² S/m)"
+  ],
+  [
+   "q,\\ q_0",
+   "charge density in the liquid; its starting value",
+   "µC/m³"
+  ],
+  [
+   "t",
+   "time since the charge source stopped",
+   "s"
+  ],
+  [
+   "q_f,\\ q_\\text{in}",
+   "charge density leaving the filter; arriving at the tank",
+   "µC/m³"
+  ],
+  [
+   "t_\\text{res}",
+   "residence time between filter and tank",
+   "s"
+  ],
+  [
+   "V_p",
+   "volume of pipe or vessel between filter and tank",
+   "m³"
+  ],
+  [
+   "\\dot V",
+   "volumetric flow",
+   "m³/s"
+  ],
+  [
+   "Q,\\ Q_\\text{ss}",
+   "charge held in the tank liquid; its steady value",
+   "µC"
+  ],
+  [
+   "V_s",
+   "liquid-surface potential",
+   "kV"
+  ],
+  [
+   "h,\\ H",
+   "liquid depth; tank height",
+   "m"
+  ],
+  [
+   "A",
+   "tank floor area",
+   "m²"
+  ],
+  [
+   "W",
+   "spark energy",
+   "mJ"
+  ],
+  [
+   "C",
+   "capacitance of an isolated conductor to earth",
+   "pF"
+  ],
+  [
+   "V",
+   "potential",
+   "V"
+  ],
+  [
+   "\\varepsilon",
+   "local permittivity (liquid or vapour)",
+   "F/m"
+  ],
+  [
+   "\\rho",
+   "volume charge density",
+   "C/m³"
+  ],
+  [
+   "C_\\text{ann}",
+   "annualised cost",
+   "USD/y"
+  ],
+  [
+   "\\text{CRF},\\ i,\\ n",
+   "capital recovery factor; discount rate; life",
+   "–; –; years"
+  ],
+  [
+   "\\text{CAPEX},\\ \\text{OPEX}",
+   "capital cost; operating cost per year",
+   "USD; USD/y"
+  ],
+  [
+   "\\tau_e",
+   "earthing time constant",
+   "s"
+  ],
+  [
+   "R_e,\\ C_e",
+   "resistance to earth; capacitance of the item",
+   "Ω; F"
+  ],
+  [
+   "V_e,\\ I",
+   "potential rise of the item; charging current",
+   "V; A"
+  ]
+ ],
+ "gloss": [
+  [
+   "static accumulator",
+   "A liquid whose conductivity is so low, roughly below 50 pS/m, that it holds electric charge long enough to create a hazard."
+  ],
+  [
+   "relaxation time",
+   "The time a charged liquid takes to lose about 63 % of its charge by its own conduction, equal to its permittivity divided by its conductivity."
+  ],
+  [
+   "minimum ignition energy",
+   "The smallest spark energy that can ignite the most easily ignited mixture of a given vapour with air, about 0.2 mJ for many hydrocarbons."
+  ],
+  [
+   "brush discharge",
+   "A discharge from a charged insulating surface, such as a liquid, to an earthed metal projection, releasing up to a few millijoules."
+  ],
+  [
+   "static dissipater additive",
+   "A trace fuel additive that raises electrical conductivity so that charge relaxes in a fraction of a second."
+  ],
+  [
+   "switch loading",
+   "Loading a less volatile product into a tank or compartment that still holds vapour from a more volatile one, which can create a flammable headspace."
+  ]
+ ]
+}
