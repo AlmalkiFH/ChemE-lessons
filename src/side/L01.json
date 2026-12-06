@@ -102,5 +102,31 @@
    "IEEE 519",
    "IEEE standard limiting the harmonic distortion that equipment such as VFDs may inject into the power system."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "static head",
+   "topic": "Pumping system basics",
+   "why": "Static and friction head, pump curves and how the operating point is set.",
+   "title": "Improving Pumping System Performance, Section 1: Pumping System Basics",
+   "source": "US DOE and Hydraulic Institute",
+   "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf"
+  },
+  {
+   "anchor": "pipe friction",
+   "topic": "Pipe friction",
+   "why": "The Darcy–Weisbach equation and friction factor: why friction head grows with the square of flow.",
+   "title": "Pipe flow: continuity, momentum and energy equations (Darcy–Weisbach)",
+   "source": "University of Iowa, fluid mechanics notes",
+   "url": "https://user.engineering.uiowa.edu/~fluids/posting/Lecture_Notes/Chapter8_summary.pdf"
+  },
+  {
+   "anchor": "best efficiency point",
+   "topic": "Best efficiency point",
+   "why": "What the BEP is and why running far from it costs energy and reliability.",
+   "title": "Improving Pumping System Performance, System Operating Costs (pp. 9–10)",
+   "source": "US DOE and Hydraulic Institute",
+   "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf"
+  }
  ]
 }

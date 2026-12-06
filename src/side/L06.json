@@ -101,5 +101,31 @@
    "oil compatibility model",
    "Wiehe's test predicting whether blending crudes will precipitate asphaltenes."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "heat-transfer coefficient",
+   "topic": "Overall U and fouling",
+   "why": "Resistances in series, where a fouling layer sits, and the LMTD method.",
+   "title": "ME 418 Lecture 9: Heat Exchanger Analysis and Design",
+   "source": "Purdue University",
+   "url": "https://www.purdue.edu/freeform/me418/wp-content/uploads/sites/30/2024/09/ME-418-Heat-Exchanger-Analysis-and-Design.pdf"
+  },
+  {
+   "anchor": "wall shear",
+   "topic": "Wall shear and friction",
+   "why": "How wall shear stress links to the friction factor and flow velocity in a tube.",
+   "title": "Pipe flow: continuity, momentum and energy equations",
+   "source": "University of Iowa, fluid mechanics notes",
+   "url": "https://user.engineering.uiowa.edu/~fluids/posting/Lecture_Notes/Chapter8_summary.pdf"
+  },
+  {
+   "anchor": "ε–NTU",
+   "topic": "Effectiveness–NTU",
+   "why": "How exchanger duty follows from size and flows, without knowing outlet temperatures.",
+   "title": "A Heat Transfer Textbook, §3.3 Heat exchanger effectiveness",
+   "source": "Lienhard & Lienhard, MIT, free edition",
+   "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf"
+  }
  ]
 }

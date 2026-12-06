@@ -101,5 +101,31 @@
    "HIDiC",
    "Internally heat-integrated distillation column: the rectifying section heats the stripping section directly."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "relative volatility",
+   "topic": "Vapour–liquid equilibrium",
+   "why": "Raoult's law, x–y diagrams and relative volatility, from the ground up.",
+   "title": "Mass Transfer Operations I, Module 5 Lecture 1: Distillation",
+   "source": "NPTEL (IITs and IISc)",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/103103035/module5/lec1.pdf"
+  },
+  {
+   "anchor": "Fenske",
+   "topic": "McCabe–Thiele and Fenske",
+   "why": "Stage-by-stage column design, total reflux and minimum stages for a constant-α binary.",
+   "title": "Distillation lecture (Skogestad): McCabe–Thiele, Fenske, minimum reflux",
+   "source": "NTNU",
+   "url": "https://folk.ntnu.no/skoge/septek/lectures/septek-sis2-distillation.pdf"
+  },
+  {
+   "anchor": "heat pump",
+   "topic": "Vapour-compression cycle",
+   "why": "How a compressor lifts heat to a higher temperature, and what sets its COP.",
+   "title": "Notes on Thermodynamics, §3.8.3 Vapour-compression cycles",
+   "source": "Purdue University, ME 200 (Wassgren)",
+   "url": "https://engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec35_Reading_Wassgren.pdf"
+  }
  ]
 }

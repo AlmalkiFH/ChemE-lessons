@@ -121,5 +121,23 @@
    "infrared thermography",
    "Thermal imaging that shows warm patches on cladding where insulation is wet."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "anodic",
+   "topic": "Corrosion electrochemistry",
+   "why": "Anodic and cathodic reactions, corrosion current and the diffusion-limited current.",
+   "title": "22.39 Lecture 22: Environmental degradation fundamentals",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/22-39-integration-of-reactor-design-operations-and-safety-fall-2006/7576da87b513176202c6fc15f6e53866_lec22_rb.pdf"
+  },
+  {
+   "anchor": "Henry",
+   "topic": "Oxygen solubility",
+   "why": "How much oxygen water holds at each temperature and pressure (Table 6.2–2).",
+   "title": "Dissolved Oxygen, Techniques and Methods 9–A6.2",
+   "source": "US Geological Survey",
+   "url": "https://pubs.usgs.gov/tm/09/a6.2/tm9a6.2.pdf"
+  }
  ]
 }

@@ -111,5 +111,23 @@
    "historian compression",
    "Data-storage filtering that drops points within a deadband, which can hide or distort oscillations."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "integral",
+   "topic": "PI and PID control",
+   "why": "What proportional and integral action each do, and why integral action removes offset.",
+   "title": "9.2: P, I, D, PI, PD and PID control",
+   "source": "Engineering LibreTexts (Univ. of Michigan, Woolf)",
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.02%3A_P_I_D_PI_PD_and_PID_control"
+  },
+  {
+   "anchor": "stiction",
+   "topic": "Control valves",
+   "why": "Valve characteristics and the valve coefficient Cv: how stem travel becomes flow.",
+   "title": "3.10: Valves – Modeling Dynamics",
+   "source": "Engineering LibreTexts (Univ. of Michigan, Woolf)",
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/03%3A_Sensors_and_Actuators/3.10%3A_Valves_-_Modeling_Dynamics"
+  }
  ]
 }

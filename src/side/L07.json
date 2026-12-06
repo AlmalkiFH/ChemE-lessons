@@ -101,5 +101,31 @@
    "MUR",
    "Measurement-uncertainty recapture: a nuclear power uprate allowed by better feedwater flow measurement."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "variance",
+   "topic": "Weighted least squares",
+   "why": "Why each measurement is weighted by the inverse of its variance.",
+   "title": "4.1.4.3 Weighted Least Squares Regression",
+   "source": "NIST Statistics Handbook",
+   "url": "https://itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm"
+  },
+  {
+   "anchor": "standard deviation",
+   "topic": "Propagation of error",
+   "why": "How measurement uncertainty carries through to a calculated quantity.",
+   "title": "2.5.5 Propagation of error considerations",
+   "source": "NIST Statistics Handbook",
+   "url": "https://itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm"
+  },
+  {
+   "anchor": "global test",
+   "topic": "Chi-square test",
+   "why": "Reading chi-square critical values by degrees of freedom and significance level.",
+   "title": "1.3.6.7.4 Critical Values of the Chi-Square Distribution",
+   "source": "NIST Statistics Handbook",
+   "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda3674.htm"
+  }
  ]
 }

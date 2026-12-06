@@ -106,5 +106,23 @@
    "interlock",
    "An automatic trip that blocks an action, here dosing, unless permissive conditions are met."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "Arrhenius",
+   "topic": "Arrhenius equation",
+   "why": "Why reaction rate climbs exponentially with temperature, and what activation energy means.",
+   "title": "Arrhenius Equation",
+   "source": "Chemistry LibreTexts (UC Davis)",
+   "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/Modeling_Reaction_Kinetics/Temperature_Dependence_of_Reaction_Rates/The_Arrhenius_Law/Arrhenius_Equation"
+  },
+  {
+   "anchor": "Semenov",
+   "topic": "Thermal runaway",
+   "why": "Heat release grows exponentially, cooling only linearly: the plain-language basis of runaway.",
+   "title": "Chemical reaction hazards and the risk of thermal runaway (INDG254)",
+   "source": "UK Health and Safety Executive",
+   "url": "https://www.hse.gov.uk/pubns/indg254.pdf"
+  }
  ]
 }

@@ -107,5 +107,23 @@
    "equivalent annual cost",
    "A project's present-value cost spread into equal yearly payments over its life."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "compressibility",
+   "topic": "Expansivity and compressibility",
+   "why": "How liquids swell with heat and resist squeezing, with measured values for common liquids.",
+   "title": "3.012 Lecture 7: Thermal properties of materials",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/3-012-fundamentals-of-materials-science-fall-2005/25d2dad00afd2d3aa534cbd4005fc6e7_lec07t.pdf"
+  },
+  {
+   "anchor": "hoop",
+   "topic": "Hoop stress",
+   "why": "Hoop and axial stress in a thin-walled pipe, and how much it swells under pressure.",
+   "title": "Pressure Vessels (Roylance)",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/3-91-mechanical-behavior-of-plastics-spring-2007/0be49aef0263a94601f18b28c64af705_06_pv.pdf"
+  }
  ]
 }

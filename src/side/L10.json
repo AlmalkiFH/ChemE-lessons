@@ -146,5 +146,31 @@
    "switch loading",
    "Loading a less volatile product into a tank or compartment that still holds vapour from a more volatile one, which can create a flammable headspace."
   ]
+ ],
+ "brush": [
+  {
+   "anchor": "flammable",
+   "topic": "Flammability limits",
+   "why": "When a vapour–air mixture can ignite: limits, ignition and inerting.",
+   "title": "Flammability Characteristics of Combustible Gases and Vapors (Bulletin 627)",
+   "source": "US Bureau of Mines, via CDC/NIOSH",
+   "url": "https://stacks.cdc.gov/view/cdc/235822"
+  },
+  {
+   "anchor": "Conductivity",
+   "topic": "Conductivity",
+   "why": "Conductivity, resistivity and Ohm's law in a material: J = σE.",
+   "title": "8.02T Chapter 6: Current and Resistance",
+   "source": "MIT OpenCourseWare",
+   "url": "https://www.ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/6b2cf7ec2d597d7459930a7e6f700bea_chapter6current.pdf"
+  },
+  {
+   "anchor": "capacitance",
+   "topic": "Capacitance and permittivity",
+   "why": "Capacitance, stored energy ½CV² and what permittivity means.",
+   "title": "8.02T Chapter 5: Capacitance and Dielectrics",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/99407b81a217613e8ddec21dc3da07de_chap5capacitance.pdf"
+  }
  ]
 }
