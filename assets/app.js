@@ -440,6 +440,7 @@
     return fetch(api + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
+  var EPOCH = '2026-12-06';
   function state() {
     if (ios && !standalone) return 'install';
     if (Notification.permission === 'denied') return 'blocked';
@@ -484,7 +485,7 @@
       return navigator.serviceWorker.ready.then(function (reg) {
         return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b2u(key) });
       }).then(function (s) { return post('/subscribe', s.toJSON()).then(function () {
-        try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {}
+        try { localStorage.setItem('pushSync', String(Date.now())); localStorage.setItem('pushEpoch', EPOCH); } catch (_) {}
         sub = s; busy = false; paint(); menu(); }); });
     }).catch(function () { busy = false; open('<p class="bp-head">Could not turn on alerts</p><p>Please try again in a moment.</p>'); });
   }
@@ -493,6 +494,10 @@
   if (!supported || (ios && !standalone)) return;
   navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
     .then(function (s) {
+      // Fresh start (6 Dec 2026): the server list was cleared, so a subscription made before then is dropped here
+      // and the bell shows off until the reader turns alerts on again.
+      var ep = null; try { ep = localStorage.getItem('pushEpoch'); } catch (_) {}
+      if (s && ep !== EPOCH) { s.unsubscribe().catch(function () {}); s = null; }
       sub = s;
       // re-send the subscription at most once a week, so the server copy stays fresh without using up free-plan writes
       var last = 0; try { last = +localStorage.getItem('pushSync') || 0; } catch (_) {}

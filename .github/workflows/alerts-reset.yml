@@ -1,0 +1,40 @@
+name: Lesson alerts reset (delete all subscribers)
+# Runs once when this file is pushed, or by hand from the Actions tab. Deletes every stored subscription
+# (KV keys "sub:*") so alerts start from an empty list. Delivery state and VAPID keys are kept.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/alerts-reset.yml"]
+concurrency: deploy-alerts
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete all subscriptions
+        run: |
+          U=$(jq -r .worker_url push/deployed.json)
+          echo "BEFORE: $(curl -s "$U/status")"
+          API=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces
+          AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          NS=$(curl -s -H "$AUTH" "$API?per_page=100" | jq -r '.result[] | select(.title=="daily-che-subs") | .id' | head -1)
+          [ -n "$NS" ] || { echo "::error::KV namespace daily-che-subs not found"; exit 1; }
+          # list every key first (KV listing is eventually consistent, so do not loop on list-after-delete)
+          : > keys.txt; CUR=""
+          while :; do
+            R=$(curl -s -H "$AUTH" "$API/$NS/keys?prefix=sub:&limit=1000${CUR:+&cursor=$CUR}")
+            echo "$R" | jq -r '.result[].name' >> keys.txt
+            CUR=$(echo "$R" | jq -r '.result_info.cursor // empty'); [ -n "$CUR" ] || break
+          done
+          TOTAL=$(wc -l < keys.txt); echo "FOUND: $TOTAL"
+          split -l 1000 keys.txt part_ || true
+          for f in part_*; do [ -s "$f" ] || continue
+            jq -R . "$f" | jq -sc . > body.json
+            curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" --data @body.json "$API/$NS/bulk/delete" | jq -c '.success, .errors'
+          done
+          echo "DELETED: $TOTAL"
+          sleep 15; echo "AFTER: $(curl -s "$U/status")"
