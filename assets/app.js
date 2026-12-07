@@ -69,8 +69,38 @@
         while (n && !n.classList.contains('month')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
         mh.hidden = !any;
       });
+      var after = true;   // no rule above the first lesson shown under each month
+      [].forEach.call(document.querySelectorAll('.cards > li'), function (li) {
+        if (li.classList.contains('month')) { after = true; return; }
+        li.classList.toggle('first', after && !li.hidden); if (!li.hidden) after = false;
+      });
     }
     q.addEventListener('input', apply);
+    apply();
+    // today block: say "Latest" once the newest lesson is no longer today's; quieten "New" once it is read
+    var td = document.querySelector('.today');
+    if (td) {
+      var now = new Date(), iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      if (td.dataset.date !== iso) td.querySelector('.td-when').textContent = 'Latest';
+    }
+    var hn = document.getElementById('hb-new');
+    if (hn && read[hn.dataset.n]) hn.classList.add('seen');
+    // plates: point at (or tap) a part to name it; the part turns red and its note shows under the drawing
+    [].forEach.call(document.querySelectorAll('.pl-fig'), function (fig) {
+      var notes = JSON.parse(fig.dataset.notes), cap = fig.querySelector('.pl-note'), svg = fig.querySelector('svg'), cur = null;
+      function show(p) {
+        if (p === cur) return; cur = p;
+        [].forEach.call(svg.querySelectorAll('.ln.hot'), function (x) { x.classList.remove('hot'); });
+        cap.textContent = '';
+        if (!p || !notes[p]) return;
+        [].forEach.call(svg.querySelectorAll('.ln[data-p="' + p + '"]'), function (x) { x.classList.add('hot'); });
+        var b = document.createElement('b'); b.textContent = notes[p][0] + '.—';
+        cap.appendChild(b); cap.appendChild(document.createTextNode(' ' + notes[p][1]));
+      }
+      svg.addEventListener('pointerover', function (e) { var h = e.target.closest('.hit'); if (h) show(h.dataset.p); });
+      svg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(null); });
+      svg.addEventListener('click', function (e) { var h = e.target.closest('.hit'); show(h ? h.dataset.p : null); });
+    });
     [].forEach.call(document.querySelectorAll('.chip'), function (b) {
       b.addEventListener('click', function () {
         [].forEach.call(document.querySelectorAll('.chip'), function (x) { x.classList.remove('on'); });

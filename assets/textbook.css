@@ -333,8 +333,71 @@ html.tb .pn span { font: 400 12px/1.3 var(--serif-tb); letter-spacing: .18em; te
 html.tb .site-foot { max-width: var(--measure); margin: 2.4rem auto 0; padding: .9rem 0 0; border-top: .5px solid var(--rule); font: italic 13px/1.6 var(--serif-tb); color: var(--ink-2); text-align: center; }
 html.tb .site-foot a { color: var(--ink-2); }
 
-/* ---------- home: title page and table of contents ---------- */
-html.tb .titlepage { max-width: var(--measure); text-align: center; margin: 0 auto 2.6rem; }
+/* ---------- home: a framed title page flanked by two plates, today's lesson, then the contents ---------- */
+html.tb { --paper-box: rgba(255,252,242,.45); }
+html.tb[data-theme="dark"] { --paper-box: #2A241D; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) { --paper-box: #2A241D; } }
+
+/* top bar: brand | section nav (centred) | newest lesson, bell, theme */
+html.tb body.home .topbar { position: sticky; }
+html.tb .hb-nav { display: none; }
+html.tb .hb-new { display: none; font: 400 12px/1 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+html.tb .hb-new span { color: var(--red); }
+html.tb .hb-new:hover { color: var(--red); }
+html.tb .hb-new.seen span { color: var(--ink-2); }
+@media (min-width: 1101px) {
+  html.tb body.home .topbar .tb-no { visibility: hidden; }
+  html.tb .hb-nav { display: flex; gap: 1.6rem; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font: 400 12.5px/1 var(--serif-tb); letter-spacing: .2em; text-transform: uppercase; }
+  html.tb .hb-nav a { color: var(--ink-2); text-decoration: none; padding-bottom: 3px; border-bottom: .75px solid transparent; }
+  html.tb .hb-nav a:hover { color: var(--red); }
+  html.tb .hb-nav a[aria-current] { color: var(--red); border-bottom-color: var(--red); }
+  html.tb .hb-new { display: inline; margin-right: .3rem; }
+}
+
+/* the frame: a double rule round three cells (plate | title | plate) and an imprint line */
+html.tb .frontis { margin: 6px 6px 3.2rem; border: 1.25px solid var(--rule); outline: .75px solid var(--rule); outline-offset: 5px; background: var(--paper-box); }
+html.tb .fr-grid { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 34rem) minmax(11rem, 1fr); align-items: stretch; }
+html.tb .pl-fig { margin: 0; padding: 1.6rem 1.1rem 1.2rem; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+html.tb .pl-old { border-right: .75px solid var(--rule); }
+html.tb .pl-new { border-left: .75px solid var(--rule); }
+html.tb .pl-head { font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .24em; text-transform: uppercase; color: var(--red); text-align: center; }
+html.tb .pl-head span { display: block; margin-top: .2rem; font: italic 14.5px/1.3 var(--serif-tb); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+html.tb .pl-art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+html.tb .pl-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+html.tb .pl-old .pl-art svg { max-width: 13rem; }
+html.tb .pl-new .pl-art svg { max-width: 8.5rem; }
+html.tb .pl-note { min-height: 4.2em; font: italic 14.5px/1.38 var(--serif-tb); color: var(--ink-2); text-align: center; text-wrap: pretty; overflow-wrap: anywhere; }
+html.tb .pl-note b { font: 400 12px/1.38 var(--serif-tb); letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+
+/* plate drawing: engraved lines, liquid in the fluid colour, flames in red; a pointed-at part turns red */
+html.tb .pl-art .ln { fill: none; stroke: var(--rule); transition: stroke .15s; }
+html.tb .pl-art .ln.faint { stroke: var(--faint); }
+html.tb .pl-art .ln.paper { fill: var(--paper); }
+html.tb .pl-art .ln.hot { stroke: var(--red); }
+html.tb .pl-art .lq { fill: var(--fluid); opacity: .5; }
+html.tb .pl-art .lq.fill { opacity: var(--o); animation: tb-fillin var(--d) linear var(--t) both; }
+html.tb .pl-art .lvl { animation: tb-level 9s cubic-bezier(.5, 1, .89, 1) both; }
+html.tb .pl-art .bub { fill: none; stroke: var(--ink-2); stroke-width: .7; opacity: 0; animation: tb-rise 3.6s ease-out infinite; }
+html.tb .pl-art .drop { stroke: var(--fluid); stroke-width: 1.4; stroke-linecap: round; opacity: 0; animation: tb-fall 2.8s ease-in infinite; }
+html.tb .pl-art .drip { fill: var(--fluid); opacity: 0; animation: tb-drip 2.4s ease-in infinite; }
+html.tb .pl-art .flame { fill: none; stroke: var(--red); stroke-width: .9; transform-box: fill-box; transform-origin: 50% 100%; animation: tb-flick 1.6s ease-in-out infinite alternate; }
+html.tb .pl-art .hit { fill: transparent; stroke: none; cursor: help; }
+html.tb .pl-art .hit.line { stroke: transparent; stroke-width: 12; fill: none; }
+@keyframes tb-fillin { from { opacity: 0; } }
+@keyframes tb-level { from { transform: translateY(var(--dy)); } to { transform: none; } }
+@keyframes tb-rise { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-20px); opacity: 0; } }
+@keyframes tb-fall { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .85; } 100% { transform: translateY(22px); opacity: 0; } }
+@keyframes tb-drip { 0%, 30% { transform: translateY(0); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(40px); opacity: 0; } }
+@keyframes tb-flick { from { transform: scaleY(.75); opacity: .55; } to { transform: scaleY(1.1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html.tb .pl-art .anim { animation: none; opacity: 0; }
+  html.tb .pl-art .flame { opacity: 1; }
+  html.tb .pl-art .lq.fill, html.tb .pl-art .lvl { animation: none; }
+}
+
+/* the title page, centre cell */
+html.tb .titlepage { text-align: center; margin: 0; padding: 2.6rem 1.6rem 2.2rem; display: flex; flex-direction: column; align-items: center; }
 html.tb .titlepage .el-tiles { display: inline-flex; margin: 0 0 1.6rem; }
 html.tb .titlepage .el { width: 88px; height: 104px; border: 1.25px solid var(--rule); background: transparent; color: var(--ink); justify-content: flex-start; padding-top: 25px; box-sizing: border-box; }
 html.tb .titlepage .el-he { background: var(--ink); color: var(--paper); }
@@ -342,35 +405,84 @@ html.tb .titlepage .el .sym { font: 400 38px/1 var(--serif-tb); margin: 0; }
 html.tb .titlepage .el .z { font: 400 12px/1 var(--serif-tb); top: 6px; left: 7px; font-variant-numeric: lining-nums; }
 html.tb .titlepage .el .nm { display: block; margin-top: 7px; font: 400 9.5px/1 var(--serif-tb); letter-spacing: .14em; text-transform: uppercase; }
 html.tb .titlepage .el .aw { margin-top: 5px; font: 400 10.5px/1 var(--serif-tb); opacity: .8; font-variant-numeric: lining-nums tabular-nums; }
-html.tb .titlepage h1 { font-size: 3rem; letter-spacing: .03em; }
+html.tb .titlepage h1 { font-size: 3.2rem; line-height: 1.1; letter-spacing: .03em; }
 html.tb .titlepage .tp-greek { margin: .35rem 0 0; font: 400 22px/1.2 "EB Garamond Greek", var(--serif-tb); letter-spacing: .06em; color: var(--ink-2); }
 html.tb .tp-sub { margin: .7rem 0 0; font-style: italic; font-size: 18px; color: var(--ink-2); }
-html.tb .titlepage .tp-about { margin: .7rem 0 0; font: italic 15px/1.3 var(--serif-tb); }
+html.tb .titlepage .orn { margin: 1.3rem auto 1.2rem; width: 60%; }
+html.tb .tp-desc { margin: 0 auto; max-width: 30rem; font-size: 17px; line-height: 1.55; text-align: center; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; }
+html.tb .titlepage .tp-about { margin: .9rem 0 0; font: italic 15px/1.3 var(--serif-tb); }
 html.tb .titlepage .tp-about a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--faint); }
-html.tb .home-main { max-width: var(--measure); margin: 0 auto; padding: 0; }
-html.tb .toc-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: .75px solid var(--rule); padding-bottom: .4rem; }
-html.tb .toc-head h2 { margin: 0; font: 400 13px/1 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
-html.tb #q, html.tb #tq { flex: 1; min-width: 0; margin: 0; padding: .3rem 0; border: 0; border-radius: 0; background: none; font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: right; }
-html.tb #q:focus, html.tb #tq:focus { outline: none; }
-html.tb .chips { padding: .7rem 0 .2rem; gap: .9rem; }
-html.tb .chip { background: none; border: 0; border-radius: 0; padding: .15rem 0; font: italic 15px/1.2 var(--serif-tb); color: var(--ink-2); white-space: nowrap; }
-html.tb .chip.on { background: none; color: var(--red); border-bottom: .75px solid var(--red); }
-/* the list: number, title, dotted leader, date and reading time; a short centred rule between lessons */
-html.tb .cards { display: block; list-style: none; margin: .6rem 0 0; padding: 0; }
-html.tb .cards .month { margin: 1.3rem 0 .3rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
+html.tb .imprint { margin: 0; padding: .55rem 1rem .6rem; border-top: .75px solid var(--rule); text-align: center; font: italic 14px/1.4 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
+html.tb .imprint .vol { font-style: normal; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+
+/* today's lesson between double rules */
+html.tb .today { max-width: var(--measure); margin: 0 auto 3.2rem; border-top: 3px double var(--rule); border-bottom: 3px double var(--rule); padding: 1.1rem 1.4rem 1.2rem; text-align: center; }
+html.tb .td-k { margin: 0; font-size: 13px; letter-spacing: .42em; text-transform: uppercase; }
+html.tb .td-when { color: var(--red); }
+html.tb .td-area { margin: .35rem 0 .9rem; font-style: italic; font-size: 16px; color: var(--ink-2); }
+html.tb .today h2 { margin: 0; font: 450 1.85rem/1.15 var(--serif-tb); text-wrap: balance; }
+html.tb .today h2 a { color: var(--ink); text-decoration: none; }
+html.tb .today h2 a:hover { color: var(--red); }
+html.tb .td-sub { margin: .7rem auto 0; max-width: 32rem; font: italic 17px/1.45 var(--serif-tb); color: var(--ink-2); text-wrap: balance; }
+html.tb .td-read { margin: 1.1rem 0 0; font: italic 15px/1 var(--serif-tb); }
+html.tb .td-read a { color: var(--ink); text-decoration: none; border-bottom: .75px solid var(--red); padding-bottom: 2px; }
+html.tb .td-read a:hover { color: var(--red); }
+html.tb .today .ep { max-width: 24rem; margin: 1rem auto 0; }
+
+/* contents: search and subjects in the left margin, the list in the measure, right margin empty */
+html.tb .home-main { display: grid; grid-template-columns: minmax(0, var(--margin)) minmax(0, var(--measure)) minmax(0, var(--margin)); column-gap: var(--gap);
+  justify-content: center; align-items: start; max-width: none; margin: 0; padding: 0; }
+html.tb .subj { position: sticky; top: 84px; text-align: right; }
+html.tb .subj #q { width: 100%; box-sizing: border-box; padding: .3rem 0; border: 0; border-bottom: .75px solid var(--rule); border-radius: 0; background: none;
+  font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: right; outline: none; }
+html.tb .subj #q::placeholder { color: var(--muted); font-style: italic; }
+html.tb .subj-h { margin: 1.2rem 0 .45rem; font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .24em; text-transform: uppercase; color: var(--red); }
+html.tb .chips { display: grid; gap: .05rem; padding: 0; margin: 0; }
+html.tb .chip { display: flex; justify-content: flex-end; align-items: baseline; gap: .45rem; padding: .12rem 0; border: 0; border-radius: 0; background: none;
+  font: italic 15px/1.3 var(--serif-tb); color: var(--ink-2); cursor: pointer; text-align: right; white-space: nowrap; }
+html.tb .chip .cl { border-bottom: .75px solid transparent; }
+html.tb .chip .cn { min-width: 1.2em; font-style: normal; font-size: 12.5px; font-variant-numeric: lining-nums; color: var(--ink-2); text-align: right; }
+html.tb .chip:hover { color: var(--red); }
+html.tb .chip.on { background: none; color: var(--red); border: 0; }
+html.tb .chip.on .cl { border-bottom-color: var(--red); }
+html.tb .toc-body { min-width: 0; }
+html.tb .toc-head { border-bottom: .75px solid var(--rule); padding: .3rem 0 .45rem; text-align: center; display: block; }
+html.tb .toc-head h2 { margin: 0; font: 400 13px/1.2 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+html.tb .cards { display: block; list-style: none; margin: 0; padding: 0; }
+html.tb .cards .month { margin: 1.5rem 0 .3rem; text-align: center; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
 html.tb .card { position: relative; margin: 0; }
-html.tb .card + .card::before { content: ""; display: block; width: 4.5rem; margin: 0 auto; border-top: 1px solid var(--faint); }
-html.tb .cards .month + .card::before { display: none; }
-html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, auto) 1fr auto; align-items: baseline; column-gap: .4rem; padding: .85rem 0 .9rem;
-  background: none; border: 0; border-radius: 0; color: var(--ink); text-decoration: none; }
+html.tb .card { border-top: .5px solid var(--faint); }
+html.tb .card.first { border-top: 0; }
+html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: baseline; column-gap: .4rem; padding: .85rem 0 .9rem;
+  background: none; border: 0; border-radius: 0; text-decoration: none; color: var(--ink); }
 html.tb .card .cno { color: var(--red); font-size: 15px; letter-spacing: .04em; }
-html.tb .card .ctitle { font-size: 17.5px; line-height: 1.3; }
-html.tb .card .lead { align-self: end; margin-bottom: .45em; border-bottom: 1.5px dotted var(--faint); min-width: 1rem; }
-html.tb .card .cmeta { font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); white-space: nowrap; font-variant-numeric: lining-nums; }
-html.tb .card .read-mark { display: none; margin-left: .35em; font: italic 13px/1 var(--serif-tb); color: var(--muted); letter-spacing: .02em; }
+html.tb .card .ctitle { display: block; font-size: 18px; line-height: 1.3; }
+html.tb .card .csub { display: block; hyphens: manual; -webkit-hyphens: manual; margin-top: .25rem; font: italic 15.5px/1.42 var(--serif-tb); color: var(--ink-2); text-wrap: pretty; }
+html.tb .card .cmeta { display: block; margin-top: .3rem; font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
+html.tb .card .read-mark { display: none; font: italic 14px/1 var(--serif-tb); color: var(--muted); }
 html.tb .card.read .read-mark { display: inline; }
+html.tb .card.read .ctitle { color: var(--ink-2); }
 html.tb .card a:hover .ctitle { color: var(--red); }
 html.tb .empty { font-style: italic; text-align: center; color: var(--ink-2); }
+
+/* tablets: title on top, the two plates side by side under it; subjects become a wrapping row */
+@media (max-width: 1100px) {
+  html.tb .fr-grid { grid-template-columns: 1fr 1fr; }
+  html.tb .titlepage { grid-column: 1 / -1; grid-row: 1; border-bottom: .75px solid var(--rule); }
+  html.tb .pl-old { border-right: .75px solid var(--rule); }
+  html.tb .pl-new { border-left: 0; }
+  html.tb .pl-fig { padding: 1.2rem 1rem 1rem; }
+  html.tb .pl-old .pl-art svg { max-width: 10rem; }
+  html.tb .pl-new .pl-art svg { max-width: 6.5rem; max-height: 17rem; }
+  html.tb .home-main { display: block; }
+  html.tb .subj { position: static; text-align: left; margin: 0 0 1rem; }
+  html.tb .subj #q { text-align: left; }
+  html.tb .subj-h { display: none; }
+  html.tb .chips { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .8rem; }
+  html.tb .chip { justify-content: flex-start; }
+  html.tb .chip .cn { font-size: 11.5px; min-width: 0; }
+  html.tb .today { max-width: none; }
+}
 
 /* ---------- index of terms, changelog, about ---------- */
 html.tb .opener #tq { display: block; width: 100%; margin: 1rem 0 0; text-align: center; border-bottom: .75px solid var(--rule); }
@@ -406,7 +518,7 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
   html.tb .opener, html.tb .contents, html.tb body.lesson .prose, html.tb .consulted, html.tb .prevnext,
   html.tb .az, html.tb .index-terms, html.tb .changelog, html.tb .about .prose {
     max-width: var(--measure); margin-left: auto; margin-right: auto; }
-  html.tb .titlepage, html.tb .home-main { max-width: var(--wide); margin-left: auto; margin-right: auto; }
+  html.tb body.home .book { padding-top: 3.4rem; }
   html.tb .prose figure figcaption { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 }
 
@@ -440,7 +552,6 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
   /* opener */
   html.tb .opener { margin-bottom: 1.4rem; }
   html.tb .opener h1 { font-size: 1.85rem; }
-  html.tb .titlepage h1 { font-size: 2.4rem; }
   html.tb .lesson-no { font-size: 12.5px; letter-spacing: .34em; }
   html.tb .area { margin: .3rem 0 1rem; font-size: 15px; }
   html.tb .opener .dek-sub { font-size: 16.5px; }
@@ -469,9 +580,34 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
   html.tb .prose > aside.brush .b-src { display: none; }
   /* home list */
   html.tb body.home .tb-tag { display: none; }
-  html.tb .card a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; padding: .95rem 0 1rem; }
-  html.tb .card .lead { display: none; }
-  html.tb .card .cmeta { grid-column: 2 / -1; font-size: 13px; margin-top: .15rem; }
+  html.tb .frontis { margin: 4px 4px 1.8rem; outline-offset: 3px; }
+  html.tb .fr-grid { display: block; }
+  html.tb .pl-fig { display: none; }
+  html.tb .titlepage { padding: 1.5rem .9rem 1.3rem; border-bottom: 0; }
+  html.tb .titlepage .el-tiles { margin-bottom: 1.1rem; }
+  html.tb .titlepage .el { width: 70px; height: 84px; padding-top: 19px; }
+  html.tb .titlepage .el .sym { font-size: 30px; }
+  html.tb .titlepage .el .z { font-size: 10.5px; top: 5px; left: 6px; }
+  html.tb .titlepage .el .nm { font-size: 8px; margin-top: 5px; }
+  html.tb .titlepage .el .aw { font-size: 9px; margin-top: 4px; }
+  html.tb .titlepage h1 { font-size: 2.4rem; }
+  html.tb .tp-sub { font-size: 16.5px; }
+  html.tb .titlepage .orn { display: none; }
+  html.tb .tp-desc { margin-top: 1rem; }
+  html.tb .tp-desc { font-size: 15.5px; line-height: 1.5; }
+  html.tb .imprint { font-size: 12.5px; padding: .5rem .7rem; }
+  html.tb .imprint .vol { font-size: 10.5px; }
+  html.tb .today { margin-bottom: 2rem; padding: 1rem .2rem 1.1rem; }
+  html.tb .td-k { font-size: 12px; letter-spacing: .32em; }
+  html.tb .td-area { font-size: 15px; margin-bottom: .7rem; }
+  html.tb .today h2 { font-size: 1.5rem; }
+  html.tb .td-sub { font-size: 15.5px; }
+  html.tb .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; margin-right: -1.2rem; padding-right: 1.2rem; }
+  html.tb .chips::-webkit-scrollbar { display: none; }
+  html.tb .card a { grid-template-columns: 2.4rem minmax(0, 1fr); padding: .9rem 0 .95rem; }
+  html.tb .card .ctitle { font-size: 17.5px; }
+  html.tb .card .csub { font-size: 14.5px; line-height: 1.4; }
+  html.tb .card .cmeta { font-size: 13px; }
 }
 
 /* equation names in the text (tablets and phones): a small spaced heading above the equation.

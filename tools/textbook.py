@@ -105,7 +105,7 @@ def colophon(meta, body):
     return f'<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>'
 
 
-def tb_player(meta, B):
+def tb_player(meta, B, root="../"):
     """A one-line episode player: play button, 'Listen', a hairline progress rule, time, speed."""
     a = meta.get("audio")
     if not a:
@@ -119,7 +119,7 @@ def tb_player(meta, B):
             f'aria-valuemax="{int(a["seconds"])}" aria-valuenow="0"><span class="ep-fill"></span></span>'
             f'<span class="ep-time">{B.mmss(a["seconds"])}</span>'
             '<button class="rate" type="button" aria-label="Playback speed">1×</button>'
-            f'<audio id="ep" preload="none" src="../{a["file"]}"></audio></div>')
+            f'<audio id="ep" preload="none" src="{root}{a["file"]}"></audio></div>')
 
 
 # ------------------------------------------------------------------ lesson body
@@ -294,10 +294,123 @@ def lesson_page(meta, body, prev_l, next_l, B):
 """
 
 
-# ------------------------------------------------------------------ home: title page + table of contents
+# ------------------------------------------------------------------ home: framed title page, today, contents
+# Plate notes: shown under each drawing when a part is pointed at (or tapped).
+NOTES_COL = {
+    "tray": ["Sieve tray", "A perforated plate. Vapour bubbles up through the holes and meets the liquid flowing across it."],
+    "weir": ["Outlet weir", "Holds a set depth of liquid on each tray, so the vapour always has something to bubble through."],
+    "downcomer": ["Downcomer", "Carries liquid down to the tray below and gives trapped vapour time to escape."],
+    "shell": ["Shell", "The pressure vessel. Vapour load sets its diameter; the number of trays sets its height."],
+    "overhead": ["Overhead", "Vapour leaves the top for the condenser, rich in the lighter component."],
+    "sump": ["Sump", "Liquid collects at the base and leaves as bottoms, rich in the heavier component."],
+}
+NOTES_ALB = {
+    "furnace": ["Furnace", "Heat from below, often softened by a bath of sand or water to keep the charge from scorching."],
+    "cucurbit": ["Cucurbit", "The gourd-shaped pot holding the charge. Its level falls as the liquid boils away."],
+    "head": ["Ambix", "The head, the Greek word behind “alembic”. Vapour condenses on its cool walls and runs to a rim inside."],
+    "beak": ["Beak", "The spout that carries condensate out of the head; the air cools it on the way down."],
+    "receiver": ["Receiver", "Collects the distillate drop by drop. One stage, no reflux: the whole separation in a single boil."],
+}
+FILL_S = 9.0  # the plates fill once over this many seconds after load
+
+
+def _fill_time(p):
+    """Seconds after load at which the eased fill (1-(1-x)^2) reaches fraction p."""
+    return FILL_S * (1 - (1 - min(1.0, max(0.0, p))) ** 0.5)
+
+
+def column_svg():
+    """Plate II: an eleven-tray sieve column. Static geometry; CSS runs the fill, bubbles and falling liquid."""
+    NT, TY0, DY = 11, 88, 36
+    k = ['<path class="ln" data-p="shell" d="M40 60 A60 26 0 0 1 160 60 V480 A60 26 0 0 1 40 480 Z" stroke-width="1.25"/>',
+         '<path class="ln" d="M100 34 V12 M92 12 H108 M100 506 V528 M92 528 H108" stroke-width="1"/>']
+    hits = []
+    for i in range(NT):
+        y, right = TY0 + i * DY, i % 2 == 0
+        x0, x1, ax = (40, 135, 135) if right else (65, 160, 65)
+        t0, t1 = _fill_time(i / NT), _fill_time((i + 1) / NT)
+        fill = f'style="--o:{{o}};--t:{t0:.2f}s;--d:{t1 - t0:.2f}s"'
+        k.append(f'<rect class="lq fill" x="{x0 + 1}" y="{y - 5.5}" width="{x1 - x0 - 2}" height="5.5" {fill.format(o=.6)}/>')
+        if i < NT - 1:
+            k.append(f'<rect class="lq fill" x="{136 if right else 41}" y="{y + 14}" width="23" height="12" {fill.format(o=.45)}/>')
+        k.append(f'<line class="ln" data-p="tray" x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke-width="1.25" stroke-dasharray="5 1.6"/>')
+        k.append(f'<line class="ln" data-p="weir" x1="{ax}" y1="{y - 6}" x2="{ax}" y2="{y}" stroke-width="1.25"/>')
+        if i < NT - 1:
+            k.append(f'<line class="ln" data-p="downcomer" x1="{ax}" y1="{y}" x2="{ax}" y2="{y + 26}" stroke-width=".9"/>')
+        for j in range(4):
+            bx = (50 if right else 75) + 12 + j * 20 + (i % 3) * 3
+            dur, dl = 3.6 + (j % 2) * .8, (i * 0.37 + j * 0.91) % 3.6
+            k.append(f'<circle class="bub anim" cx="{bx}" cy="{y - 3}" r="1.7" style="animation-duration:{dur:.1f}s;animation-delay:{dl:.2f}s"/>')
+        if i < NT - 1:
+            xd = 147 if right else 53
+            k.append(f'<line class="drop anim" x1="{xd}" y1="{y + 2}" x2="{xd}" y2="{y + 6}" style="animation-delay:{(i * 0.53) % 2.8:.2f}s"/>')
+        hits.append(f'<rect class="hit" data-p="tray" x="{x0}" y="{y - 4}" width="{x1 - x0}" height="8"/>')
+        hits.append(f'<rect class="hit" data-p="weir" x="{ax - 3}" y="{y - 9}" width="6" height="9"/>')
+        if i < NT - 1:
+            hits.append(f'<rect class="hit" data-p="downcomer" x="{137 if right else 41}" y="{y + 1}" width="22" height="26"/>')
+    k.append(f'<rect class="lq fill" x="41" y="462" width="118" height="18" style="--o:.45;--t:0s;--d:{FILL_S / 1.2 * .8:.1f}s"/>')
+    hits += ['<rect class="hit" data-p="overhead" x="40" y="8" width="120" height="70"/>',
+             '<rect class="hit" data-p="sump" x="40" y="456" width="120" height="76"/>',
+             '<rect class="hit" data-p="shell" x="34" y="60" width="7" height="420"/>',
+             '<rect class="hit" data-p="shell" x="159" y="60" width="7" height="420"/>']
+    return ('<svg viewBox="0 0 200 540" role="img" aria-label="A sieve-tray distillation column: liquid flows across each tray '
+            'and down the downcomers while vapour bubbles up through it">' + "".join(k + hits) + '</svg>')
+
+
+def alembic_svg():
+    """Plate I: an alembic still. The pot level falls as the receiver fills."""
+    pot = "M70 236 V256 C42 266 34 318 52 334 H108 C126 318 118 266 90 256 V236"
+    k = [f'<defs><clipPath id="alb-pot"><path d="{pot} Z"/></clipPath><clipPath id="alb-rec"><circle cx="164" cy="330" r="23"/></clipPath></defs>',
+         '<path class="ln" data-p="furnace" d="M28 334 H132 V396 H28 Z M62 396 V376 A18 18 0 0 1 98 376 V396" stroke-width="1.25"/>',
+         '<path class="ln faint" d="M28 350 H62 M98 350 H132 M28 366 H62 M98 366 H132 M28 382 H62 M98 382 H132 M45 334 V350 M80 334 V350 M115 334 V350 M45 366 V382 M115 366 V382" stroke-width=".7"/>']
+    for j in range(3):
+        k.append(f'<path class="flame anim" d="M{72 + j * 8} 396 q-4 -9 0 -16 q4 7 0 16 Z" '
+                 f'style="animation-duration:{1.6 + j * .35:.2f}s;animation-delay:{j * .4:.1f}s"/>')
+    # the charge, clipped to the pot; drawn at its end level and animated from the start level
+    k.append('<g clip-path="url(#alb-pot)"><rect class="lq lvl" x="30" y="328" width="100" height="60" style="--dy:-32px"/></g>')
+    k.append(f'<path class="ln" data-p="cucurbit" d="{pot}" stroke-width="1.25"/>')
+    k.append('<g class="lvl" style="--dy:-32px">' + "".join(
+        f'<circle class="bub anim" cx="{64 + j * 11}" cy="332" r="1.7" style="animation-duration:{3.4 + (j % 2) * .9:.1f}s;animation-delay:{j * .87:.2f}s"/>'
+        for j in range(4)) + '</g>')
+    k.append('<path class="ln paper" data-p="head" d="M64 240 C56 196 104 196 96 240 Z M60 240 H100" stroke-width="1.25"/>')
+    k.append('<path class="ln" data-p="beak" d="M93 214 L162 300 M99 224 L166 300" stroke-width="1.1"/>')
+    k.append('<g clip-path="url(#alb-rec)"><rect class="lq lvl" x="136" y="318" width="60" height="40" style="--dy:34px"/></g>')
+    k.append('<path class="ln" data-p="receiver" d="M158 298 V309 A23 23 0 1 0 170 309 V298" stroke-width="1.25"/>')
+    k.append('<path class="ln" d="M144 356 L140 368 M184 356 L188 368 M136 368 H192" stroke-width=".9"/>')
+    k.append('<circle class="drip anim" cx="164" cy="302" r="1.4"/>')
+    k += ['<rect class="hit" data-p="furnace" x="28" y="336" width="104" height="60"/>',
+          f'<path class="hit" data-p="cucurbit" d="{pot} Z"/>',
+          '<path class="hit" data-p="head" d="M64 240 C56 196 104 196 96 240 Z"/>',
+          '<path class="hit line" data-p="beak" d="M98 222 L164 300"/>',
+          '<circle class="hit" data-p="receiver" cx="164" cy="326" r="28"/>']
+    return ('<svg viewBox="0 180 200 230" role="img" aria-label="An alembic still: a pot over a furnace, a head that condenses the vapour, '
+            'and a beak running down to a receiver">' + "".join(k) + '</svg>')
+
+
+def plate(no, sub, svg, notes, cls):
+    return (f'<figure class="pl-fig {cls}" data-notes="{e(json.dumps(notes, ensure_ascii=False))}">'
+            f'<div class="pl-head">Plate {no}<span>{sub}</span></div>'
+            f'<div class="pl-art">{svg}</div>'
+            '<figcaption class="pl-note" aria-live="polite"></figcaption></figure>')
+
+
+def area_of(meta):
+    """'ENERGY ECONOMICS · STEAM SYSTEMS · LESSON 11' -> 'Energy Economics · Steam Systems'."""
+    k = re.sub(r"\s*·\s*lesson\s*\d+\s*$", "", meta.get("kicker", ""), flags=re.I)
+    small = {"and", "of", "the", "in", "for", "to", "a", "on"}
+    out = []
+    for part in k.split("·"):
+        w = [x.lower() for x in part.split()]
+        out.append(" ".join(x if (x in small and i) else x[:1].upper() + x[1:] for i, x in enumerate(w)))
+    return " · ".join(p for p in out if p)
+
+
 def home_page(index, B):
     tags = sorted({t for m in index for t in (m.get("tags") or [])})
-    chips = "".join(f'<button class="chip" data-tag="{e(t)}">{e(t)}</button>' for t in tags)
+    n = len(index)
+    count = {t: sum(1 for m in index if t in (m.get("tags") or [])) for t in tags}
+    chips = (f'<button class="chip on" data-tag=""><span class="cl">All</span><span class="cn">{n}</span></button>'
+             + "".join(f'<button class="chip" data-tag="{e(t)}"><span class="cl">{e(t)}</span><span class="cn">{count[t]}</span></button>' for t in tags))
     terms = gloss_terms(B)
     by_n = {}
     for t in terms:
@@ -305,23 +418,47 @@ def home_page(index, B):
     rows, month = [], None
     for m in sorted(index, key=lambda x: -x["number"]):
         mo = B.human_date(m["date"]).split(" ", 1)[1]
-        if mo != month:
+        first = mo != month
+        if first:
             month = mo
             rows.append(f'<li class="month" aria-hidden="true">{e(mo)}</li>')
         a = m.get("audio")
         text = " ".join([m["title"], m.get("subtitle") or "", m.get("kicker") or "", " ".join(m.get("tags") or []),
                          " ".join(by_n.get(m["number"], []))]).lower()
+        ep = f' · ♪ {round(a["seconds"] / 60)} min episode' if a else ""
+        sub = f'<span class="csub">{e(m["subtitle"])}</span>' if m.get("subtitle") else ""
         rows.append(
-            f'<li class="card" data-n="{m["number"]}" data-tags="{e("|".join(m.get("tags") or []))}" data-text="{e(text)}">'
-            f'<a href="lessons/L{m["number"]:02d}.html"><span class="cno">{roman(m["number"])}.</span>'
-            f'<span class="ctitle">{e(m["title"])}<span class="read-mark"> read</span></span>'
-            f'<span class="lead" aria-hidden="true"></span>'
-            f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min read</span>'
-            '</a></li>')
-    n = len(index)
+            f'<li class="card{" first" if first else ""}" data-n="{m["number"]}" data-tags="{e("|".join(m.get("tags") or []))}" data-text="{e(text)}">'
+            f'<a href="lessons/L{m["number"]:02d}.html"><span class="cno">{roman(m["number"])}.</span><span class="cbody">'
+            f'<span class="ctitle">{e(m["title"])}<span class="read-mark"> · read</span></span>{sub}'
+            f'<span class="cmeta">{e(m["date_human"].rsplit(" ", 1)[0])} · {m.get("read_min") or 14} min read{ep}</span>'
+            '</span></a></li>')
     eps = sum(1 for m in index if m.get("audio"))
+    nums = {m["number"] for m in index}
+    n_terms = len([t for t in terms if t["n"] in nums])
+    hours = sum((m.get("read_min") or 14) for m in index) / 60
+    first = min(index, key=lambda m: (m["date"], m["number"]))["date_human"] if index else ""
     latest = max(index, key=lambda m: m["number"]) if index else None
+    plural = lambda k, w: f"{k} {w}{'' if k == 1 else 's'}"
+    imprint = (f'<span class="vol">Volume I</span> · {plural(n, "lesson")} · {plural(eps, "audio episode")} · '
+               f'{plural(n_terms, "term")} indexed · about {hours:.1f} hours of reading · issued daily since {e(first)}')
+    today, new_link = "", ""
+    if latest:
+        L = latest
+        href = f'lessons/L{L["number"]:02d}.html'
+        rn = roman(L["number"])
+        today = (f'<section class="today" data-date="{L["date"]}" aria-label="Latest lesson">'
+                 f'<p class="td-k"><span class="td-when">Today</span> · Lesson {rn}</p>'
+                 f'<p class="td-area">{e(area_of(L))}</p>'
+                 f'<h2><a href="{href}">{e(L["title"])}</a></h2>'
+                 + (f'<p class="td-sub">{e(L["subtitle"])}</p>' if L.get("subtitle") else "")
+                 + f'<p class="td-read"><a href="{href}">Read the lesson · {L.get("read_min") or 14} min</a></p>'
+                 + tb_player(L, B, root="") + '</section>')
+        new_link = f'<a class="hb-new" id="hb-new" href="{href}" data-n="{L["number"]}"><span>New</span> · Lesson {rn}</a>'
     desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
+    nav = ('<span class="hb-nav" aria-label="Sections"><a href="index.html" aria-current="page">Contents</a>'
+           '<a href="terms.html">Index of Terms</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
+    bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=nav + new_link)
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>
@@ -334,21 +471,37 @@ def home_page(index, B):
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
-<body class="home">
-{topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>')}
+<body class="home"{f' data-lesson="{latest["number"]}"' if latest else ''}>
+{bar}
 <article class="book">
-<header class="titlepage">
+<header class="frontis">
+<div class="fr-grid">
+{plate("I", "The oldest way", alembic_svg(), NOTES_ALB, "pl-old")}
+<div class="titlepage">
 <div class="el-tiles" role="img" aria-label="ChE spelled with two periodic-table tiles: carbon, atomic number 6, atomic weight 12.011; helium, atomic number 2, atomic weight 4.0026"><div class="el el-c" title="Carbon · group 14, period 2 · [He] 2s² 2p²"><span class="z">6</span><span class="sym">C</span><span class="nm">Carbon</span><span class="aw">12.011</span></div><div class="el el-he" title="Helium · group 18, period 1 · 1s²"><span class="z">2</span><span class="sym">He</span><span class="nm">Helium</span><span class="aw">4.0026</span></div></div>
 <h1>ChE Mētis</h1>
 <p class="tp-greek" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</p>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="tp-desc">Short working lessons, each built around one real industrial problem: explained from first principles, worked with real numbers, priced in money, and finished with the judgment call an experienced engineer would make.</p>
 <p class="tp-about"><a href="about.html">About this site</a></p>
+</div>
+{plate("II", "The modern way", column_svg(), NOTES_COL, "pl-new")}
+</div>
+<p class="imprint">{imprint}</p>
 </header>
+{today}
 <main class="home-main">
-<div class="toc-head"><h2>Contents</h2><input id="q" type="search" placeholder="Search lessons and terms" aria-label="Search lessons and terms" autocomplete="off"></div>
-<div class="chips"><button class="chip on" data-tag="">All</button>{chips}</div>
+<aside class="subj">
+<input id="q" type="search" placeholder="Search" aria-label="Search lessons and terms" autocomplete="off">
+<div class="subj-h">Subjects</div>
+<div class="chips" role="group" aria-label="Filter by subject">{chips}</div>
+</aside>
+<div class="toc-body">
+<div class="toc-head"><h2>Contents</h2></div>
 <ol class="cards" reversed>{''.join(rows)}</ol>
 <p id="empty" class="empty" hidden>No lessons match.</p>
+</div>
 </main>
 <footer class="site-foot"><a href="about.html">About</a> · <a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 </article>
