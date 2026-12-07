@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="940" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="900" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">10 barg STEAM MAIN: DRIP-LEG TRAP ST-101 AND TANK-HEATER TRAP ST-102</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Two traps discharging to atmosphere: one failed open on a drip leg, one healthy on a heating coil</text>
+<path d="M 115.0,250 L 1280.0,250" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 300,250 L 300,580" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="291" y1="580" x2="309" y2="580" stroke="#343a46" stroke-width="2.4"/>
+<path d="M 300,520 L 408.15,520.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 431.85,520.0 L 543.0,520" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 640,250 L 640,370 L 880,370 L 880,662 L 930.0,662.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 930.0,692.0 L 771.85,692.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 748.15,692.0 L 627.0,692" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.560" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.118" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.560" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.560" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.118" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.560" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="self_operating_release_valve_steam_trap" data-iso="2181">
+<path transform="translate(420,520) rotate(0) scale(0.8357,0.8357) translate(-35.44,-15.55)" d="M45.45,5.54C50.98,11.07,50.98,20.05,45.45,25.58C39.91,31.12,30.94,31.12,25.41,25.58C19.87,20.05,19.87,11.07,25.41,5.54C30.94,0.01,39.91,-0,45.45,5.54" fill="none" stroke="#343a46" stroke-width="0.957" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(420,520) rotate(0) scale(0.8357,0.8357) translate(-35.44,-15.55)" d="M45.45,5.54C49.03,9.12,50.43,14.34,49.12,19.23C47.81,24.12,43.99,27.94,39.09,29.26C34.2,30.56,28.98,29.16,25.41,25.58L45.45,5.54" fill="#343a46" stroke="#343a46" stroke-width="0.957" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="TK-102" data-iso="TK-1">
+<path transform="translate(1080,560) rotate(0) scale(6.8182,6.8182) translate(-22.00,-22.00)" d="M0.00,44.00V8.00C0.00,3.00,9.90,0.00,22.00,0.00C34.10,0.00,44.00,3.00,44.00,8.00V44.00Z" fill="#ffffff" stroke="none"/>
+<clipPath id="isoclip1"><path d="M 930.0,464.55 L 931.97,454.73 L 937.68,445.78 L 946.81,437.73 L 959.04,430.62 L 974.06,424.49 L 991.56,419.38 L 1011.22,415.34 L 1032.72,412.4 L 1055.75,410.61 L 1080.0,410.0 L 1104.25,410.61 L 1127.28,412.4 L 1148.78,415.34 L 1168.44,419.38 L 1185.94,424.49 L 1200.96,430.62 L 1213.19,437.73 L 1222.32,445.78 L 1228.03,454.73 L 1230.0,464.55 L 1230.0,710.0 L 930.0,710.0 Z"/></clipPath>
+<rect x="930.0" y="524.0" width="300.0" height="186.0" fill="#dce8f5" clip-path="url(#isoclip1)"/>
+<path transform="translate(1080,560) rotate(0) scale(6.8182,6.8182) translate(-22.00,-22.00)" d="M0.00,44.00V8.00C0.00,3.00,9.90,0.00,22.00,0.00C34.10,0.00,44.00,3.00,44.00,8.00V44.00Z" fill="none" stroke="#343a46" stroke-width="0.235" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="935.0" y1="524.0" x2="1225.0" y2="524.0" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="7,5"/>
+<line x1="1205.764546583851" y1="440.0" x2="1215.764546583851" y2="440.0" stroke="#5a6472" stroke-width="1.2"/>
+<text x="1202.764546583851" y="443.2" font-size="9" font-weight="bold" fill="#5a6472" text-anchor="end">HH</text>
+<line x1="1219.8896639511202" y1="464.0" x2="1229.8896639511202" y2="464.0" stroke="#5a6472" stroke-width="1.2"/>
+<text x="1216.8896639511202" y="467.2" font-size="9" font-weight="bold" fill="#5a6472" text-anchor="end">H</text>
+<line x1="1220.0" y1="590.0" x2="1230.0" y2="590.0" stroke="#5a6472" stroke-width="1.2"/>
+<text x="1217.0" y="593.2" font-size="9" font-weight="bold" fill="#5a6472" text-anchor="end">L</text>
+<line x1="1220.0" y1="614.0" x2="1230.0" y2="614.0" stroke="#5a6472" stroke-width="1.2"/>
+<text x="1217.0" y="617.2" font-size="9" font-weight="bold" fill="#5a6472" text-anchor="end">LL</text>
+</g>
+<text x="1080" y="755" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">TK-102</text>
+<text x="1080" y="772" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4">HEATED FUEL OIL TANK</text>
+<g id="self_operating_release_valve_steam_trap" data-iso="2181">
+<path transform="translate(760,692) rotate(0) scale(-0.8357,0.8357) translate(-35.44,-15.55)" d="M45.45,5.54C50.98,11.07,50.98,20.05,45.45,25.58C39.91,31.12,30.94,31.12,25.41,25.58C19.87,20.05,19.87,11.07,25.41,5.54C30.94,0.01,39.91,-0,45.45,5.54" fill="none" stroke="#343a46" stroke-width="0.957" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(760,692) rotate(0) scale(-0.8357,0.8357) translate(-35.44,-15.55)" d="M45.45,5.54C49.03,9.12,50.43,14.34,49.12,19.23C47.81,24.12,43.99,27.94,39.09,29.26C34.2,30.56,28.98,29.16,25.41,25.58L45.45,5.54" fill="#343a46" stroke="#343a46" stroke-width="0.957" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M 930.0,662.0 L 1190,662 L 1190,692 L 930.0,692.0" fill="none" stroke="#a34a28" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="95" y="218" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">SATURATED STEAM</text>
+<text x="95" y="290" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">10 barg, 184 °C</text>
+<text x="1300" y="218" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">TO OTHER USERS</text>
+<text x="286" y="400" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">drip leg</text>
+<text x="286" y="414" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">(pocket)</text>
+<text x="420" y="490" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">ST-101</text>
+<text x="420" y="554" font-size="9.5" font-weight="normal" fill="#b02418" text-anchor="middle">failed open,</text>
+<text x="420" y="567" font-size="9.5" font-weight="normal" fill="#b02418" text-anchor="middle">3.2 mm seat</text>
+<text x="560" y="492" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">TO ATMOSPHERE</text>
+<text x="760" y="662" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">ST-102</text>
+<text x="760" y="726" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">healthy float trap, 400 kg/h</text>
+<text x="610" y="664" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">TO ATMOSPHERE</text>
+<text x="1080" y="650" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle">E-102 heating coil</text>
+<path d="M 746,362 L 746,378 L 760,370 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<path d="M 774,362 L 774,378 L 760,370 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<line x1="760" y1="370" x2="760" y2="357" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 748,357 C 748,350.4 753.4,345 760,345 C 766.6,345 772,350.4 772,357 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="760" cy="370" r="1.8" fill="#343a46"/>
+<text x="760" y="410" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">TV-102  (FC)</text>
+<line x1="1230.0" y1="600.0" x2="1278" y2="600" stroke="#343a46" stroke-width="1.2"/>
+<rect x="1278" y="578" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="1300" cy="600" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="1300" y="598" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">TIC</text>
+<text x="1300" y="612" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">102</text>
+<path d="M 1300,578 L 1300,320 L 760,320 L 760,345" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<text x="1300" y="640" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">tank temp.</text>
+<text x="700" y="800" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Basis (illustrative): steam main 10 barg saturated  |  both traps discharge to atmosphere (1.013 bar a)  |  ST-102 flashes ≈ 16 % of its condensate</text>
+<text x="700" y="818" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Conceptual PFD: only what the lesson uses is shown. Isolation, strainers, relief, other users, the tank's own instruments and line numbers are omitted.</text>
+<line x1="60" y1="886" x2="105" y2="886" stroke="#a34a28" stroke-width="2.8"/>
+<text x="115" y="891" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Steam / condensate</text>
+<line x1="320" y1="886" x2="365" y2="886" stroke="#50565f" stroke-width="1.6" stroke-dasharray="7,5.5"/>
+<text x="375" y="891" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">DCS signal / lead</text>
+<text x="1345" y="890" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Rev A  |  conceptual</text>
+</svg>

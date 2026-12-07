@@ -1,0 +1,25 @@
+{
+ "number": 11,
+ "date": "2026-12-07",
+ "tags": [
+  "Energy",
+  "Economics",
+  "Reliability"
+ ],
+ "synopsis": "A healthy steam trap can raise twice the visible cloud of a failed one, because hot condensate flashes to vapour as it leaves, while the failed trap's real loss is live steam that no cloud measures. This lesson sizes a stuck-open seat with the choked-flow law, prices ST-101, a drip-leg trap on a 10 barg main losing 33 kg/h, and sets the best survey interval at about five months.",
+ "fact_checked": true,
+ "sources_consulted": 16,
+ "fact_check": {
+  "checked": 48,
+  "corrected": 13,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 86506
+ },
+ "audio": {
+  "file": "audio/L11.mp3",
+  "bytes": 3533618,
+  "seconds": 589
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "nom": [
+  [
+   "\\dot m",
+   "steam mass flow through the hole",
+   "kg/s"
+  ],
+  [
+   "C_d",
+   "discharge coefficient of the hole (0.72 in the DOE table)",
+   "–"
+  ],
+  [
+   "A",
+   "area of the hole or trap seat",
+   "m²"
+  ],
+  [
+   "P_1",
+   "absolute pressure upstream of the hole",
+   "Pa"
+  ],
+  [
+   "k",
+   "ratio of specific heats of steam (1.3, superheated value)",
+   "–"
+  ],
+  [
+   "R",
+   "gas constant of steam, 461.5",
+   "J/kg·K"
+  ],
+  [
+   "T_1",
+   "absolute temperature upstream",
+   "K"
+  ],
+  [
+   "x",
+   "mass fraction of the condensate that flashes",
+   "–"
+  ],
+  [
+   "h_{f1}",
+   "enthalpy of saturated liquid at the trap inlet pressure",
+   "kJ/kg"
+  ],
+  [
+   "h_{f2}",
+   "enthalpy of saturated liquid at the discharge pressure",
+   "kJ/kg"
+  ],
+  [
+   "h_{fg2}",
+   "latent heat at the discharge pressure",
+   "kJ/kg"
+  ],
+  [
+   "c_s",
+   "fuel cost of a tonne of steam",
+   "SAR/t"
+  ],
+  [
+   "p_f",
+   "fuel price ($/MMBtu × 3.75/1.055)",
+   "SAR/GJ"
+  ],
+  [
+   "h_g",
+   "enthalpy of the steam",
+   "GJ/t (= MJ/kg)"
+  ],
+  [
+   "h_{fw}",
+   "enthalpy of the boiler feedwater",
+   "GJ/t"
+  ],
+  [
+   "\\eta_b",
+   "boiler efficiency",
+   "–"
+  ],
+  [
+   "C",
+   "annual cost of the leak",
+   "SAR/y"
+  ],
+  [
+   "t",
+   "operating hours per year (3.6 converts kg/s × h to tonnes)",
+   "h/y"
+  ],
+  [
+   "T^{*}",
+   "survey interval that minimises survey cost plus lost steam",
+   "years"
+  ],
+  [
+   "S",
+   "cost of testing one trap once",
+   "SAR"
+  ],
+  [
+   "\\lambda",
+   "rate at which traps fail open",
+   "per trap per year"
+  ],
+  [
+   "L",
+   "annual cost of one failed-open trap",
+   "SAR/y"
+  ]
+ ],
+ "gloss": [
+  [
+   "steam trap",
+   "An automatic valve that lets condensate out of steam equipment and pipework while holding the steam back."
+  ],
+  [
+   "flash steam",
+   "Vapour formed when hot condensate is released to a lower pressure and part of it boils without any added heat."
+  ],
+  [
+   "live steam",
+   "Steam that has not yet given up its latent heat; when it escapes through a failed trap its full fuel cost is lost."
+  ],
+  [
+   "drip leg",
+   "A short pocket below a steam main that collects the condensate formed along the main so a trap can drain it."
+  ],
+  [
+   "Napier's equation",
+   "An empirical rule for choked steam flow through an orifice: flow is proportional to the hole area times the upstream absolute pressure."
+  ],
+  [
+   "stall",
+   "The condition in which the steam pressure in a heater falls to or below the trap's back-pressure, so condensate cannot drain and backs up."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "choked flow",
+   "topic": "Choked flow",
+   "why": "Why flow through a hole stops rising once the gas reaches sonic speed at the throat.",
+   "title": "Mass Flow Choking",
+   "source": "NASA Glenn",
+   "url": "https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html"
+  },
+  {
+   "anchor": "steam tables",
+   "topic": "Steam tables",
+   "why": "Look up saturated-liquid and vapour enthalpies of water at any pressure, free.",
+   "title": "Thermophysical Properties of Fluid Systems (water, saturation properties)",
+   "source": "NIST",
+   "url": "https://webbook.nist.gov/chemistry/fluid/"
+  },
+  {
+   "anchor": "boiler efficiency",
+   "topic": "Cost of steam",
+   "why": "A worked example turning fuel price and boiler efficiency into a cost per tonne of steam.",
+   "title": "Benchmark the Fuel Cost of Steam Generation (Steam Tip Sheet #15)",
+   "source": "U.S. DOE",
+   "url": "https://www.nrel.gov/docs/fy06osti/39317.pdf"
+  },
+  {
+   "anchor": "cleaning-interval law",
+   "topic": "Square-root interval law",
+   "why": "The same cost trade-off derived for fouled exchangers, with its flat optimum explained.",
+   "title": "Lesson 06: Heat-exchanger fouling",
+   "source": "ChE Mētis",
+   "url": "L06.html"
+  }
+ ]
+}

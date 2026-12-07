@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 11 — The Plume That Lies: Failed Steam Traps and the Price of a 3 mm Hole</title>
+<meta name="description" content="Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how often a trap survey pays for itself.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 11 — The Plume That Lies: Failed Steam Traps and the Price of a 3 mm Hole"><meta property="og:description" content="Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how often a trap survey pays for itself."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L11.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=7d202554">
+</head>
+<body class="lesson ink" data-lesson="11">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L11</span><span class="tb-sec" id="tb-sec">The Plume That Lies: Failed Steam Traps and the Price of a 3 mm Hole</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XI</p>
+<p class="area">Energy Economics</p>
+<h1>The Plume That Lies: Failed Steam Traps and the Price of a 3 mm Hole</h1>
+<p class="dek-sub">Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how often a trap survey pays for itself.</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A healthy steam trap can raise twice the visible cloud of a failed one, because hot condensate flashes to vapour as it leaves, while the failed trap&#x27;s real loss is live steam that no cloud measures. This lesson sizes a stuck-open seat with the choked-flow law, prices ST-101, a drip-leg trap on a 10 barg main losing 33 kg/h, and sets the best survey interval at about five months.</p>
+<p class="facts">Published 7 Dec 2026 · About 14 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 16 sources consulted</a> · <a href="#references">11 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/><path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button><span class="ep-label">Listen</span><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="589" aria-valuenow="0"><span class="ep-fill"></span></span><span class="ep-time">9:49</span><button class="rate" type="button" aria-label="Playback speed">1×</button><audio id="ep" preload="none" src="../audio/L11.mp3?v=1357c473"></audio></div>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#how-it-works">§ 1 How It Works</a></li><li><a href="#the-concept">§ 2 The Concept</a></li><li><a href="#fundamental-principle">§ 3 Fundamental Principle</a></li><li><a href="#engineering-intuition">§ 4 Engineering Intuition</a></li><li><a href="#industrial-application-case-study">§ 5 Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">§ 6 The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">§ 7 Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">§ 8 Engineering Judgment</a></li><li><a href="#key-takeaways">§ 9 Key Takeaways</a></li><li><a href="#challenge-my-thinking">§ 10 Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="how-it-works"><span class="secno">§ 1</span><span class="sectitle">How It Works</span></h2><aside class="gloss"><b>steam trap</b> An automatic valve that lets condensate out of steam equipment and pipework while holding the steam back.</aside><p class="opening">Steam heats a plant by condensing: it gives up its latent heat on a cold surface and turns back into hot water. That water, the <strong>condensate</strong>, has to be drained out at once, or it fills the pipe or heater, blocks the steam and starts to slam about. A <strong>steam trap</strong> is the small automatic valve that does the draining: it opens to let condensate out and shuts again before steam can follow.</p><aside class="gloss"><b>live steam</b> Steam that has not yet given up its latent heat; when it escapes through a failed trap its full fuel cost is lost.</aside><p>A float trap works like the float valve in a toilet cistern, run backwards: as water collects, a ball float rises and lifts the outlet valve off its seat; when the water has gone, it drops and shuts it. A trap that wears or sticks open passes <strong>live steam</strong>, steam that has not yet given up its heat and is simply lost.</p><aside class="gloss"><b>flash steam</b> Vapour formed when hot condensate is released to a lower pressure and part of it boils without any added heat.</aside><p>Condensate leaves a trap hotter than water can stay at atmospheric pressure. The moment the pressure drops, part of it boils on its own. That vapour is <strong>flash steam</strong>. It is what happens if you open a pressure cooker before it has cooled: the water inside is above 100 °C, and as the pressure falls it erupts into a cloud.</p><p>The lesson follows one chain for every trap: what passes the seat (condensate only, or steam that should not), what that stream does at lower pressure, and what it costs each year until someone finds it. It will show how big a worn-seat leak is, why the visible cloud misleads, and how often to go looking.</p><h2 id="the-concept"><span class="secno">§ 2</span><span class="sectitle">The Concept</span></h2><p>Walk along a steam main and you pass two traps that both discharge to the open air. Both hiss. The first sits under a tall white cloud; the second makes a cloud about half the size. The big one, ST-102, is working exactly as designed and wastes nothing it should keep. The smaller one, ST-101, has failed open and is the trap burning money every hour of the year. The eye points the wrong way, and the ear cannot tell them apart.</p><aside class="gloss"><b>drip leg</b> A short pocket below a steam main that collects the condensate formed along the main so a trap can drain it.</aside><p>Both sit on the same 10 barg saturated steam main (184 °C). ST-101 drains a drip leg, a short pocket under the main that catches the condensate formed along it; its valve no longer closes on its 3.2 mm seat. ST-102 drains E-102, the steam heating coil in TK-102, a heated fuel oil tank, and passes about 400 kg/h of condensate at design (Figure 1).</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L11f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L11f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L11f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L11f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L11f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">10 barg STEAM MAIN: DRIP-LEG TRAP ST-101 AND TANK-HEATER TRAP ST-102</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Two traps discharging to atmosphere: one failed open on a drip leg, one healthy on a heating coil</text>
+<path d="M 115.0,250 L 1280.0,250" fill="none" marker-end="url(#L11f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 300,250 L 300,580" fill="none" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<line stroke="#343a46" stroke-width="2.4" x1="291" x2="309" y1="580" y2="580"></line>
+<path d="M 300,520 L 408.15,520.0" fill="none" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 431.85,520.0 L 543.0,520" fill="none" marker-end="url(#L11f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 640,250 L 640,370 L 880,370 L 880,662 L 930.0,662.0" fill="none" marker-end="url(#L11f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 930.0,692.0 L 771.85,692.0" fill="none" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 748.15,692.0 L 627.0,692" fill="none" marker-end="url(#L11f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="PI-1" id="L11f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.118" transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(95,250) rotate(0) scale(2.8571,2.8571) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L11f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.118" transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.560" transform="translate(1300,250) rotate(0) scale(2.8571,2.8571) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="2181" id="L11f0-self_operating_release_valve_steam_trap">
+<path d="M45.45,5.54C50.98,11.07,50.98,20.05,45.45,25.58C39.91,31.12,30.94,31.12,25.41,25.58C19.87,20.05,19.87,11.07,25.41,5.54C30.94,0.01,39.91,-0,45.45,5.54" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.957" transform="translate(420,520) rotate(0) scale(0.8357,0.8357) translate(-35.44,-15.55)"></path>
+<path d="M45.45,5.54C49.03,9.12,50.43,14.34,49.12,19.23C47.81,24.12,43.99,27.94,39.09,29.26C34.2,30.56,28.98,29.16,25.41,25.58L45.45,5.54" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.957" transform="translate(420,520) rotate(0) scale(0.8357,0.8357) translate(-35.44,-15.55)"></path>
+</g>
+<g data-iso="PO-1" id="L11f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(560,520) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="TK-1" id="L11f0-TK-102">
+<path d="M0.00,44.00V8.00C0.00,3.00,9.90,0.00,22.00,0.00C34.10,0.00,44.00,3.00,44.00,8.00V44.00Z" fill="#ffffff" stroke="none" transform="translate(1080,560) rotate(0) scale(6.8182,6.8182) translate(-22.00,-22.00)"></path>
+<clippath id="L11f0-isoclip1"><path d="M 930.0,464.55 L 931.97,454.73 L 937.68,445.78 L 946.81,437.73 L 959.04,430.62 L 974.06,424.49 L 991.56,419.38 L 1011.22,415.34 L 1032.72,412.4 L 1055.75,410.61 L 1080.0,410.0 L 1104.25,410.61 L 1127.28,412.4 L 1148.78,415.34 L 1168.44,419.38 L 1185.94,424.49 L 1200.96,430.62 L 1213.19,437.73 L 1222.32,445.78 L 1228.03,454.73 L 1230.0,464.55 L 1230.0,710.0 L 930.0,710.0 Z"></path></clippath>
+<rect clip-path="url(#L11f0-isoclip1)" fill="#dce8f5" height="186.0" width="300.0" x="930.0" y="524.0"></rect>
+<path d="M0.00,44.00V8.00C0.00,3.00,9.90,0.00,22.00,0.00C34.10,0.00,44.00,3.00,44.00,8.00V44.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.235" transform="translate(1080,560) rotate(0) scale(6.8182,6.8182) translate(-22.00,-22.00)"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="935.0" x2="1225.0" y1="524.0" y2="524.0"></line>
+<line stroke="#5a6472" stroke-width="1.2" x1="1205.764546583851" x2="1215.764546583851" y1="440.0" y2="440.0"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1202.764546583851" y="443.2">HH</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1219.8896639511202" x2="1229.8896639511202" y1="464.0" y2="464.0"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1216.8896639511202" y="467.2">H</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1220.0" x2="1230.0" y1="590.0" y2="590.0"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1217.0" y="593.2">L</text>
+<line stroke="#5a6472" stroke-width="1.2" x1="1220.0" x2="1230.0" y1="614.0" y2="614.0"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="1217.0" y="617.2">LL</text>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="1080" y="755">TK-102</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" letter-spacing="0.4" text-anchor="middle" x="1080" y="772">HEATED FUEL OIL TANK</text>
+<g data-iso="2181" id="L11f0-self_operating_release_valve_steam_trap">
+<path d="M45.45,5.54C50.98,11.07,50.98,20.05,45.45,25.58C39.91,31.12,30.94,31.12,25.41,25.58C19.87,20.05,19.87,11.07,25.41,5.54C30.94,0.01,39.91,-0,45.45,5.54" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.957" transform="translate(760,692) rotate(0) scale(-0.8357,0.8357) translate(-35.44,-15.55)"></path>
+<path d="M45.45,5.54C49.03,9.12,50.43,14.34,49.12,19.23C47.81,24.12,43.99,27.94,39.09,29.26C34.2,30.56,28.98,29.16,25.41,25.58L45.45,5.54" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.957" transform="translate(760,692) rotate(0) scale(-0.8357,0.8357) translate(-35.44,-15.55)"></path>
+</g>
+<g data-iso="PO-1" id="L11f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(610,692) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<path d="M 930.0,662.0 L 1190,662 L 1190,692 L 930.0,692.0" fill="none" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.0"></path>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="95" y="218">SATURATED STEAM</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="95" y="290">10 barg, 184 °C</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1300" y="218">TO OTHER USERS</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="286" y="400">drip leg</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="286" y="414">(pocket)</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="420" y="490">ST-101</text>
+<text fill="#b02418" font-size="9.5" font-weight="normal" text-anchor="middle" x="420" y="554">failed open,</text>
+<text fill="#b02418" font-size="9.5" font-weight="normal" text-anchor="middle" x="420" y="567">3.2 mm seat</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="560" y="492">TO ATMOSPHERE</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="760" y="662">ST-102</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="760" y="726">healthy float trap, 400 kg/h</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="610" y="664">TO ATMOSPHERE</text>
+<text fill="#111418" font-size="10" font-weight="bold" text-anchor="middle" x="1080" y="650">E-102 heating coil</text>
+<path d="M 746,362 L 746,378 L 760,370 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 774,362 L 774,378 L 760,370 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="760" x2="760" y1="370" y2="357"></line>
+<path d="M 748,357 C 748,350.4 753.4,345 760,345 C 766.6,345 772,350.4 772,357 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="760" cy="370" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="760" y="410">TV-102  (FC)</text>
+<line stroke="#343a46" stroke-width="1.2" x1="1230.0" x2="1278" y1="600.0" y2="600"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="1278" y="578"></rect>
+<circle cx="1300" cy="600" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1300" y="598">TIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1300" y="612">102</text>
+<path d="M 1300,578 L 1300,320 L 760,320 L 760,345" fill="none" marker-end="url(#L11f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="1300" y="640">tank temp.</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="800">Basis (illustrative): steam main 10 barg saturated  |  both traps discharge to atmosphere (1.013 bar a)  |  ST-102 flashes ≈ 16 % of its condensate</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="818">Conceptual PFD: only what the lesson uses is shown. Isolation, strainers, relief, other users, the tank's own instruments and line numbers are omitted.</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="60" x2="105" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="115" y="891">Steam / condensate</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="320" x2="365" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="375" y="891">DCS signal / lead</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="890">Rev A  |  conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—Conceptual process flow diagram (PFD) of the case. ST-101 drains a drip leg on the 10 barg main and has failed open; ST-102 drains the heating coil E-102 of tank TK-102, whose temperature controller TIC-102 sets the steam valve TV-102. Both traps discharge to atmosphere.</figcaption></figure><h2 id="fundamental-principle"><span class="secno">§ 3</span><span class="sectitle">Fundamental Principle</span></h2><aside class="brush"><b>Sharpen</b><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html" rel="noopener noreferrer" target="_blank" title="Mass Flow Choking. Why flow through a hole stops rising once the gas reaches sonic speed at the throat.">Choked flow</a><span class="b-src">NASA Glenn</span></aside><p>Start with the leak. Steam pushed through a small hole speeds up as its pressure falls, but it cannot go faster than its own speed of sound at the narrowest point. Once it reaches that limit we have <strong>choked flow</strong>: the flow is fixed by the upstream pressure and temperature and the hole area alone, and lowering the pressure downstream does not draw any more through <a class="cite" href="#ref-3">3</a>. For steam this happens whenever the downstream absolute pressure is below about 0.55 to 0.58 of the upstream absolute pressure (0.55 for superheated steam, 0.58 for dry saturated). A failed trap on a 10 barg main is far past that, whether it blows to atmosphere or into a return line at 2 barg.</p><p>The choked flow of a gas through a hole is the area times the upstream pressure times a property group that depends only on the gas and its temperature:</p><aside class="gloss eqnote">Choked Steam Flow</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>C</mi><mi>d</mi></msub><mtext> </mtext><mi>A</mi><mtext> </mtext><msub><mi>P</mi><mn>1</mn></msub><mtext> </mtext><msqrt><mfrac><mi>k</mi><mrow><mi>R</mi><mtext> </mtext><msub><mi>T</mi><mn>1</mn></msub></mrow></mfrac></msqrt><mtext> </mtext><msup><mrow><mo fence="true">(</mo><mfrac><mn>2</mn><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow><mfrac><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></msup></mrow><annotation encoding="application/x-tex">\dot m = C_d\,A\,P_1\,\sqrt{\frac{k}{R\,T_1}}\,\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.769em;vertical-align:-0.95em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6016em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.5616em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg height="2.48em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 2592" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8384em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.8189em;"><span style="top:-4.2029em;margin-right:0.05em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mopen nulldelimiter sizing reset-size3 size6"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.88em;"><span style="top:-2.6408em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.2255em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line mtight" style="border-bottom-width:0.049em;"></span></span><span style="top:-3.384em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5378em;"><span></span></span></span></span></span><span class="mclose nulldelimiter sizing reset-size3 size6"></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot m</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">steam mass flow through the hole</span><span class="w-unit">, kg/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">C_d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">discharge coefficient of the hole (0.72 in the DOE table)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">area of the hole or trap seat</span><span class="w-unit">, m²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">absolute pressure upstream of the hole</span><span class="w-unit">, Pa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> = </span><span class="w-def">ratio of specific heats of steam (1.3, superheated value)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">gas constant of steam, 461.5</span><span class="w-unit">, J/kg·K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">absolute temperature upstream</span><span class="w-unit">, K</span>.</div></div></div><aside class="gloss"><b>Napier's equation</b> An empirical rule for choked steam flow through an orifice: flow is proportional to the hole area times the upstream absolute pressure.</aside><p>For steam near saturation the square-root group and the bracket together come to about 1.45 × 10⁻³ s/m, which is the old engineers' rule known as Napier's equation for a well-rounded orifice, in SI units <a class="cite" href="#ref-2">2</a>. Using k = 1.3, the superheated value, is deliberate: it reproduces Napier's rule and the DOE table; the saturated value of about 1.135 would give about 5 % less. The discharge coefficient takes care of the real shape of the hole: the U.S. Department of Energy's leak table for traps uses 0.72, a re-entrant orifice <a class="cite" href="#ref-1">1</a>, and a sharp-edged hole passes about 60 % of an ideal rounded one <a class="cite" href="#ref-2">2</a>. A worn seat is not a clean orifice, so treat the answer as good to about a quarter either way; the Steam System Survey Guide says an order-of-magnitude estimate is all a decision needs <a class="cite" href="#ref-2">2</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://webbook.nist.gov/chemistry/fluid/" rel="noopener noreferrer" target="_blank" title="Thermophysical Properties of Fluid Systems (water, saturation properties). Look up saturated-liquid and vapour enthalpies of water at any pressure, free.">Steam tables</a><span class="b-src">NIST</span></aside><p>Now the plume. Condensate at 184 °C carries more heat than water can hold at 100 °C. When it reaches atmosphere, the surplus boils off part of it until what is left sits at 100 °C. The fraction that flashes is the surplus heat divided by the latent heat at the lower pressure, with both read from the steam tables <a class="cite" href="#ref-10">10</a>:</p><aside class="gloss eqnote">Flash Fraction</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><msub><mi>h</mi><mrow><mi>f</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>h</mi><mrow><mi>f</mi><mn>2</mn></mrow></msub></mrow><msub><mi>h</mi><mrow><mi>f</mi><mi>g</mi><mn>2</mn></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">x = \frac{h_{f1}-h_{f2}}{h_{fg2}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3435em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> = </span><span class="w-def">mass fraction of the condensate that flashes</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>f</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{f1}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">enthalpy of saturated liquid at the trap inlet pressure</span><span class="w-unit">, kJ/kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>f</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{f2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">enthalpy of saturated liquid at the discharge pressure</span><span class="w-unit">, kJ/kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>f</mi><mi>g</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{fg2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">latent heat at the discharge pressure</span><span class="w-unit">, kJ/kg</span>.</div></div></div><p>From 10 barg to atmosphere it comes to about 16 %. At atmospheric pressure a kilogram of vapour fills about 1.7 m³, roughly 1,600 times the volume of the boiling water it came from, which is why a trap passing nothing but condensate can still raise a large cloud.</p><aside class="brush"><b>Sharpen</b><a href="https://www.nrel.gov/docs/fy06osti/39317.pdf" rel="noopener noreferrer" target="_blank" title="Benchmark the Fuel Cost of Steam Generation (Steam Tip Sheet #15). A worked example turning fuel price and boiler efficiency into a cost per tonne of steam.">Cost of steam</a><span class="b-src">U.S. DOE</span></aside><p>Last, the money. Every kilogram of steam lost had to be made in a boiler from feedwater, and the boiler efficiency sets how much fuel that took. The cost of a tonne of steam is the heat to raise it, divided by the efficiency, times the fuel price; the annual cost of a leak is the leak rate times the hours times that cost:</p><aside class="gloss eqnote">Cost of Lost Steam</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>f</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>h</mi><mi>g</mi></msub><mo>−</mo><msub><mi>h</mi><mrow><mi>f</mi><mi>w</mi></mrow></msub><mo stretchy="false">)</mo></mrow><msub><mi>η</mi><mi>b</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">c_s = \frac{p_f\,(h_g - h_{fw})}{\eta_b}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>3.6</mn><mtext> </mtext><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext> </mtext><mi>t</mi><mtext> </mtext><msub><mi>c</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">C = 3.6\,\dot m\,t\,c_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8179em;vertical-align:-0.15em;"></span><span class="mord">3.6</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">c_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">fuel cost of a tonne of steam</span><span class="w-unit">, SAR/t</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">p_f</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">fuel price ($/MMBtu × 3.75/1.055)</span><span class="w-unit">, SAR/GJ</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">h_g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">enthalpy of the steam</span><span class="w-unit">, GJ/t (= MJ/kg)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>f</mi><mi>w</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{fw}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">enthalpy of the boiler feedwater</span><span class="w-unit">, GJ/t</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\eta_b</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">boiler efficiency</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> = </span><span class="w-def">annual cost of the leak</span><span class="w-unit">, SAR/y</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> = </span><span class="w-def">operating hours per year (3.6 converts kg/s × h to tonnes)</span><span class="w-unit">, h/y</span>.</div></div></div><p>The U.S. Department of Energy's steam tip sheets use exactly this build-up: fuel price over efficiency times the enthalpy rise from feedwater to steam <a class="cite" href="#ref-4">4</a>.</p><h2 id="engineering-intuition"><span class="secno">§ 4</span><span class="sectitle">Engineering Intuition</span></h2><p><strong>A rough number first.</strong> A 3.2 mm hole has an area of about 8 × 10⁻⁶ m², and the main sits at about 11 bar absolute, 1.1 × 10⁶ Pa. Equation 1 with a discharge coefficient of 0.72 and the 1.45 × 10⁻³ s/m group gives 0.72 × 8 × 10⁻⁶ × 1.1 × 10⁶ × 1.45 × 10⁻³ ≈ 0.009 kg/s, about 33 kg/h, or about 290 t a year. Each tonne of 10 barg steam takes about 2.75 GJ of fuel at a boiler efficiency of 85 %, so the leak burns roughly 800 GJ, about 760 MMBtu, a year: around $1,600 at the regulated Saudi methane price of about $2/MMBtu and around $6,000 at $8/MMBtu.</p><p>Three things follow before any detailed model. First, the leak scales with the area, so with the square of the seat diameter: a 6.4 mm seat leaks four times as much as a 3.2 mm one. Second, it scales with the absolute pressure upstream, so the same worn seat on a 40 barg main leaks about 3.7 times what it leaks at 10 barg on pressure alone, about 3.5 times once the hotter steam is allowed for. Third, and least obvious, nothing downstream changes it while the flow is choked: routing ST-101 into a closed condensate return at 2 barg instead of the open air would hide the leak, not shrink it. In a closed return some of that steam may still be recovered at a flash vessel, but the trap passes the same mass.</p><p>The plume tells you none of this. ST-102 passes 400 kg/h of condensate and flashes about a sixth of it, roughly 64 kg/h of vapour; ST-101 passes about half that mass as live steam. The healthy trap makes about twice the cloud.</p><h2 id="industrial-application-case-study"><span class="secno">§ 5</span><span class="sectitle">Industrial Application: Case Study</span></h2><p>Now to ST-101 and ST-102 in detail. Figure 1 shows the case: the 10 barg main with its drip leg and ST-101, and the branch through the temperature control valve TV-102 to the coil E-102 in TK-102, drained by ST-102. Both traps discharge to atmosphere. The prices and water cost are illustrative assumptions for a Saudi plant; the regulated methane price of $2.15/MMBtu has applied since 1 January 2025 <a class="cite" href="#ref-6">6</a>.</p><strong>Basis &amp; Assumptions</strong><div class="table-wrap"><table class="data"><tr><th>Item</th><th class="num">Value</th><th class="num">Note</th></tr><tr><td>Steam main</td><td class="num">10 barg saturated, 11.01 bar a, 184.1 °C</td><td class="num">illustrative</td></tr><tr><td>ST-101 seat diameter, area</td><td class="num">3.2 mm, 8.04 × 10⁻⁶ m²</td><td class="num">about 1/8 in</td></tr><tr><td>Discharge coefficient <i>C</i><sub>d</sub></td><td class="num">0.72</td><td class="num">as in the DOE trap leak table <a class="cite" href="#ref-1">1</a></td></tr><tr><td>k, R for steam</td><td class="num">1.3; 461.5 J/kg·K</td><td class="num">ideal-gas approximation</td></tr><tr><td>Operating hours</td><td class="num">8,760 h/y</td><td class="num">steam main always live</td></tr><tr><td>ST-102 condensate load</td><td class="num">400 kg/h at design</td><td class="num">illustrative</td></tr><tr><td>Enthalpies (IAPWS-IF97)</td><td class="num"><i>h</i><sub>g</sub> 2,781; <i>h</i><sub>f,1</sub> 781.4; <i>h</i><sub>f,2</sub> 419.0; <i>h</i><sub>fg,2</sub> 2,256.5 kJ/kg</td><td class="num">from the steam tables</td></tr><tr><td>Feedwater</td><td class="num">105 °C, <i>h</i><sub>fw</sub> 440.9 kJ/kg</td><td class="num">deaerator outlet, illustrative</td></tr><tr><td>Boiler efficiency <i>η</i><sub>b</sub></td><td class="num">85 %</td><td class="num">illustrative</td></tr><tr><td>Fuel price</td><td class="num">$2.15/MMBtu (regulated <a class="cite" href="#ref-6">6</a>) and $8/MMBtu (opportunity value, illustrative)</td><td class="num">3.75 SAR/$</td></tr><tr><td>Make-up water and treatment</td><td class="num">SAR 6 per tonne</td><td class="num">illustrative</td></tr></table></div><p><strong>Leak through ST-101 (Equation 1).</strong> At T₁ = 457.3 K the property group is √(1.3 / (461.5 × 457.3)) × (2/2.3)^3.83 = 1.453 × 10⁻³ s/m. Then ṁ = 0.72 × 8.04 × 10⁻⁶ × 1.101 × 10⁶ × 1.453 × 10⁻³ = 9.26 × 10⁻³ kg/s = 33.3 kg/h, or 292 t/y. As a check, the same equation for a 1/8-inch seat at 150 psig gives 74.5 lb/h against 75.8 lb/h in the DOE table <a class="cite" href="#ref-1">1</a>, 1.7 % apart, and Figure 2 shows the equation running through the whole DOE table.</p><p><strong>Flash at ST-102 (Equation 2).</strong> x = (781.4 − 419.0) / 2,256.5 = 0.161, so 0.161 × 400 = 64 kg/h of vapour, about 108 m³/h at atmospheric pressure. ST-101's 33 kg/h of steam fills about 56 m³/h. The healthy trap's cloud is nearly twice the failed one's.</p><p><strong>Cost of ST-101 (Equation 3).</strong> Fuel per tonne of steam = (2,781 − 441) / 0.85 = 2,753 MJ = 2.61 MMBtu. At $2.15/MMBtu, <i>p</i><sub>f</sub> = 7.64 SAR/GJ and <i>c</i><sub>s</sub> = 21.0 SAR/t; at $8, <i>p</i><sub>f</sub> = 28.4 SAR/GJ and <i>c</i><sub>s</sub> = 78.3 SAR/t. Over 292 t (762 MMBtu of fuel) that is $1,640 (SAR 6,150) a year at $2.15 and $6,100 (SAR 22,900) at $8. The lost water adds 292 × 6 = SAR 1,750.</p><aside class="box result"><div class="box-label">Result</div><p>ST-101's worn 3.2 mm seat passes 33 kg/h of live steam, 292 t a year. That costs about SAR 7,900 a year at the regulated gas price and SAR 24,600 a year at an $8/MMBtu opportunity value, fuel and water together. The rough estimate of 33 kg/h holds to within 1 %; the detailed case adds the water and the check against the DOE table.</p></aside><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.915273 281.520898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-07T03:45:30.458035</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L11f1-figure_1">
+<g id="L11f1-patch_1">
+<path d="M 0 281.520898 
+L 511.915273 281.520898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L11f1-axes_1">
+<g id="L11f1-patch_2">
+<path d="M 51.182773 239.88 
+L 503.275273 239.88 
+L 503.275273 8.64 
+L 51.182773 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L11f1-matplotlib.axis_1">
+<g id="L11f1-xtick_1">
+<g id="L11f1-line2d_1">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 239.88 
+L 51.182773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L11f1-mb527fb2d48" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.182773 254.857539)" x="51.182773" y="254.857539">0.0</text>
+</g>
+</g>
+<g id="L11f1-xtick_2">
+<g id="L11f1-line2d_3">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 102.556921 239.88 
+L 102.556921 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="102.556921" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 102.556921 254.857539)" x="102.556921" y="254.857539">2.5</text>
+</g>
+</g>
+<g id="L11f1-xtick_3">
+<g id="L11f1-line2d_5">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 153.931069 239.88 
+L 153.931069 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="153.931069" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 153.931069 254.857539)" x="153.931069" y="254.857539">5.0</text>
+</g>
+</g>
+<g id="L11f1-xtick_4">
+<g id="L11f1-line2d_7">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 205.305217 239.88 
+L 205.305217 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="205.305217" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 205.305217 254.857539)" x="205.305217" y="254.857539">7.5</text>
+</g>
+</g>
+<g id="L11f1-xtick_5">
+<g id="L11f1-line2d_9">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 256.679364 239.88 
+L 256.679364 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="256.679364" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 256.679364 254.857539)" x="256.679364" y="254.857539">10.0</text>
+</g>
+</g>
+<g id="L11f1-xtick_6">
+<g id="L11f1-line2d_11">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 308.053512 239.88 
+L 308.053512 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="308.053512" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 308.053512 254.857539)" x="308.053512" y="254.857539">12.5</text>
+</g>
+</g>
+<g id="L11f1-xtick_7">
+<g id="L11f1-line2d_13">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 359.42766 239.88 
+L 359.42766 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="359.42766" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 359.42766 254.857539)" x="359.42766" y="254.857539">15.0</text>
+</g>
+</g>
+<g id="L11f1-xtick_8">
+<g id="L11f1-line2d_15">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 410.801808 239.88 
+L 410.801808 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="410.801808" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 410.801808 254.857539)" x="410.801808" y="254.857539">17.5</text>
+</g>
+</g>
+<g id="L11f1-xtick_9">
+<g id="L11f1-line2d_17">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 462.175955 239.88 
+L 462.175955 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="462.175955" xlink:href="#L11f1-mb527fb2d48" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 462.175955 254.857539)" x="462.175955" y="254.857539">20.0</text>
+</g>
+</g>
+<g id="L11f1-text_10">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.229023 270.118203)" x="277.229023" y="270.118203">Steam pressure upstream of the trap (barg)</text>
+</g>
+</g>
+<g id="L11f1-matplotlib.axis_2">
+<g id="L11f1-ytick_1">
+<g id="L11f1-line2d_19">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 239.88 
+L 503.275273 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_20">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L11f1-m3e4a42f071" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="239.88"></use>
+</g>
+</g>
+<g id="L11f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 243.86877)" x="44.182773" y="243.86877">0</text>
+</g>
+</g>
+<g id="L11f1-ytick_2">
+<g id="L11f1-line2d_21">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 198.587143 
+L 503.275273 198.587143 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="198.587143"></use>
+</g>
+</g>
+<g id="L11f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 202.575912)" x="44.182773" y="202.575912">50</text>
+</g>
+</g>
+<g id="L11f1-ytick_3">
+<g id="L11f1-line2d_23">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 157.294286 
+L 503.275273 157.294286 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="157.294286"></use>
+</g>
+</g>
+<g id="L11f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 161.283055)" x="44.182773" y="161.283055">100</text>
+</g>
+</g>
+<g id="L11f1-ytick_4">
+<g id="L11f1-line2d_25">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 116.001429 
+L 503.275273 116.001429 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="116.001429"></use>
+</g>
+</g>
+<g id="L11f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 119.990198)" x="44.182773" y="119.990198">150</text>
+</g>
+</g>
+<g id="L11f1-ytick_5">
+<g id="L11f1-line2d_27">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 74.708571 
+L 503.275273 74.708571 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="74.708571"></use>
+</g>
+</g>
+<g id="L11f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 78.697341)" x="44.182773" y="78.697341">200</text>
+</g>
+</g>
+<g id="L11f1-ytick_6">
+<g id="L11f1-line2d_29">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 51.182773 33.415714 
+L 503.275273 33.415714 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L11f1-m3e4a42f071" y="33.415714"></use>
+</g>
+</g>
+<g id="L11f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 37.404484)" x="44.182773" y="37.404484">250</text>
+</g>
+</g>
+<g id="L11f1-text_17">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Live steam lost (kg/h)</text>
+</g>
+</g>
+<g id="L11f1-line2d_31">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 71.732433 238.523353 
+L 75.883879 238.392977 
+L 80.035325 238.263136 
+L 84.186771 238.133788 
+L 88.338218 238.004897 
+L 92.489664 237.876433 
+L 96.64111 237.748368 
+L 100.792556 237.620681 
+L 104.944003 237.493349 
+L 109.095449 237.366354 
+L 113.246895 237.23968 
+L 117.398342 237.113312 
+L 121.549788 236.987235 
+L 125.701234 236.861439 
+L 129.85268 236.735911 
+L 134.004127 236.610641 
+L 138.155573 236.485619 
+L 142.307019 236.360836 
+L 146.458466 236.236285 
+L 150.609912 236.111957 
+L 154.761358 235.987845 
+L 158.912804 235.863943 
+L 163.064251 235.740244 
+L 167.215697 235.616742 
+L 171.367143 235.493432 
+L 175.51859 235.370309 
+L 179.670036 235.247366 
+L 183.821482 235.124601 
+L 187.972928 235.002008 
+L 192.124375 234.879583 
+L 196.275821 234.757323 
+L 200.427267 234.635222 
+L 204.578714 234.513278 
+L 208.73016 234.391488 
+L 212.881606 234.269847 
+L 217.033052 234.148353 
+L 221.184499 234.027002 
+L 225.335945 233.905793 
+L 229.487391 233.784721 
+L 233.638837 233.663784 
+L 237.790284 233.54298 
+L 241.94173 233.422307 
+L 246.093176 233.301761 
+L 250.244623 233.181341 
+L 254.396069 233.061044 
+L 258.547515 232.940868 
+L 262.698961 232.820811 
+L 266.850408 232.700872 
+L 271.001854 232.581048 
+L 275.1533 232.461337 
+L 279.304747 232.341738 
+L 283.456193 232.222249 
+L 287.607639 232.102868 
+L 291.759085 231.983594 
+L 295.910532 231.864424 
+L 300.061978 231.745358 
+L 304.213424 231.626394 
+L 308.364871 231.507531 
+L 312.516317 231.388767 
+L 316.667763 231.2701 
+L 320.819209 231.15153 
+L 324.970656 231.033056 
+L 329.122102 230.914675 
+L 333.273548 230.796387 
+L 337.424995 230.67819 
+L 341.576441 230.560084 
+L 345.727887 230.442067 
+L 349.879333 230.324138 
+L 354.03078 230.206297 
+L 358.182226 230.088541 
+L 362.333672 229.970871 
+L 366.485118 229.853284 
+L 370.636565 229.735781 
+L 374.788011 229.61836 
+L 378.939457 229.50102 
+L 383.090904 229.38376 
+L 387.24235 229.26658 
+L 391.393796 229.149478 
+L 395.545242 229.032454 
+L 399.696689 228.915507 
+L 403.848135 228.798636 
+L 407.999581 228.68184 
+L 412.151028 228.565119 
+L 416.302474 228.448472 
+L 420.45392 228.331897 
+L 424.605366 228.215395 
+L 428.756813 228.098965 
+L 432.908259 227.982605 
+L 437.059705 227.866316 
+L 441.211152 227.750096 
+L 445.362598 227.633946 
+L 449.514044 227.517863 
+L 453.66549 227.401848 
+L 457.816937 227.2859 
+L 461.968383 227.170019 
+L 466.119829 227.054203 
+L 470.271276 226.938452 
+L 474.422722 226.822766 
+L 478.574168 226.707144 
+L 482.725614 226.591586 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_32">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 71.732433 234.45341 
+L 75.883879 233.931908 
+L 80.035325 233.412544 
+L 84.186771 232.895151 
+L 88.338218 232.379588 
+L 92.489664 231.865731 
+L 96.64111 231.353473 
+L 100.792556 230.842722 
+L 104.944003 230.333394 
+L 109.095449 229.825415 
+L 113.246895 229.318719 
+L 117.398342 228.813246 
+L 121.549788 228.308941 
+L 125.701234 227.805756 
+L 129.85268 227.303643 
+L 134.004127 226.802562 
+L 138.155573 226.302475 
+L 142.307019 225.803345 
+L 146.458466 225.305139 
+L 150.609912 224.807828 
+L 154.761358 224.311381 
+L 158.912804 223.815772 
+L 163.064251 223.320975 
+L 167.215697 222.826968 
+L 171.367143 222.333728 
+L 175.51859 221.841234 
+L 179.670036 221.349466 
+L 183.821482 220.858405 
+L 187.972928 220.368033 
+L 192.124375 219.878334 
+L 196.275821 219.389291 
+L 200.427267 218.900889 
+L 204.578714 218.413114 
+L 208.73016 217.925951 
+L 212.881606 217.439388 
+L 217.033052 216.953411 
+L 221.184499 216.468009 
+L 225.335945 215.98317 
+L 229.487391 215.498883 
+L 233.638837 215.015137 
+L 237.790284 214.531921 
+L 241.94173 214.049227 
+L 246.093176 213.567043 
+L 250.244623 213.085362 
+L 254.396069 212.604174 
+L 258.547515 212.123472 
+L 262.698961 211.643245 
+L 266.850408 211.163488 
+L 271.001854 210.684191 
+L 275.1533 210.205349 
+L 279.304747 209.726952 
+L 283.456193 209.248996 
+L 287.607639 208.771472 
+L 291.759085 208.294374 
+L 295.910532 207.817696 
+L 300.061978 207.341433 
+L 304.213424 206.865577 
+L 308.364871 206.390124 
+L 312.516317 205.915067 
+L 316.667763 205.440401 
+L 320.819209 204.966121 
+L 324.970656 204.492222 
+L 329.122102 204.018699 
+L 333.273548 203.545547 
+L 337.424995 203.072761 
+L 341.576441 202.600336 
+L 345.727887 202.128269 
+L 349.879333 201.656554 
+L 354.03078 201.185187 
+L 358.182226 200.714165 
+L 362.333672 200.243483 
+L 366.485118 199.773137 
+L 370.636565 199.303124 
+L 374.788011 198.833439 
+L 378.939457 198.364078 
+L 383.090904 197.89504 
+L 387.24235 197.426318 
+L 391.393796 196.957912 
+L 395.545242 196.489816 
+L 399.696689 196.022027 
+L 403.848135 195.554543 
+L 407.999581 195.087361 
+L 412.151028 194.620476 
+L 416.302474 194.153887 
+L 420.45392 193.687589 
+L 424.605366 193.221581 
+L 428.756813 192.75586 
+L 432.908259 192.290422 
+L 437.059705 191.825265 
+L 441.211152 191.360386 
+L 445.362598 190.895782 
+L 449.514044 190.431452 
+L 453.66549 189.967392 
+L 457.816937 189.5036 
+L 461.968383 189.040074 
+L 466.119829 188.576811 
+L 470.271276 188.113809 
+L 474.422722 187.651065 
+L 478.574168 187.188578 
+L 482.725614 186.726345 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_33">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 71.732433 227.670173 
+L 75.883879 226.496792 
+L 80.035325 225.328224 
+L 84.186771 224.164091 
+L 88.338218 223.004073 
+L 92.489664 221.847894 
+L 96.64111 220.695315 
+L 100.792556 219.546125 
+L 104.944003 218.400137 
+L 109.095449 217.257184 
+L 113.246895 216.117118 
+L 117.398342 214.979804 
+L 121.549788 213.845118 
+L 125.701234 212.71295 
+L 129.85268 211.583197 
+L 134.004127 210.455766 
+L 138.155573 209.330569 
+L 142.307019 208.207526 
+L 146.458466 207.086564 
+L 150.609912 205.967612 
+L 154.761358 204.850606 
+L 158.912804 203.735486 
+L 163.064251 202.622195 
+L 167.215697 201.510679 
+L 171.367143 200.400889 
+L 175.51859 199.292777 
+L 179.670036 198.186298 
+L 183.821482 197.08141 
+L 187.972928 195.978074 
+L 192.124375 194.87625 
+L 196.275821 193.775904 
+L 200.427267 192.677 
+L 204.578714 191.579506 
+L 208.73016 190.48339 
+L 212.881606 189.388623 
+L 217.033052 188.295175 
+L 221.184499 187.203021 
+L 225.335945 186.112133 
+L 229.487391 185.022487 
+L 233.638837 183.934058 
+L 237.790284 182.846823 
+L 241.94173 181.76076 
+L 246.093176 180.675847 
+L 250.244623 179.592065 
+L 254.396069 178.509392 
+L 258.547515 177.427811 
+L 262.698961 176.347302 
+L 266.850408 175.267848 
+L 271.001854 174.189431 
+L 275.1533 173.112034 
+L 279.304747 172.035643 
+L 283.456193 170.96024 
+L 287.607639 169.885811 
+L 291.759085 168.812342 
+L 295.910532 167.739817 
+L 300.061978 166.668224 
+L 304.213424 165.597549 
+L 308.364871 164.527778 
+L 312.516317 163.4589 
+L 316.667763 162.390903 
+L 320.819209 161.323773 
+L 324.970656 160.257501 
+L 329.122102 159.192073 
+L 333.273548 158.127481 
+L 337.424995 157.063712 
+L 341.576441 156.000756 
+L 345.727887 154.938604 
+L 349.879333 153.877246 
+L 354.03078 152.816671 
+L 358.182226 151.756871 
+L 362.333672 150.697837 
+L 366.485118 149.639558 
+L 370.636565 148.582028 
+L 374.788011 147.525237 
+L 378.939457 146.469177 
+L 383.090904 145.413839 
+L 387.24235 144.359217 
+L 391.393796 143.305301 
+L 395.545242 142.252085 
+L 399.696689 141.199562 
+L 403.848135 140.147723 
+L 407.999581 139.096562 
+L 412.151028 138.046071 
+L 416.302474 136.996245 
+L 420.45392 135.947076 
+L 424.605366 134.898558 
+L 428.756813 133.850684 
+L 432.908259 132.803449 
+L 437.059705 131.756845 
+L 441.211152 130.710868 
+L 445.362598 129.66551 
+L 449.514044 128.620767 
+L 453.66549 127.576632 
+L 457.816937 126.533101 
+L 461.968383 125.490167 
+L 466.119829 124.447825 
+L 470.271276 123.40607 
+L 474.422722 122.364897 
+L 478.574168 121.3243 
+L 482.725614 120.284275 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-line2d_34">
+<path clip-path="url(#L11f1-pdc6fb1d90a)" d="M 71.732433 218.17364 
+L 75.883879 216.08763 
+L 80.035325 214.010175 
+L 84.186771 211.940606 
+L 88.338218 209.878352 
+L 92.489664 207.822923 
+L 96.64111 205.773894 
+L 100.792556 203.730889 
+L 104.944003 201.693576 
+L 109.095449 199.661661 
+L 113.246895 197.634877 
+L 117.398342 195.612984 
+L 121.549788 193.595765 
+L 125.701234 191.583022 
+L 129.85268 189.574573 
+L 134.004127 187.57025 
+L 138.155573 185.5699 
+L 142.307019 183.57338 
+L 146.458466 181.580558 
+L 150.609912 179.59131 
+L 154.761358 177.605522 
+L 158.912804 175.623086 
+L 163.064251 173.643902 
+L 167.215697 171.667874 
+L 171.367143 169.694913 
+L 175.51859 167.724936 
+L 179.670036 165.757863 
+L 183.821482 163.793618 
+L 187.972928 161.832131 
+L 192.124375 159.873334 
+L 196.275821 157.917162 
+L 200.427267 155.963555 
+L 204.578714 154.012454 
+L 208.73016 152.063804 
+L 212.881606 150.117551 
+L 217.033052 148.173645 
+L 221.184499 146.232037 
+L 225.335945 144.292681 
+L 229.487391 142.355532 
+L 233.638837 140.420547 
+L 237.790284 138.487685 
+L 241.94173 136.556906 
+L 246.093176 134.628173 
+L 250.244623 132.701449 
+L 254.396069 130.776698 
+L 258.547515 128.853886 
+L 262.698961 126.932981 
+L 266.850408 125.013951 
+L 271.001854 123.096766 
+L 275.1533 121.181394 
+L 279.304747 119.267809 
+L 283.456193 117.355982 
+L 287.607639 115.445886 
+L 291.759085 113.537496 
+L 295.910532 111.630786 
+L 300.061978 109.725731 
+L 304.213424 107.822308 
+L 308.364871 105.920495 
+L 312.516317 104.020267 
+L 316.667763 102.121605 
+L 320.819209 100.224486 
+L 324.970656 98.32889 
+L 329.122102 96.434797 
+L 333.273548 94.542188 
+L 337.424995 92.651043 
+L 341.576441 90.761345 
+L 345.727887 88.873074 
+L 349.879333 86.986215 
+L 354.03078 85.100749 
+L 358.182226 83.21666 
+L 362.333672 81.333932 
+L 366.485118 79.452548 
+L 370.636565 77.572494 
+L 374.788011 75.693754 
+L 378.939457 73.816314 
+L 383.090904 71.940158 
+L 387.24235 70.065274 
+L 391.393796 68.191647 
+L 395.545242 66.319263 
+L 399.696689 64.44811 
+L 403.848135 62.578174 
+L 407.999581 60.709443 
+L 412.151028 58.841905 
+L 416.302474 56.975547 
+L 420.45392 55.110358 
+L 424.605366 53.246325 
+L 428.756813 51.383439 
+L 432.908259 49.521687 
+L 437.059705 47.661058 
+L 441.211152 45.801543 
+L 445.362598 43.943129 
+L 449.514044 42.085808 
+L 453.66549 40.229569 
+L 457.816937 38.374401 
+L 461.968383 36.520297 
+L 466.119829 34.667244 
+L 470.271276 32.815236 
+L 474.422722 30.964261 
+L 478.574168 29.114312 
+L 482.725614 27.265378 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-patch_3">
+<path d="M 51.182773 239.88 
+L 51.182773 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-patch_4">
+<path d="M 51.182773 239.88 
+L 503.275273 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-patch_5">
+<path d="M 287.128858 199.471709 
+Q 272.824064 205.516945 258.519269 211.562181 
+" style="fill: none; stroke: #b03a2e; stroke-width: 0.8; stroke-linecap: round"></path>
+</g>
+<g id="L11f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 264.899228 194.170871)" x="264.899228" y="194.170871">ST-101: 33 kg/h</text>
+</g>
+<g id="L11f1-PathCollection_1">
+<defs>
+<path d="M 0 2.345208 
+C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312 
+C 2.098102 1.218523 2.345208 0.621956 2.345208 0 
+C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312 
+C 1.218523 -2.098102 0.621956 -2.345208 0 -2.345208 
+C -0.621956 -2.345208 -1.218523 -2.098102 -1.658312 -1.658312 
+C -2.098102 -1.218523 -2.345208 -0.621956 -2.345208 0 
+C -2.345208 0.621956 -2.098102 1.218523 -1.658312 1.658312 
+C -1.218523 2.098102 -0.621956 2.345208 0 2.345208 
+z
+" id="L11f1-m7f2d744fb9" style="stroke: #4a5561"></path>
+</defs>
+<g clip-path="url(#L11f1-pdc6fb1d90a)">
+<use style="fill: #ffffff; stroke: #4a5561" x="72.435519" xlink:href="#L11f1-m7f2d744fb9" y="238.606358"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="192.867741" xlink:href="#L11f1-m7f2d744fb9" y="234.935273"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="263.710225" xlink:href="#L11f1-m7f2d744fb9" y="232.80005"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="476.237676" xlink:href="#L11f1-m7f2d744fb9" y="226.31946"></use>
+</g>
+</g>
+<g id="L11f1-PathCollection_2">
+<g clip-path="url(#L11f1-pdc6fb1d90a)">
+<use style="fill: #ffffff; stroke: #4a5561" x="72.435519" xlink:href="#L11f1-m7f2d744fb9" y="234.747973"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="192.867741" xlink:href="#L11f1-m7f2d744fb9" y="220.101091"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="263.710225" xlink:href="#L11f1-m7f2d744fb9" y="211.485279"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="476.237676" xlink:href="#L11f1-m7f2d744fb9" y="185.562921"></use>
+</g>
+</g>
+<g id="L11f1-PathCollection_3">
+<g clip-path="url(#L11f1-pdc6fb1d90a)">
+<use style="fill: #ffffff; stroke: #4a5561" x="72.435519" xlink:href="#L11f1-m7f2d744fb9" y="228.379763"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="192.867741" xlink:href="#L11f1-m7f2d744fb9" y="195.302536"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="263.710225" xlink:href="#L11f1-m7f2d744fb9" y="176.197908"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="476.237676" xlink:href="#L11f1-m7f2d744fb9" y="117.760223"></use>
+</g>
+</g>
+<g id="L11f1-PathCollection_4">
+<g clip-path="url(#L11f1-pdc6fb1d90a)">
+<use style="fill: #ffffff; stroke: #4a5561" x="72.435519" xlink:href="#L11f1-m7f2d744fb9" y="219.38935"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="192.867741" xlink:href="#L11f1-m7f2d744fb9" y="160.839286"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="263.710225" xlink:href="#L11f1-m7f2d744fb9" y="126.376036"></use>
+<use style="fill: #ffffff; stroke: #4a5561" x="476.237676" xlink:href="#L11f1-m7f2d744fb9" y="22.986287"></use>
+</g>
+</g>
+<g id="L11f1-legend_1">
+<g id="L11f1-line2d_35">
+<path d="M 59.732773 21.083516 
+L 69.232773 21.083516 
+L 78.732773 21.083516 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 24.408516)" x="86.332773" y="24.408516">1.6 mm seat</text>
+</g>
+<g id="L11f1-line2d_36">
+<path d="M 59.732773 35.334258 
+L 69.232773 35.334258 
+L 78.732773 35.334258 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-text_20">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 38.659258)" x="86.332773" y="38.659258">3.2 mm seat</text>
+</g>
+<g id="L11f1-line2d_37">
+<path d="M 59.732773 49.585 
+L 69.232773 49.585 
+L 78.732773 49.585 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 52.91)" x="86.332773" y="52.91">4.8 mm seat</text>
+</g>
+<g id="L11f1-line2d_38">
+<path d="M 59.732773 63.835742 
+L 69.232773 63.835742 
+L 78.732773 63.835742 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f1-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 67.160742)" x="86.332773" y="67.160742">6.4 mm seat</text>
+</g>
+<g id="L11f1-PathCollection_5">
+<g>
+<use style="fill: #ffffff; stroke: #4a5561" x="69.232773" xlink:href="#L11f1-m7f2d744fb9" y="78.917734"></use>
+</g>
+</g>
+<g id="L11f1-text_23">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 81.411484)" x="86.332773" y="81.411484">DOE Tip Sheet 1 table</text>
+</g>
+</g>
+<g id="L11f1-PathCollection_6">
+<defs>
+<path d="M -0 5.477226 
+L 5.477226 0 
+L 0 -5.477226 
+L -5.477226 -0 
+z
+" id="L11f1-m6737fc0add" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L11f1-pdc6fb1d90a)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="256.679364" xlink:href="#L11f1-m6737fc0add" y="212.339728"></use>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L11f1-pdc6fb1d90a">
+<rect height="231.24" width="452.0925" x="51.182773" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Live steam lost through a failed-open trap seat by seat diameter and upstream pressure (Equation 1, C d = 0.72), with the DOE Tip Sheet 1 table [ 1 ] as open circles and ST-101 marked.</figcaption></figure><p>ST-102's flash is a loss too, about 16 % of its condensate's mass and the heat in it, but it is a loss of design, not of maintenance: it is there on the day the trap is new, and it can be recovered with a flash vessel that feeds a low-pressure steam header, which the DOE describes for condensate at higher pressures <a class="cite" href="#ref-5">5</a>. Whether that pays is a separate question from whether ST-101 is leaking.</p><h2 id="the-economic-dimension"><span class="secno">§ 6</span><span class="sectitle">The Economic Dimension</span></h2><p>One trap is not the decision; the survey programme is. In a system left without trap maintenance for three to five years, 15 % to 30 % of traps may have failed; with a regular programme, leaking traps should be under 5 % of the population <a class="cite" href="#ref-1">1</a>. DOE recommends testing traps at 150 psig (about 10.3 barg) and above weekly to monthly, 30 to 150 psig monthly to quarterly and below 30 psig annually <a class="cite" href="#ref-1">1</a>, so a 10 barg system sits just inside the monthly-to-quarterly band; the Survey Guide sets a floor of at least once a year <a class="cite" href="#ref-2">2</a>. A practical refinement follows from Equation 1: survey high-pressure and large-seat traps more often than the rest, because their leaks cost the most. Those are rules of thumb; underneath them is a trade between two costs.</p><aside class="brush"><b>Sharpen</b><a href="L06.html" title="Lesson 06: Heat-exchanger fouling. The same cost trade-off derived for fouled exchangers, with its flat optimum explained.">Square-root interval law</a><span class="b-src">ChE Mētis</span></aside><p>Every survey costs money for every trap tested, so surveying more often costs more. Between surveys, traps fail open one by one and leak until the next visit, so a trap that fails is lost for half the interval on average. Adding the two and finding the minimum gives a square-root rule, the same shape as the cleaning-interval law for fouled exchangers. It assumes a steady failure rate, a small failed fraction, and that every failed trap found is repaired:</p><aside class="gloss eqnote">Survey Interval</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo lspace="0em" rspace="0em">∗</mo></msup><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>S</mi></mrow><mrow><mi>λ</mi><mi>L</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">T^{*} = \sqrt{\frac{2S}{\lambda L}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7387em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.44em;vertical-align:-0.769em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.671em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.631em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg height="2.48em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 2592" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.769em;"><span></span></span></span></span></span></span></span></span></span><span class="eqno">(4)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo lspace="0em" rspace="0em">∗</mo></msup></mrow><annotation encoding="application/x-tex">T^{*}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">survey interval that minimises survey cost plus lost steam</span><span class="w-unit">, years</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> = </span><span class="w-def">cost of testing one trap once</span><span class="w-unit">, SAR</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span> = </span><span class="w-def">rate at which traps fail open</span><span class="w-unit">, per trap per year</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> = </span><span class="w-def">annual cost of one failed-open trap</span><span class="w-unit">, SAR/y</span>.</div></div></div><p>Take an illustrative fleet of 600 traps on the 10 barg system, a survey cost of SAR 40 per trap per visit, and traps failing open at 6 % a year, consistent with the DOE range above. Let every failed trap cost what ST-101 costs (L = SAR 7,900/y at $2.15, SAR 24,600/y at $8). Then T* = √(2 × 40 / (0.06 × 7,900)) = 0.41 years, about 5 months, at the regulated price, and 0.23 years, about 3 months, at $8.</p><strong>Survey cost plus lost steam, per trap per year and for a fleet of 600 traps (illustrative)</strong><div class="table-wrap"><table class="data"><tr><th>Survey interval</th><th class="num">Survey (SAR/trap·y)</th><th class="num">Lost steam at $2.15 (SAR/trap·y)</th><th class="num">Total at $2.15 (SAR/trap·y)</th><th class="num">Fleet at $2.15 (k SAR/y)</th><th class="num">Lost steam at $8 (SAR/trap·y)</th><th class="num">Total at $8 (SAR/trap·y)</th><th class="num">Fleet at $8 (k SAR/y)</th></tr><tr><td>Monthly</td><td class="num">480</td><td class="num">20</td><td class="num">500</td><td class="num">300</td><td class="num">62</td><td class="num">542</td><td class="num">325</td></tr><tr><td>Quarterly</td><td class="num">160</td><td class="num">59</td><td class="num">219</td><td class="num">132</td><td class="num">185</td><td class="num">345</td><td class="num">207</td></tr><tr><td>Every 6 months</td><td class="num">80</td><td class="num">118</td><td class="num">198</td><td class="num">119</td><td class="num">369</td><td class="num">449</td><td class="num">270</td></tr><tr><td>Annually</td><td class="num">40</td><td class="num">237</td><td class="num">277</td><td class="num">166</td><td class="num">739</td><td class="num">779</td><td class="num">467</td></tr><tr><td>Every 3 years</td><td class="num">13</td><td class="num">711</td><td class="num">724</td><td class="num">434</td><td class="num">2,216</td><td class="num">2,229</td><td class="num">1,337</td></tr></table></div><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="291.522373pt" role="img" version="1.1" viewbox="0 0 511.913398 291.522373" width="511.913398pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-07T03:45:30.517897</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L11f2-figure_1">
+<g id="L11f2-patch_1">
+<path d="M 0 291.522373 
+L 511.913398 291.522373 
+L 511.913398 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L11f2-axes_1">
+<g id="L11f2-patch_2">
+<path d="M 57.863398 249.881475 
+L 503.273398 249.881475 
+L 503.273398 22.630244 
+L 57.863398 22.630244 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L11f2-matplotlib.axis_1">
+<g id="L11f2-xtick_1">
+<g id="L11f2-line2d_1">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 249.881475 
+L 57.863398 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L11f2-m5285076cef" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 57.863398 264.859014)" x="57.863398" y="264.859014">0</text>
+</g>
+</g>
+<g id="L11f2-xtick_2">
+<g id="L11f2-line2d_3">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 119.725898 249.881475 
+L 119.725898 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="119.725898" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 119.725898 264.859014)" x="119.725898" y="264.859014">5</text>
+</g>
+</g>
+<g id="L11f2-xtick_3">
+<g id="L11f2-line2d_5">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 181.588398 249.881475 
+L 181.588398 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="181.588398" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 181.588398 264.859014)" x="181.588398" y="264.859014">10</text>
+</g>
+</g>
+<g id="L11f2-xtick_4">
+<g id="L11f2-line2d_7">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 243.450898 249.881475 
+L 243.450898 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="243.450898" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 243.450898 264.859014)" x="243.450898" y="264.859014">15</text>
+</g>
+</g>
+<g id="L11f2-xtick_5">
+<g id="L11f2-line2d_9">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 305.313398 249.881475 
+L 305.313398 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="305.313398" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 305.313398 264.859014)" x="305.313398" y="264.859014">20</text>
+</g>
+</g>
+<g id="L11f2-xtick_6">
+<g id="L11f2-line2d_11">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 367.175898 249.881475 
+L 367.175898 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="367.175898" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 367.175898 264.859014)" x="367.175898" y="264.859014">25</text>
+</g>
+</g>
+<g id="L11f2-xtick_7">
+<g id="L11f2-line2d_13">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 429.038398 249.881475 
+L 429.038398 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="429.038398" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 429.038398 264.859014)" x="429.038398" y="264.859014">30</text>
+</g>
+</g>
+<g id="L11f2-xtick_8">
+<g id="L11f2-line2d_15">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 490.900898 249.881475 
+L 490.900898 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="490.900898" xlink:href="#L11f2-m5285076cef" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 490.900898 264.859014)" x="490.900898" y="264.859014">35</text>
+</g>
+</g>
+<g id="L11f2-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 280.568398 280.119678)" x="280.568398" y="280.119678">Months between surveys</text>
+</g>
+</g>
+<g id="L11f2-matplotlib.axis_2">
+<g id="L11f2-ytick_1">
+<g id="L11f2-line2d_17">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 249.881475 
+L 503.273398 249.881475 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L11f2-mb4450f52f8" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="249.881475"></use>
+</g>
+</g>
+<g id="L11f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 253.870244)" x="50.863398" y="253.870244">0</text>
+</g>
+</g>
+<g id="L11f2-ytick_2">
+<g id="L11f2-line2d_19">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 204.431229 
+L 503.273398 204.431229 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="204.431229"></use>
+</g>
+</g>
+<g id="L11f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 208.419998)" x="50.863398" y="208.419998">500</text>
+</g>
+</g>
+<g id="L11f2-ytick_3">
+<g id="L11f2-line2d_21">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 158.980982 
+L 503.273398 158.980982 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="158.980982"></use>
+</g>
+</g>
+<g id="L11f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 162.969752)" x="50.863398" y="162.969752">1000</text>
+</g>
+</g>
+<g id="L11f2-ytick_4">
+<g id="L11f2-line2d_23">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 113.530736 
+L 503.273398 113.530736 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="113.530736"></use>
+</g>
+</g>
+<g id="L11f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 117.519506)" x="50.863398" y="117.519506">1500</text>
+</g>
+</g>
+<g id="L11f2-ytick_5">
+<g id="L11f2-line2d_25">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 68.08049 
+L 503.273398 68.08049 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="68.08049"></use>
+</g>
+</g>
+<g id="L11f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 72.06926)" x="50.863398" y="72.06926">2000</text>
+</g>
+</g>
+<g id="L11f2-ytick_6">
+<g id="L11f2-line2d_27">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 57.863398 22.630244 
+L 503.273398 22.630244 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L11f2-mb4450f52f8" y="22.630244"></use>
+</g>
+</g>
+<g id="L11f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 26.619014)" x="50.863398" y="26.619014">2500</text>
+</g>
+</g>
+<g id="L11f2-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 136.255859)" x="17.378203" y="136.255859">Survey + lost steam (SAR per trap per year)</text>
+</g>
+</g>
+<g id="L11f2-line2d_29">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 65.286898 176.084228 
+L 66.751736 187.856385 
+L 68.216574 196.237203 
+L 69.681412 202.487747 
+L 71.14625 207.3128 
+L 72.611087 211.137129 
+L 74.075925 214.231987 
+L 75.540763 216.778717 
+L 77.005601 218.903154 
+L 78.470439 220.695353 
+L 79.935276 222.221464 
+L 81.400114 223.531166 
+L 82.864952 224.662498 
+L 85.794628 226.502307 
+L 88.724303 227.912116 
+L 91.653979 229.003769 
+L 94.583654 229.853417 
+L 97.51333 230.514705 
+L 101.907843 231.235682 
+L 106.302357 231.710176 
+L 112.161708 232.062852 
+L 118.021059 232.181256 
+L 125.345248 232.092781 
+L 134.134275 231.739695 
+L 144.388139 231.09106 
+L 157.571679 230.003602 
+L 173.684895 228.419448 
+L 192.727786 226.315216 
+L 217.630029 223.326805 
+L 249.85646 219.2192 
+L 292.336756 213.566427 
+L 350.930268 205.527168 
+L 432.961184 194.030604 
+L 503.273398 184.058308 
+L 503.273398 184.058308 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-line2d_30">
+<path clip-path="url(#L11f2-p6b8f091041)" d="M 65.286898 173.804457 
+L 66.751736 185.126759 
+L 68.216574 193.057722 
+L 69.681412 198.858412 
+L 71.14625 203.23361 
+L 72.611087 206.608085 
+L 74.075925 209.253088 
+L 75.540763 211.349964 
+L 77.005601 213.024546 
+L 78.470439 214.366891 
+L 79.935276 215.443147 
+L 81.400114 216.302995 
+L 82.864952 216.984473 
+L 84.32979 217.517197 
+L 87.259465 218.225337 
+L 90.189141 218.565007 
+L 93.118816 218.628066 
+L 96.048492 218.47818 
+L 100.443005 217.950232 
+L 104.837519 217.149285 
+L 109.232032 216.145402 
+L 115.091383 214.572016 
+L 122.415572 212.330595 
+L 131.204599 209.358715 
+L 141.458464 205.625175 
+L 153.177166 201.120402 
+L 167.825544 195.251457 
+L 186.868435 187.36567 
+L 210.30584 177.41154 
+L 241.067434 164.09693 
+L 282.082892 146.090321 
+L 339.211566 120.747791 
+L 419.777644 84.746016 
+L 503.273398 47.272034 
+L 503.273398 47.272034 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-patch_3">
+<path d="M 57.863398 249.881475 
+L 57.863398 22.630244 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-patch_4">
+<path d="M 57.863398 249.881475 
+L 503.273398 249.881475 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 143.61245 242.182037)" x="143.61245" y="242.182037">optimum ≈ 5 months</text>
+</g>
+<g id="L11f2-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 96.128126 171.366138)" x="96.128126" y="171.366138">optimum ≈ 3 months</text>
+</g>
+<g id="L11f2-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L11f2-m466276ae09" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L11f2-p6b8f091041)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="118.86745" xlink:href="#L11f2-m466276ae09" y="232.182983"></use>
+</g>
+</g>
+<g id="L11f2-PathCollection_2">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L11f2-m9911f72495" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L11f2-p6b8f091041)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="92.416376" xlink:href="#L11f2-m9911f72495" y="218.634394"></use>
+</g>
+</g>
+<g id="L11f2-legend_1">
+<g id="L11f2-line2d_31">
+<path d="M 357.467773 36.383604 
+L 367.967773 36.383604 
+L 378.467773 36.383604 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.867773 40.058604)" x="386.867773" y="40.058604">Gas at $2.15/MMBtu</text>
+</g>
+<g id="L11f2-line2d_32">
+<path d="M 357.467773 52.134424 
+L 367.967773 52.134424 
+L 378.467773 52.134424 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L11f2-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 386.867773 55.809424)" x="386.867773" y="55.809424">Gas at $8.00/MMBtu</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L11f2-p6b8f091041">
+<rect height="227.25123" width="445.41" x="57.863398" y="22.630244"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Survey cost plus lost steam per trap per year against the months between surveys, at the regulated and opportunity gas prices; the dots mark the optimum of Equation 4.</figcaption></figure><aside class="box result"><div class="box-label">Result</div><p>For this fleet a survey every six months costs SAR 119 k a year in tests and lost steam at the regulated gas price, within 2 % of the optimum. Surveying only every three years costs SAR 434 k, nearly four times as much, and at an $8/MMBtu opportunity value the gap widens to SAR 1.3 million against about SAR 0.2 million with quarterly surveys. At the $8 opportunity value the optimum of about 3 months falls inside DOE's monthly-to-quarterly band; at the regulated price it is longer, because cheap gas makes each leak cost less.</p></aside><aside class="box note"><div class="box-label">Note</div><p>The optimum is flat: anything from quarterly to six-monthly is within about 13 % of the minimum at the regulated price, so pick the interval that fits the maintenance calendar. What is expensive is the long tail: the lost-steam term grows in proportion to the interval, so stretching from annual to three-yearly multiplies the total by about 2.6. The repair cost itself does not enter Equation 4, because every failed trap gets fixed sooner or later whatever the interval. Continuous monitors on individual traps pay only where L is high, on high-pressure or large-seat traps.</p></aside><h2 id="cross-disciplinary-connection"><span class="secno">§ 7</span><span class="sectitle">Cross-Disciplinary Connection</span></h2><p>A trap can fail two ways, and the energy ledger sees only one. Failed open, it wastes steam. Failed closed, or blocked, it wastes nothing you can measure, but condensate builds up in the drip leg and then in the main itself. That is the mechanical and safety side of a trap. Slugs of water carried along a steam main at steam velocity hit bends and valves hard, and when steam meets a pool of cooler condensate it can collapse suddenly into a void that the water rushes to fill. This is condensate-induced water hammer. The UK Health and Safety Executive issued a safety notice on it in 2019 after three people were injured by a steam release from a heating system, the pressure boundary having failed, potentially in a water hammer event; its advice covers the slope and drainage of pipework, places where condensate can collect, and the operation and maintenance of traps <a class="cite" href="#ref-7">7</a>. A 2010 paper to the AIChE Global Congress on Process Safety analysed an explosion in a food-plant boiler room as steam was brought back after a shutdown: water hammer in the condensate return shattered a pump casing, fatally injuring one employee <a class="cite" href="#ref-11">11</a>.</p><p>For the materials engineer, a waterlogged coil or exchanger corrodes: the cooler, standing condensate picks up carbon dioxide and oxygen, and uneven temperature across the bundle adds mechanical stress <a class="cite" href="#ref-8">8</a>. For the instrument engineer, a trap is nearly invisible to the control system. A failed-open trap on a drip leg changes no flow, level or temperature that anyone trends, which is why trap health is found by survey with ultrasonic and temperature checks, or by monitors fitted to the traps themselves, and why the survey programme in Section 6 exists at all.</p><p>So a trap programme has two jobs with different priorities. Drip-leg traps on mains are safety items first: a closed one can wreck a pipe. Process traps on heaters are energy and product-quality items. Survey both, but treat a cold drip-leg trap as urgent and a blowing one as a cost.</p><h2 id="engineering-judgment"><span class="secno">§ 8</span><span class="sectitle">Engineering Judgment</span></h2><p>The scenario. To stop the plume and recover the condensate, ST-102 is re-routed from the open drain into a closed condensate return header held at 2 barg. Within weeks, operators report banging from TK-102's coil at night and in winter, when the tank needs little heat; the tank temperature on TIC-102 swings, and ST-102 is found cold. Maintenance replaces the trap as failed closed. The banging continues.</p><aside class="gloss"><b>stall</b> The condition in which the steam pressure in a heater falls to or below the trap's back-pressure, so condensate cannot drain and backs up.</aside><p>The new trap is probably fine. The working rule is simple: a trap can only discharge while the pressure at its inlet is higher than the pressure at its outlet plus any lift. TV-102 throttles the steam to match the load, and at low load the coil needs only a low steam temperature, so the pressure in it can fall to 1 barg, atmospheric, or even below. Against a 2 barg return it can no longer drain, condensate backs up into the coil, and the controller opens TV-102 again, in a cycle. Spirax Sarco calls this condition stall, and lists the symptoms seen here: a cool trap, a hunting control valve, fluctuating temperature, water hammer and, in time, corrosion and leaks <a class="cite" href="#ref-8">8</a>. Raising the steam pressure does not cure it, because the controller will throttle it back down.</p><ol><li><strong>Check pressure before replacing parts.</strong> Fit a gauge on E-102's steam inlet after TV-102 and compare it with the return pressure plus any lift to the header, at high and low load. If the coil falls below that, the system is stalling.</li><li><strong>Read the trend.</strong> Overlay TIC-102's output with the banging reports: stall shows up as a cycle at low output, not as a steady fault.</li><li><strong>Check the old arrangement.</strong> It worked when ST-102 discharged to atmosphere because atmospheric back-pressure is lower than almost any coil pressure; the change of destination, not the trap, created the problem.</li><li><strong>Choose the remedy.</strong> Drain the coil by gravity to a vented receiver and pump the condensate on; use a pressure-powered pump-trap, fed by gravity from the coil, that can lift against back-pressure when coil pressure falls; or, for an exchanger, control the secondary side so the steam pressure stays above back-pressure <a class="cite" href="#ref-9">9</a>.</li><li><strong>Then decide on recovery.</strong> Compare the condensate and flash heat recovered with the cost of the pump-trap or receiver. With ST-102 at 400 kg/h the water alone is worth about SAR 21,000 a year at the illustrative SAR 6 per tonne if the coil runs at design all year, before any heat; part-load running lowers that.</li></ol><h2 id="key-takeaways"><span class="secno">§ 9</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>The cloud is a poor witness.</strong> A healthy trap discharging hot condensate to atmosphere flashes about a sixth of it from 10 barg, and that vapour fills about 1,600 times the water's volume, so it can out-plume a failed trap. Judge traps by survey, not by the size of the cloud.</li><li><strong>A failed-open trap is a choked orifice.</strong> Its leak scales with seat area and upstream absolute pressure and does not change with what is downstream. A 3.2 mm seat on a 10 barg main loses about 33 kg/h, worth SAR 7,900 to 24,600 a year depending on the gas price.</li><li><strong>Survey interval is a square-root trade.</strong> Survey cost falls with the interval while lost steam grows with it; for this fleet the optimum is three to five months, and a three-yearly survey costs nearly four times as much as the optimum.</li><li><strong>A trap needs a pressure difference to work.</strong> A temperature-controlled heater draining into a pressurised return can stall at low load; check coil pressure against back-pressure before replacing the trap.</li></ul><h2 id="challenge-my-thinking"><span class="secno">§ 10</span><span class="sectitle">Challenge My Thinking</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>Your terminal heats its fuel-oil tanks from a 4 barg saturated steam network, with 250 traps that all discharge to atmosphere. (a) Estimate the live-steam loss through a failed-open trap with a 4.8 mm seat (<i>C</i><sub>d</sub> 0.72) and its annual cost at the regulated gas price, using the same boiler basis as the lesson. (b) With a survey cost of SAR 40 per trap and 6 % of traps failing open each year, what survey interval would you set, and how does it compare with ST-101's system? (c) A healthy trap on this network drains a heater at 400 kg/h. Is its plume bigger or smaller than the one from the failed 4.8 mm trap, and what does that tell the person doing the walk-down? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] U.S. Department of Energy, Industrial Technologies Program. Inspect and Repair Steam Traps. Steam Tip Sheet #1, DOE/GO-102006-2248, January 2006. <a href="https://www.nrel.gov/docs/fy06osti/39305.pdf" target="_blank" rel="noopener noreferrer">https://www.nrel.gov/docs/fy06osti/39305.pdf</a></p><p id="ref-2">[2] Harrell, G. Steam System Survey Guide. ORNL/TM-2001/263, Oak Ridge National Laboratory, May 2002. <a href="https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf</a></p><p id="ref-3">[3] NASA Glenn Research Center. Mass Flow Choking. Beginner's Guide to Aeronautics. <a href="https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html" target="_blank" rel="noopener noreferrer">https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html</a></p><p id="ref-4">[4] U.S. Department of Energy. Benchmark the Fuel Cost of Steam Generation. Steam Tip Sheet #15, DOE/GO-102006-2260, January 2006. <a href="https://www.nrel.gov/docs/fy06osti/39317.pdf" target="_blank" rel="noopener noreferrer">https://www.nrel.gov/docs/fy06osti/39317.pdf</a></p><p id="ref-5">[5] U.S. Department of Energy, Advanced Manufacturing Office. Flash High-Pressure Condensate to Regenerate Low-Pressure Steam. Steam Tip Sheet #12, DOE/GO-102012-3400, January 2012. <a href="https://nrel.gov/docs/fy12osti/52759.pdf" target="_blank" rel="noopener noreferrer">https://nrel.gov/docs/fy12osti/52759.pdf</a></p><p id="ref-6">[6] Carpenter, C. Saudi feedstock hikes seen as a bet on US LNG exports surge. S&amp;P Global Commodity Insights, 28 January 2025. <a href="https://www.spglobal.com/commodity-insights/en/news-research/latest-news/crude-oil/012825-saudi-feedstock-hikes-seen-as-a-bet-on-us-lng-exports-surge" target="_blank" rel="noopener noreferrer">https://www.spglobal.com/commodity-insights/en/news-research/latest-news/crude-oil/012825-saudi-feedstock-hikes-seen-as-a-bet-on-us-lng-exports-surge</a></p><p id="ref-7">[7] Health and Safety Executive. Safety notice to act as a reminder of the phenomenon of condensate induced water hammer. Bulletin STSU2-2019, 7 August 2019. <a href="https://www.hse.gov.uk/safetybulletins/phenomenon-of-condensate-induced-water-hammer.htm" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/safetybulletins/phenomenon-of-condensate-induced-water-hammer.htm</a></p><p id="ref-8">[8] Spirax Sarco. Heat Exchangers and Stall. Learn About Steam: Condensate Removal. <a href="https://www.spiraxsarco.com/learn-about-steam/condensate-removal/heat-exchangers-and-stall" target="_blank" rel="noopener noreferrer">https://www.spiraxsarco.com/learn-about-steam/condensate-removal/heat-exchangers-and-stall</a></p><p id="ref-9">[9] Spirax Sarco. Practical Methods of Preventing Stall. Learn About Steam: Condensate Removal. <a href="https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall" target="_blank" rel="noopener noreferrer">https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall</a></p><p id="ref-10">[10] NIST Chemistry WebBook, SRD 69. Thermophysical Properties of Fluid Systems. <a href="https://webbook.nist.gov/chemistry/fluid/" target="_blank" rel="noopener noreferrer">https://webbook.nist.gov/chemistry/fluid/</a></p><p id="ref-11">[11] Condensation Induced Water Hammer: Principles and Consequences. Paper 128f, 2010 AIChE Spring Meeting and 6th Global Congress on Process Safety. <a href="https://proceedings.aiche.org/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2010/proceeding/paper/128f-condensation-induced-water-hammer-principles-and-consequences-0" target="_blank" rel="noopener noreferrer">https://proceedings.aiche.org/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2010/proceeding/paper/128f-condensation-induced-water-hammer-principles-and-consequences-0</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ol><li><strong>U.S.</strong> DOE, Improving Steam System Performance: A Sourcebook for Industry, Second Edition. The best free overview of a steam system end to end, with a section on trap types and how each one typically fails. <a href="https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf</a></li><li><strong>Harrell, Steam System Survey Guide (ORNL, 2002), Chapter 6.</strong> How to run a trap survey, the test methods and their pitfalls, including why flash steam fools the eye and the ear. <a href="https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf</a></li><li><strong>Spirax Sarco, Practical Methods of Preventing Stall.</strong> Drawings of the gravity-drain, pump-trap and constant-pressure arrangements discussed in Section 8. <a href="https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall" target="_blank" rel="noopener noreferrer">https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall</a></li><li><strong>Lower, Christopher and Oland, Steam Pressure-Reducing Station Safety and Energy Efficiency Improvement Project (ORNL/TM-2010/284, 2011).</strong> A real site survey of leaks at steam stations, with steam-loss and cost tables for failed traps. <a href="https://info.ornl.gov/sites/publications/files/Pub27030.pdf" target="_blank" rel="noopener noreferrer">https://info.ornl.gov/sites/publications/files/Pub27030.pdf</a></li><li><strong>U.S.</strong> DOE, Flash High-Pressure Condensate to Regenerate Low-Pressure Steam (Steam Tip Sheet #12). The quick way to judge whether a flash vessel pays. <a href="https://nrel.gov/docs/fy12osti/52759.pdf" target="_blank" rel="noopener noreferrer">https://nrel.gov/docs/fy12osti/52759.pdf</a></li><li><strong>ACHR News, Troubleshooting Steam Heat Exchangers (2000).</strong> A practitioner's account of back-pressure, lift and stall at part load. <a href="https://www.achrnews.com/articles/83489-troubleshooting-steam-heat-exchangers" target="_blank" rel="noopener noreferrer">https://www.achrnews.com/articles/83489-troubleshooting-steam-heat-exchangers</a></li></ol>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 16 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.nrel.gov/docs/fy06osti/39305.pdf" target="_blank" rel="noopener">Inspect and Repair Steam Traps — Steam Tip Sheet #1 (U.S. DOE, 2006)</a></li><li><a href="https://nrel.gov/docs/fy12osti/52763.pdf" target="_blank" rel="noopener">Insulate Steam Distribution and Condensate Return Lines — Steam Tip Sheet #2 (U.S. DOE, 2012)</a></li><li><a href="https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf" target="_blank" rel="noopener">Steam System Survey Guide, ORNL/TM-2001/263 (Harrell, 2002)</a></li><li><a href="https://info.ornl.gov/sites/publications/files/Pub27030.pdf" target="_blank" rel="noopener">Steam Pressure-Reducing Station Safety and Energy Efficiency Improvement Project, ORNL/TM-2010/284</a></li><li><a href="https://www.spiraxsarco.com/learn-about-steam/condensate-removal/heat-exchangers-and-stall" target="_blank" rel="noopener">Heat Exchangers and Stall — Spirax Sarco</a></li><li><a href="https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall" target="_blank" rel="noopener">Practical Methods of Preventing Stall — Spirax Sarco</a></li><li><a href="https://www.achrnews.com/articles/83489-troubleshooting-steam-heat-exchangers" target="_blank" rel="noopener">Troubleshooting steam heat exchangers — ACHR News</a></li><li><a href="https://www.spglobal.com/commodity-insights/en/news-research/latest-news/crude-oil/012825-saudi-feedstock-hikes-seen-as-a-bet-on-us-lng-exports-surge" target="_blank" rel="noopener">Saudi feedstock hikes seen as a bet on US LNG exports surge — S&amp;P Global, 28 Jan 2025</a></li><li><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html" target="_blank" rel="noopener">Mass Flow Choking — NASA Glenn Research Center</a></li><li><a href="https://www.nrel.gov/docs/fy06osti/39317.pdf" target="_blank" rel="noopener">Benchmark the Fuel Cost of Steam Generation — Steam Tip Sheet #15 (U.S. DOE, 2006)</a></li><li><a href="https://nrel.gov/docs/fy12osti/52759.pdf" target="_blank" rel="noopener">Flash High-Pressure Condensate to Regenerate Low-Pressure Steam — Steam Tip Sheet #12 (U.S. DOE, 2012)</a></li><li><a href="https://www.hse.gov.uk/safetybulletins/phenomenon-of-condensate-induced-water-hammer.htm" target="_blank" rel="noopener">Safety notice: condensate induced water hammer, STSU2-2019 — HSE</a></li><li><a href="https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf" target="_blank" rel="noopener">Improving Steam System Performance: A Sourcebook for Industry, 2nd ed. — U.S. DOE</a></li><li><a href="https://webbook.nist.gov/chemistry/fluid/" target="_blank" rel="noopener">Thermophysical Properties of Fluid Systems — NIST Chemistry WebBook</a></li><li><a href="https://proceedings.aiche.org/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2010/proceeding/paper/128f-condensation-induced-water-hammer-principles-and-consequences-0" target="_blank" rel="noopener">(128f) Condensation Induced Water Hammer: Principles and Consequences — AIChE 2010 GCPS</a></li><li><a href="https://aiche.org/conferences/videos/conference-presentations/condensation-induced-water-hammer-principles-and-consequences" target="_blank" rel="noopener">Condensation Induced Water Hammer: Principles and Consequences (AIChE presentation page)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">16</span> sources read · <span class="num">11</span> cited · <span class="num">48</span> claims fact-checked (<span class="num">13</span> corrected) · <span class="num">4</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,175</span> words · <span class="num">86,506</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L10.html"><span>← Lesson X</span>Earthed but Not Discharged: Static Charge in Low-Conductivity Liquids</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=ff9f6be9" defer></script>
+</body>
+</html>

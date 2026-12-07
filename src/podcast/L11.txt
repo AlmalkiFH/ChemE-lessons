@@ -1,0 +1,54 @@
+HOST[1.08]: Two steam traps, side by side. Both hiss. One sits under a big white cloud, the other makes a cloud half the size. || Which one is broken?
+ENGINEER: The smaller one. And it's the one burning money every hour of the year.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson eleven: failed steam traps, flash steam, and the price of a three millimetre hole. || So, what is a steam trap?
+ENGINEER: Steam heats a plant by condensing. It gives up its heat on a cold surface and turns back into hot water, the condensate. That water has to get out, fast, or it floods the pipe and starts slamming around. || A steam trap is the little automatic valve that lets the condensate out and shuts before the steam follows.
+HOST[1.08]: How does a valve know the difference?
+ENGINEER: Take a float trap. It's like the float valve in a toilet cistern, run backwards. Water collects, the ball float rises, and it lifts the outlet valve open. Water's gone, the float drops, and it shuts. || When a trap wears or sticks open, it passes live steam. Steam that never gave up its heat. That's just lost.
+HOST[1.1]: And the cloud? Where does that come from?
+ENGINEER: The condensate leaves the trap hotter than water can stay at atmospheric pressure. So the moment the pressure drops, part of it boils on its own. That's flash steam. || Same thing as opening a pressure cooker before it has cooled. The water's above a hundred degrees, and it erupts.
+HOST[1.06]: So what's the chain we're following today?
+ENGINEER: Three links, for every trap. What passes the seat, condensate or steam that shouldn't. What that stream does at lower pressure. And what it costs each year until somebody finds it.
+HOST[1.08]: Give me the case.
+ENGINEER: One steam main at ten bar gauge, saturated, a hundred and eighty-four degrees. The first trap drains a drip leg, a little pocket under the main, and its valve no longer closes on its three point two millimetre seat. || The second trap is healthy. It drains the heating coil of a fuel oil tank, about four hundred kilos an hour of condensate. Both discharge to the open air.
+HOST[1.1]: So why is the healthy one making the bigger cloud?
+ENGINEER: Let's start with the leak. Steam pushed through a small hole speeds up, but it can't go faster than its own speed of sound at the throat. Once it hits that limit, the flow is choked. || The flow is set by the upstream pressure, the temperature, and the hole area. Nothing downstream changes it.
+HOST[1.08]: Nothing downstream? Really?
+ENGINEER: Really! For steam, once the downstream pressure is below about fifty-five to fifty-eight percent of the upstream, in absolute terms, you're choked. A trap on a ten bar main is way past that, whether it blows into the air or into a return line at two bar. || Pipe it into a closed return and you hide the leak. You don't shrink it.
+HOST[1.1]: Okay, how big is it? Rough number.
+ENGINEER: The hole is about eight millionths of a square metre. The main is about eleven bar absolute. The choked flow law says multiply area, pressure, a discharge coefficient of zero point seven two, and a steam property group of about one point four five thousandths. || That's about nine grams a second. Thirty-three kilos an hour. Roughly two hundred and ninety tonnes a year.
+HOST[1.08]: And in money?
+ENGINEER: Each tonne of that steam takes about two point seven five gigajoules of fuel at an eighty-five percent boiler. So around seven hundred and sixty million B-T-U a year. || At the regulated Saudi gas price, about two dollars, that's around sixteen hundred dollars. At eight dollars, around six thousand.
+HOST[1.06]: Now the cloud.
+ENGINEER: The flash fraction is just a heat balance. The extra heat in the hot condensate, divided by the latent heat at the lower pressure. From ten bar to the air, about sixteen percent flashes. || And a kilo of vapour at atmospheric pressure fills about one point seven cubic metres. About sixteen hundred times the volume of the water!
+HOST[1.1]: So the healthy trap...
+ENGINEER: Passes four hundred kilos of condensate an hour and flashes sixty-four kilos of vapour. That's about a hundred and eight cubic metres an hour. || The failed one passes thirty-three kilos of live steam, about fifty-six cubic metres. The healthy trap makes nearly twice the cloud.
+HOST[1.08]: Wow. So your eyes point the wrong way.
+ENGINEER: And your ears can't tell them apart.
+HOST[1.06]: Let's do the detailed case.
+ENGINEER: With proper steam tables, the leak is thirty-three point three kilos an hour. As a check, the same equation lands within about two percent of the U-S Department of Energy's leak table. || Add the lost make-up water at an illustrative six riyals a tonne. The result: that one worn seat costs about seven thousand nine hundred riyals a year at the regulated gas price, and about twenty-four thousand six hundred at an eight dollar opportunity value.
+HOST[1.1]: And the healthy trap's flash? Isn't that a loss too?
+ENGINEER: It is. But a loss of design, not maintenance. A flash vessel can recover it. That's a separate decision.
+HOST[1.06]: So now the money question. One trap isn't the decision.
+ENGINEER: Right. The survey programme is. The Department of Energy says a system left alone for three to five years can have fifteen to thirty percent of its traps failed. With a regular programme, under five percent. || And there's a practical rule: survey the high pressure and large seat traps more often, because their leaks cost the most.
+HOST[1.08]: How often should you go looking?
+ENGINEER: It's a trade. Survey more often, you pay more for testing. Survey less, failed traps leak for longer, on average half the interval. Add them up, and the optimum is a square root rule. The same shape as the exchanger cleaning interval from lesson six.
+HOST[1.1]: Numbers?
+ENGINEER: Illustrative fleet. Six hundred traps, forty riyals per trap per survey, six percent failing open each year. || At the regulated gas price the optimum is about five months. At eight dollars, about three months.
+HOST[1.08]: And if you only survey every three years?
+ENGINEER: Every six months costs the fleet about a hundred and nineteen thousand riyals a year, tests plus lost steam, within two percent of the optimum. Every three years costs four hundred and thirty-four thousand. Nearly four times as much!
+HOST[1.06]: So the optimum is flat, and the long tail is expensive.
+ENGINEER: Exactly. Quarterly to six-monthly, pick what fits your calendar. Just don't stretch it to years.
+HOST[1.08]: What about the trap that fails closed? That one wastes nothing.
+ENGINEER: Nothing you can measure. But on a drip leg, condensate builds up in the main. Slugs of water at steam velocity hit bends hard. And steam meeting cooler water can collapse into a void that the water slams into. That's condensate-induced water hammer. || The U-K Health and Safety Executive issued a notice on it in twenty nineteen after three people were injured by a steam release. And a twenty ten process safety paper described a boiler room explosion where water hammer shattered a pump casing and killed a worker.
+HOST[1.1]: So drip traps are safety items.
+ENGINEER: First and foremost. Treat a cold drip-leg trap as urgent, and a blowing one as a cost.
+HOST[1.06]: Okay, judgment time. Give me the scenario.
+ENGINEER: To stop the cloud and recover the water, the plant re-routes the healthy tank trap into a closed return at two bar. Within weeks, the coil bangs at night, the tank temperature swings, and the trap is found cold. Maintenance replaces it. || The banging continues.
+HOST[1.1]: So the new trap is bad too?
+ENGINEER: Probably not! A trap can only drain while the pressure at its inlet beats the pressure at its outlet plus any lift. At low load the temperature controller throttles the steam, and the coil pressure can drop to one bar, or atmospheric, or below. Against a two bar return, it can't drain. || The condensate backs up, the controller opens up again, and around it goes. That's called stall.
+HOST[1.08]: So what do you do?
+ENGINEER: Put a gauge on the coil after the control valve, and compare it with the return pressure plus lift, at high and low load. Overlay the controller output with the banging. || Then fix the drainage: a gravity drain to a vented receiver and pump, or a pump-trap fed by gravity from the coil.
+HOST[1.06]: Let's wrap it up.
+ENGINEER: The cloud is a poor witness. A failed open trap is a choked orifice, and what's downstream doesn't change it. The survey interval is a square root trade. And a trap needs a pressure difference to work.
+HOST[1.08]: Here's today's challenge. Your terminal heats its fuel oil tanks from a four bar steam network, with two hundred and fifty traps that all discharge to the air. || Estimate the live steam loss through a failed open trap with a four point eight millimetre seat, and its yearly cost at the regulated gas price. With forty riyals per trap per survey and six percent failing open each year, what survey interval would you set? || And a healthy trap on that network drains four hundred kilos an hour. Is its cloud bigger or smaller than the failed trap's? And what does that tell the person doing the walk-down?
+HOST[1.04]: Send in your attempt, and we'll work through it together. This has been Chem-E Metis. See you in the next lesson.
