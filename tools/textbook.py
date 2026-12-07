@@ -144,7 +144,8 @@ def transform_body(body, num, ROOT):
         label, no = (m.group(1), m.group(2)) if m else (raw, None)
         eq = name.find_next_sibling("div", class_="eq")
         note = s.new_tag("aside", attrs={"class": "gloss eqnote"})
-        words = label.title()
+        # capitalise each word's first letter only (str.title() would turn "Poisson's" into "Poisson'S")
+        words = " ".join(w[:1].upper() + w[1:] for w in label.lower().split())
         for w in (" Of ", " And ", " The ", " In ", " To ", " At ", " For ", " Vs "):
             words = words.replace(w, w.lower())
         note.string = words
@@ -158,7 +159,8 @@ def transform_body(body, num, ROOT):
         rows = w.select(".w-row")
         for k, r in enumerate(rows):
             sym, dfn, unit = r.select_one(".w-sym"), r.select_one(".w-def"), r.select_one(".w-unit")
-            u = unit.extract().get_text(" ", strip=True).strip("[]() ") if unit else ""
+            u = unit.extract().get_text(" ", strip=True) if unit else ""
+            u = u[1:-1].strip() if u.startswith("[") and u.endswith("]") else u.strip()  # drop only the wrapping [ ], keep brackets inside the unit
             if sym:
                 sym.append(" = ")
             if dfn:

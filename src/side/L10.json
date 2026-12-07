@@ -16,16 +16,6 @@
    "S/m (1 pS/m = 10⁻¹² S/m)"
   ],
   [
-   "q,\\ q_0",
-   "charge density in the liquid; its starting value",
-   "µC/m³"
-  ],
-  [
-   "t",
-   "time since the charge source stopped",
-   "s"
-  ],
-  [
    "q_f,\\ q_\\text{in}",
    "charge density leaving the filter; arriving at the tank",
    "µC/m³"
@@ -46,8 +36,8 @@
    "m³/s"
   ],
   [
-   "Q,\\ Q_\\text{ss}",
-   "charge held in the tank liquid; its steady value",
+   "Q",
+   "charge held in the tank liquid",
    "µC"
   ],
   [
@@ -77,48 +67,8 @@
   ],
   [
    "V",
-   "potential",
+   "potential of the isolated conductor",
    "V"
-  ],
-  [
-   "\\varepsilon",
-   "local permittivity (liquid or vapour)",
-   "F/m"
-  ],
-  [
-   "\\rho",
-   "volume charge density",
-   "C/m³"
-  ],
-  [
-   "C_\\text{ann}",
-   "annualised cost",
-   "USD/y"
-  ],
-  [
-   "\\text{CRF},\\ i,\\ n",
-   "capital recovery factor; discount rate; life",
-   "–; –; years"
-  ],
-  [
-   "\\text{CAPEX},\\ \\text{OPEX}",
-   "capital cost; operating cost per year",
-   "USD; USD/y"
-  ],
-  [
-   "\\tau_e",
-   "earthing time constant",
-   "s"
-  ],
-  [
-   "R_e,\\ C_e",
-   "resistance to earth; capacitance of the item",
-   "Ω; F"
-  ],
-  [
-   "V_e,\\ I",
-   "potential rise of the item; charging current",
-   "V; A"
   ]
  ],
  "gloss": [
@@ -171,6 +121,14 @@
    "title": "8.02T Chapter 5: Capacitance and Dielectrics",
    "source": "MIT OpenCourseWare",
    "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/99407b81a217613e8ddec21dc3da07de_chap5capacitance.pdf"
+  },
+  {
+   "anchor": "capital recovery factor",
+   "topic": "Capital recovery factor",
+   "why": "How a one-off capital cost becomes an equal yearly cost at a given discount rate and life.",
+   "title": "Simple LCOE Calculator Documentation, Financial Assumptions",
+   "source": "US National Renewable Energy Laboratory",
+   "url": "https://www.nrel.gov/analysis/tech-lcoe-documentation.html"
   }
  ]
 }

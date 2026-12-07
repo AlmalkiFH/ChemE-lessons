@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-07",
+  "title": "Updates",
+  "items": [
+   "Equation symbol lists fixed: each symbol is now explained under the first equation that really uses it, and units with brackets (such as kJ/(kg·K)) are no longer cut short."
+  ]
+ },
+ {
   "date": "2026-12-06",
   "title": "Updates",
   "items": [

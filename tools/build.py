@@ -464,6 +464,8 @@ def where_lists(num, texs):
 
     def clean(t):
         t = re.sub(r"\\(?:text|operatorname|mathsf|mathrm)\{[^}]*\}", " ", t)
+        # an accented symbol (\dot V, \bar x, \hat{y}) is its own symbol, not the plain letter
+        t = re.sub(r"\\(?:dot|ddot|bar|hat|tilde|vec|overline)\s*(?:\{[^}]*\}|\\?[A-Za-z]+)", " ", t)
         return t
 
     def hit(part, tex):
@@ -472,9 +474,14 @@ def where_lists(num, texs):
             return False
         if "\\" in part or "_" in part or "^" in part:
             esc_ = re.escape(part)
-            return re.search(esc_ + r"(?![A-Za-z])", tex) is not None
-        body = re.sub(r"\\[A-Za-z]+", " ", clean(tex))
-        return re.search(r"(?<![A-Za-z_^{])" + re.escape(part) + r"(?![A-Za-z_^])", body) is not None
+            # whole symbol only: \varepsilon must not match \varepsilon_r (a power such as ^2 is still the same symbol)
+            return re.search(esc_ + r"(?![A-Za-z_])", tex) is not None
+        body = clean(tex)
+        # a subscript makes a different symbol (V_p is not V); a power does not (V^2 is V)
+        body = re.sub(r"_(?:\{[^}]*\}|\\?[A-Za-z0-9]+)", "_", body)
+        body = body.replace("^", " ")
+        body = re.sub(r"\\[A-Za-z]+", " ", body)
+        return re.search(r"(?<![A-Za-z])" + re.escape(part) + r"(?![A-Za-z_])", body) is not None
 
     seen, out, pending = set(), [], []
     for tex in texs:

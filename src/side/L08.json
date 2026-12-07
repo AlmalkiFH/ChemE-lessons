@@ -26,6 +26,11 @@
    "mm/y"
   ],
   [
+   "i",
+   "corrosion current density (in Eq. 10, the discount rate)",
+   "A/m²"
+  ],
+  [
    "M,\\ n,\\ \\rho",
    "molar mass, electrons, density",
    "g/mol, –, g/cm³"
@@ -91,9 +96,9 @@
    "W/(m·K), m"
   ],
   [
-   "C^*_\\text{cycle},\\ i",
-   "breakeven upkeep, discount rate",
-   "SAR/m, –"
+   "C^*_\\text{cycle}",
+   "breakeven upkeep per cycle",
+   "SAR/m"
   ]
  ],
  "gloss": [
