@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (so new lessons appear);
 // assets are served from cache and refreshed in the background (stale-while-revalidate).
-const CACHE = 'ej-v75';
+const CACHE = 'ej-v76';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -32,12 +32,19 @@ self.addEventListener('fetch', e => {
 });
 
 // Lesson alerts: show the notification and open the lesson when tapped.
+// Each lesson has its own tag, so a new lesson never silently replaces the last one; a re-send of the same lesson
+// replaces its earlier copy without sounding twice. After showing it, the phone sends a receipt to the alert service.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'ChE Mētis', {
+  const shown = self.registration.showNotification(d.title || 'ChE Mētis', {
     body: d.body || 'A new lesson is out.', icon: 'assets/icon-192.png', badge: 'assets/icon-192.png',
-    tag: 'lesson', data: { url: d.url || './' },
-  }));
+    tag: d.lesson ? 'lesson-' + d.lesson : 'lesson', renotify: !d.retry, data: { url: d.url || './' },
+  });
+  const receipt = shown.then(() => d.ack && d.lesson ? self.registration.pushManager.getSubscription() : null)
+    .then(s => s && fetch(d.ack, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ endpoint: s.endpoint, lesson: d.lesson }) }))
+    .catch(() => {});
+  e.waitUntil(Promise.all([shown, receipt]));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

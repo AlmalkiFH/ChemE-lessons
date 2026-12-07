@@ -3,7 +3,10 @@
 // var SITE (https://fahad9022.github.io/ChemE-lessons). Cron trigger: daily, a few minutes after the lesson task.
 //   POST /subscribe    body = PushSubscription JSON   -> stores it
 //   POST /unsubscribe  body = { endpoint }            -> removes it
-//   GET  /status                                     -> { subscribers, last }
+//   POST /ack          body = { endpoint, lesson }    -> the phone's receipt: the alert reached it and was shown
+//   GET  /status                                     -> { subscribers, last, lastsend, delivery }
+// Delivery: each lesson alert is sent once; subscribers with no receipt get it again 20 and 60 min later
+// (same Topic and tag, so a copy still held by the push service is replaced, not stacked).
 // Only push-service hosts are accepted as endpoints, so the list cannot be abused to send requests elsewhere.
 
 const ALLOWED_HOSTS = [/\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /\.notify\.windows\.com$/,
@@ -60,13 +63,14 @@ export async function vapidAuth(endpoint, env) {
 // Free-plan budget: one invocation may make ~50 outgoing requests and use ~10 ms CPU,
 // so each cron run sends to at most BATCH subscribers and the next run continues from a saved cursor.
 const BATCH = 25;
+const RETRY_MIN = [20, 40];   // re-send to phones with no receipt 20 min after the alert, then 40 min after that
 
-async function sendOne(sub, payload, env, auth) {
+async function sendOne(sub, payload, env, auth, topic = 'lesson') {
   const body = await encryptPayload(sub, payload);
   return fetch(sub.endpoint, {
     method: 'POST',
     headers: { Authorization: auth, 'Content-Encoding': 'aes128gcm',
-      'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Topic: 'lesson' },
+      'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Topic: topic },
     body,
   });
 }
@@ -80,10 +84,11 @@ async function sendBatch(env, job) {
   let sent = 0, removed = 0;
   for (const k of page.keys) {
     const sub = k.metadata; if (!sub || !sub.endpoint) continue;
+    if (job.retry && await env.SUBS.get(`ack:${job.lesson}:${k.name}`)) continue;   // already on the phone
     try {
       const aud = new URL(sub.endpoint).origin;
       auths[aud] = auths[aud] || await vapidAuth(sub.endpoint, env);      // one signature per push service per run
-      const r = await sendOne(sub, job.payload, env, auths[aud]);
+      const r = await sendOne(sub, job.payload, env, auths[aud], `lesson-${job.lesson}`);
       job.codes = job.codes || {}; job.codes[r.status] = (job.codes[r.status] || 0) + 1;
       if (!r.ok && !job.err) job.err = (r.status + ' ' + (await r.text()).slice(0, 200));
       if (r.status === 404 || r.status === 410) { (job.dead = job.dead || []).push(k.name); removed++; }   // delete after the pass
@@ -93,8 +98,17 @@ async function sendBatch(env, job) {
   job.sent = (job.sent || 0) + sent; job.removed = (job.removed || 0) + removed;
   if (page.list_complete) {
     for (const name of job.dead || []) await env.SUBS.delete(name);
-    const rep = { lesson: job.lesson, at: new Date().toISOString(), sent: job.sent, removed: job.removed, codes: job.codes || {}, err: job.err || null };
-    await env.SUBS.put('lastsend', JSON.stringify(rep));
+    const now = new Date().toISOString();
+    const rep = { lesson: job.lesson, at: now, sent: job.sent, removed: job.removed, codes: job.codes || {}, err: job.err || null };
+    if (job.retry) {
+      const prev = await env.SUBS.get('lastsend', 'json') || rep;
+      prev.retries = [...(prev.retries || []), { at: now, sent: job.sent }];
+      await env.SUBS.put('lastsend', JSON.stringify(prev));
+    } else await env.SUBS.put('lastsend', JSON.stringify(rep));
+    const round = job.retry || 0;                                       // schedule the next check for missing receipts
+    if (round < RETRY_MIN.length) await env.SUBS.put('retry', JSON.stringify({ lesson: job.lesson, round: round + 1,
+      due: Date.now() + RETRY_MIN[round] * 60e3, payload: job.payload }));
+    else await env.SUBS.delete('retry');
     await env.SUBS.delete('job'); return { done: true, ...rep };
   }
   job.cursor = page.cursor; await env.SUBS.put('job', JSON.stringify(job));
@@ -107,12 +121,17 @@ function alertFor(l, nn, env) {
   if (l.read_min) bits.push(`${l.read_min} min read`);
   const hook = l.teaser || '';
   return { title: `L${nn} · ${l.title}`, body: [hook, bits.join(' · ')].filter(Boolean).join('\n'),
-           url: `${env.SITE}/lessons/L${nn}.html` };
+           url: `${env.SITE}/lessons/L${nn}.html`, lesson: l.number, ack: env.ALERTS_URL ? `${env.ALERTS_URL}/ack` : undefined };
 }
 
 async function tick(env) {
   const pending = await env.SUBS.get('job', 'json');
   if (pending) return sendBatch(env, pending);                      // finish the current lesson first
+  const retry = await env.SUBS.get('retry', 'json');
+  if (retry && Date.now() >= retry.due && retry.lesson === Number(await env.SUBS.get('last') || 0)) {
+    const p = JSON.parse(retry.payload); p.retry = retry.round;
+    return sendBatch(env, { lesson: retry.lesson, retry: retry.round, cursor: null, sent: 0, removed: 0, payload: JSON.stringify(p) });
+  }
   const r = await fetch(`${env.SITE}/lessons.json?t=${Date.now()}`, { cf: { cacheTtl: 0 } });
   if (!r.ok) return { error: `site ${r.status}` };
   const list = await r.json();
@@ -124,6 +143,7 @@ async function tick(env) {
   const job = { lesson: latest.number, cursor: null, sent: 0, removed: 0,
     payload: JSON.stringify(alertFor(latest, nn, env)) };
   await env.SUBS.put('last', String(latest.number));               // claim it before sending, so it is sent once
+  await env.SUBS.delete('retry');
   return sendBatch(env, job);
 }
 
@@ -138,8 +158,14 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && pathname === '/status') {
       let n = 0, cursor; do { const p = await env.SUBS.list({ prefix: 'sub:', cursor }); n += p.keys.length; cursor = p.list_complete ? null : p.cursor; } while (cursor);
-      return json(env, { subscribers: n, last: Number(await env.SUBS.get('last') || 0), sending: !!(await env.SUBS.get('job')),
-        lastsend: await env.SUBS.get('lastsend', 'json') });
+      const last = Number(await env.SUBS.get('last') || 0);
+      const acks = []; let c2; do { const p = await env.SUBS.list({ prefix: `ack:${last}:`, cursor: c2 });
+        for (const k of p.keys) acks.push(k.metadata && k.metadata.at); c2 = p.list_complete ? null : p.cursor; } while (c2);
+      const retry = await env.SUBS.get('retry', 'json');
+      acks.sort();
+      return json(env, { subscribers: n, last, sending: !!(await env.SUBS.get('job')), lastsend: await env.SUBS.get('lastsend', 'json'),
+        delivery: { lesson: last, received: acks.length, first_received: acks[0] || null, last_received: acks[acks.length - 1] || null,
+          next_retry: retry && retry.lesson === last ? new Date(retry.due).toISOString() : null } });
     }
     if (req.method !== 'POST') return json(env, { error: 'not found' }, 404);
     let body; try { body = await req.json(); } catch { return json(env, { error: 'bad json' }, 400); }
@@ -154,6 +180,15 @@ export default {
       return json(env, { ok: true });
     }
     if (pathname === '/unsubscribe') { await env.SUBS.delete(k); return json(env, { ok: true }); }
+    if (pathname === '/ack') {                        // receipt from the phone's service worker
+      const lesson = Number(body.lesson);
+      if (!Number.isInteger(lesson) || lesson < 1 || lesson > Number(await env.SUBS.get('last') || 0)) return json(env, { error: 'bad lesson' }, 400);
+      const ak = `ack:${lesson}:${k}`;
+      if (await env.SUBS.get(ak)) return json(env, { ok: true, dup: true });
+      if (!(await env.SUBS.getWithMetadata(k)).metadata) return json(env, { error: 'not subscribed' }, 404);
+      await env.SUBS.put(ak, '1', { metadata: { at: new Date().toISOString() }, expirationTtl: 60 * 864e2 });
+      return json(env, { ok: true });
+    }
     if (pathname === '/test') {                       // test alert to the caller's own, already-registered phone
       const rec = await env.SUBS.getWithMetadata(k);
       if (!rec.metadata) return json(env, { error: 'not subscribed' }, 404);

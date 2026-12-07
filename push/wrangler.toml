@@ -5,6 +5,7 @@ workers_dev = true
 
 [vars]
 SITE = "https://fahad9022.github.io/ChemE-lessons"
+ALERTS_URL = "https://daily-che-alerts.dailyche-c13532.workers.dev"
 
 # Every 5 min, 06:00–12:59 Riyadh (03:00–09:59 UTC): look for a new lesson, then send in batches of 25
 # (free-plan limits), continuing each run until everyone has it. ~84 runs/day -> about 2,000 subscribers.

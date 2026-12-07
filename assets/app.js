@@ -499,9 +499,9 @@
       var ep = null; try { ep = localStorage.getItem('pushEpoch'); } catch (_) {}
       if (s && ep !== EPOCH) { s.unsubscribe().catch(function () {}); s = null; }
       sub = s;
-      // re-send the subscription at most once a week, so the server copy stays fresh without using up free-plan writes
+      // re-send the subscription at most once a day, so the server always holds the phone's current push address
       var last = 0; try { last = +localStorage.getItem('pushSync') || 0; } catch (_) {}
-      if (s && Date.now() - last > 7 * 864e5) post('/subscribe', s.toJSON()).then(function () {
+      if (s && Date.now() - last > 864e5) post('/subscribe', s.toJSON()).then(function () {
         try { localStorage.setItem('pushSync', String(Date.now())); } catch (_) {} }).catch(function () {});
       paint();
     }).catch(function () {});

@@ -3,7 +3,8 @@
   "date": "2026-12-07",
   "title": "Updates",
   "items": [
-   "Equation symbol lists fixed: each symbol is now explained under the first equation that really uses it, and units with brackets (such as kJ/(kg·K)) are no longer cut short."
+   "Equation symbol lists fixed: each symbol is now explained under the first equation that really uses it, and units with brackets (such as kJ/(kg·K)) are no longer cut short.",
+   "Lesson alerts now confirm delivery: your phone sends a receipt when an alert arrives, and any phone without one gets the alert again automatically 20 and 60 minutes later, without duplicate sounds."
   ]
  },
  {
