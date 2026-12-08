@@ -1,10 +1,10 @@
 [
  {
-  "title": "Inspect and Repair Steam Traps \u2014 Steam Tip Sheet #1 (U.S. DOE, 2006)",
+  "title": "Inspect and Repair Steam Traps — Steam Tip Sheet #1 (U.S. DOE, 2006)",
   "url": "https://www.nrel.gov/docs/fy06osti/39305.pdf"
  },
  {
-  "title": "Insulate Steam Distribution and Condensate Return Lines \u2014 Steam Tip Sheet #2 (U.S. DOE, 2012)",
+  "title": "Insulate Steam Distribution and Condensate Return Lines — Steam Tip Sheet #2 (U.S. DOE, 2012)",
   "url": "https://nrel.gov/docs/fy12osti/52763.pdf"
  },
  {
@@ -16,51 +16,59 @@
   "url": "https://info.ornl.gov/sites/publications/files/Pub27030.pdf"
  },
  {
-  "title": "Heat Exchangers and Stall \u2014 Spirax Sarco",
+  "title": "Heat Exchangers and Stall — Spirax Sarco",
   "url": "https://www.spiraxsarco.com/learn-about-steam/condensate-removal/heat-exchangers-and-stall"
  },
  {
-  "title": "Practical Methods of Preventing Stall \u2014 Spirax Sarco",
+  "title": "Practical Methods of Preventing Stall — Spirax Sarco",
   "url": "https://spiraxsarco.com/learn-about-steam/condensate-removal/practical-methods-of-preventing-stall"
  },
  {
-  "title": "Troubleshooting steam heat exchangers \u2014 ACHR News",
+  "title": "Troubleshooting steam heat exchangers — ACHR News",
   "url": "https://www.achrnews.com/articles/83489-troubleshooting-steam-heat-exchangers"
  },
  {
-  "title": "Saudi feedstock hikes seen as a bet on US LNG exports surge \u2014 S&P Global, 28 Jan 2025",
+  "title": "Saudi feedstock hikes seen as a bet on US LNG exports surge — S&P Global, 28 Jan 2025",
   "url": "https://www.spglobal.com/commodity-insights/en/news-research/latest-news/crude-oil/012825-saudi-feedstock-hikes-seen-as-a-bet-on-us-lng-exports-surge"
  },
  {
-  "title": "Mass Flow Choking \u2014 NASA Glenn Research Center",
+  "title": "Mass Flow Choking — NASA Glenn Research Center",
   "url": "https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html"
  },
  {
-  "title": "Benchmark the Fuel Cost of Steam Generation \u2014 Steam Tip Sheet #15 (U.S. DOE, 2006)",
+  "title": "Benchmark the Fuel Cost of Steam Generation — Steam Tip Sheet #15 (U.S. DOE, 2006)",
   "url": "https://www.nrel.gov/docs/fy06osti/39317.pdf"
  },
  {
-  "title": "Flash High-Pressure Condensate to Regenerate Low-Pressure Steam \u2014 Steam Tip Sheet #12 (U.S. DOE, 2012)",
+  "title": "Flash High-Pressure Condensate to Regenerate Low-Pressure Steam — Steam Tip Sheet #12 (U.S. DOE, 2012)",
   "url": "https://nrel.gov/docs/fy12osti/52759.pdf"
  },
  {
-  "title": "Safety notice: condensate induced water hammer, STSU2-2019 \u2014 HSE",
+  "title": "Safety notice: condensate induced water hammer, STSU2-2019 — HSE",
   "url": "https://www.hse.gov.uk/safetybulletins/phenomenon-of-condensate-induced-water-hammer.htm"
  },
  {
-  "title": "Improving Steam System Performance: A Sourcebook for Industry, 2nd ed. \u2014 U.S. DOE",
+  "title": "Improving Steam System Performance: A Sourcebook for Industry, 2nd ed. — U.S. DOE",
   "url": "https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf"
  },
  {
-  "title": "Thermophysical Properties of Fluid Systems \u2014 NIST Chemistry WebBook",
+  "title": "Thermophysical Properties of Fluid Systems — NIST Chemistry WebBook",
   "url": "https://webbook.nist.gov/chemistry/fluid/"
  },
  {
-  "title": "(128f) Condensation Induced Water Hammer: Principles and Consequences \u2014 AIChE 2010 GCPS",
+  "title": "(128f) Condensation Induced Water Hammer: Principles and Consequences — AIChE 2010 GCPS",
   "url": "https://proceedings.aiche.org/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2010/proceeding/paper/128f-condensation-induced-water-hammer-principles-and-consequences-0"
  },
  {
   "title": "Condensation Induced Water Hammer: Principles and Consequences (AIChE presentation page)",
   "url": "https://aiche.org/conferences/videos/conference-presentations/condensation-induced-water-hammer-principles-and-consequences"
+ },
+ {
+  "title": "Is My Trap Leaking Live Steam? (TLV)",
+  "url": "https://www.tlv.com/global/US/steam-theory/trap-leaking-live-steam.html"
+ },
+ {
+  "title": "Steam Trap Testing, Steam Bulletin No. 76 (TLV)",
+  "url": "https://www.tlv.com/mail-magazine/steam-bulletin/2025/12946"
  }
 ]
