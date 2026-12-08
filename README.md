@@ -92,7 +92,7 @@ Lesson 09's CT-101 drawing is the reference example.
 `src/site.json` picks the design the build uses: `"textbook"` (current) or `"classic"` (the original paper-and-grid design).
 - **Textbook** (`tools/textbook.py` + `assets/textbook.css`, EB Garamond in `assets/fonts/`, OFL licence): chapter-style
   openers, § section marks, italic shoulder notes (glossary terms and equation names), equations numbered flush right,
-  figures as engraved plates (inline SVG; readers can switch to colour), ruled tables, an Index of Terms (`terms.html`)
+  figures as engraved plates (inline SVG; readers can switch to colour), ruled tables, a Glossary (`terms.html`)
   built from every lesson's `src/side/LNN.json` glossary, and a home page set as a table of contents.
 - **Classic**: built by `tools/build.py` alone, byte-for-byte the design as it was on 5 Dec 2026.
 - To switch: GitHub → Actions → **Switch site design** → Run workflow → pick the design. Or edit `src/site.json` and run

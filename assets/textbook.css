@@ -641,3 +641,8 @@ html.tb #ptr.ready .g-cap { color: var(--red); }
   html.tb .prose figure, html.tb .prose aside.box, html.tb .prose table { break-inside: avoid; }
   html.tb .prose h2 { break-after: avoid; }
 }
+
+/* glossary search: a ruled italic field like the contents search */
+html.tb #tq { display: block; width: 100%; max-width: 22rem; margin: 1.2rem auto 0; box-sizing: border-box; padding: .3rem 0; border: 0; border-bottom: .75px solid var(--rule);
+  border-radius: 0; background: none; font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: center; outline: none; -webkit-appearance: none; appearance: none; }
+html.tb #tq::placeholder { color: var(--muted); font-style: italic; }

@@ -433,7 +433,7 @@
   if (tc && matchMedia('(max-width: 600px)').matches) tc.open = false;
   if (tc) tc.addEventListener('click', function (e) { if (e.target.tagName === 'A' && matchMedia('(max-width: 600px)').matches) tc.open = false; });
 
-  // index of terms: filter as you type, hiding empty letters
+  // glossary: filter as you type, hiding empty letters
   var tq = document.getElementById('tq');
   if (tq) {
     var terms = [].slice.call(document.querySelectorAll('.index-terms .term'));

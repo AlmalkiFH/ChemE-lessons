@@ -286,7 +286,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 {B.consulted_list(meta)}
 {colophon(meta, body)}
 <nav class="prevnext">{''.join(nav)}</nav>
-<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Index of terms</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
 <script src="../assets/app.js" defer></script>
 </body>
@@ -441,7 +441,7 @@ def home_page(index, B):
     latest = max(index, key=lambda m: m["number"]) if index else None
     plural = lambda k, w: f"{k} {w}{'' if k == 1 else 's'}"
     imprint = (f'<span class="vol">Volume I</span> · {plural(n, "lesson")} · {plural(eps, "audio episode")} · '
-               f'{plural(n_terms, "term")} indexed · about {hours:.1f} hours of reading · issued daily since {e(first)}')
+               f'{plural(n_terms, "glossary term")} · about {hours:.1f} hours of reading · issued daily since {e(first)}')
     today, new_link = "", ""
     if latest:
         L = latest
@@ -457,7 +457,7 @@ def home_page(index, B):
         new_link = f'<a class="hb-new" id="hb-new" href="{href}" data-n="{L["number"]}"><span>New</span> · Lesson {rn}</a>'
     desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
     nav = ('<span class="hb-nav" aria-label="Sections"><a href="index.html" aria-current="page">Contents</a>'
-           '<a href="terms.html">Index of Terms</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
+           '<a href="terms.html">Glossary</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
     bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=nav + new_link)
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
@@ -503,7 +503,7 @@ def home_page(index, B):
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </div>
 </main>
-<footer class="site-foot"><a href="about.html">About</a> · <a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="about.html">About</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -511,7 +511,7 @@ def home_page(index, B):
 """
 
 
-# ------------------------------------------------------------------ index of terms (back matter)
+# ------------------------------------------------------------------ glossary (back matter)
 def gloss_terms(B):
     out = []
     for f in sorted((B.SRC / "side").glob("L*.json")):
@@ -547,19 +547,19 @@ def terms_page(index, B):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Index of Terms — {B.SITE_TITLE}</title>
+<title>Glossary — {B.SITE_TITLE}</title>
 <meta name="description" content="Every term defined in the ChE Mētis lessons, A to Z, with the lesson that explains it.">
-{og("Index of Terms — ChE Mētis", "Every term defined in the ChE Mētis lessons, A to Z.", "terms.html", B)}
+{og("Glossary — ChE Mētis", "Every term defined in the ChE Mētis lessons, A to Z.", "terms.html", B)}
 {HEAD_LINKS.format(r='')}
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page terms">
-{topbar('index.html', 'IDX', 'Index of Terms')}
+{topbar('index.html', '', 'Glossary')}
 <article class="book">
-<header class="opener"><p class="lesson-no">Back Matter</p><h1>Index of Terms</h1>
+<header class="opener"><p class="lesson-no">Back Matter</p><h1>Glossary</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
-<p class="dek">{len(terms)} terms defined in the margins of the lessons, with the lesson that explains each one.</p>
+<p class="dek">Every term defined in the lessons, with where it is used: {len(terms)} terms so far.</p>
 <input id="tq" type="search" placeholder="Find a term" aria-label="Find a term" autocomplete="off"></header>
 <nav class="az" aria-label="Letters">{az}</nav>
 <main class="prose index-terms">{''.join(groups)}<p id="tempty" class="empty" hidden>No terms match.</p></main>
@@ -596,7 +596,7 @@ def changelog_page(index, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">Changes to the site, the podcast and how each lesson is made. The lessons themselves are listed in the contents.</p></header>
 <main class="prose changelog">{entries}</main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="terms.html">Index of terms</a></footer>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -643,7 +643,7 @@ def about_page(index, B):
 <p>The audio version of each lesson is a two-voice conversation generated from the checked lesson, with no new facts added.</p>"""),
         sec(5, "Reading the Pages", """
 <ul class="about-list">
-<li><b>Margin notes</b> define each new term where it first appears; all of them are collected in the <a href="terms.html">Index of Terms</a>.</li>
+<li><b>Margin notes</b> define each new term where it first appears; all of them are collected in the <a href="terms.html">Glossary</a>.</li>
 <li><b>Equations</b> are numbered on the right and named in the margin, the way a textbook does it.</li>
 <li><b>Plates</b> switches the figures between clean charts and an engraved, printed look.</li>
 <li><b>The pipe</b> at the top of a lesson fills as you read, and flows with your scrolling.</li>
@@ -654,7 +654,7 @@ def about_page(index, B):
 <table class="data about-nums"><tbody>
 <tr><td>Lessons published</td><td>{n}</td></tr>
 <tr><td>With an audio episode</td><td>{eps}</td></tr>
-<tr><td>Terms indexed</td><td>{terms}</td></tr>
+<tr><td>Glossary terms</td><td>{terms}</td></tr>
 <tr><td>Total reading time</td><td>about {round(mins / 60, 1):g} hours</td></tr>
 <tr><td>First lesson</td><td>{e(first)}</td></tr>
 <tr><td>Latest lesson</td><td>{e(latest)}</td></tr>
@@ -684,7 +684,7 @@ def about_page(index, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">What this is, why it exists, and how each lesson is built.</p></header>
 <main class="prose">{body}</main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Index of terms</a> · <a href="changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
