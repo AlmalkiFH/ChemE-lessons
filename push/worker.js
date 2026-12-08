@@ -6,7 +6,7 @@
 //   POST /ack          body = { endpoint, lesson }    -> the phone's receipt: the alert reached it and was shown
 //   GET  /status                                     -> { subscribers, last, lastsend, delivery }
 // Delivery: each lesson alert is sent once; subscribers with no receipt get it again 20 and 60 min later
-// (same Topic and tag, so a copy still held by the push service is replaced, not stacked).
+// (same Topic (base64url of 'lesson-NN') and tag, so a copy still held by the push service is replaced, not stacked).
 // Only push-service hosts are accepted as endpoints, so the list cannot be abused to send requests elsewhere.
 
 const ALLOWED_HOSTS = [/\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /\.notify\.windows\.com$/,
@@ -65,8 +65,12 @@ export async function vapidAuth(endpoint, env) {
 const BATCH = 25;
 const RETRY_MIN = [20, 40];   // re-send to phones with no receipt 20 min after the alert, then 40 min after that
 
-async function sendOne(sub, payload, env, auth, topic = 'lesson') {
-  const body = await encryptPayload(sub, payload);
+// Push Topic (RFC 8030): at most 32 characters of base64url. Apple's service also rejects a Topic that is not
+// decodable base64url (e.g. 'lesson-12', 9 characters, gave BadWebPushTopic), so send the label base64url-encoded.
+const topicFor = label => b64u.enc(enc.encode(label)).slice(0, 32);
+
+async function sendOne(sub, payload, env, auth, label = 'lesson') {
+  const body = await encryptPayload(sub, payload), topic = topicFor(label);
   return fetch(sub.endpoint, {
     method: 'POST',
     headers: { Authorization: auth, 'Content-Encoding': 'aes128gcm',
