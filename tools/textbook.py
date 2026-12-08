@@ -49,6 +49,11 @@ BELL = ('<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill
         '<path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg>')
 
 
+PDF_BTN = ('<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF">'
+           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>')
+
+
 def bell():
     if not (PUSH.get("worker_url") and PUSH.get("vapid_public")):
         return ""
@@ -282,6 +287,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 {synopsis_html}<p class="facts">{" · ".join(facts)}</p>
 {prov}
 {tb_player(meta, B)}
+{PDF_BTN}
 </header>
 <details class="contents" open><summary>Contents</summary><ol>{contents_html}</ol></details>
 <main class="prose">

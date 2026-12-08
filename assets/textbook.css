@@ -661,6 +661,13 @@ html.tb .prose > p[id^="nref-"] { font-size: 15px; line-height: 1.45; text-inden
   html.tb .note-row .ntitle { font-size: 17px; }
 }
 
+/* ---------- Save as PDF button (lessons and notes) ---------- */
+html.tb .save-pdf { margin: .9rem 0 0; text-align: center; }
+html.tb .pdf-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border: .75px solid var(--rule); border-radius: 0;
+  background: none; color: var(--ink-2); font: italic 14px/1.2 var(--serif-tb); cursor: pointer; }
+html.tb .pdf-btn:hover { color: var(--red); border-color: var(--red); }
+@media print { html.tb .save-pdf { display: none !important; } }
+
 /* ---------- print: an A4 page with the text column and its margin notes, black on white, no screen furniture ---------- */
 @page { size: A4; margin: 16mm 15mm 17mm; @bottom-center { content: counter(page); font: 9pt "EB Garamond", Georgia, serif; color: #555; } }
 @media print {
@@ -670,6 +677,7 @@ html.tb .prose > p[id^="nref-"] { font-size: 15px; line-height: 1.45; text-inden
     --margin: 42mm; --gap: 6mm; --side: 48mm; --measure: auto;
   }
   html.tb, html.tb[data-theme] { color-scheme: light !important; }
+  html.tb body.note .prose figure .plate { max-width: 120mm !important; }
   html.tb body:not(.lesson) .prose, html.tb .changelog, html.tb .index-terms { max-width: none !important; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
   html.tb, html.tb body { background: #fff !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html.tb .book { max-width: none !important; width: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; }

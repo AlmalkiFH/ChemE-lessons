@@ -46,7 +46,8 @@ def md(text, refs):
     def cite(m):
         k = int(m.group(1))
         return f'<a class="cite" href="#nref-{k}">{k}</a>' if 1 <= k <= refs else m.group(0)
-    return re.sub(r"\[(\d+)\]", cite, h)
+    h = re.sub(r"\[(\d+)\]", cite, h)
+    return h.replace('</a><a class="cite"', '</a><span class="cite-sep">,</span><a class="cite"')
 
 
 def figure_html(n, B, refs):
@@ -134,7 +135,8 @@ def note_page(n, prev_n, next_n, B):
 <header class="opener"><p class="lesson-no">Note {n['number']}</p><h1>{e(n['title'])}</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">{e(n.get('subtitle', ''))}</p>
-<p class="provenance">{prov}</p></header>
+<p class="provenance">{prov}</p>
+{TB.PDF_BTN}</header>
 <main class="prose note-body">{body}
 <aside class="box field"><div class="box-label">On the Plant</div>{field}</aside>
 <h2 id="references"><span class="sectitle">References</span></h2>{ref_html}

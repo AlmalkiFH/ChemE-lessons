@@ -452,6 +452,14 @@
   }
 })();
 
+// ---------- Save as PDF: opens the browser's print sheet (on phones: Share/Print -> Save as PDF), using the print layout ----------
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+    var last = 0;
+    b.addEventListener('click', function () { var t = Date.now(); if (t - last < 1500) return; last = t; try { window.print(); } catch (e) {} });
+  });
+})();
+
 // ---------- lesson alerts (Web Push; Apple's push service on iPhone): a bell in the top bar ----------
 (function () {
   var bell = document.getElementById('bell'), pop = document.getElementById('bell-pop');
