@@ -98,9 +98,12 @@ def colophon(meta, body):
         extra = [f"{n(fc[k])} {w}" for k, w in (("corrected", "corrected"), ("removed", "removed")) if fc.get(k)]
         bits.append(t + (" (" + ", ".join(extra) + ")" if extra else ""))
     bits += [f"{n(eqs)} equations", f"{n(figs)} figures", f"{n(terms)} terms defined", f"{n(words)} words"]
-    if tok.get("total"):
-        bits.append(f"{n(tok['total'])} AI tokens to research, write and check")
-    elif tok.get("fact_check"):
+    def short(v):                                   # 40,266,964 -> 40.3 M; 90,306 -> 90 k
+        return (f"{v / 1e6:.1f} M" if v >= 1e6 else f"{v / 1e3:.0f} k" if v >= 1e4 else f"{v:,}")
+    if tok.get("input") and tok.get("output"):       # whole run, as measured by the session (input includes cached re-reads)
+        bits.append(f'AI tokens for the whole run: <span class="num">{short(tok["input"])}</span> in, '
+                    f'<span class="num">{short(tok["output"])}</span> out')
+    if tok.get("fact_check"):
         bits.append(f"{n(tok['fact_check'])} AI tokens spent on the independent fact-check")
     return f'<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>'
 
