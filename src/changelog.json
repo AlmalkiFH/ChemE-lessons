@@ -1,13 +1,14 @@
 [
  {
   "date": "2026-12-08",
-  "title": "Save as PDF",
+  "title": "New address",
   "items": [
    "Renamed the Index of Terms to Glossary; its address (terms.html) is unchanged.",
    "Printing: lessons print on A4 as black on white with the margin notes beside the text, page numbers, and figures, tables and boxes kept whole; the player, menus and search are left off the page.",
    "New lesson structure from the next lesson on: a spine of The Basics, The Puzzle, First Principles, In Practice and Key Takeaways, with a few modules chosen for each subject. Earlier lessons keep their original sections.",
    "New: Notes, short Thursday pieces on one idea (a 3–5 minute read, independently fact-checked), with their own list on the home page, a Notes page and their own phone alert. Thursdays now bring a note instead of a lesson.",
-   "Save as PDF: a button under the title of every lesson and note opens the phone's or computer's print sheet, where the page can be saved as a clean A4 PDF."
+   "Save as PDF: a button under the title of every lesson and note opens the phone's or computer's print sheet, where the page can be saved as a clean A4 PDF.",
+   "The site moved to almalkifh.github.io/ChemE-lessons after a GitHub username change. Re-add the home-screen app and turn lesson alerts on again from the new address."
   ]
  },
  {

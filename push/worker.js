@@ -1,6 +1,6 @@
 // ChE Mētis push service (Cloudflare Worker, ES module).
 // Bindings: KV namespace SUBS; secrets VAPID_PUBLIC, VAPID_PRIVATE (base64url raw keys), VAPID_SUBJECT (mailto: or https: URL);
-// var SITE (https://fahad9022.github.io/ChemE-lessons). Cron trigger: daily, a few minutes after the lesson task.
+// var SITE (https://almalkifh.github.io/ChemE-lessons). Cron trigger: daily, a few minutes after the lesson task.
 //   POST /subscribe    body = PushSubscription JSON   -> stores it
 //   POST /unsubscribe  body = { endpoint }            -> removes it
 //   POST /ack          body = { endpoint, lesson } or { endpoint, note } -> the phone's receipt: the alert reached it

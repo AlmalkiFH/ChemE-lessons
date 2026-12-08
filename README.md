@@ -2,7 +2,7 @@
 
 Phone-friendly archive of daily chemical-engineering lessons, served by GitHub Pages from the repository root.
 
-Site: https://fahad9022.github.io/ChemE-lessons/
+Site: https://almalkifh.github.io/ChemE-lessons/
 
 ## Layout
 

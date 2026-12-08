@@ -56,7 +56,7 @@ jobs:
             require("fs").writeFileSync("/tmp/pub",pub); require("fs").writeFileSync("/tmp/priv",j.d);'
           cat /tmp/pub | wrangler secret put VAPID_PUBLIC
           cat /tmp/priv | wrangler secret put VAPID_PRIVATE
-          echo "https://fahad9022.github.io/ChemE-lessons/" | wrangler secret put VAPID_SUBJECT
+          echo "https://almalkifh.github.io/ChemE-lessons/" | wrangler secret put VAPID_SUBJECT
           rm /tmp/priv
           jq -n --arg u "https://daily-che-alerts.$SUBDOMAIN.workers.dev" --arg k "$(cat /tmp/pub)" '{worker_url:$u, vapid_public:$k}' > deployed.json
       - name: Record deployment

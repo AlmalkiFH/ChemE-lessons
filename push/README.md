@@ -6,7 +6,7 @@ alert to every subscriber (Apple's push service on iPhone, FCM on Android/Chrome
 
 Setup (Cloudflare dashboard):
 - KV namespace bound as `SUBS`
-- Variable `SITE` = `https://fahad9022.github.io/ChemE-lessons`
+- Variable `SITE` = `https://almalkifh.github.io/ChemE-lessons`
 - Secrets `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` (the private key is never committed)
 - Cron trigger every 5 min, 03:00–09:59 UTC (see `wrangler.toml`)
 
