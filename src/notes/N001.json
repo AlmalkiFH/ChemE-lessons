@@ -1,0 +1,44 @@
+{
+ "number": 1,
+ "date": "2026-12-08",
+ "title": "NPSH: Why the Number on the Pump Curve Is Not a Safe Limit",
+ "subtitle": "What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.",
+ "tags": [
+  "Fluid mechanics",
+  "Reliability"
+ ],
+ "body": "A centrifugal pump can only lower the pressure at its inlet; it is the pressure on the liquid at its source that pushes the liquid in. On its way into the impeller the liquid speeds up through the **eye** (the impeller's inlet) and over the leading edges of the vanes, and its pressure falls. If the pressure there drops below the liquid's vapour pressure, the liquid boils on the spot, cold or not, and fills the inlet with small vapour bubbles. A moment later the bubbles reach higher pressure and collapse violently against the metal. That is **cavitation**: the vapour crowding the inlet costs the pump head and flow, and the collapse is what eats impellers and, through the vibration, wears out bearings and seals [1].\n\nIt is the same reason water boils at a lower temperature on a mountain. The impeller's eye is a small mountain top the liquid has to cross, and **net positive suction head (NPSH)** is how far, in metres of liquid, the head at the pump inlet stays above the vapour pressure. The bigger that gap, the more pressure the liquid can lose in the eye before it boils.\n\nTwo numbers meet here. **NPSH available** belongs to the system: the absolute pressure on the liquid at its source, plus the height of the liquid above the pump (negative when the pump lifts from below), minus the friction losses in the suction line, minus the vapour pressure at the actual temperature [2]. **NPSH required** belongs to the pump: the maker measures it on a test stand and prints it against flow on the pump curve [1]. It climbs steeply toward high flow, and on many pumps it climbs again at very low flow [5].\n\nThe common mistake is to read the required figure as the point where cavitation starts. It is not. The Hydraulic Institute defines it as NPSH3, the suction head at which cavitation has already cut the pump's head by 3 %; that criterion was adopted in 1932 because 3 % was the smallest head drop that could be measured consistently [2]. So a pump running with available NPSH equal to its required NPSH is already cavitating and already delivering less head than its curve [2][3]. Cavitation actually begins well above that point, typically at two to twenty times the NPSH3 value depending on the pump design, with four to five times a common average [3]. That does not mean every pump needs four times the margin, but it does mean the curve value is a floor, not a target. A common design rule is to keep the available NPSH at least 25 % above the required value at every expected flow, with much more margin when the pump runs well away from its best efficiency point [1]. A percentage can hide a small gap, though: on a pump that needs little NPSH, a quarter more may be only a fraction of a metre, so look at the margin in metres as well.\n\nThe system side holds a quieter trap. When a liquid is stored at its boiling point, as in a pressurised LPG bullet, a tower bottoms or a deaerator, the pressure on its surface is its vapour pressure, and the two terms cancel. What is left is only the height of liquid above the pump minus the suction friction. That is why such pumps sit well below their vessels, why their suction lines are short and wide, and why the low-level trip on the vessel protects the pump as much as the process. It also means any heat the liquid picks up on its way down the suction line raises its vapour pressure at the pump and eats into a margin that was small to begin with. For a liquid stored well below its boiling point in a vented tank, the story is different: there a pump that ran quietly all winter can start to complain on a hot summer afternoon, because the warmer liquid has a higher vapour pressure while the pressure on its surface has not changed.",
+ "field": "**Listen and watch the gauges.** A cavitating pump makes a crackling, popping noise often compared to marbles or gravel passing through it [1][4], its pressure readings turn erratic, especially on the suction gauge [4], and head and flow fall below the curve [1]. The noise and the damage start well before any measurable loss of head, so a pump that still meets its curve can still be cavitating. Before blaming the pump, check what changed on the suction side: a lower level in the source vessel, a warmer liquid, a partly blocked suction strainer, gas getting into the suction, or a flow pushed further right on the curve than usual. Also check the other end of the curve: a pump running far below its best efficiency point can make the same noise and damage from recirculation at the impeller inlet, and no amount of extra NPSH will cure that [1]. The fix is usually in the system, not in a new impeller. The working rule: keep the available NPSH comfortably above the required value at the highest flow and the hottest liquid you expect, at least a quarter more as a common rule and more away from the best efficiency point, and never treat the curve figure as a safe operating line.",
+ "references": [
+  {
+   "text": "U.S. Department of Energy and Hydraulic Institute. Improving Pumping System Performance: A Sourcebook for Industry, Second Edition. May 2006. Section 2, fact sheets 'Common Pumping System Problems' and 'Centrifugal Pumps'.",
+   "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf"
+  },
+  {
+   "text": "Gaydon, P. The Basics of NPSH & Pump Operating Regions. Hydraulic Institute, 7 December 2022.",
+   "url": "https://www.pumps.org/2022/12/07/the-basics-of-npsh-pump-operating-regions/"
+  },
+  {
+   "text": "Budris, A. R., P.E. Understanding Pump Cavitation and Its Impact on Pump Reliability. WaterWorld, 1 December 2015.",
+   "url": "https://www.waterworld.com/wastewater/treatment/article/16193748/understanding-pump-cavitation-and-its-impact-on-pump-reliability"
+  },
+  {
+   "text": "Fluke Reliability. Pump Cavitation: What It Is and How to Avoid It. Undated; accessed December 2026.",
+   "url": "https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid"
+  },
+  {
+   "text": "Elsey, J. NPSH: One Way or Another, It Will Change. Pumps & Systems.",
+   "url": "https://www.pumpsandsystems.com/npsh-one-way-or-another-it-will-change-0"
+  }
+ ],
+ "sources_consulted": 8,
+ "fact_check": {
+  "checked": 24,
+  "corrected": 10,
+  "removed": 1
+ },
+ "tokens": {
+  "fact_check": 80529
+ },
+ "fact_checked": true
+}

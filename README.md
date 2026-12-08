@@ -110,3 +110,21 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 - `"sources_consulted"`: entries in `src/sources/LNN.json`.
 - `"fact_check": {"checked": N, "corrected": N, "removed": N}`: the tally from the independent fact-check.
 - `"tokens": {"fact_check": N, "input": I, "output": O}`: `fact_check` is the verifier's token usage exactly as the system reports it when the verifier agent finishes (`subagent_tokens`). `input` and `output` are the whole run's totals as measured by the session itself, read by invoking the `explain-usage` skill just before the final build: `input` = input + cacheWrite + cacheRead, `output` = output, from its JSON. The Colophon combines them into one line, "40.4 M AI tokens for the whole run (40.3 M in, 90 k out, including 81,016 for the independent fact-check)"; the session's measurement includes the fact-check agent, so the figures are not added again. Never estimate a token count; leave a field out instead.
+
+## Notes (Thursdays, required format)
+
+Notes are short pieces published on Thursdays in place of the daily lesson: one quick concept, a 3–5 minute
+read (about 600–900 words), with its own page, a Notes list on the home page, `notes.html`, and its own
+phone alert. A note is standalone (not tied to the week's lessons) and is fact-checked independently like a
+lesson. It has no podcast, no equations and no figures.
+
+- Source: `src/notes/NNN.json` (three-digit number, starting at `N001.json`). Fields:
+  `number`, `date`, `title`, `subtitle` (one line: the question the note answers), `tags` (reuse lesson tags),
+  `body` (Markdown: the plain explanation in short paragraphs, citations inline as `[1]`), `field` (Markdown:
+  one field sign or practical rule, shown in the "On the Plant" box), `references` (`[{"text", "url"}]`,
+  numbered in order), `sources_consulted`, `fact_check` `{checked, corrected, removed}`, `fact_checked`, and
+  `tokens` `{fact_check, input, output}` as for lessons (never estimated; leave out what was not reported).
+- `python3 tools/build.py` writes `notes/NNN.html`, `notes.html`, `notes.json` and the home-page section.
+- Alerts: the alert service reads `notes.json` and sends each new note once (title "Note N · title"); its
+  status shows `note.lastsend` and `note.delivery`.
+- Reading time is computed from the text; the page shows sources, the fact-check tally and the token line.

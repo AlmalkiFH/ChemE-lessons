@@ -1,0 +1,178 @@
+"""Notes: short Thursday pieces (one quick concept, a 3-5 minute read) published beside the lessons.
+
+Source: src/notes/NNN.json (three-digit number), one file per note:
+  {
+    "number": 1, "date": "YYYY-MM-DD",
+    "title": "...", "subtitle": "one line: the question the note answers",
+    "tags": ["Fluid mechanics"],
+    "body": "Markdown. The plain explanation, in short paragraphs; cite sources inline as [1], [2].",
+    "field": "Markdown. One field sign or practical rule to notice or apply on a plant.",
+    "references": [{"text": "Author/publisher. Title. Year.", "url": "https://..."}],
+    "sources_consulted": 7,
+    "fact_check": {"checked": 12, "corrected": 1, "removed": 0},
+    "fact_checked": true,
+    "tokens": {"fact_check": 40000, "input": 0, "output": 0}
+  }
+Output: notes/NNN.html, notes.html (all notes), notes.json (for the alert service), and the Notes
+section on the home page (see textbook.home_page).
+"""
+import json
+import re
+
+import markdown
+
+import textbook as TB
+
+e = TB.e
+WPM = 230
+
+
+def load(B):
+    d = B.SRC / "notes"
+    out = []
+    for f in sorted(d.glob("N[0-9][0-9][0-9].json")) if d.exists() else []:
+        n = json.loads(f.read_text())
+        words = len(re.findall(r"\w+", (n.get("body", "") + " " + n.get("field", ""))))
+        n["read_min"] = max(2, round(words / WPM))
+        n["date_human"] = B.human_date(n["date"])
+        n["href"] = f"notes/N{n['number']:03d}.html"
+        out.append(n)
+    return sorted(out, key=lambda n: n["number"])
+
+
+def md(text, refs):
+    h = markdown.markdown(text or "", extensions=["extra", "sane_lists"])
+    def cite(m):
+        k = int(m.group(1))
+        return f'<a class="cite" href="#nref-{k}">{k}</a>' if 1 <= k <= refs else m.group(0)
+    return re.sub(r"\[(\d+)\]", cite, h)
+
+
+def note_page(n, prev_n, next_n, B):
+    refs = n.get("references") or []
+    body = md(n.get("body"), len(refs))
+    body = re.sub(r"<p>", '<p class="opening">', body, count=1)
+    field = md(n.get("field"), len(refs))
+    ref_html = "".join(
+        f'<p id="nref-{i}">[{i}] {e(r["text"])} <a href="{e(r["url"])}" target="_blank" rel="noopener noreferrer">{e(r["url"])}</a></p>'
+        for i, r in enumerate(refs, 1))
+    fc = n.get("fact_check") or {}
+    tok = n.get("tokens") or {}
+    bits = []
+    if n.get("sources_consulted"):
+        bits.append(f'<span class="num">{n["sources_consulted"]}</span> sources read')
+    if refs:
+        bits.append(f'<span class="num">{len(refs)}</span> cited')
+    if fc.get("checked"):
+        extra = [f'<span class="num">{fc[k]}</span> {k}' for k in ("corrected", "removed") if fc.get(k)]
+        bits.append(f'<span class="num">{fc["checked"]}</span> claims fact-checked' + (" (" + ", ".join(extra) + ")" if extra else ""))
+    if tok.get("input") and tok.get("output"):
+        def short(v):
+            return f"{v / 1e6:.1f} M" if v >= 1e6 else f"{v / 1e3:.0f} k" if v >= 1e4 else f"{v:,}"
+        t = (f'<span class="num">{short(tok["input"] + tok["output"])}</span> AI tokens for the whole run (<span class="num">{short(tok["input"])}</span> in, '
+             f'<span class="num">{short(tok["output"])}</span> out')
+        t += f', including <span class="num">{tok["fact_check"]:,}</span> for the independent fact-check)' if tok.get("fact_check") else ")"
+        bits.append(t)
+    elif tok.get("fact_check"):
+        bits.append(f'<span class="num">{tok["fact_check"]:,}</span> AI tokens spent on the independent fact-check')
+    prov = ('<span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span>' if n.get("fact_checked") else "") + \
+        f'{n["date_human"]} · About {n["read_min"]} minutes to read'
+    nav = ""
+    if prev_n or next_n:
+        nav = '<nav class="prevnext">' + (
+            f'<a class="pn prev" href="N{prev_n["number"]:03d}.html"><small>Previous note</small>{e(prev_n["title"])}</a>' if prev_n else "<span></span>") + (
+            f'<a class="pn next" href="N{next_n["number"]:03d}.html"><small>Next note</small>{e(next_n["title"])}</a>' if next_n else "<span></span>") + "</nav>"
+    desc = n.get("subtitle") or n["title"]
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Note {n['number']}: {e(n['title'])} — {B.SITE_TITLE}</title>
+<meta name="description" content="{e(desc)}">
+{TB.og(f"Note {n['number']}: {n['title']}", desc, n['href'], B)}
+{TB.HEAD_LINKS.format(r='../')}
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/textbook.css">
+</head>
+<body class="page note" data-note="{n['number']}">
+{TB.topbar('../index.html', '', f"Note {n['number']}")}
+<article class="book">
+<header class="opener"><p class="lesson-no">Note {n['number']}</p><h1>{e(n['title'])}</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">{e(n.get('subtitle', ''))}</p>
+<p class="provenance">{prov}</p></header>
+<main class="prose note-body">{body}
+<aside class="box field"><div class="box-label">On the Plant</div>{field}</aside>
+<h2 id="references"><span class="sectitle">References</span></h2>{ref_html}
+<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>
+</main>
+{nav}
+<footer class="site-foot"><a href="../index.html">Contents</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
+</article>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def row(n, root=""):
+    return (f'<li class="note-row"><a href="{root}{n["href"]}"><span class="nno">Note {n["number"]}</span>'
+            f'<span class="nbody"><span class="ntitle">{e(n["title"])}</span>'
+            + (f'<span class="nsub">{e(n["subtitle"])}</span>' if n.get("subtitle") else "")
+            + f'<span class="nmeta">{e(n["date_human"].rsplit(" ", 1)[0])} · {n["read_min"]} min read</span></span></a></li>')
+
+
+def home_section(notes, k=3):
+    if not notes:
+        return ""
+    latest = sorted(notes, key=lambda n: -n["number"])[:k]
+    more = f'<p class="notes-more"><a href="notes.html">All {len(notes)} notes</a></p>' if len(notes) > k else ""
+    return ('<section class="home-notes" aria-label="Notes"><div class="toc-head"><h2>Notes</h2></div>'
+            '<p class="notes-dek">Short Thursday pieces: one idea, a few minutes.</p>'
+            f'<ul class="notes-list">{"".join(row(n) for n in latest)}</ul>{more}</section>')
+
+
+def index_page(notes, B):
+    rows = "".join(row(n) for n in sorted(notes, key=lambda n: -n["number"]))
+    desc = "Short pieces on one chemical engineering idea at a time, a few minutes each, published on Thursdays."
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes — {B.SITE_TITLE}</title>
+<meta name="description" content="{e(desc)}">
+{TB.og("Notes — ChE Mētis", desc, "notes.html", B)}
+{TB.HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="page notes-index">
+{TB.topbar('index.html', '', 'Notes')}
+<article class="book">
+<header class="opener"><p class="lesson-no">Thursdays</p><h1>Notes</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">{e(desc)}</p></header>
+<main class="prose"><ul class="notes-list">{rows or '<li class="empty">The first note is on its way.</li>'}</ul></main>
+<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Glossary</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
+</article>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build(B, ROOT):
+    """Write every note page, notes.html and notes.json. Returns the notes (for the home page and sitemap)."""
+    notes = load(B)
+    out = ROOT / "notes"
+    out.mkdir(exist_ok=True)
+    for i, n in enumerate(notes):
+        (out / f"N{n['number']:03d}.html").write_text(
+            note_page(n, notes[i - 1] if i else None, notes[i + 1] if i + 1 < len(notes) else None, B))
+    (ROOT / "notes.html").write_text(index_page(notes, B))
+    (ROOT / "notes.json").write_text(json.dumps(
+        [{k: n.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "read_min", "tags")} for n in notes],
+        ensure_ascii=False, indent=1))
+    return notes

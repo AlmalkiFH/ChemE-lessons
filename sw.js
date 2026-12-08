@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (so new lessons appear);
 // assets are served from cache and refreshed in the background (stale-while-revalidate).
-const CACHE = 'ej-v81';
+const CACHE = 'ej-v82';
 const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -38,11 +38,11 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   const shown = self.registration.showNotification(d.title || 'ChE Mētis', {
     body: d.body || 'A new lesson is out.', icon: 'assets/icon-192.png', badge: 'assets/icon-192.png',
-    tag: d.lesson ? 'lesson-' + d.lesson : 'lesson', renotify: !d.retry, data: { url: d.url || './' },
+    tag: d.note ? 'note-' + d.note : d.lesson ? 'lesson-' + d.lesson : 'lesson', renotify: !d.retry, data: { url: d.url || './' },
   });
-  const receipt = shown.then(() => d.ack && d.lesson ? self.registration.pushManager.getSubscription() : null)
+  const receipt = shown.then(() => d.ack && (d.lesson || d.note) ? self.registration.pushManager.getSubscription() : null)
     .then(s => s && fetch(d.ack, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ endpoint: s.endpoint, lesson: d.lesson }) }))
+      body: JSON.stringify(d.note ? { endpoint: s.endpoint, note: d.note } : { endpoint: s.endpoint, lesson: d.lesson }) }))
     .catch(() => {});
   e.waitUntil(Promise.all([shown, receipt]));
 });

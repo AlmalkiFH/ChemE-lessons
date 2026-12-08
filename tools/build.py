@@ -885,7 +885,11 @@ def build():
         entry["teaser"] = m.get("teaser") or teaser(m.get("subtitle", ""))
         index.append(entry)
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
-    (ROOT / "index.html").write_text(TB.home_page(index, B) if TB else index_page(index))
+    notes = []
+    if TB:
+        import notes as NOTES
+        notes = NOTES.build(B, ROOT)
+    (ROOT / "index.html").write_text(TB.home_page(index, B, NOTES.home_section(notes) if TB else "") if TB else index_page(index))
     (ROOT / "changelog.html").write_text(TB.changelog_page(index, B) if TB else changelog_page(index))
     terms = ROOT / "terms.html"
     if TB:
@@ -895,16 +899,17 @@ def build():
         for f in (terms, ROOT / "about.html"):
             if f.exists():
                 f.unlink()
-    site_maps(index)
+    site_maps(index, notes)
     prefer_svg()
     bust()
     print(f"built {len(index)} lessons")
 
 
-def site_maps(index):
+def site_maps(index, notes=()):
     """sitemap.xml and robots.txt so search engines find every lesson as the archive grows."""
-    urls = ["", "changelog.html"] + (["terms.html", "about.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index]
+    urls = ["", "changelog.html"] + (["terms.html", "about.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index] + (["notes.html"] if notes else []) + [n["href"] for n in notes]
     last = {f"lessons/L{m['number']:02d}.html": m["date"] for m in index}
+    last.update({n["href"]: n["date"] for n in notes})
     newest = max((m["date"] for m in index), default=None)
     rows = "".join(f"<url><loc>{SITE_URL}{u}</loc>" + (f"<lastmod>{last.get(u, newest)}</lastmod>" if (last.get(u) or newest) else "") + "</url>"
                    for u in urls)
@@ -931,7 +936,8 @@ def bust():
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
     pat = re.compile(r'((?:src|href)=")((?:\.\./)?)(assets/[^"?#]+|audio/[^"?#]+)(")')
     for page in [ROOT / "index.html", ROOT / "changelog.html", *([ROOT / "terms.html"] if (ROOT / "terms.html").exists() else []), *([ROOT / "about.html"] if (ROOT / "about.html").exists() else []),
-                 *sorted(OUT_LESSONS.glob("L*.html"))]:
+                 *([ROOT / "notes.html"] if (ROOT / "notes.html").exists() else []),
+                 *sorted(OUT_LESSONS.glob("L*.html")), *sorted((ROOT / "notes").glob("N*.html"))]:
         t = page.read_text()
         t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)
         page.write_text(t)

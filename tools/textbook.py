@@ -410,7 +410,7 @@ def area_of(meta):
     return " · ".join(p for p in out if p)
 
 
-def home_page(index, B):
+def home_page(index, B, notes_html=""):
     tags = sorted({t for m in index for t in (m.get("tags") or [])})
     n = len(index)
     count = {t: sum(1 for m in index if t in (m.get("tags") or [])) for t in tags}
@@ -462,7 +462,7 @@ def home_page(index, B):
         new_link = f'<a class="hb-new" id="hb-new" href="{href}" data-n="{L["number"]}"><span>New</span> · Lesson {rn}</a>'
     desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
     nav = ('<span class="hb-nav" aria-label="Sections"><a href="index.html" aria-current="page">Contents</a>'
-           '<a href="terms.html">Glossary</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
+           '<a href="notes.html">Notes</a><a href="terms.html">Glossary</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
     bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=nav + new_link)
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
@@ -496,6 +496,7 @@ def home_page(index, B):
 <p class="imprint">{imprint}</p>
 </header>
 {today}
+{notes_html}
 <main class="home-main">
 <aside class="subj">
 <input id="q" type="search" placeholder="Search" aria-label="Search lessons and terms" autocomplete="off">
@@ -508,7 +509,7 @@ def home_page(index, B):
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </div>
 </main>
-<footer class="site-foot"><a href="about.html">About</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="notes.html">Notes</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>

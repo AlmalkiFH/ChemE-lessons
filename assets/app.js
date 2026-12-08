@@ -298,7 +298,7 @@
       if ('mediaSession' in navigator && window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: document.querySelector('h1').textContent, artist: 'ChE Mētis', album: 'Lesson ' + String(n2).padStart(2, '0'),
-          artwork: [{ src: '../assets/podcast-cover.jpg', sizes: '1400x1400', type: 'image/jpeg' }]
+          artwork: [{ src: new URL('assets/podcast-cover.jpg', document.querySelector('link[rel=manifest]').href).href, sizes: '1400x1400', type: 'image/jpeg' }]
         });
       }
     });
@@ -447,7 +447,7 @@
 
   // offline support
   if ('serviceWorker' in navigator) {
-    var swPath = document.body.classList.contains('lesson') ? '../sw.js' : 'sw.js';
+    var swPath = (document.body.classList.contains('lesson') || document.body.classList.contains('note')) ? '../sw.js' : 'sw.js';
     navigator.serviceWorker.register(swPath).catch(function () {});
   }
 })();
