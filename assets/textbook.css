@@ -485,7 +485,6 @@ html.tb .empty { font-style: italic; text-align: center; color: var(--ink-2); }
 }
 
 /* ---------- index of terms, changelog, about ---------- */
-html.tb .opener #tq { display: block; width: 100%; margin: 1rem 0 0; text-align: center; border-bottom: .75px solid var(--rule); }
 html.tb .az { max-width: var(--measure); display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; margin: 0 0 1.6rem; font-size: 15px; letter-spacing: .1em; }
 html.tb .az a { text-decoration: none; color: var(--red); }
 html.tb .index-terms { max-width: var(--measure); margin: 0; padding: 0; }
