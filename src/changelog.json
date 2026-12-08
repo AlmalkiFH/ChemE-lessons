@@ -1,10 +1,11 @@
 [
  {
   "date": "2026-12-08",
-  "title": "Print-friendly pages",
+  "title": "New lesson structure",
   "items": [
    "Renamed the Index of Terms to Glossary; its address (terms.html) is unchanged.",
-   "Printing: lessons print on A4 as black on white with the margin notes beside the text, page numbers, and figures, tables and boxes kept whole; the player, menus and search are left off the page."
+   "Printing: lessons print on A4 as black on white with the margin notes beside the text, page numbers, and figures, tables and boxes kept whole; the player, menus and search are left off the page.",
+   "New lesson structure from the next lesson on: a spine of The Basics, The Puzzle, First Principles, In Practice and Key Takeaways, with a few modules chosen for each subject. Earlier lessons keep their original sections."
   ]
  },
  {
