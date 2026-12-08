@@ -635,11 +635,57 @@ html.tb #ptr .g-cap { font: italic 14px/1 var(--serif-tb); letter-spacing: 0; te
   background: var(--paper); border: .75px solid var(--faint); border-radius: 0; padding: 3px 8px; }
 html.tb #ptr.ready .g-cap { color: var(--red); }
 
+/* ---------- print: an A4 page with the text column and its margin notes, black on white, no screen furniture ---------- */
+@page { size: A4; margin: 16mm 15mm 17mm; @bottom-center { content: counter(page); font: 9pt "EB Garamond", Georgia, serif; color: #555; } }
 @media print {
-  html.tb body, html.tb .book { background: #fff; box-shadow: none; margin: 0; }
-  html.tb .topbar, html.tb #pipe, html.tb .prevnext, html.tb .consulted { display: none; }
-  html.tb .prose figure, html.tb .prose aside.box, html.tb .prose table { break-inside: avoid; }
-  html.tb .prose h2 { break-after: avoid; }
+  html.tb, html.tb[data-theme] {
+    --paper: #fff !important; --desk: #fff !important; --paper-box: #fff !important; --ink: #111 !important; --ink-2: #333 !important;
+    --muted: #555 !important; --rule: #222 !important; --faint: #aaa !important; --red: #8E2B1F !important; --fluid: #5B4A35 !important;
+    --margin: 42mm; --gap: 6mm; --side: 48mm; --measure: auto;
+  }
+  html.tb, html.tb[data-theme] { color-scheme: light !important; }
+  html.tb body:not(.lesson) .prose, html.tb .changelog, html.tb .index-terms { max-width: none !important; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html.tb, html.tb body { background: #fff !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.tb .book { max-width: none !important; width: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; }
+  html.tb .topbar, html.tb #pipe, html.tb #ptr, html.tb .ptr, html.tb .prevnext, html.tb .consulted, html.tb .site-foot, html.tb .bell-pop,
+  html.tb .ep, html.tb details.contents, html.tb details.toc, html.tb .subj, html.tb .hb-new, html.tb #tq, html.tb .az, html.tb .td-read { display: none !important; }
+  html.tb a { color: inherit !important; text-decoration: none !important; border-bottom: 0 !important; }
+
+  /* lesson: text column with the notes in a right-hand margin (no hanging notes on the left on paper) */
+  html.tb .opener, html.tb .colophon { max-width: none !important; }
+  html.tb body.lesson .prose { max-width: none !important; margin: 0 var(--side) 0 0 !important; position: static; }
+  html.tb .prose > aside.gloss, html.tb .prose > aside.brush, html.tb .prose.notes-js > aside.placed {
+    position: static !important; top: auto !important; left: auto !important; right: auto !important;
+    float: right !important; clear: right !important; width: var(--margin) !important; margin: .15rem calc(-1 * var(--side)) .5rem 0 !important;
+    padding: 0 !important; border: 0 !important; text-align: left !important; font-size: 8.8pt !important; line-height: 1.32 !important; break-inside: avoid; }
+  html.tb .prose > aside.brush a { font-size: 8.8pt !important; }
+  html.tb .prose > aside.brush a[target="_blank"]::after { content: ""; }
+  html.tb .prose > aside.brush .b-src { font-size: 8pt !important; }
+  html.tb .prose > aside.brush a[href^="http"] .b-url, html.tb .prose > aside.brush::after { content: none; }
+  html.tb .prose p { orphans: 3; widows: 3; }
+  html.tb .prose h2, html.tb .prose h3 { break-after: avoid; }
+  html.tb .prose figure, html.tb .prose aside.box, html.tb .prose .table-wrap, html.tb .prose table, html.tb .prose .eq, html.tb .prose .where,
+  html.tb .card, html.tb .today, html.tb .frontis, html.tb .index-terms .term { break-inside: avoid; }
+  html.tb .index-terms h2 { break-after: avoid; }
+  html.tb .prose figure { margin: 1rem 0 !important; }
+  html.tb .prose figure .plate { border: .5pt solid #bbb !important; background: #fff !important; cursor: auto; padding: 3mm !important; }
+  html.tb .prose figure .plate svg, html.tb .prose figure .plate img { max-height: 115mm; width: auto !important; max-width: 100% !important; margin: 0 auto; }
+  html.tb .prose .table-wrap { overflow: visible !important; }
+  html.tb .prose table { font-size: 8.6pt; width: 100%; }
+  html.tb .prose .eq.math .katex-display { overflow: visible !important; }
+  html.tb .prose .box { background: #fff !important; }
+  html.tb .prose > h2#references ~ p, html.tb .prose > h2#further-reading ~ ol { font-size: 9pt; overflow-wrap: anywhere; }
+
+  /* home: title page, today's lesson and the contents as a printed table of contents */
+  html.tb body.home .book { padding-top: 0 !important; }
+  html.tb .frontis { margin: 2px 2px 8mm !important; outline-offset: 3px; }
+  html.tb .pl-art .anim { display: none !important; }
+  html.tb .pl-art .lq.fill, html.tb .pl-art .lvl { animation: none !important; }
+  html.tb .pl-note { min-height: 0 !important; }
+  html.tb .home-main { display: block !important; }
+  html.tb .today { max-width: none !important; margin-bottom: 8mm !important; }
+  html.tb .card .read-mark { display: none !important; }
+  html.tb .card.read .ctitle { color: var(--ink) !important; }
 }
 
 /* glossary search: a ruled italic field like the contents search */
