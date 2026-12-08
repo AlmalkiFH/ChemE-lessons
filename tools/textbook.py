@@ -100,10 +100,12 @@ def colophon(meta, body):
     bits += [f"{n(eqs)} equations", f"{n(figs)} figures", f"{n(terms)} terms defined", f"{n(words)} words"]
     def short(v):                                   # 40,266,964 -> 40.3 M; 90,306 -> 90 k
         return (f"{v / 1e6:.1f} M" if v >= 1e6 else f"{v / 1e3:.0f} k" if v >= 1e4 else f"{v:,}")
-    if tok.get("input") and tok.get("output"):       # whole run, as measured by the session (input includes cached re-reads)
-        bits.append(f'AI tokens for the whole run: <span class="num">{short(tok["input"])}</span> in, '
-                    f'<span class="num">{short(tok["output"])}</span> out')
-    if tok.get("fact_check"):
+    if tok.get("input") and tok.get("output"):       # whole run, as measured by the session; the fact-check agent is part of it
+        t = (f'<span class="num">{short(tok["input"] + tok["output"])}</span> AI tokens for the whole run '
+             f'(<span class="num">{short(tok["input"])}</span> in, <span class="num">{short(tok["output"])}</span> out')
+        t += f', including {n(tok["fact_check"])} for the independent fact-check)' if tok.get("fact_check") else ")"
+        bits.append(t)
+    elif tok.get("fact_check"):
         bits.append(f"{n(tok['fact_check'])} AI tokens spent on the independent fact-check")
     return f'<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>'
 
