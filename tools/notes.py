@@ -7,6 +7,7 @@ Source: src/notes/NNN.json (three-digit number), one file per note:
     "tags": ["Fluid mechanics"],
     "body": "Markdown. The plain explanation, in short paragraphs; cite sources inline as [1], [2].",
     "field": "Markdown. One field sign or practical rule to notice or apply on a plant.",
+    "figure": {"file": "N001-fig1.svg", "alt": "...", "caption": "Markdown, may cite [n]", "credit": "Drawn after ... [2]"},
     "references": [{"text": "Author/publisher. Title. Year.", "url": "https://..."}],
     "sources_consulted": 7,
     "fact_check": {"checked": 12, "corrected": 1, "removed": 0},
@@ -32,7 +33,7 @@ def load(B):
     out = []
     for f in sorted(d.glob("N[0-9][0-9][0-9].json")) if d.exists() else []:
         n = json.loads(f.read_text())
-        words = len(re.findall(r"\w+", (n.get("body", "") + " " + n.get("field", ""))))
+        words = len(re.findall(r"\w+", " ".join([n.get("body", ""), n.get("field", ""), (n.get("figure") or {}).get("caption", "")])))
         n["read_min"] = max(2, round(words / WPM))
         n["date_human"] = B.human_date(n["date"])
         n["href"] = f"notes/N{n['number']:03d}.html"
@@ -48,9 +49,41 @@ def md(text, refs):
     return re.sub(r"\[(\d+)\]", cite, h)
 
 
+def figure_html(n, B, refs):
+    """One figure: an SVG drawn for the note (inlined as a plate, like lesson figures) or a credited image file."""
+    f = n.get("figure")
+    if not f or not f.get("file"):
+        return ""
+    src = B.SRC / "notes" / f["file"]
+    if not src.exists():
+        raise SystemExit(f"Note {n['number']}: figure file {src} not found")
+    if src.suffix == ".svg":
+        svg = src.read_text()
+        svg = re.sub(r"<\?xml[^>]*>|<!DOCTYPE[^>]*>|<!--.*?-->", "", svg, flags=re.S)
+        p = f"N{n['number']}f-"
+        svg = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', svg)
+        svg = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{p}{m.group(1)})", svg)
+        svg = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{p}{m.group(1)}"', svg)
+        svg = re.sub(r"<svg\b", f'<svg role="img" aria-label="{e(f.get("alt", ""))}"', svg, count=1)
+        art = f'<div class="plate" tabindex="0">{svg}</div>'
+    else:
+        out = B.ROOT / "assets" / "notes"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / src.name).write_bytes(src.read_bytes())
+        art = f'<div class="plate"><img src="../assets/notes/{e(src.name)}" alt="{e(f.get("alt", ""))}" loading="lazy"></div>'
+    cap = re.sub(r"^<p>|</p>$", "", md(f.get("caption", ""), refs).strip())
+    credit = re.sub(r"^<p>|</p>$", "", md(f.get("credit", ""), refs).strip())
+    return (f'<figure>{art}<figcaption><span class="figno">Fig. 1.</span>—{cap}'
+            + (f' <span class="fig-credit">{credit}</span>' if credit else "") + "</figcaption></figure>")
+
+
 def note_page(n, prev_n, next_n, B):
     refs = n.get("references") or []
     body = md(n.get("body"), len(refs))
+    fig = figure_html(n, B, len(refs))
+    if fig:                                   # after the paragraph that first mentions the figure, else after the body
+        m = re.search(r"<p>(?:(?!</p>).)*Figure 1(?:(?!</p>).)*</p>", body, flags=re.S)
+        body = body[:m.end()] + fig + body[m.end():] if m else body + fig
     body = re.sub(r"<p>", '<p class="opening">', body, count=1)
     field = md(n.get("field"), len(refs))
     ref_html = "".join(

@@ -114,17 +114,24 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 ## Notes (Thursdays, required format)
 
 Notes are short pieces published on Thursdays in place of the daily lesson: one quick concept, a 3–5 minute
-read (about 600–900 words), with its own page, a Notes list on the home page, `notes.html`, and its own
+read (about 400–550 words) carried by one figure, with its own page, a Notes list on the home page, `notes.html`, and its own
 phone alert. A note is standalone (not tied to the week's lessons) and is fact-checked independently like a
-lesson. It has no podcast, no equations and no figures.
+lesson. It has no podcast and no equations, and exactly one figure (below).
 
 - Source: `src/notes/NNN.json` (three-digit number, starting at `N001.json`). Fields:
   `number`, `date`, `title`, `subtitle` (one line: the question the note answers), `tags` (reuse lesson tags),
   `body` (Markdown: the plain explanation in short paragraphs, citations inline as `[1]`), `field` (Markdown:
-  one field sign or practical rule, shown in the "On the Plant" box), `references` (`[{"text", "url"}]`,
+  one field sign or practical rule, shown in the "On the Plant" box), `figure` (`{"file", "alt", "caption",
+  "credit"}`, the file in `src/notes/`), `references` (`[{"text", "url"}]`,
   numbered in order), `sources_consulted`, `fact_check` `{checked, corrected, removed}`, `fact_checked`, and
   `tokens` `{fact_check, input, output}` as for lessons (never estimated; leave out what was not reported).
 - `python3 tools/build.py` writes `notes/NNN.html`, `notes.html`, `notes.json` and the home-page section.
 - Alerts: the alert service reads `notes.json` and sends each new note once (title "Note N · title"); its
   status shows `note.lastsend` and `note.delivery`.
 - Reading time is computed from the text; the page shows sources, the fact-check tally and the token line.
+- Figure (one per note, required): it carries the idea, and the caption explains how to read it. Either draw it
+  for the note with `tools/figstyle.py` as `src/notes/NNN-fig1.svg` (about 5.4 × 4.6 in, text at least 12 pt so it
+  reads on a phone), from data or definitions in a cited credible source, with a credit such as "Drawn for this
+  note after <source> [n]"; or use a public-domain image from a government body (for example the US Chemical
+  Safety Board, DOE, NIST or NASA), saved in `src/notes/` with a credit naming the agency. Never copy a
+  copyrighted figure or photo.

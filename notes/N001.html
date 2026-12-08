@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="ChE Mētis">
 <link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=be3103f9">
-<link rel="stylesheet" href="../assets/textbook.css?v=b2b804c2">
+<link rel="stylesheet" href="../assets/textbook.css?v=9def1785">
 </head>
 <body class="page note" data-note="1">
 <nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-sec" id="tb-sec">Note 1</span></span><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
@@ -22,15 +22,288 @@
 <header class="opener"><p class="lesson-no">Note 1</p><h1>NPSH: Why the Number on the Pump Curve Is Not a Safe Limit</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.</p>
-<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span>8 Dec 2026 · About 4 minutes to read</p></header>
-<main class="prose note-body"><p class="opening">A centrifugal pump can only lower the pressure at its inlet; it is the pressure on the liquid at its source that pushes the liquid in. On its way into the impeller the liquid speeds up through the <strong>eye</strong> (the impeller's inlet) and over the leading edges of the vanes, and its pressure falls. If the pressure there drops below the liquid's vapour pressure, the liquid boils on the spot, cold or not, and fills the inlet with small vapour bubbles. A moment later the bubbles reach higher pressure and collapse violently against the metal. That is <strong>cavitation</strong>: the vapour crowding the inlet costs the pump head and flow, and the collapse is what eats impellers and, through the vibration, wears out bearings and seals <a class="cite" href="#nref-1">1</a>.</p>
-<p>It is the same reason water boils at a lower temperature on a mountain. The impeller's eye is a small mountain top the liquid has to cross, and <strong>net positive suction head (NPSH)</strong> is how far, in metres of liquid, the head at the pump inlet stays above the vapour pressure. The bigger that gap, the more pressure the liquid can lose in the eye before it boils.</p>
-<p>Two numbers meet here. <strong>NPSH available</strong> belongs to the system: the absolute pressure on the liquid at its source, plus the height of the liquid above the pump (negative when the pump lifts from below), minus the friction losses in the suction line, minus the vapour pressure at the actual temperature <a class="cite" href="#nref-2">2</a>. <strong>NPSH required</strong> belongs to the pump: the maker measures it on a test stand and prints it against flow on the pump curve <a class="cite" href="#nref-1">1</a>. It climbs steeply toward high flow, and on many pumps it climbs again at very low flow <a class="cite" href="#nref-5">5</a>.</p>
-<p>The common mistake is to read the required figure as the point where cavitation starts. It is not. The Hydraulic Institute defines it as NPSH3, the suction head at which cavitation has already cut the pump's head by 3 %; that criterion was adopted in 1932 because 3 % was the smallest head drop that could be measured consistently <a class="cite" href="#nref-2">2</a>. So a pump running with available NPSH equal to its required NPSH is already cavitating and already delivering less head than its curve <a class="cite" href="#nref-2">2</a><a class="cite" href="#nref-3">3</a>. Cavitation actually begins well above that point, typically at two to twenty times the NPSH3 value depending on the pump design, with four to five times a common average <a class="cite" href="#nref-3">3</a>. That does not mean every pump needs four times the margin, but it does mean the curve value is a floor, not a target. A common design rule is to keep the available NPSH at least 25 % above the required value at every expected flow, with much more margin when the pump runs well away from its best efficiency point <a class="cite" href="#nref-1">1</a>. A percentage can hide a small gap, though: on a pump that needs little NPSH, a quarter more may be only a fraction of a metre, so look at the margin in metres as well.</p>
-<p>The system side holds a quieter trap. When a liquid is stored at its boiling point, as in a pressurised LPG bullet, a tower bottoms or a deaerator, the pressure on its surface is its vapour pressure, and the two terms cancel. What is left is only the height of liquid above the pump minus the suction friction. That is why such pumps sit well below their vessels, why their suction lines are short and wide, and why the low-level trip on the vessel protects the pump as much as the process. It also means any heat the liquid picks up on its way down the suction line raises its vapour pressure at the pump and eats into a margin that was small to begin with. For a liquid stored well below its boiling point in a vented tank, the story is different: there a pump that ran quietly all winter can start to complain on a hot summer afternoon, because the warmer liquid has a higher vapour pressure while the pressure on its surface has not changed.</p>
-<aside class="box field"><div class="box-label">On the Plant</div><p><strong>Listen and watch the gauges.</strong> A cavitating pump makes a crackling, popping noise often compared to marbles or gravel passing through it <a class="cite" href="#nref-1">1</a><a class="cite" href="#nref-4">4</a>, its pressure readings turn erratic, especially on the suction gauge <a class="cite" href="#nref-4">4</a>, and head and flow fall below the curve <a class="cite" href="#nref-1">1</a>. The noise and the damage start well before any measurable loss of head, so a pump that still meets its curve can still be cavitating. Before blaming the pump, check what changed on the suction side: a lower level in the source vessel, a warmer liquid, a partly blocked suction strainer, gas getting into the suction, or a flow pushed further right on the curve than usual. Also check the other end of the curve: a pump running far below its best efficiency point can make the same noise and damage from recirculation at the impeller inlet, and no amount of extra NPSH will cure that <a class="cite" href="#nref-1">1</a>. The fix is usually in the system, not in a new impeller. The working rule: keep the available NPSH comfortably above the required value at the highest flow and the hottest liquid you expect, at least a quarter more as a common rule and more away from the best efficiency point, and never treat the curve figure as a safe operating line.</p></aside>
-<h2 id="references"><span class="sectitle">References</span></h2><p id="nref-1">[1] U.S. Department of Energy and Hydraulic Institute. Improving Pumping System Performance: A Sourcebook for Industry, Second Edition. May 2006. Section 2, fact sheets &#x27;Common Pumping System Problems&#x27; and &#x27;Centrifugal Pumps&#x27;. <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf</a></p><p id="nref-2">[2] Gaydon, P. The Basics of NPSH &amp; Pump Operating Regions. Hydraulic Institute, 7 December 2022. <a href="https://www.pumps.org/2022/12/07/the-basics-of-npsh-pump-operating-regions/" target="_blank" rel="noopener noreferrer">https://www.pumps.org/2022/12/07/the-basics-of-npsh-pump-operating-regions/</a></p><p id="nref-3">[3] Budris, A. R., P.E. Understanding Pump Cavitation and Its Impact on Pump Reliability. WaterWorld, 1 December 2015. <a href="https://www.waterworld.com/wastewater/treatment/article/16193748/understanding-pump-cavitation-and-its-impact-on-pump-reliability" target="_blank" rel="noopener noreferrer">https://www.waterworld.com/wastewater/treatment/article/16193748/understanding-pump-cavitation-and-its-impact-on-pump-reliability</a></p><p id="nref-4">[4] Fluke Reliability. Pump Cavitation: What It Is and How to Avoid It. Undated; accessed December 2026. <a href="https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid" target="_blank" rel="noopener noreferrer">https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid</a></p><p id="nref-5">[5] Elsey, J. NPSH: One Way or Another, It Will Change. Pumps &amp; Systems. <a href="https://www.pumpsandsystems.com/npsh-one-way-or-another-it-will-change-0" target="_blank" rel="noopener noreferrer">https://www.pumpsandsystems.com/npsh-one-way-or-another-it-will-change-0</a></p>
-<p class="colophon"><b>Colophon</b><br><span class="num">8</span> sources read · <span class="num">5</span> cited · <span class="num">24</span> claims fact-checked (<span class="num">10</span> corrected, <span class="num">1</span> removed) · <span class="num">80,529</span> AI tokens spent on the independent fact-check</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span>8 Dec 2026 · About 2 minutes to read</p></header>
+<main class="prose note-body"><p class="opening">A centrifugal pump can only lower the pressure at its inlet; the pressure on the liquid at its source is what pushes it in. Entering the impeller's <strong>eye</strong> (its inlet), the liquid speeds up and its pressure falls. If it falls below the vapour pressure, the liquid boils on the spot, and the bubbles collapse violently a moment later against the vanes. That is <strong>cavitation</strong>: the vapour costs the pump head and flow, and the collapse pits the metal and shakes bearings and seals <a class="cite" href="#nref-1">1</a>.</p>
+<p><strong>NPSH available</strong> is the margin the system gives: the absolute pressure on the liquid at its source, plus its height above the pump, minus suction friction, minus the vapour pressure, all in metres of liquid <a class="cite" href="#nref-2">2</a>. <strong>NPSH required</strong> is the pump maker's figure, printed against flow on the pump curve <a class="cite" href="#nref-1">1</a>.</p>
+<p>The trap is that the required figure is not where cavitation starts. The Hydraulic Institute defines it as NPSH3, the point where cavitation has already cut the head by 3 %, the smallest drop that could be measured consistently when the rule was set in 1932 <a class="cite" href="#nref-2">2</a>. Bubbles start forming far earlier, typically at two to twenty times NPSH3 <a class="cite" href="#nref-3">3</a>. Figure 1 shows why that goes unnoticed: across that whole range the pump still meets its curve.</p><figure><div class="plate" tabindex="0">
+
+<svg role="img" aria-label="Pump head against NPSH available at constant flow: head stays at 100 % of the curve value from the onset of cavitation down to near NPSH3, where it has fallen 3 %, then drops steeply." xmlns:xlink="http://www.w3.org/1999/xlink" width="378.002578pt" height="320.400469pt" viewBox="0 0 378.002578 320.400469" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T09:44:11.892884</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="N1f-figure_1">
+  <g id="N1f-patch_1">
+   <path d="M 0 320.400469 
+L 378.002578 320.400469 
+L 378.002578 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="N1f-axes_1">
+   <g id="N1f-patch_2">
+    <path d="M 72.35 275.259453 
+L 369.362578 275.259453 
+L 369.362578 8.64 
+L 72.35 8.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="N1f-matplotlib.axis_1">
+    <g id="N1f-xtick_1">
+     <g id="N1f-line2d_1">
+      <path d="M 117.726922 275.259453 
+L 117.726922 8.64 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_2">
+      <defs>
+       <path id="N1f-m4258145470" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5561; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#N1f-m4258145470" x="117.726922" y="275.259453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_1">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="117.726922" y="291.756523" transform="rotate(-0 117.726922 291.756523)">NPSH3</text>
+     </g>
+    </g>
+    <g id="N1f-xtick_2">
+     <g id="N1f-line2d_3">
+      <path d="M 303.359783 275.259453 
+L 303.359783 8.64 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_4">
+      <g>
+       <use xlink:href="#N1f-m4258145470" x="303.359783" y="275.259453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_2">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="303.359783" y="291.756523" transform="rotate(-0 303.359783 291.756523)">2–20 × NPSH3</text>
+     </g>
+    </g>
+    <g id="N1f-text_3">
+     <text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" x="220.856289" y="308.637422" transform="rotate(-0 220.856289 308.637422)">NPSH available at the pump inlet</text>
+    </g>
+   </g>
+   <g id="N1f-matplotlib.axis_2">
+    <g id="N1f-ytick_1">
+     <g id="N1f-line2d_5">
+      <path d="M 72.35 216.010686 
+L 369.362578 216.010686 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_6">
+      <defs>
+       <path id="N1f-md757dbc22e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5561; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#N1f-md757dbc22e" x="72.35" y="216.010686" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_4">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="65.35" y="220.759221" transform="rotate(-0 65.35 220.759221)">70 %</text>
+     </g>
+    </g>
+    <g id="N1f-ytick_2">
+     <g id="N1f-line2d_7">
+      <path d="M 72.35 156.761918 
+L 369.362578 156.761918 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_8">
+      <g>
+       <use xlink:href="#N1f-md757dbc22e" x="72.35" y="156.761918" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_5">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="65.35" y="161.510454" transform="rotate(-0 65.35 161.510454)">80 %</text>
+     </g>
+    </g>
+    <g id="N1f-ytick_3">
+     <g id="N1f-line2d_9">
+      <path d="M 72.35 97.513151 
+L 369.362578 97.513151 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_10">
+      <g>
+       <use xlink:href="#N1f-md757dbc22e" x="72.35" y="97.513151" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_6">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="65.35" y="102.261686" transform="rotate(-0 65.35 102.261686)">90 %</text>
+     </g>
+    </g>
+    <g id="N1f-ytick_4">
+     <g id="N1f-line2d_11">
+      <path d="M 72.35 56.039014 
+L 369.362578 56.039014 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_12">
+      <g>
+       <use xlink:href="#N1f-md757dbc22e" x="72.35" y="56.039014" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="N1f-ytick_5">
+     <g id="N1f-line2d_13">
+      <path d="M 72.35 38.264384 
+L 369.362578 38.264384 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N1f-line2d_14">
+      <g>
+       <use xlink:href="#N1f-md757dbc22e" x="72.35" y="38.264384" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N1f-text_7">
+      <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="65.35" y="43.012919" transform="rotate(-0 65.35 43.012919)">100 %</text>
+     </g>
+    </g>
+    <g id="N1f-text_8">
+     <text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" x="18.517969" y="141.949727" transform="rotate(-90 18.517969 141.949727)">Head, % of the curve value</text>
+    </g>
+   </g>
+   <g id="N1f-patch_3">
+    <path d="M 117.726922 275.259453 
+L 303.359783 275.259453 
+L 303.359783 8.64 
+L 117.726922 8.64 
+z
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: #d9822b; opacity: 0.11"/>
+   </g>
+   <g id="N1f-line2d_15">
+    <path d="M 74.412587 221.560965 
+L 76.354656 203.353709 
+L 78.296725 186.955021 
+L 80.238794 172.18525 
+L 82.180863 158.882594 
+L 84.122932 146.90132 
+L 86.065001 136.110172 
+L 88.00707 126.390933 
+L 89.949138 117.637127 
+L 91.891207 109.752857 
+L 93.833276 102.651748 
+L 95.775345 96.256009 
+L 97.717414 90.495572 
+L 99.659483 85.307332 
+L 101.601552 80.634452 
+L 103.543621 76.425739 
+L 105.971207 71.747786 
+L 108.398793 67.643272 
+L 110.826379 64.041905 
+L 113.253965 60.882005 
+L 115.681551 58.109458 
+L 118.109137 55.676779 
+L 120.536723 53.542306 
+L 122.96431 51.669484 
+L 125.877413 49.7226 
+L 128.790516 48.058471 
+L 131.70362 46.636031 
+L 135.10224 45.235447 
+L 138.500861 44.069182 
+L 142.384998 42.97325 
+L 146.754653 41.985616 
+L 151.609826 41.12921 
+L 156.950515 40.412961 
+L 163.262239 39.793661 
+L 171.030515 39.270723 
+L 180.740859 38.860825 
+L 193.364307 38.566544 
+L 212.299478 38.373338 
+L 247.256718 38.280957 
+L 365.237403 38.264412 
+L 365.237403 38.264412 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke: #0b5e6b; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="N1f-line2d_16">
+    <path d="M 303.359783 275.259453 
+L 303.359783 8.64 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.2"/>
+   </g>
+   <g id="N1f-line2d_17">
+    <path d="M 133.196327 275.259453 
+L 133.196327 41.81931 
+" clip-path="url(#N1f-pa4c214eed8)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6a665c; stroke-width: 1.1"/>
+   </g>
+   <g id="N1f-patch_4">
+    <path d="M 72.35 275.259453 
+L 72.35 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="N1f-patch_5">
+    <path d="M 72.35 275.259453 
+L 369.362578 275.259453 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="N1f-text_9">
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(141.446676 99.375104)">NPSH3, the value on</text>
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(141.446676 114.378521)">the pump curve:</text>
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(141.446676 129.381939)">head already 3 % down</text>
+   </g>
+   <g id="N1f-text_10">
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(247.127099 168.706054)">Bubbles</text>
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(268.060693 183.708496)">start</text>
+    <text style="font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(248.697412 198.711914)">forming</text>
+   </g>
+   <g id="N1f-text_11">
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b5651d" x="210.543352" y="22.859704" transform="rotate(-0 210.543352 22.859704)">Cavitating, head looks normal</text>
+   </g>
+   <g id="N1f-text_12">
+    <text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #6a665c" x="137.321501" y="263.4097" transform="rotate(-0 137.321501 263.4097)">25 % margin</text>
+   </g>
+   <g id="N1f-line2d_18">
+    <defs>
+     <path id="N1f-m502ae6c15d" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #b03a2e"/>
+    </defs>
+    <g clip-path="url(#N1f-pa4c214eed8)">
+     <use xlink:href="#N1f-m502ae6c15d" x="117.726922" y="56.039014" style="fill: #b03a2e; stroke: #b03a2e"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="N1f-pa4c214eed8">
+   <rect x="72.35" y="8.64" width="297.012578" height="266.619453"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—What a pump does as its suction margin shrinks, at constant flow. Head stays on the curve until the available NPSH nears NPSH3, the value printed on the pump curve, where it is already 3 % down <a class="cite" href="#nref-2">2</a>; below that it falls away. Bubbles start much earlier, at the onset of cavitation <a class="cite" href="#nref-3">3</a>, so across the shaded band the pump is cavitating while its gauges look normal. The common 25 % design margin <a class="cite" href="#nref-1">1</a> sits inside that band: it protects the head, not the impeller. <span class="fig-credit">Schematic drawn for this note after the Hydraulic Institute's NPSH3 definition <a class="cite" href="#nref-2">2</a> and Budris's data on cavitation onset <a class="cite" href="#nref-3">3</a>; not test data for a particular pump.</span></figcaption></figure>
+<p>One more trap sits on the system side. For a liquid stored at its boiling point, such as in a pressurised LPG bullet, a tower bottoms or a deaerator, the surface pressure equals the vapour pressure and the two cancel. The available NPSH is then only the liquid height minus the suction friction, which is why those pumps sit well below their vessels and why the vessel's low-level trip protects the pump.</p>
+<aside class="box field"><div class="box-label">On the Plant</div><p><strong>Listen before you look at the curve.</strong> Cavitation sounds like marbles or gravel passing through the pump <a class="cite" href="#nref-1">1</a><a class="cite" href="#nref-4">4</a>, and the suction gauge turns erratic <a class="cite" href="#nref-4">4</a>; the noise and pitting start before any loss of head. Check the suction side first: a lower vessel level, a warmer liquid, a blocked strainer, gas in the suction, or a flow pushed further right on the curve. If the pump is instead running far below its best efficiency point, the same noise can come from recirculation, which more NPSH will not cure <a class="cite" href="#nref-1">1</a>. <strong>Rule:</strong> keep NPSH available at least 25 % above the curve value at the highest flow and hottest liquid, more away from the best efficiency point <a class="cite" href="#nref-1">1</a>, and never treat the curve figure as an operating limit.</p></aside>
+<h2 id="references"><span class="sectitle">References</span></h2><p id="nref-1">[1] U.S. Department of Energy and Hydraulic Institute. Improving Pumping System Performance: A Sourcebook for Industry, Second Edition. May 2006. Section 2, fact sheets &#x27;Common Pumping System Problems&#x27; and &#x27;Centrifugal Pumps&#x27;. <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf</a></p><p id="nref-2">[2] Gaydon, P. The Basics of NPSH &amp; Pump Operating Regions. Hydraulic Institute, 7 December 2022. <a href="https://www.pumps.org/2022/12/07/the-basics-of-npsh-pump-operating-regions/" target="_blank" rel="noopener noreferrer">https://www.pumps.org/2022/12/07/the-basics-of-npsh-pump-operating-regions/</a></p><p id="nref-3">[3] Budris, A. R., P.E. Understanding Pump Cavitation and Its Impact on Pump Reliability. WaterWorld, 1 December 2015. <a href="https://www.waterworld.com/wastewater/treatment/article/16193748/understanding-pump-cavitation-and-its-impact-on-pump-reliability" target="_blank" rel="noopener noreferrer">https://www.waterworld.com/wastewater/treatment/article/16193748/understanding-pump-cavitation-and-its-impact-on-pump-reliability</a></p><p id="nref-4">[4] Fluke Reliability. Pump Cavitation: What It Is and How to Avoid It. Undated; accessed December 2026. <a href="https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid" target="_blank" rel="noopener noreferrer">https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid</a></p>
+<p class="colophon"><b>Colophon</b><br><span class="num">8</span> sources read · <span class="num">4</span> cited · <span class="num">24</span> claims fact-checked (<span class="num">10</span> corrected, <span class="num">1</span> removed) · <span class="num">80,529</span> AI tokens spent on the independent fact-check</p>
 </main>
 
 <footer class="site-foot"><a href="../index.html">Contents</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>

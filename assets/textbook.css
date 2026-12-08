@@ -719,3 +719,5 @@ html.tb #tq { display: block; width: 100%; max-width: 22rem; margin: 1.2rem auto
   border-radius: 0; background: none; font: italic 16px/1.2 var(--serif-tb); color: var(--ink); text-align: center; outline: none; -webkit-appearance: none; appearance: none; }
 html.tb #tq::placeholder { color: var(--muted); font-style: italic; }
 html.tb body.note .opener .dek, html.tb body.notes-index .opener .dek { hyphens: manual; -webkit-hyphens: manual; }
+html.tb body.note .prose figure .plate { max-width: 30rem; margin-left: auto; margin-right: auto; }
+html.tb .prose figcaption .fig-credit { display: block; margin-top: .45rem; font: normal 13px/1.4 var(--serif-tb); color: var(--muted); }
