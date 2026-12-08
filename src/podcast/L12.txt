@@ -1,0 +1,51 @@
+HOST[1.08]: Two identical compressors. Same machine, same variable-speed motor. Both lose half their gas demand on the same day. || One cuts its electricity by more than four-fifths. The other? Barely a quarter.
+ENGINEER: And its recycle valve swings open, sending gas round in a circle. Same cut in flow, more than three times the difference in what it's worth.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twelve: compressor surge, the system curve, and the price of recycle. || So let's start simple. What does a centrifugal compressor actually do?
+ENGINEER: It spins a wheel, the impeller. Gas gets flung outward and speeded up by the blades, then slows down in the passages around the wheel. And that slowing turns speed into pressure.
+HOST[1.1]: And the energy it gives the gas?
+ENGINEER: We call it head. The energy per kilogram. || At a fixed speed, the machine makes a bit more head as the flow falls. But only up to a peak. Ask it for less flow than that, and the pressure downstream beats the wheel. The flow stalls, reverses, gas rushes back through the machine, the pressure behind it drops, forward flow comes back... and it all repeats.
+HOST[1.08]: That's surge.
+ENGINEER: That's surge. Think of blowing up a really stiff balloon. Once the balloon pushes back harder than your lungs can, the air rushes back into your mouth. You push again, it pushes back again.
+HOST[1.1]: Ouch. So how do plants stop it?
+ENGINEER: Draw the lowest stable flow at every speed and you get a boundary called the surge line. To stay on the safe side of it, we fit an anti-surge recycle. A valve that sends compressed gas back to the suction, so the machine always sees enough flow, even when the process wants less. || The catch: recycled gas is compressed for nothing. It costs power.
+HOST[1.06]: So there's a chain to follow here.
+ENGINEER: Exactly. The flow the process wants, the head the system demands, where that sits against the surge line, how much we recycle, and what it costs.
+HOST[1.06]: Okay, let's meet the two machines.
+ENGINEER: Same light gas, molar mass twenty, five bar at the suction. Each designed for twenty kilograms a second at a pressure ratio of two and a half, about three point six megawatts each. || The first feeds a long pipeline. The second feeds a header held at a fixed twelve and a half bar.
+HOST[1.08]: So why zero point six megawatts for one and two point seven for the other?
+ENGINEER: Let's build it up. The head depends on the pressure ratio, not the pressure difference. It grows with suction temperature and falls with molar mass. Drop the molar mass from twenty to seventeen, and you need about eighteen percent more head.
+HOST[1.1]: And power?
+ENGINEER: Mass flow times head, divided by efficiency. || And here's the trap. That mass flow is everything going through the machine. Recycled gas passes through it and gets paid for at full head.
+HOST[1.06]: So where does speed come in?
+ENGINEER: The fan laws. The same affinity laws you use for pumps. Flow goes with speed, head goes with speed squared. Surge points at different speeds follow those laws too. So put them on a chart of head against flow, and the surge line is close to a parabola running through the origin.
+ENGINEER: Now the system curve: the head the process demands at each flow. || On a long pipeline, most of it goes in friction, so it falls roughly with the square of the flow. Shaped a lot like the surge line! || A fixed-pressure header? Hardly changes at all. It's flat.
+HOST[1.08]: Give me the rough number.
+ENGINEER: A rough number first. Say the map puts the surge point at design speed at seventy percent of design flow and a hundred and ten percent of design head. || The header holds the head at a hundred percent. Run that through the parabola, and the machine surges at about sixty-seven percent of design flow, whatever the speed. Add a ten percent margin, and it has to pass at least seventy-three percent. || So at half demand it still pumps seventy-three percent. That's about two point six megawatts, a little more once you count the poorer efficiency near surge.
+HOST[1.1]: And the pipeline machine?
+ENGINEER: Half the flow needs only about a third of the head. Half times a third is a sixth. About zero point six megawatts.
+HOST[1.08]: So why can't the header machine just slow down like the other one?
+ENGINEER: Geometry! || The pipeline curve keeps roughly the same percentage distance from the surge line as you slow down. It only meets it at very low flow. But a flat curve crosses the surge line at one fixed flow. Slowing down can't move that crossing, because the head the header needs doesn't fall. || The drive can only shave off the extra head the wheel makes.
+HOST[1.1]: So the idea that a variable-speed drive gets rid of recycle...
+ENGINEER: True on pipelines. Not on a fixed-pressure duty, like a reactor loop. There the machine has a minimum flow, and below it, the practical cure is recycle. || It's the compressor version of the static-head lesson for pumps.
+HOST[1.06]: Rules of thumb?
+ENGINEER: Three. || One: below the control line, turn it down with the recycle valve, never by throttling the discharge. || Two: a lighter gas, a hotter suction, a higher header pressure or a fouled strainer all raise the minimum inlet flow and the recycle power. Check those before you blame the controller. || Three: the cheapest cut in recycle is often a lower head. A lower header pressure, or fewer machines running. And cut the margin only after a surge test on site.
+HOST[1.06]: Okay. The detailed case.
+ENGINEER: At design, the polytropic head is about a hundred and thirty-three kilojoules per kilogram. || At half demand, the header machine passes fourteen point seven kilograms a second while the header takes ten. So four point seven kilograms a second go back round through the cooler. At about ninety-six percent speed, the motor draws two point seven five megawatts. Seventy-five percent of design!
+HOST[1.1]: And the pipeline machine?
+ENGINEER: Fifty-five percent speed, zero point five nine megawatts, sixteen percent of design. And it's still about thirty percent clear of surge, with its recycle shut.
+HOST[1.06]: Put a price on the recycle.
+ENGINEER: Compressing just the ten kilograms a second the header wants would take one point eight two megawatts. So the recycle, plus the poorer efficiency near surge, costs about nine hundred and thirty kilowatts. || That's about one point five six million riyals a year at today's twenty halalas, and about one point seven nine million at twenty-three halalas from January twenty twenty-seven.
+HOST[1.1]: That's real money. What are the options?
+ENGINEER: Say the low demand lasts years. Free levers first. Then, option one: tighten the margin from ten percent to five. About two hundred thousand riyals a year saved, for an illustrative six hundred thousand. || Option two: re-stage the compressor with wheels sized for the low flow. About one point seven five million a year saved, for an illustrative seven million. A four-year payback, about three point seven million in ten-year present value.
+HOST[1.08]: So re-stage it!
+ENGINEER: Only if the low flow really lasts. A wheel sized for half flow can't deliver full flow if the user comes back. || And notice something. Tightening the margin saves only about a tenth of the recycle. Because it's the surge line itself, not the margin, that sets most of the minimum flow.
+HOST[1.06]: What does surge mean for the people beyond process engineering?
+ENGINEER: Mechanical first. The flow reverses every cycle, so the thrust on the rotor swings back and forth. Surge can badly damage thrust bearings, seals and impellers. || For instruments, the recycle valve typically opens at a ten percent margin, and the transmitters need to be accurate to about point one percent.
+HOST[1.1]: And what about a trip?
+ENGINEER: That's the scary one. A tripped compressor can lose twenty to thirty percent of its speed in the first second, so a third to a half of its head. The trapped gas has to escape through the recycle valve fast. || And every kilowatt of recycle ends up as heat. Without a cooler in the loop, the discharge eventually overheats.
+HOST[1.06]: Now, a judgment call.
+ENGINEER: After a switch to lighter feed gas, the night shift hears a deep thump from the header compressor during a fast cut in demand. The thrust bearing alarm goes off. The recycle valve was only partly open.
+HOST[1.1]: Restart it?
+ENGINEER: Not yet! || First confirm it was surge: flow reversing, discharge pressure sawing, suction temperature rising, the rotor jumping axially. Check bearings, seals and vibration. || Then put it on the map. The lighter gas needs eighteen percent more head, so the minimum inlet flow moves from about sixty-seven to seventy-two percent of design. || Then check the controller, stroke-test the valve for speed and stiction, and check the transmitters and strainer. Restart only when it all checks out.
+HOST[1.08]: Here's your challenge. The users can accept a header at ten and a half bar instead of twelve and a half for two years of half flow, then it's back to full flow. || What head does that demand, and what's the new minimum flow? How much electricity does it save, worth how much at twenty-three halalas? And would you still re-stage, tighten the margin, or neither?
+HOST[1.04]: Send in your attempt, and we'll work through it together. This has been Chem-E Metis. See you in the next lesson.

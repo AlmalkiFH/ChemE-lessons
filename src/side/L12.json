@@ -1,0 +1,137 @@
+{
+ "nom": [
+  [
+   "H_p",
+   "polytropic head: energy given to each kilogram of gas",
+   "kJ/kg"
+  ],
+  [
+   "Z",
+   "average compressibility factor of the gas",
+   "–"
+  ],
+  [
+   "R",
+   "universal gas constant, 8.314",
+   "kJ/kmol·K"
+  ],
+  [
+   "T_1",
+   "suction temperature",
+   "K"
+  ],
+  [
+   "M",
+   "molar mass of the gas",
+   "kg/kmol"
+  ],
+  [
+   "n",
+   "polytropic exponent",
+   "–"
+  ],
+  [
+   "P_1,\\ P_2",
+   "suction and discharge pressure",
+   "bar a"
+  ],
+  [
+   "k",
+   "ratio of specific heats of the gas",
+   "–"
+  ],
+  [
+   "\\eta_p",
+   "polytropic efficiency",
+   "–"
+  ],
+  [
+   "P_g",
+   "power absorbed by the gas",
+   "kW"
+  ],
+  [
+   "\\dot m",
+   "mass flow through the compressor, recycle included",
+   "kg/s"
+  ],
+  [
+   "H_s,\\ Q_s",
+   "head and inlet volume flow at the surge point at any speed",
+   "kJ/kg, m³/s"
+  ],
+  [
+   "H_{s0},\\ Q_{s0}",
+   "head and inlet volume flow at the surge point at design speed",
+   "kJ/kg, m³/s"
+  ]
+ ],
+ "gloss": [
+  [
+   "surge line",
+   "The boundary on a compressor map, joining the lowest stable flow at each speed, below which the flow through a centrifugal compressor reverses."
+  ],
+  [
+   "anti-surge recycle",
+   "A control loop that opens a valve to return compressed gas to the suction so a compressor always passes at least its minimum stable flow."
+  ],
+  [
+   "polytropic head",
+   "The energy a compressor gives each kilogram of gas, calculated along a path whose exponent includes the machine's losses."
+  ],
+  [
+   "fan laws",
+   "Scaling rules for centrifugal machines: volume flow is proportional to speed, head to speed squared and power to speed cubed."
+  ],
+  [
+   "system curve",
+   "The head a process demands from a pump or compressor at each flow, set by static pressure and friction."
+  ],
+  [
+   "reduced coordinates",
+   "Surge-control variables built from pressure ratio and differential pressure in which gas temperature, molar mass and compressibility cancel."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "polytropic head",
+   "topic": "Polytropic head",
+   "why": "How vendors define head, polytropic efficiency and the exponent, with real-gas corrections.",
+   "title": "End User's Approach to Calculating Compressor Performance, sections Common Performance Calculation Methods and Gas Properties",
+   "source": "Texas A&M Turbomachinery Lab",
+   "url": "https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf"
+  },
+  {
+   "anchor": "pressure ratio, not the pressure difference",
+   "topic": "Compressor work",
+   "why": "The ideal work of compression from pressure ratio and temperature, and what efficiency adds.",
+   "title": "Compressor Thermodynamics",
+   "source": "NASA Glenn",
+   "url": "https://www.grc.nasa.gov/WWW/k-12/airplane/compth.html"
+  },
+  {
+   "anchor": "compressor map",
+   "topic": "Compressor maps",
+   "why": "How speed lines, the stall line and surge appear on a compressor map.",
+   "title": "16.50 Lecture 25, compressor performance maps (pp. 2–5)",
+   "source": "MIT OCW",
+   "url": "https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf"
+  },
+  {
+   "anchor": "fan laws",
+   "topic": "Affinity laws",
+   "why": "The same speed scaling and static-head limit, worked through for centrifugal pumps.",
+   "title": "Lesson 01: Throttling, Static Head and the Limits of the Affinity Laws",
+   "source": "ChE Mētis",
+   "url": "L01.html"
+  },
+  {
+   "anchor": "stiction",
+   "topic": "Valve stiction",
+   "why": "How a sticking valve hides from its controller and how to test for it.",
+   "title": "Lesson 05: Why Loops Oscillate",
+   "source": "ChE Mētis",
+   "url": "L05.html"
+  }
+ ]
+}

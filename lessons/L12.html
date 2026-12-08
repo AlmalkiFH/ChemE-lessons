@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 12 — Why Slowing Down Doesn&#x27;t Save It: Compressor Surge, the System Curve and the Price of Recycle</title>
+<meta name="description" content="Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on another, and what the anti-surge recycle really costs.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 12 — Why Slowing Down Doesn&#x27;t Save It: Compressor Surge, the System Curve and the Price of Recycle"><meta property="og:description" content="Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on another, and what the anti-surge recycle really costs."><meta property="og:url" content="https://fahad9022.github.io/ChemE-lessons/lessons/L12.html"><meta property="og:image" content="https://fahad9022.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=302419d0">
+</head>
+<body class="lesson ink" data-lesson="12">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L12</span><span class="tb-sec" id="tb-sec">Why Slowing Down Doesn&#x27;t Save It: Compressor Surge, the System Curve and the Price of Recycle</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XII</p>
+<p class="area">Rotating Equipment</p>
+<h1>Why Slowing Down Doesn&#x27;t Save It: Compressor Surge, the System Curve and the Price of Recycle</h1>
+<p class="dek-sub">Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on another, and what the anti-surge recycle really costs.</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—Two identical variable-speed compressors lose half their gas demand: one cuts its power by more than four-fifths, the other by only a quarter while its recycle valve opens, because a centrifugal compressor cannot run below a minimum flow without surging. This lesson builds the surge line from the fan laws, sets it against each system&#x27;s head demand, and prices K-102&#x27;s recycle at about SAR 1.8 million a year.</p>
+<p class="facts">Published 8 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 12 sources consulted</a> · <a href="#references">8 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/><path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button><span class="ep-label">Listen</span><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><span class="ep-fill"></span></span><span class="ep-time">10:00</span><button class="rate" type="button" aria-label="Playback speed">1×</button><audio id="ep" preload="none" src="../audio/L12.mp3?v=34f6e6ec"></audio></div>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#how-it-works">§ 1 How It Works</a></li><li><a href="#the-concept">§ 2 The Concept</a></li><li><a href="#fundamental-principle">§ 3 Fundamental Principle</a></li><li><a href="#engineering-intuition">§ 4 Engineering Intuition</a></li><li><a href="#industrial-application-case-study">§ 5 Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">§ 6 The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">§ 7 Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">§ 8 Engineering Judgment</a></li><li><a href="#key-takeaways">§ 9 Key Takeaways</a></li><li><a href="#challenge-my-thinking">§ 10 Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#the-concept">The Concept</a></li><li><a href="#fundamental-principle">Fundamental Principle</a></li><li><a href="#engineering-intuition">Engineering Intuition</a></li><li><a href="#industrial-application-case-study">Industrial Application: Case Study</a></li><li><a href="#the-economic-dimension">The Economic Dimension</a></li><li><a href="#cross-disciplinary-connection">Cross-Disciplinary Connection</a></li><li><a href="#engineering-judgment">Engineering Judgment</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge-my-thinking">Challenge My Thinking</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="how-it-works"><span class="secno">§ 1</span><span class="sectitle">How It Works</span></h2><p class="opening">A centrifugal compressor raises the pressure of a gas with a spinning wheel, the impeller. Gas is flung outward and speeded up by the blades, then slowed in the passages around the wheel, and that slowing turns speed into pressure. Centrifugal compressors move gas between units, into pipelines and around reaction loops.</p><p>The energy the machine gives each kilogram of gas is its <strong>head</strong>. At a fixed speed a compressor makes a little more head as its flow falls, but only up to a peak. Ask it for less flow and the downstream pressure beats the wheel: the flow reverses, the pressure behind it falls, forward flow returns, and the cycle repeats. That violent back-and-forth is <strong>surge</strong>. It is like blowing up a very stiff balloon: once the balloon pushes back harder than your lungs can, air rushes back into your mouth; you push again, it pushes back again.</p><aside class="gloss"><b>surge line</b> The boundary on a compressor map, joining the lowest stable flow at each speed, below which the flow through a centrifugal compressor reverses.</aside><aside class="gloss"><b>anti-surge recycle</b> A control loop that opens a valve to return compressed gas to the suction so a compressor always passes at least its minimum stable flow.</aside><p>The boundary of stable flow, drawn across all speeds, is the <strong>surge line</strong>. Plants stay clear of it with an <strong>anti-surge recycle</strong>: a valve that returns compressed gas to the suction so the machine always sees enough flow. Recycled gas is compressed for nothing, so it costs power.</p><p>The lesson follows one chain: the flow the process wants, the head the system demands at that flow, where that point sits against the surge line, how much gas must be recycled, and what that costs. It will show why some duties barely need recycle at low rates while others live on it, whatever the speed control.</p><h2 id="the-concept"><span class="secno">§ 2</span><span class="sectitle">The Concept</span></h2><p>Two identical compressors, both with variable-speed motors, both lose half of their gas demand on the same day. K-101 slows down and its electricity draw falls from 3.6 MW to 0.6 MW, more than four-fifths. K-102 slows down by only about 4 % and its draw falls to 2.7 MW, a quarter less, while its recycle valve opens and a quarter of the design flow starts going round in a circle. Same machine, same speed control, same cut in flow, and more than a threefold difference in what the cut is worth.</p><p>Both take the same gas (molar mass 20, 5.0 bar a, 40 °C) and were designed for 20 kg/s at a pressure ratio of 2.5. K-101 feeds a long pipeline; K-102 feeds a header held at a fixed 12.5 bar a, with an anti-surge loop of its own (Figure 1).</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L12f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L12f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L12f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L12f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L12f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">TWO IDENTICAL COMPRESSORS, TWO SYSTEMS: K-101 AND K-102 ANTI-SURGE RECYCLE</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Same machine and speed control; K-101 feeds a pipeline, K-102 a fixed-pressure header protected by UIC-102 and FV-102</text>
+<path d="M 113.0,360 L 525.0,360.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 595.0,360.0 L 758.57,360.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 821.43,360.0 L 937.43,360.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 962.57,360.0 L 1272.0,360" fill="none" marker-end="url(#L12f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 250,360 L 250,590 L 525.0,590.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 595.0,590.0 L 1272.0,590" fill="none" marker-end="url(#L12f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 870,360 L 870,150 L 320,150 L 320,356" fill="none" marker-end="url(#L12f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="PI-1" id="L12f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="CP-1" id="L12f0-K-102">
+<path d="M0,0L36,11V25L0,36Z" fill="#ffffff" stroke="none" transform="translate(560,360) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)"></path>
+<path d="M0,0L36,11V25L0,36Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.823" transform="translate(560,360) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)"></path>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="560.0" y="423.0">K-102</text>
+<g data-iso="HX-1" id="L12f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.120" transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.120" transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.120" transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.120" transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="VL-4" id="L12f0-check_valve">
+<path d="M1.5,6.9H17.5V10.1H1.5Z" fill="#ffffff" stroke="none" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+<path d="M1.5,1.5V15.5" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+<path d="M17.5,1.5V15.5" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+<path d="M1.5,1.5L12.98,11.49" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+<path d="M16.9,14.9L10.03,12.9L13.97,8.37Z" fill="#343a46" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.215" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+<path d="M3,1.5C3,2.33,2.33,3,1.5,3C0.67,3,0,2.33,0,1.5C0,0.67,0.67,0,1.5,0C2.33,0,3,0.67,3,1.5Z" fill="#343a46" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.215" transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)"></path>
+</g>
+<g data-iso="PO-1" id="L12f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="CP-1" id="L12f0-K-101">
+<path d="M0,0L36,11V25L0,36Z" fill="#ffffff" stroke="none" transform="translate(560,590) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)"></path>
+<path d="M0,0L36,11V25L0,36Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.823" transform="translate(560,590) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)"></path>
+</g>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="middle" x="560.0" y="653.0">K-101</text>
+<g data-iso="PO-1" id="L12f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+</g>
+<path d="M 586,142 L 586,158 L 600,150 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 614,142 L 614,158 L 600,150 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="600" x2="600" y1="150" y2="163"></line>
+<path d="M 588,163 C 588,169.6 593.4,175 600,175 C 606.6,175 612,169.6 612,163 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="600" cy="150" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="600" y="130">FV-102  (FO)</text>
+<line stroke="#343a46" stroke-width="1.2" x1="400" x2="400" y1="360" y2="322"></line>
+<circle cx="400" cy="300" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="400" y="298">FT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="400" y="312">102</text>
+<line stroke="#343a46" stroke-width="1.2" x1="480" x2="480" y1="360" y2="322"></line>
+<circle cx="480" cy="300" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="480" y="298">PT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="480" y="312">102</text>
+<line stroke="#343a46" stroke-width="1.2" x1="690" x2="690" y1="360" y2="322"></line>
+<circle cx="690" cy="300" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="690" y="298">PT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="690" y="312">103</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="578" y="203"></rect>
+<circle cx="600" cy="225" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="600" y="223">UIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="600" y="237">102</text>
+<path d="M 400,278 L 400,215 L 578,215" fill="none" marker-end="url(#L12f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 480,278 L 480,238 L 578,238" fill="none" marker-end="url(#L12f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 690,278 L 690,225 L 622,225" fill="none" marker-end="url(#L12f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 600,203 L 600,175" fill="none" marker-end="url(#L12f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="95" y="326">PROCESS GAS</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="95" y="394">5.0 bar a, 40 °C</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="95" y="408">MW 20</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="560" y="440">variable-speed motor drive</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="560" y="670">variable-speed motor drive</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="790" y="402">E-102</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="790" y="416">after/recycle cooler</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="950" y="394">check valve</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="326">TO FIXED-PRESSURE HEADER</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="1290" y="394">held at 12.5 bar a</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="556">TO PIPELINE</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="1290" y="624">pressure set by friction</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="595" y="116">ANTI-SURGE RECYCLE (cooled)</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="705" y="222">surge controller</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="705" y="236">(head vs flow)</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="740">Basis (illustrative): two identical centrifugal compressors, design 20 kg/s, 5.0 → 12.5 bar a (ratio 2.5), polytropic head 133 kJ/kg, about 3.6 MW electrical each</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="758">Conceptual PFD: only what the lesson uses is shown. K-101's own anti-surge loop and cooler, isolation, relief, suction scrubbers, seal systems and line numbers are omitted.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="115" y="891">Process gas</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="320" x2="365" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="375" y="891">DCS signal / lead</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="890">Rev A  |  conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—Conceptual process flow diagram (PFD) of the case. K-101 and K-102 are identical variable-speed compressors on one suction header. K-101 discharges to a pipeline whose pressure is set by friction; K-102 discharges through the cooler E-102 and a check valve to a header held at 12.5 bar a. The surge controller UIC-102 reads FT-102 (suction flow), PT-102 (suction pressure) and PT-103 (discharge pressure) and opens FV-102 to recycle cooled gas to the suction.</figcaption></figure><h2 id="fundamental-principle"><span class="secno">§ 3</span><span class="sectitle">Fundamental Principle</span></h2><aside class="gloss"><b>polytropic head</b> The energy a compressor gives each kilogram of gas, calculated along a path whose exponent includes the machine's losses.</aside><aside class="brush"><b>Sharpen</b><a href="https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf" rel="noopener noreferrer" target="_blank" title="End User's Approach to Calculating Compressor Performance, sections Common Performance Calculation Methods and Gas Properties. How vendors define head, polytropic efficiency and the exponent, with real-gas corrections.">Polytropic head</a><span class="b-src">Texas A&amp;M Turbomachinery Lab</span></aside><p>Begin with what the compressor must do to the gas. To lift a kilogram of gas from suction to discharge pressure takes a fixed amount of work, the head, which depends on the pressure ratio, the gas temperature and the molar mass, and on how efficiently the wheel works. Engineers write it as the <strong>polytropic head</strong>: the head along a path that folds the machine's losses into an exponent slightly larger than the ideal one.</p><p>The head needed for a given pressure ratio grows with the inlet temperature and falls with the molar mass of the gas:</p><aside class="gloss eqnote">Polytropic Head</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>Z</mi><mi>R</mi><msub><mi>T</mi><mn>1</mn></msub></mrow><mi>M</mi></mfrac><mtext> </mtext><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mrow><mo fence="true">[</mo><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></msup><mo>−</mo><mn>1</mn><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">H_p = \frac{Z R T_1}{M}\,\frac{n}{n-1}\left[\left(\frac{P_2}{P_1}\right)^{\frac{n-1}{n}} - 1\right]</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.044em;vertical-align:-1.25em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">[</span></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.7939em;"><span style="top:-4.2029em;margin-right:0.05em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mopen nulldelimiter sizing reset-size3 size6"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8443em;"><span style="top:-2.656em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span style="top:-3.2255em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line mtight" style="border-bottom-width:0.049em;"></span></span><span style="top:-3.384em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.344em;"><span></span></span></span></span></span><span class="mclose nulldelimiter sizing reset-size3 size6"></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mtext> </mtext><msub><mi>η</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{n-1}{n} = \frac{k-1}{k\,\eta_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3435em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">H_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">polytropic head: energy given to each kilogram of gas</span><span class="w-unit">, kJ/kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span> = </span><span class="w-def">average compressibility factor of the gas</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">universal gas constant, 8.314</span><span class="w-unit">, kJ/kmol·K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">suction temperature</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> = </span><span class="w-def">molar mass of the gas</span><span class="w-unit">, kg/kmol</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> = </span><span class="w-def">polytropic exponent</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_1,\ P_2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">suction and discharge pressure</span><span class="w-unit">, bar a</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> = </span><span class="w-def">ratio of specific heats of the gas</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\eta_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">polytropic efficiency</span>.</div></div></div><aside class="brush"><b>Sharpen</b><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/compth.html" rel="noopener noreferrer" target="_blank" title="Compressor Thermodynamics. The ideal work of compression from pressure ratio and temperature, and what efficiency adds.">Compressor work</a><span class="b-src">NASA Glenn</span></aside><p>Two things follow at once. The head depends on the pressure ratio, not the pressure difference. And a lighter gas needs more head for the same ratio: cut the molar mass from 20 to 17 and the head rises by about 18 %, which the wheel can only supply by spinning faster.</p><p>The power the gas absorbs is the mass flow times the head, divided by the efficiency:</p><aside class="gloss eqnote">Gas Power</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub><mo>=</mo><mfrac><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext> </mtext><msub><mi>H</mi><mi>p</mi></msub></mrow><msub><mi>η</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">P_g = \frac{\dot m\, H_p}{\eta_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">P_g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">power absorbed by the gas</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot m</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mass flow through the compressor, recycle included</span><span class="w-unit">, kg/s</span>.</div></div></div><p>Note the word through. Recycled gas passes through the machine and is paid for at full head.</p><aside class="brush"><b>Sharpen</b><a href="https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf" rel="noopener noreferrer" target="_blank" title="16.50 Lecture 25, compressor performance maps (pp. 2–5). How speed lines, the stall line and surge appear on a compressor map.">Compressor maps</a><span class="b-src">MIT OCW</span></aside><p>Now the surge line. A compressor's performance is given as a <strong>compressor map</strong>: one curve of head against inlet volume flow for each speed, each rising gently to a peak at its low-flow end. The peak is the stability limit: below that flow the machine cannot hold the downstream pressure and the flow reverses <a class="cite" href="#ref-1">1</a>. Surge is a property of the machine and the system together, since the gas volumes on either side feed the oscillation <a class="cite" href="#ref-6">6</a><span class="cite-sep">,</span><a class="cite" href="#ref-8">8</a>.</p><aside class="gloss"><b>fan laws</b> Scaling rules for centrifugal machines: volume flow is proportional to speed, head to speed squared and power to speed cubed.</aside><aside class="brush"><b>Sharpen</b><a href="L01.html" title="Lesson 01: Throttling, Static Head and the Limits of the Affinity Laws. The same speed scaling and static-head limit, worked through for centrifugal pumps.">Affinity laws</a><span class="b-src">ChE Mētis</span></aside><p>How does the surge point move with speed? The <strong>fan laws</strong> (the same affinity laws that govern a centrifugal pump) say that for a geometrically similar flow pattern, volume flow scales with speed and head with speed squared <a class="cite" href="#ref-5">5</a>. Surge points at different speeds are similar points, so their head and flow are tied <a class="cite" href="#ref-2">2</a>:</p><aside class="gloss eqnote">Surge Line</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>s</mi><mn>0</mn></mrow></msub><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>Q</mi><mi>s</mi></msub><msub><mi>Q</mi><mrow><mi>s</mi><mn>0</mn></mrow></msub></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H_s = H_{s0}\left(\frac{Q_s}{Q_{s0}}\right)^{2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.604em;vertical-align:-0.95em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.654em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">H_s,\ Q_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">head and inlet volume flow at the surge point at any speed</span><span class="w-unit">, kJ/kg, m³/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>s</mi><mn>0</mn></mrow></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mrow><mi>s</mi><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{s0},\ Q_{s0}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">head and inlet volume flow at the surge point at design speed</span><span class="w-unit">, kJ/kg, m³/s</span>.</div></div></div><p>The surge line is therefore close to a parabola through the origin. Real lines bend away from it at high pressure ratio and in multistage machines, where the fan laws hold less well <a class="cite" href="#ref-5">5</a>, but the parabola is the right first picture. Equation 1, likewise, assumes a near-ideal gas with constant k and an average Z; vendors use real-gas corrections <a class="cite" href="#ref-5">5</a>.</p><aside class="gloss"><b>system curve</b> The head a process demands from a pump or compressor at each flow, set by static pressure and friction.</aside><p>The last piece is the system. Every process asks the compressor for a certain head at each flow: its <strong>system curve</strong>, the compressor equivalent of a pump's system curve. Where the pressure is used up mostly by pipe friction, as in a long pipeline, the head demanded falls roughly with the square of the flow <a class="cite" href="#ref-1">1</a>. Where the compressor discharges into a header, a loop or a vessel held at fixed pressure, the head demanded barely changes with flow <a class="cite" href="#ref-1">1</a>. Hold those two shapes against Equation 3 and the paradox is already half solved.</p><h2 id="engineering-intuition"><span class="secno">§ 4</span><span class="sectitle">Engineering Intuition</span></h2><p><strong>A rough number first.</strong> Suppose the map puts the surge point at design speed at 70 % of design flow and 110 % of design head. For K-102 the header holds the head at 100 %, so by Equation 3 the machine surges at 0.70 × √(1/1.10) ≈ 0.67 of design flow, at any speed that delivers that head. Keep 10 % of flow in hand and the machine must pass at least 0.73 of design flow. At half demand it still pumps 73 %, so by Equation 2 its power is about 0.73 × 3.6 ≈ 2.6 MW, a little more once the poorer efficiency near surge is counted. Suppose K-101's pipeline needs 10 % of the design head even at no flow and the other 90 % goes in friction, which scales with flow squared. At half flow it needs 0.1 + 0.9 × 0.25 ≈ 0.33 of the design head, so its power is about 0.5 × 0.33 × 3.6 ≈ 0.6 MW. A cut that saves 3 MW on one duty saves about 1 MW on the other.</p><p>The reason is geometric. A friction-dominated system curve and the surge line are both parabolas through (nearly) the origin, so as K-101 slows down its operating point keeps roughly the same percentage distance from the surge line and meets it only at very low flow, where the static part of the head starts to dominate. A flat system curve crosses the surge line at one fixed flow, and slowing the machine cannot move that crossing, because the head the system demands does not fall. Speed control can only shave off the head the machine makes in excess of what the header needs.</p><p>That overturns a common belief: that a variable-speed drive does away with anti-surge recycle. It does on pipelines and other friction-dominated duties. On a fixed-pressure duty (a reactor loop, a refrigeration or fuel-gas header, gas injection into a fixed-pressure system) a centrifugal compressor has a minimum flow, roughly the surge flow at the required head plus the control margin. For a given machine and its speed control, the practical cure below it is recycle (or variable inlet guide vanes, adjustable blades at the inlet, where fitted). It is the compressor version of the static-head lesson for pumps.</p><p>Two working rules follow. First, the recycle valve, not the discharge valve, is how a centrifugal compressor is turned down below its control line: throttling the discharge only pushes the operating point further left. Second, anything that raises the head the system demands (a lighter gas, a hotter suction, a higher header pressure, a fouled suction strainer) moves the minimum inlet volume flow up the surge line and raises the recycle power, so check the gas and the suction before blaming the controller. Third, the cheapest way to cut recycle is often to lower the head demanded, for example a lower header pressure if the users can accept it, or to run fewer machines when two share a duty; a control margin should be cut only after the surge line has been confirmed on site.</p><h2 id="industrial-application-case-study"><span class="secno">§ 5</span><span class="sectitle">Industrial Application: Case Study</span></h2><p>Now to K-101 and K-102 in detail. Both machines and their duties are illustrative; the numbers were chosen to be typical of a single-casing process gas compressor.</p><strong>Basis &amp; Assumptions (all illustrative unless noted)</strong><div class="table-wrap"><table class="data"><tr><th>Item</th><th>Value</th><th>Note</th></tr><tr><td>Gas</td><td>molar mass 20, k = 1.27, Z = 0.98</td><td>light hydrocarbon gas</td></tr><tr><td>Suction</td><td>5.0 bar a, 40 °C (313.15 K)</td><td>both machines</td></tr><tr><td>Design point</td><td>20 kg/s, 12.5 bar a (ratio 2.5), <i>η</i><sub>p</sub> = 0.78</td><td>both machines</td></tr><tr><td>Surge at design speed</td><td>70 % of design flow, 110 % of design head</td><td>from the (illustrative) map</td></tr><tr><td>Control margin</td><td>10 % of flow to the right of the surge line</td><td>typical <a class="cite" href="#ref-4">4</a></td></tr><tr><td>K-101 system curve</td><td>head = 10 % static + 90 % friction × (flow)²</td><td>pipeline, friction-dominated</td></tr><tr><td>K-102 system curve</td><td>head fixed at 100 % of design</td><td>header at 12.5 bar a</td></tr><tr><td>Efficiency off design</td><td><i>η</i><sub>p</sub> falls by 0.4 × (1 − x)², where x is flow at that speed relative to its design point</td><td>0.759 at K-102's control line</td></tr><tr><td>Mechanical and drive efficiency</td><td>0.985 and 0.95 (motor with variable-speed drive)</td><td></td></tr><tr><td>Electricity</td><td>20 halalas/kWh to end-2026, 23 halalas/kWh from 1 January 2027 <a class="cite" href="#ref-7">7</a></td><td>Saudi industrial tariff</td></tr><tr><td>Operating hours</td><td>8,400 h/y</td><td></td></tr></table></div><p><strong>Design point (Equations 1 and 2).</strong> Z R <i>T</i><sub>1</sub> / M = 0.98 × 8.314 × 313.15 / 20 = 127.6 kJ/kg. With (n−1)/n = 0.27 / (1.27 × 0.78) = 0.2726, n/(n−1) = 3.669 and 2.5^0.2726 = 1.284, so <i>H</i><sub>p</sub> = 127.6 × 3.669 × 0.284 = 132.8 kJ/kg. The gas absorbs 20 × 132.8 / 0.78 = 3,405 kW; with mechanical and drive losses the motor draws 3,405 / 0.985 / 0.95 = 3,640 kW, about 3.6 MW.</p><p><strong>K-102 at half demand (Equations 2 and 3).</strong> The header needs 132.8 kJ/kg at every flow. The surge line crosses that head at 0.667 of design flow; the control line sits at 1.10 × 0.667 = 0.734. So the machine passes 0.734 × 20 = 14.7 kg/s while the header takes 10 kg/s, and FV-102 recycles 4.7 kg/s through E-102. On the map that point needs 95.6 % speed and runs at <i>η</i><sub>p</sub> = 0.759, so the gas absorbs 14.7 × 132.8 / 0.759 = 2,570 kW and the motor draws 2,750 kW, 75 % of design.</p><p><strong>K-101 at half demand.</strong> The pipeline needs 0.1 + 0.9 × 0.5² = 0.325 of design head, 43.2 kJ/kg. The map gives 55.5 % speed and <i>η</i><sub>p</sub> = 0.776, so the gas absorbs 10 × 43.2 / 0.776 = 556 kW and the motor 594 kW, 16 % of design. The surge flow at that head is 0.70 × √(0.325/1.10) = 0.38 of design, so K-101 runs about 30 % clear of surge with its recycle shut. Its system curve reaches the control line only below about a third of design flow.</p><p><strong>Fixed speed, for comparison.</strong> Had K-102 been a fixed-speed machine, its surge point would sit at 70 % flow and its control line at 77 %, with the extra head the wheel makes there throttled away; it would draw about 3,150 kW at half demand. The variable-speed drive saves only about 0.4 MW on this duty.</p><p><strong>What the recycle costs.</strong> Compressing only the 10 kg/s the header wants, at design efficiency, would take 1,820 kW of electricity. K-102 draws 2,750 kW, so the recycle and the poorer efficiency near surge cost about 930 kW. Over 8,400 h that is 7.8 GWh a year.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="324.720898pt" role="img" version="1.1" viewbox="0 0 511.917383 324.720898" width="511.917383pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-08T03:18:03.015005</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L12f1-figure_1">
+<g id="L12f1-patch_1">
+<path d="M 0 324.720898 
+L 511.917383 324.720898 
+L 511.917383 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L12f1-axes_1">
+<g id="L12f1-patch_2">
+<path d="M 47.83918 283.08 
+L 494.928242 283.08 
+L 494.928242 8.64 
+L 47.83918 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L12f1-matplotlib.axis_1">
+<g id="L12f1-xtick_1">
+<g id="L12f1-line2d_1">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 283.08 
+L 47.83918 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L12f1-mf10c88be63" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 47.83918 298.057539)" x="47.83918" y="298.057539">0.2</text>
+</g>
+</g>
+<g id="L12f1-xtick_2">
+<g id="L12f1-line2d_3">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 122.354023 283.08 
+L 122.354023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="122.354023" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 122.354023 298.057539)" x="122.354023" y="298.057539">0.4</text>
+</g>
+</g>
+<g id="L12f1-xtick_3">
+<g id="L12f1-line2d_5">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 196.868867 283.08 
+L 196.868867 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="196.868867" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 196.868867 298.057539)" x="196.868867" y="298.057539">0.6</text>
+</g>
+</g>
+<g id="L12f1-xtick_4">
+<g id="L12f1-line2d_7">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 271.383711 283.08 
+L 271.383711 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="271.383711" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 271.383711 298.057539)" x="271.383711" y="298.057539">0.8</text>
+</g>
+</g>
+<g id="L12f1-xtick_5">
+<g id="L12f1-line2d_9">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 345.898555 283.08 
+L 345.898555 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="345.898555" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 345.898555 298.057539)" x="345.898555" y="298.057539">1.0</text>
+</g>
+</g>
+<g id="L12f1-xtick_6">
+<g id="L12f1-line2d_11">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 420.413398 283.08 
+L 420.413398 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="420.413398" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 420.413398 298.057539)" x="420.413398" y="298.057539">1.2</text>
+</g>
+</g>
+<g id="L12f1-xtick_7">
+<g id="L12f1-line2d_13">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 494.928242 283.08 
+L 494.928242 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="494.928242" xlink:href="#L12f1-mf10c88be63" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 494.928242 298.057539)" x="494.928242" y="298.057539">1.4</text>
+</g>
+</g>
+<g id="L12f1-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 271.383711 313.318203)" x="271.383711" y="313.318203">Inlet volume flow, fraction of design</text>
+</g>
+</g>
+<g id="L12f1-matplotlib.axis_2">
+<g id="L12f1-ytick_1">
+<g id="L12f1-line2d_15">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 283.08 
+L 494.928242 283.08 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L12f1-m24d65053f4" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="283.08"></use>
+</g>
+</g>
+<g id="L12f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 287.06877)" x="40.83918" y="287.06877">0.0</text>
+</g>
+</g>
+<g id="L12f1-ytick_2">
+<g id="L12f1-line2d_17">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 240.858462 
+L 494.928242 240.858462 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="240.858462"></use>
+</g>
+</g>
+<g id="L12f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 244.847231)" x="40.83918" y="244.847231">0.2</text>
+</g>
+</g>
+<g id="L12f1-ytick_3">
+<g id="L12f1-line2d_19">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 198.636923 
+L 494.928242 198.636923 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="198.636923"></use>
+</g>
+</g>
+<g id="L12f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 202.625693)" x="40.83918" y="202.625693">0.4</text>
+</g>
+</g>
+<g id="L12f1-ytick_4">
+<g id="L12f1-line2d_21">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 156.415385 
+L 494.928242 156.415385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="156.415385"></use>
+</g>
+</g>
+<g id="L12f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 160.404154)" x="40.83918" y="160.404154">0.6</text>
+</g>
+</g>
+<g id="L12f1-ytick_5">
+<g id="L12f1-line2d_23">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 114.193846 
+L 494.928242 114.193846 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="114.193846"></use>
+</g>
+</g>
+<g id="L12f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 118.182616)" x="40.83918" y="118.182616">0.8</text>
+</g>
+</g>
+<g id="L12f1-ytick_6">
+<g id="L12f1-line2d_25">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 71.972308 
+L 494.928242 71.972308 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="71.972308"></use>
+</g>
+</g>
+<g id="L12f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 75.961077)" x="40.83918" y="75.961077">1.0</text>
+</g>
+</g>
+<g id="L12f1-ytick_7">
+<g id="L12f1-line2d_27">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 29.750769 
+L 494.928242 29.750769 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L12f1-m24d65053f4" y="29.750769"></use>
+</g>
+</g>
+<g id="L12f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 33.739539)" x="40.83918" y="33.739539">1.2</text>
+</g>
+</g>
+<g id="L12f1-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 145.86)" x="17.378203" y="145.86">Polytropic head, fraction of design</text>
+</g>
+</g>
+<g id="L12f1-line2d_29">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 103.725312 225.025385 
+L 104.760241 225.027195 
+L 105.795169 225.032624 
+L 106.830098 225.041674 
+L 107.865026 225.054343 
+L 108.899954 225.070632 
+L 109.934883 225.090541 
+L 110.969811 225.11407 
+L 112.00474 225.141219 
+L 113.039668 225.171987 
+L 114.074596 225.206375 
+L 115.109525 225.244384 
+L 116.144453 225.286011 
+L 117.179382 225.331259 
+L 118.21431 225.380127 
+L 119.249238 225.432614 
+L 120.284167 225.488721 
+L 121.319095 225.548448 
+L 122.354023 225.611795 
+L 123.388952 225.678761 
+L 124.42388 225.749348 
+L 125.458809 225.823554 
+L 126.493737 225.90138 
+L 127.528665 225.982826 
+L 128.563594 226.067892 
+L 129.598522 226.156577 
+L 130.633451 226.248883 
+L 131.668379 226.344808 
+L 132.703307 226.444353 
+L 133.738236 226.547517 
+L 134.773164 226.654302 
+L 135.808092 226.764706 
+L 136.843021 226.878731 
+L 137.877949 226.996375 
+L 138.912878 227.117638 
+L 139.947806 227.242522 
+L 140.982734 227.371026 
+L 142.017663 227.503149 
+L 143.052591 227.638892 
+L 144.08752 227.778255 
+L 145.122448 227.921238 
+L 146.157376 228.06784 
+L 147.192305 228.218063 
+L 148.227233 228.371905 
+L 149.262161 228.529367 
+L 150.29709 228.690449 
+L 151.332018 228.85515 
+L 152.366947 229.023472 
+L 153.401875 229.195413 
+L 154.436803 229.370974 
+L 155.471732 229.550155 
+L 156.50666 229.732956 
+L 157.541589 229.919376 
+L 158.576517 230.109417 
+L 159.611445 230.303077 
+L 160.646374 230.500357 
+L 161.681302 230.701257 
+L 162.71623 230.905776 
+L 163.751159 231.113916 
+L 164.786087 231.325675 
+L 165.821016 231.541054 
+L 166.855944 231.760053 
+L 167.890872 231.982672 
+L 168.925801 232.20891 
+L 169.960729 232.438769 
+L 170.995658 232.672247 
+L 172.030586 232.909345 
+L 173.065514 233.150063 
+L 174.100443 233.3944 
+L 175.135371 233.642358 
+L 176.170299 233.893935 
+L 177.205228 234.149132 
+L 178.240156 234.407949 
+L 179.275085 234.670385 
+L 180.310013 234.936442 
+L 181.344941 235.206118 
+L 182.37987 235.479414 
+L 183.414798 235.75633 
+L 184.449727 236.036866 
+L 185.484655 236.321022 
+L 186.519583 236.608797 
+L 187.554512 236.900192 
+L 188.58944 237.195207 
+L 189.624368 237.493842 
+L 190.659297 237.796097 
+L 191.694225 238.101971 
+L 192.729154 238.411466 
+L 193.764082 238.72458 
+L 194.79901 239.041314 
+L 195.833939 239.361667 
+L 196.868867 239.685641 
+L 197.903796 240.013234 
+L 198.938724 240.344448 
+L 199.973652 240.679281 
+L 201.008581 241.017733 
+L 202.043509 241.359806 
+L 203.078437 241.705499 
+L 204.113366 242.054811 
+L 205.148294 242.407743 
+L 206.183223 242.764295 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_30">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 129.805508 199.481354 
+L 131.047422 199.48396 
+L 132.289336 199.491779 
+L 133.53125 199.50481 
+L 134.773164 199.523054 
+L 136.015078 199.546511 
+L 137.256992 199.575179 
+L 138.498906 199.609061 
+L 139.74082 199.648155 
+L 140.982734 199.692462 
+L 142.224648 199.741981 
+L 143.466562 199.796712 
+L 144.708477 199.856656 
+L 145.950391 199.921813 
+L 147.192305 199.992182 
+L 148.434219 200.067764 
+L 149.676133 200.148558 
+L 150.918047 200.234565 
+L 152.159961 200.325785 
+L 153.401875 200.422217 
+L 154.643789 200.523861 
+L 155.885703 200.630718 
+L 157.127617 200.742787 
+L 158.369531 200.86007 
+L 159.611445 200.982564 
+L 160.853359 201.110271 
+L 162.095273 201.243191 
+L 163.337187 201.381323 
+L 164.579102 201.524668 
+L 165.821016 201.673225 
+L 167.06293 201.826995 
+L 168.304844 201.985977 
+L 169.546758 202.150172 
+L 170.788672 202.319579 
+L 172.030586 202.494199 
+L 173.2725 202.674032 
+L 174.514414 202.859077 
+L 175.756328 203.049334 
+L 176.998242 203.244805 
+L 178.240156 203.445487 
+L 179.48207 203.651382 
+L 180.723984 203.86249 
+L 181.965898 204.07881 
+L 183.207812 204.300343 
+L 184.449727 204.527088 
+L 185.691641 204.759046 
+L 186.933555 204.996217 
+L 188.175469 205.238599 
+L 189.417383 205.486195 
+L 190.659297 205.739003 
+L 191.901211 205.997023 
+L 193.143125 206.260256 
+L 194.385039 206.528702 
+L 195.626953 206.80236 
+L 196.868867 207.081231 
+L 198.110781 207.365314 
+L 199.352695 207.65461 
+L 200.594609 207.949118 
+L 201.836523 208.248839 
+L 203.078437 208.553772 
+L 204.320352 208.863918 
+L 205.562266 209.179276 
+L 206.80418 209.499847 
+L 208.046094 209.825631 
+L 209.288008 210.156627 
+L 210.529922 210.492835 
+L 211.771836 210.834256 
+L 213.01375 211.18089 
+L 214.255664 211.532736 
+L 215.497578 211.889795 
+L 216.739492 212.252066 
+L 217.981406 212.61955 
+L 219.22332 212.992246 
+L 220.465234 213.370155 
+L 221.707148 213.753276 
+L 222.949062 214.14161 
+L 224.190977 214.535157 
+L 225.432891 214.933916 
+L 226.674805 215.337887 
+L 227.916719 215.747071 
+L 229.158633 216.161468 
+L 230.400547 216.581077 
+L 231.642461 217.005899 
+L 232.884375 217.435933 
+L 234.126289 217.871179 
+L 235.368203 218.311639 
+L 236.610117 218.757311 
+L 237.852031 219.208195 
+L 239.093945 219.664292 
+L 240.335859 220.125601 
+L 241.577773 220.592123 
+L 242.819687 221.063858 
+L 244.061602 221.540805 
+L 245.303516 222.022964 
+L 246.54543 222.510336 
+L 247.787344 223.002921 
+L 249.029258 223.500718 
+L 250.271172 224.003728 
+L 251.513086 224.51195 
+L 252.755 225.025385 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_31">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 155.885703 169.292954 
+L 157.334603 169.296501 
+L 158.783503 169.307144 
+L 160.232402 169.324881 
+L 161.681302 169.349713 
+L 163.130202 169.381639 
+L 164.579102 169.420661 
+L 166.028001 169.466777 
+L 167.476901 169.519989 
+L 168.925801 169.580295 
+L 170.374701 169.647696 
+L 171.8236 169.722192 
+L 173.2725 169.803782 
+L 174.7214 169.892468 
+L 176.170299 169.988248 
+L 177.619199 170.091123 
+L 179.068099 170.201093 
+L 180.516999 170.318158 
+L 181.965898 170.442318 
+L 183.414798 170.573572 
+L 184.863698 170.711922 
+L 186.312598 170.857366 
+L 187.761497 171.009905 
+L 189.210397 171.169539 
+L 190.659297 171.336268 
+L 192.108197 171.510091 
+L 193.557096 171.69101 
+L 195.005996 171.879023 
+L 196.454896 172.074131 
+L 197.903796 172.276334 
+L 199.352695 172.485632 
+L 200.801595 172.702025 
+L 202.250495 172.925512 
+L 203.699395 173.156094 
+L 205.148294 173.393771 
+L 206.597194 173.638543 
+L 208.046094 173.89041 
+L 209.494993 174.149372 
+L 210.943893 174.415428 
+L 212.392793 174.68858 
+L 213.841693 174.968826 
+L 215.290592 175.256167 
+L 216.739492 175.550603 
+L 218.188392 175.852134 
+L 219.637292 176.160759 
+L 221.086191 176.476479 
+L 222.535091 176.799295 
+L 223.983991 177.129205 
+L 225.432891 177.46621 
+L 226.88179 177.810309 
+L 228.33069 178.161504 
+L 229.77959 178.519793 
+L 231.22849 178.885178 
+L 232.677389 179.257657 
+L 234.126289 179.637231 
+L 235.575189 180.0239 
+L 237.024089 180.417663 
+L 238.472988 180.818522 
+L 239.921888 181.226475 
+L 241.370788 181.641523 
+L 242.819687 182.063666 
+L 244.268587 182.492904 
+L 245.717487 182.929237 
+L 247.166387 183.372664 
+L 248.615286 183.823186 
+L 250.064186 184.280804 
+L 251.513086 184.745516 
+L 252.961986 185.217323 
+L 254.410885 185.696224 
+L 255.859785 186.182221 
+L 257.308685 186.675312 
+L 258.757585 187.175498 
+L 260.206484 187.682779 
+L 261.655384 188.197155 
+L 263.104284 188.718626 
+L 264.553184 189.247192 
+L 266.002083 189.782852 
+L 267.450983 190.325607 
+L 268.899883 190.875458 
+L 270.348783 191.432403 
+L 271.797682 191.996442 
+L 273.246582 192.567577 
+L 274.695482 193.145806 
+L 276.144382 193.731131 
+L 277.593281 194.32355 
+L 279.042181 194.923064 
+L 280.491081 195.529673 
+L 281.93998 196.143376 
+L 283.38888 196.764175 
+L 284.83778 197.392068 
+L 286.28668 198.027056 
+L 287.735579 198.669139 
+L 289.184479 199.318317 
+L 290.633379 199.97459 
+L 292.082279 200.637958 
+L 293.531178 201.30842 
+L 294.980078 201.985977 
+L 296.428978 202.670629 
+L 297.877878 203.362376 
+L 299.326777 204.061218 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_32">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 181.965898 134.460185 
+L 183.621784 134.464818 
+L 185.277669 134.478718 
+L 186.933555 134.501885 
+L 188.58944 134.534318 
+L 190.245326 134.576019 
+L 191.901211 134.626986 
+L 193.557096 134.687219 
+L 195.212982 134.75672 
+L 196.868867 134.835487 
+L 198.524753 134.923521 
+L 200.180638 135.020822 
+L 201.836523 135.127389 
+L 203.492409 135.243223 
+L 205.148294 135.368324 
+L 206.80418 135.502692 
+L 208.460065 135.646326 
+L 210.115951 135.799227 
+L 211.771836 135.961395 
+L 213.427721 136.132829 
+L 215.083607 136.313531 
+L 216.739492 136.503499 
+L 218.395378 136.702733 
+L 220.051263 136.911235 
+L 221.707148 137.129003 
+L 223.363034 137.356038 
+L 225.018919 137.592339 
+L 226.674805 137.837908 
+L 228.33069 138.092743 
+L 229.986576 138.356845 
+L 231.642461 138.630213 
+L 233.298346 138.912848 
+L 234.954232 139.20475 
+L 236.610117 139.505919 
+L 238.266003 139.816355 
+L 239.921888 140.136057 
+L 241.577773 140.465026 
+L 243.233659 140.803261 
+L 244.889544 141.150764 
+L 246.54543 141.507533 
+L 248.201315 141.873569 
+L 249.857201 142.248871 
+L 251.513086 142.63344 
+L 253.168971 143.027276 
+L 254.824857 143.430379 
+L 256.480742 143.842749 
+L 258.136628 144.264385 
+L 259.792513 144.695288 
+L 261.448398 145.135458 
+L 263.104284 145.584894 
+L 264.760169 146.043597 
+L 266.416055 146.511567 
+L 268.07194 146.988804 
+L 269.727826 147.475307 
+L 271.383711 147.971077 
+L 273.039596 148.476114 
+L 274.695482 148.990417 
+L 276.351367 149.513987 
+L 278.007253 150.046824 
+L 279.663138 150.588928 
+L 281.319023 151.140299 
+L 282.974909 151.700936 
+L 284.630794 152.27084 
+L 286.28668 152.85001 
+L 287.942565 153.438448 
+L 289.598451 154.036152 
+L 291.254336 154.643123 
+L 292.910221 155.25936 
+L 294.566107 155.884864 
+L 296.221992 156.519635 
+L 297.877878 157.163673 
+L 299.533763 157.816978 
+L 301.189648 158.479549 
+L 302.845534 159.151387 
+L 304.501419 159.832491 
+L 306.157305 160.522863 
+L 307.81319 161.222501 
+L 309.469076 161.931406 
+L 311.124961 162.649577 
+L 312.780846 163.377016 
+L 314.436732 164.113721 
+L 316.092617 164.859692 
+L 317.748503 165.614931 
+L 319.404388 166.379436 
+L 321.060273 167.153208 
+L 322.716159 167.936247 
+L 324.372044 168.728552 
+L 326.02793 169.530124 
+L 327.683815 170.340963 
+L 329.339701 171.161069 
+L 330.995586 171.990441 
+L 332.651471 172.82908 
+L 334.307357 173.676986 
+L 335.963242 174.534158 
+L 337.619128 175.400598 
+L 339.275013 176.276304 
+L 340.930898 177.161276 
+L 342.586784 178.055516 
+L 344.242669 178.959022 
+L 345.898555 179.871795 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_33">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 208.046094 94.983046 
+L 209.908965 94.98891 
+L 211.771836 95.006503 
+L 213.634707 95.035823 
+L 215.497578 95.076872 
+L 217.360449 95.129649 
+L 219.22332 95.194154 
+L 221.086191 95.270387 
+L 222.949062 95.358349 
+L 224.811934 95.458038 
+L 226.674805 95.569456 
+L 228.537676 95.692603 
+L 230.400547 95.827477 
+L 232.263418 95.974079 
+L 234.126289 96.13241 
+L 235.98916 96.302469 
+L 237.852031 96.484256 
+L 239.714902 96.677772 
+L 241.577773 96.883015 
+L 243.440645 97.099987 
+L 245.303516 97.328687 
+L 247.166387 97.569115 
+L 249.029258 97.821272 
+L 250.892129 98.085156 
+L 252.755 98.360769 
+L 254.617871 98.64811 
+L 256.480742 98.947179 
+L 258.343613 99.257977 
+L 260.206484 99.580503 
+L 262.069355 99.914756 
+L 263.932227 100.260738 
+L 265.795098 100.618449 
+L 267.657969 100.987887 
+L 269.52084 101.369054 
+L 271.383711 101.761949 
+L 273.246582 102.166572 
+L 275.109453 102.582923 
+L 276.972324 103.011003 
+L 278.835195 103.45081 
+L 280.698066 103.902346 
+L 282.560937 104.36561 
+L 284.423809 104.840603 
+L 286.28668 105.327323 
+L 288.149551 105.825772 
+L 290.012422 106.335949 
+L 291.875293 106.857854 
+L 293.738164 107.391487 
+L 295.601035 107.936849 
+L 297.463906 108.493938 
+L 299.326777 109.062756 
+L 301.189648 109.643303 
+L 303.05252 110.235577 
+L 304.915391 110.839579 
+L 306.778262 111.45531 
+L 308.641133 112.082769 
+L 310.504004 112.721956 
+L 312.366875 113.372872 
+L 314.229746 114.035515 
+L 316.092617 114.709887 
+L 317.955488 115.395987 
+L 319.818359 116.093815 
+L 321.68123 116.803372 
+L 323.544102 117.524656 
+L 325.406973 118.257669 
+L 327.269844 119.00241 
+L 329.132715 119.758879 
+L 330.995586 120.527077 
+L 332.858457 121.307003 
+L 334.721328 122.098656 
+L 336.584199 122.902038 
+L 338.44707 123.717149 
+L 340.309941 124.543987 
+L 342.172812 125.382554 
+L 344.035684 126.232849 
+L 345.898555 127.094872 
+L 347.761426 127.968623 
+L 349.624297 128.854103 
+L 351.487168 129.75131 
+L 353.350039 130.660246 
+L 355.21291 131.58091 
+L 357.075781 132.513303 
+L 358.938652 133.457423 
+L 360.801523 134.413272 
+L 362.664395 135.380849 
+L 364.527266 136.360154 
+L 366.390137 137.351187 
+L 368.253008 138.353949 
+L 370.115879 139.368438 
+L 371.97875 140.394656 
+L 373.841621 141.432603 
+L 375.704492 142.482277 
+L 377.567363 143.543679 
+L 379.430234 144.61681 
+L 381.293105 145.701669 
+L 383.155977 146.798256 
+L 385.018848 147.906572 
+L 386.881719 149.026615 
+L 388.74459 150.158387 
+L 390.607461 151.301887 
+L 392.470332 152.457115 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_34">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 234.126289 50.861538 
+L 236.196146 50.868778 
+L 238.266003 50.890497 
+L 240.335859 50.926695 
+L 242.405716 50.977373 
+L 244.475573 51.042529 
+L 246.54543 51.122165 
+L 248.615286 51.21628 
+L 250.685143 51.324875 
+L 252.755 51.447949 
+L 254.824857 51.585502 
+L 256.894714 51.737534 
+L 258.96457 51.904046 
+L 261.034427 52.085036 
+L 263.104284 52.280506 
+L 265.174141 52.490456 
+L 267.243997 52.714884 
+L 269.313854 52.953792 
+L 271.383711 53.207179 
+L 273.453568 53.475046 
+L 275.523424 53.757392 
+L 277.593281 54.054217 
+L 279.663138 54.365521 
+L 281.732995 54.691304 
+L 283.802852 55.031567 
+L 285.872708 55.386309 
+L 287.942565 55.75553 
+L 290.012422 56.139231 
+L 292.082279 56.537411 
+L 294.152135 56.95007 
+L 296.221992 57.377208 
+L 298.291849 57.818826 
+L 300.361706 58.274922 
+L 302.431562 58.745499 
+L 304.501419 59.230554 
+L 306.571276 59.730089 
+L 308.641133 60.244103 
+L 310.71099 60.772596 
+L 312.780846 61.315568 
+L 314.850703 61.87302 
+L 316.92056 62.444951 
+L 318.990417 63.031361 
+L 321.060273 63.632251 
+L 323.13013 64.247619 
+L 325.199987 64.877468 
+L 327.269844 65.521795 
+L 329.339701 66.180601 
+L 331.409557 66.853887 
+L 333.479414 67.541652 
+L 335.549271 68.243897 
+L 337.619128 68.96062 
+L 339.688984 69.691823 
+L 341.758841 70.437506 
+L 343.828698 71.197667 
+L 345.898555 71.972308 
+L 347.968411 72.761428 
+L 350.038268 73.565027 
+L 352.108125 74.383105 
+L 354.177982 75.215663 
+L 356.247839 76.0627 
+L 358.317695 76.924217 
+L 360.387552 77.800212 
+L 362.457409 78.690687 
+L 364.527266 79.595641 
+L 366.597122 80.515074 
+L 368.666979 81.448987 
+L 370.736836 82.397379 
+L 372.806693 83.36025 
+L 374.876549 84.337601 
+L 376.946406 85.32943 
+L 379.016263 86.335739 
+L 381.08612 87.356527 
+L 383.155977 88.391795 
+L 385.225833 89.441542 
+L 387.29569 90.505768 
+L 389.365547 91.584473 
+L 391.435404 92.677657 
+L 393.50526 93.785321 
+L 395.575117 94.907464 
+L 397.644974 96.044087 
+L 399.714831 97.195188 
+L 401.784687 98.360769 
+L 403.854544 99.540829 
+L 405.924401 100.735369 
+L 407.994258 101.944387 
+L 410.064115 103.167885 
+L 412.133971 104.405863 
+L 414.203828 105.658319 
+L 416.273685 106.925255 
+L 418.343542 108.20667 
+L 420.413398 109.502564 
+L 422.483255 110.812938 
+L 424.553112 112.13779 
+L 426.622969 113.477123 
+L 428.692826 114.830934 
+L 430.762682 116.199224 
+L 432.832539 117.581994 
+L 434.902396 118.979243 
+L 436.972253 120.390972 
+L 439.042109 121.817179 
+" style="fill: none; stroke: #b9c4c6; stroke-width: 1.1; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_35">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 66.467891 253.460298 
+L 68.537747 252.12924 
+L 70.607604 250.768928 
+L 72.677461 249.379362 
+L 74.747318 247.960541 
+L 76.817174 246.512467 
+L 78.887031 245.035139 
+L 80.956888 243.528556 
+L 83.026745 241.99272 
+L 85.096602 240.42763 
+L 87.166458 238.833285 
+L 89.236315 237.209687 
+L 91.306172 235.556834 
+L 93.376029 233.874728 
+L 95.445885 232.163367 
+L 97.515742 230.422752 
+L 99.585599 228.652884 
+L 101.655456 226.853761 
+L 103.725312 225.025385 
+L 105.795169 223.167754 
+L 107.865026 221.280869 
+L 109.934883 219.364731 
+L 112.00474 217.419338 
+L 114.074596 215.444691 
+L 116.144453 213.44079 
+L 118.21431 211.407635 
+L 120.284167 209.345226 
+L 122.354023 207.253564 
+L 124.42388 205.132647 
+L 126.493737 202.982476 
+L 128.563594 200.803051 
+L 130.633451 198.594372 
+L 132.703307 196.356439 
+L 134.773164 194.089252 
+L 136.843021 191.792811 
+L 138.912878 189.467116 
+L 140.982734 187.112166 
+L 143.052591 184.727963 
+L 145.122448 182.314506 
+L 147.192305 179.871795 
+L 149.262161 177.39983 
+L 151.332018 174.89861 
+L 153.401875 172.368137 
+L 155.471732 169.80841 
+L 157.541589 167.219428 
+L 159.611445 164.601193 
+L 161.681302 161.953704 
+L 163.751159 159.27696 
+L 165.821016 156.570963 
+L 167.890872 153.835711 
+L 169.960729 151.071206 
+L 172.030586 148.277446 
+L 174.100443 145.454433 
+L 176.170299 142.602165 
+L 178.240156 139.720644 
+L 180.310013 136.809868 
+L 182.37987 133.869838 
+L 184.449727 130.900555 
+L 186.519583 127.902017 
+L 188.58944 124.874225 
+L 190.659297 121.817179 
+L 192.729154 118.73088 
+L 194.79901 115.615326 
+L 196.868867 112.470518 
+L 198.938724 109.296456 
+L 201.008581 106.09314 
+L 203.078437 102.86057 
+L 205.148294 99.598746 
+L 207.218151 96.307668 
+L 209.288008 92.987336 
+L 211.357865 89.63775 
+L 213.427721 86.25891 
+L 215.497578 82.850816 
+L 217.567435 79.413468 
+L 219.637292 75.946866 
+L 221.707148 72.45101 
+L 223.777005 68.9259 
+L 225.846862 65.371536 
+L 227.916719 61.787917 
+L 229.986576 58.175045 
+L 232.056432 54.532919 
+L 234.126289 50.861538 
+L 236.196146 47.160904 
+L 238.266003 43.431016 
+L 240.335859 39.671873 
+L 242.405716 35.883477 
+L 244.475573 32.065827 
+L 246.54543 28.218922 
+L 248.615286 24.342764 
+L 250.685143 20.437351 
+L 252.755 16.502684 
+L 254.824857 12.538764 
+L 256.894714 8.545589 
+L 258.96457 4.523161 
+L 261.034427 0.471478 
+L 261.780763 -1 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_36">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 75.782246 253.460298 
+L 78.059089 252.12924 
+L 80.335931 250.768928 
+L 82.612773 249.379362 
+L 84.889616 247.960541 
+L 87.166458 246.512467 
+L 89.443301 245.035139 
+L 91.720143 243.528556 
+L 93.996986 241.99272 
+L 96.273828 240.42763 
+L 98.550671 238.833285 
+L 100.827513 237.209687 
+L 103.104355 235.556834 
+L 105.381198 233.874728 
+L 107.65804 232.163367 
+L 109.934883 230.422752 
+L 112.211725 228.652884 
+L 114.488568 226.853761 
+L 116.76541 225.025385 
+L 119.042253 223.167754 
+L 121.319095 221.280869 
+L 123.595937 219.364731 
+L 125.87278 217.419338 
+L 128.149622 215.444691 
+L 130.426465 213.44079 
+L 132.703307 211.407635 
+L 134.98015 209.345226 
+L 137.256992 207.253564 
+L 139.533835 205.132647 
+L 141.810677 202.982476 
+L 144.08752 200.803051 
+L 146.364362 198.594372 
+L 148.641204 196.356439 
+L 150.918047 194.089252 
+L 153.194889 191.792811 
+L 155.471732 189.467116 
+L 157.748574 187.112166 
+L 160.025417 184.727963 
+L 162.302259 182.314506 
+L 164.579102 179.871795 
+L 166.855944 177.39983 
+L 169.132786 174.89861 
+L 171.409629 172.368137 
+L 173.686471 169.80841 
+L 175.963314 167.219428 
+L 178.240156 164.601193 
+L 180.516999 161.953704 
+L 182.793841 159.27696 
+L 185.070684 156.570963 
+L 187.347526 153.835711 
+L 189.624368 151.071206 
+L 191.901211 148.277446 
+L 194.178053 145.454433 
+L 196.454896 142.602165 
+L 198.731738 139.720644 
+L 201.008581 136.809868 
+L 203.285423 133.869838 
+L 205.562266 130.900555 
+L 207.839108 127.902017 
+L 210.115951 124.874225 
+L 212.392793 121.817179 
+L 214.669635 118.73088 
+L 216.946478 115.615326 
+L 219.22332 112.470518 
+L 221.500163 109.296456 
+L 223.777005 106.09314 
+L 226.053848 102.86057 
+L 228.33069 99.598746 
+L 230.607533 96.307668 
+L 232.884375 92.987336 
+L 235.161217 89.63775 
+L 237.43806 86.25891 
+L 239.714902 82.850816 
+L 241.991745 79.413468 
+L 244.268587 75.946866 
+L 246.54543 72.45101 
+L 248.822272 68.9259 
+L 251.099115 65.371536 
+L 253.375957 61.787917 
+L 255.652799 58.175045 
+L 257.929642 54.532919 
+L 260.206484 50.861538 
+L 262.483327 47.160904 
+L 264.760169 43.431016 
+L 267.037012 39.671873 
+L 269.313854 35.883477 
+L 271.590697 32.065827 
+L 273.867539 28.218922 
+L 276.144382 24.342764 
+L 278.421224 20.437351 
+L 280.698066 16.502684 
+L 282.974909 12.538764 
+L 285.251751 8.545589 
+L 287.528594 4.523161 
+L 289.805436 0.471478 
+L 290.626405 -1 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L12f1-line2d_37">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 254.369354 
+L 56.997777 252.386347 
+L 66.156374 250.17372 
+L 75.314971 247.731474 
+L 84.473568 245.059609 
+L 93.632165 242.158124 
+L 102.790762 239.027019 
+L 111.949359 235.666295 
+L 121.107956 232.075951 
+L 130.266553 228.255987 
+L 139.42515 224.206405 
+L 148.583747 219.927202 
+L 157.742344 215.41838 
+L 166.900941 210.679939 
+L 176.059538 205.711877 
+L 185.218135 200.514197 
+L 194.376732 195.086896 
+L 203.535329 189.429977 
+L 214.002297 182.683759 
+L 224.469265 175.63763 
+L 234.936233 168.291589 
+L 245.403201 160.645637 
+L 255.870169 152.699774 
+L 266.337137 144.454 
+L 276.804105 135.908315 
+L 287.271073 127.062718 
+L 297.738041 117.91721 
+L 308.205009 108.471791 
+L 318.671977 98.72646 
+L 329.138945 88.681218 
+L 339.605913 78.336065 
+L 350.072881 67.691001 
+L 360.539849 56.746026 
+L 371.006817 45.501139 
+L 381.473785 33.956341 
+L 391.940753 22.111632 
+L 403.716092 8.427846 
+L 411.644928 -1 
+L 411.644928 -1 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_38">
+<path clip-path="url(#L12f1-p5330c824c7)" d="M 47.83918 71.972308 
+L 439.042109 71.972308 
+L 439.042109 71.972308 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-line2d_39">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L12f1-m8575983e9e" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L12f1-p5330c824c7)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="159.611445" xlink:href="#L12f1-m8575983e9e" y="214.47"></use>
+</g>
+</g>
+<g id="L12f1-line2d_40">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L12f1-m5340aa5dba" style="stroke: #d9822b; stroke-width: 2"></path>
+</defs>
+<g clip-path="url(#L12f1-p5330c824c7)">
+<use style="fill: #ffffff; stroke: #d9822b; stroke-width: 2" x="159.611445" xlink:href="#L12f1-m5340aa5dba" y="71.972308"></use>
+</g>
+</g>
+<g id="L12f1-line2d_41">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L12f1-mb145c48ec0" style="stroke: #d9822b"></path>
+</defs>
+<g clip-path="url(#L12f1-p5330c824c7)">
+<use style="fill: #d9822b; stroke: #d9822b" x="246.793812" xlink:href="#L12f1-mb145c48ec0" y="71.972308"></use>
+</g>
+</g>
+<g id="L12f1-patch_3">
+<path d="M 47.83918 283.08 
+L 47.83918 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-patch_4">
+<path d="M 47.83918 283.08 
+L 494.928242 283.08 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-text_17">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 209.908965 245.102185)" x="209.908965" y="245.102185">50 %</text>
+</g>
+<g id="L12f1-text_18">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 256.480742 227.363275)" x="256.480742" y="227.363275">60 %</text>
+</g>
+<g id="L12f1-text_19">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 303.05252 206.399109)" x="303.05252" y="206.399109">70 %</text>
+</g>
+<g id="L12f1-text_20">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 349.624297 182.209685)" x="349.624297" y="182.209685">80 %</text>
+</g>
+<g id="L12f1-text_21">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 396.196074 154.795006)" x="396.196074" y="154.795006">90 %</text>
+</g>
+<g id="L12f1-text_22">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 442.767852 124.15507)" x="442.767852" y="124.15507">100 %</text>
+</g>
+<g id="L12f1-text_23">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 167.06293 270.413538)" x="167.06293" y="270.413538">K-101 at 50 %</text>
+</g>
+<g id="L12f1-text_24">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(77.645117 35.236787)">K-102 demand 50 %</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(77.645117 46.639385)">(left of surge)</text>
+</g>
+<g id="L12f1-text_25">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(271.383711 35.236787)">K-102 runs here</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(271.383711 46.639385)">(73 %, recycling)</text>
+</g>
+<g id="L12f1-legend_1">
+<g id="L12f1-line2d_42">
+<path d="M 292.307305 229.165781 
+L 301.307305 229.165781 
+L 310.307305 229.165781 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-text_26">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 317.507305 232.315781)" x="317.507305" y="232.315781">Surge line</text>
+</g>
+<g id="L12f1-line2d_43">
+<path d="M 292.307305 242.666484 
+L 301.307305 242.666484 
+L 310.307305 242.666484 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L12f1-text_27">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 317.507305 245.816484)" x="317.507305" y="245.816484">Control line (10 % flow margin)</text>
+</g>
+<g id="L12f1-line2d_44">
+<path d="M 292.307305 256.167188 
+L 301.307305 256.167188 
+L 310.307305 256.167188 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-text_28">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 317.507305 259.317188)" x="317.507305" y="259.317188">K-101 system (pipeline, friction)</text>
+</g>
+<g id="L12f1-line2d_45">
+<path d="M 292.307305 269.667891 
+L 301.307305 269.667891 
+L 310.307305 269.667891 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f1-text_29">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 317.507305 272.817891)" x="317.507305" y="272.817891">K-102 system (fixed-pressure header)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L12f1-p5330c824c7">
+<rect height="274.44" width="447.089062" x="47.83918" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Head against inlet flow for K-101 and K-102 (illustrative map, both as fractions of design). Grey curves are speed lines; red the surge line (Equation 3) and the control line 10 % to its right. K-101's friction system curve keeps a roughly constant percentage distance from the surge line; K-102's flat curve crosses it at 0.67 of design flow, so at 50 % demand K-102 must run at 73 % and recycle the rest.</figcaption></figure><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="295.920898pt" role="img" version="1.1" viewbox="0 0 500.460898 295.920898" width="500.460898pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-08T03:18:03.155847</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L12f2-figure_1">
+<g id="L12f2-patch_1">
+<path d="M 0 295.920898 
+L 500.460898 295.920898 
+L 500.460898 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L12f2-axes_1">
+<g id="L12f2-patch_2">
+<path d="M 37.821523 254.28 
+L 451.005898 254.28 
+L 451.005898 8.64 
+L 37.821523 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L12f2-matplotlib.axis_1">
+<g id="L12f2-xtick_1">
+<g id="L12f2-line2d_1">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 56.602631 254.28 
+L 56.602631 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L12f2-m7967871b56" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="56.602631" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 56.602631 269.257539)" x="56.602631" y="269.257539">30</text>
+</g>
+</g>
+<g id="L12f2-xtick_2">
+<g id="L12f2-line2d_3">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 110.26294 254.28 
+L 110.26294 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="110.26294" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 110.26294 269.257539)" x="110.26294" y="269.257539">40</text>
+</g>
+</g>
+<g id="L12f2-xtick_3">
+<g id="L12f2-line2d_5">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 163.923248 254.28 
+L 163.923248 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="163.923248" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 163.923248 269.257539)" x="163.923248" y="269.257539">50</text>
+</g>
+</g>
+<g id="L12f2-xtick_4">
+<g id="L12f2-line2d_7">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 217.583557 254.28 
+L 217.583557 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="217.583557" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 217.583557 269.257539)" x="217.583557" y="269.257539">60</text>
+</g>
+</g>
+<g id="L12f2-xtick_5">
+<g id="L12f2-line2d_9">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 271.243865 254.28 
+L 271.243865 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="271.243865" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 271.243865 269.257539)" x="271.243865" y="269.257539">70</text>
+</g>
+</g>
+<g id="L12f2-xtick_6">
+<g id="L12f2-line2d_11">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 324.904174 254.28 
+L 324.904174 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="324.904174" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 324.904174 269.257539)" x="324.904174" y="269.257539">80</text>
+</g>
+</g>
+<g id="L12f2-xtick_7">
+<g id="L12f2-line2d_13">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 378.564482 254.28 
+L 378.564482 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="378.564482" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 378.564482 269.257539)" x="378.564482" y="269.257539">90</text>
+</g>
+</g>
+<g id="L12f2-xtick_8">
+<g id="L12f2-line2d_15">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 432.22479 254.28 
+L 432.22479 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="432.22479" xlink:href="#L12f2-m7967871b56" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 432.22479 269.257539)" x="432.22479" y="269.257539">100</text>
+</g>
+</g>
+<g id="L12f2-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 244.413711 284.518203)" x="244.413711" y="284.518203">Gas demanded by the process, % of design flow</text>
+</g>
+</g>
+<g id="L12f2-matplotlib.axis_2">
+<g id="L12f2-ytick_1">
+<g id="L12f2-line2d_17">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 37.821523 254.28 
+L 451.005898 254.28 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L12f2-mb90e3b495d" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L12f2-mb90e3b495d" y="254.28"></use>
+</g>
+</g>
+<g id="L12f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 258.26877)" x="30.821523" y="258.26877">0</text>
+</g>
+</g>
+<g id="L12f2-ytick_2">
+<g id="L12f2-line2d_19">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 37.821523 203.105 
+L 451.005898 203.105 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L12f2-mb90e3b495d" y="203.105"></use>
+</g>
+</g>
+<g id="L12f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 207.09377)" x="30.821523" y="207.09377">1</text>
+</g>
+</g>
+<g id="L12f2-ytick_3">
+<g id="L12f2-line2d_21">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 37.821523 151.93 
+L 451.005898 151.93 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L12f2-mb90e3b495d" y="151.93"></use>
+</g>
+</g>
+<g id="L12f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 155.91877)" x="30.821523" y="155.91877">2</text>
+</g>
+</g>
+<g id="L12f2-ytick_4">
+<g id="L12f2-line2d_23">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 37.821523 100.755 
+L 451.005898 100.755 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L12f2-mb90e3b495d" y="100.755"></use>
+</g>
+</g>
+<g id="L12f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 104.74377)" x="30.821523" y="104.74377">3</text>
+</g>
+</g>
+<g id="L12f2-ytick_5">
+<g id="L12f2-line2d_25">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 37.821523 49.58 
+L 451.005898 49.58 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L12f2-mb90e3b495d" y="49.58"></use>
+</g>
+</g>
+<g id="L12f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 53.56877)" x="30.821523" y="53.56877">4</text>
+</g>
+</g>
+<g id="L12f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 131.46)" x="17.378203" y="131.46">Electrical power, MW</text>
+</g>
+</g>
+<g id="L12f2-line2d_27">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 56.602631 92.971255 
+L 61.968662 92.971255 
+L 67.334693 92.971255 
+L 72.700724 92.971255 
+L 78.066755 92.971255 
+L 83.432786 92.971255 
+L 88.798816 92.971255 
+L 94.164847 92.971255 
+L 99.530878 92.971255 
+L 104.896909 92.971255 
+L 110.26294 92.971255 
+L 115.628971 92.971255 
+L 120.995002 92.971255 
+L 126.361032 92.971255 
+L 131.727063 92.971255 
+L 137.093094 92.971255 
+L 142.459125 92.971255 
+L 147.825156 92.971255 
+L 153.191187 92.971255 
+L 158.557217 92.971255 
+L 163.923248 92.971255 
+L 169.289279 92.971255 
+L 174.65531 92.971255 
+L 180.021341 92.971255 
+L 185.387372 92.971255 
+L 190.753402 92.971255 
+L 196.119433 92.971255 
+L 201.485464 92.971255 
+L 206.851495 92.971255 
+L 212.217526 92.971255 
+L 217.583557 92.971255 
+L 222.949588 92.971255 
+L 228.315618 92.971255 
+L 233.681649 92.971255 
+L 239.04768 92.971255 
+L 244.413711 92.971255 
+L 249.779742 92.971255 
+L 255.145773 92.971255 
+L 260.511803 92.971255 
+L 265.877834 92.971255 
+L 271.243865 92.971255 
+L 276.609896 92.971255 
+L 281.975927 92.971255 
+L 287.341958 92.971255 
+L 292.707989 92.971255 
+L 298.074019 92.971255 
+L 303.44005 92.971255 
+L 308.806081 92.971255 
+L 314.172112 91.511243 
+L 319.538143 90.080688 
+L 324.904174 88.680208 
+L 330.270204 87.310435 
+L 335.636235 85.972017 
+L 341.002266 84.665614 
+L 346.368297 83.391901 
+L 351.734328 82.151571 
+L 357.100359 80.945331 
+L 362.46639 79.773904 
+L 367.83242 78.638034 
+L 373.198451 77.53848 
+L 378.564482 76.47602 
+L 383.930513 75.451453 
+L 389.296544 74.465595 
+L 394.662575 73.519287 
+L 400.028605 72.613389 
+L 405.394636 71.748783 
+L 410.760667 70.926376 
+L 416.126698 70.147098 
+L 421.492729 69.411904 
+L 426.85876 68.721776 
+L 432.22479 68.077722 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L12f2-line2d_28">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 56.602631 113.7027 
+L 61.968662 113.7027 
+L 67.334693 113.7027 
+L 72.700724 113.7027 
+L 78.066755 113.7027 
+L 83.432786 113.7027 
+L 88.798816 113.7027 
+L 94.164847 113.7027 
+L 99.530878 113.7027 
+L 104.896909 113.7027 
+L 110.26294 113.7027 
+L 115.628971 113.7027 
+L 120.995002 113.7027 
+L 126.361032 113.7027 
+L 131.727063 113.7027 
+L 137.093094 113.7027 
+L 142.459125 113.7027 
+L 147.825156 113.7027 
+L 153.191187 113.7027 
+L 158.557217 113.7027 
+L 163.923248 113.7027 
+L 169.289279 113.7027 
+L 174.65531 113.7027 
+L 180.021341 113.7027 
+L 185.387372 113.7027 
+L 190.753402 113.7027 
+L 196.119433 113.7027 
+L 201.485464 113.7027 
+L 206.851495 113.7027 
+L 212.217526 113.7027 
+L 217.583557 113.7027 
+L 222.949588 113.7027 
+L 228.315618 113.7027 
+L 233.681649 113.7027 
+L 239.04768 113.7027 
+L 244.413711 113.7027 
+L 249.779742 113.7027 
+L 255.145773 113.7027 
+L 260.511803 113.7027 
+L 265.877834 113.7027 
+L 271.243865 113.7027 
+L 276.609896 113.7027 
+L 281.975927 113.7027 
+L 287.341958 113.7027 
+L 292.707989 112.783155 
+L 298.074019 111.19892 
+L 303.44005 109.604453 
+L 308.806081 107.999613 
+L 314.172112 106.384277 
+L 319.538143 104.758333 
+L 324.904174 103.121682 
+L 330.270204 101.474238 
+L 335.636235 99.815927 
+L 341.002266 98.146683 
+L 346.368297 96.466453 
+L 351.734328 94.775194 
+L 357.100359 93.07287 
+L 362.46639 91.359457 
+L 367.83242 89.634936 
+L 373.198451 87.899298 
+L 378.564482 86.152542 
+L 383.930513 84.394672 
+L 389.296544 82.625702 
+L 394.662575 80.845649 
+L 400.028605 79.054539 
+L 405.394636 77.252401 
+L 410.760667 75.439271 
+L 416.126698 73.61519 
+L 421.492729 71.780204 
+L 426.85876 69.934363 
+L 432.22479 68.077722 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_29">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 56.602631 243.454872 
+L 61.968662 242.958642 
+L 67.334693 242.438419 
+L 72.700724 241.790266 
+L 78.066755 241.053153 
+L 83.432786 240.281336 
+L 88.798816 239.473829 
+L 94.164847 238.629649 
+L 99.530878 237.747811 
+L 104.896909 236.82733 
+L 110.26294 235.867219 
+L 115.628971 234.866492 
+L 120.995002 233.824162 
+L 126.361032 232.73924 
+L 131.727063 231.610738 
+L 137.093094 230.437664 
+L 142.459125 229.219029 
+L 147.825156 227.95384 
+L 153.191187 226.641105 
+L 158.557217 225.279831 
+L 163.923248 223.869023 
+L 169.289279 222.407687 
+L 174.65531 220.894828 
+L 180.021341 219.329449 
+L 185.387372 217.710553 
+L 190.753402 216.037144 
+L 196.119433 214.308224 
+L 201.485464 212.522794 
+L 206.851495 210.679856 
+L 212.217526 208.778411 
+L 217.583557 206.817459 
+L 222.949588 204.796001 
+L 228.315618 202.713035 
+L 233.681649 200.567562 
+L 239.04768 198.358579 
+L 244.413711 196.085088 
+L 249.779742 193.746084 
+L 255.145773 191.340568 
+L 260.511803 188.867536 
+L 265.877834 186.325987 
+L 271.243865 183.714918 
+L 276.609896 181.033326 
+L 281.975927 178.280208 
+L 287.341958 175.454563 
+L 292.707989 172.555385 
+L 298.074019 169.581672 
+L 303.44005 166.532421 
+L 308.806081 163.406627 
+L 314.172112 160.203287 
+L 319.538143 156.921397 
+L 324.904174 153.559953 
+L 330.270204 150.117951 
+L 335.636235 146.594386 
+L 341.002266 142.988255 
+L 346.368297 139.298552 
+L 351.734328 135.524274 
+L 357.100359 131.664415 
+L 362.46639 127.717972 
+L 367.83242 123.683938 
+L 373.198451 119.56131 
+L 378.564482 115.349083 
+L 383.930513 111.046251 
+L 389.296544 106.651809 
+L 394.662575 102.164754 
+L 400.028605 97.584078 
+L 405.394636 92.908778 
+L 410.760667 88.137848 
+L 416.126698 83.270282 
+L 421.492729 78.305076 
+L 426.85876 73.241225 
+L 432.22479 68.077722 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-line2d_30">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 56.602631 198.419316 
+L 61.968662 196.557294 
+L 67.334693 194.695271 
+L 72.700724 192.833248 
+L 78.066755 190.971225 
+L 83.432786 189.109203 
+L 88.798816 187.24718 
+L 94.164847 185.385157 
+L 99.530878 183.523134 
+L 104.896909 181.661111 
+L 110.26294 179.799089 
+L 115.628971 177.937066 
+L 120.995002 176.075043 
+L 126.361032 174.21302 
+L 131.727063 172.350998 
+L 137.093094 170.488975 
+L 142.459125 168.626952 
+L 147.825156 166.764929 
+L 153.191187 164.902906 
+L 158.557217 163.040884 
+L 163.923248 161.178861 
+L 169.289279 159.316838 
+L 174.65531 157.454815 
+L 180.021341 155.592792 
+L 185.387372 153.73077 
+L 190.753402 151.868747 
+L 196.119433 150.006724 
+L 201.485464 148.144701 
+L 206.851495 146.282679 
+L 212.217526 144.420656 
+L 217.583557 142.558633 
+L 222.949588 140.69661 
+L 228.315618 138.834587 
+L 233.681649 136.972565 
+L 239.04768 135.110542 
+L 244.413711 133.248519 
+L 249.779742 131.386496 
+L 255.145773 129.524474 
+L 260.511803 127.662451 
+L 265.877834 125.800428 
+L 271.243865 123.938405 
+L 276.609896 122.076382 
+L 281.975927 120.21436 
+L 287.341958 118.352337 
+L 292.707989 116.490314 
+L 298.074019 114.628291 
+L 303.44005 112.766268 
+L 308.806081 110.904246 
+L 314.172112 109.042223 
+L 319.538143 107.1802 
+L 324.904174 105.318177 
+L 330.270204 103.456155 
+L 335.636235 101.594132 
+L 341.002266 99.732109 
+L 346.368297 97.870086 
+L 351.734328 96.008063 
+L 357.100359 94.146041 
+L 362.46639 92.284018 
+L 367.83242 90.421995 
+L 373.198451 88.559972 
+L 378.564482 86.697949 
+L 383.930513 84.835927 
+L 389.296544 82.973904 
+L 394.662575 81.111881 
+L 400.028605 79.249858 
+L 405.394636 77.387836 
+L 410.760667 75.525813 
+L 416.126698 73.66379 
+L 421.492729 71.801767 
+L 426.85876 69.939744 
+L 432.22479 68.077722 
+" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 1.3"></path>
+</g>
+<g id="L12f2-line2d_31">
+<path clip-path="url(#L12f2-p5cba50d5ce)" d="M 289.48837 254.28 
+L 289.48837 8.64 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b03a2e"></path>
+</g>
+<g id="L12f2-patch_3">
+<path d="M 37.821523 254.28 
+L 37.821523 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-patch_4">
+<path d="M 37.821523 254.28 
+L 451.005898 254.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-text_16">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(302.229598 250.301109) rotate(-90)">K-102 control line</text>
+</g>
+<g id="L12f2-legend_1">
+<g id="L12f2-line2d_32">
+<path d="M 45.921523 20.428594 
+L 54.921523 20.428594 
+L 63.921523 20.428594 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L12f2-text_17">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 71.121523 23.578594)" x="71.121523" y="23.578594">K-102 at fixed speed</text>
+</g>
+<g id="L12f2-line2d_33">
+<path d="M 45.921523 33.929297 
+L 54.921523 33.929297 
+L 63.921523 33.929297 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-text_18">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 71.121523 37.079297)" x="71.121523" y="37.079297">K-102, variable speed (fixed head)</text>
+</g>
+<g id="L12f2-line2d_34">
+<path d="M 243.769648 20.428594 
+L 252.769648 20.428594 
+L 261.769648 20.428594 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L12f2-text_19">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 268.969648 23.578594)" x="268.969648" y="23.578594">K-101, variable speed (pipeline)</text>
+</g>
+<g id="L12f2-line2d_35">
+<path d="M 243.769648 33.929297 
+L 252.769648 33.929297 
+L 261.769648 33.929297 
+" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 1.3"></path>
+</g>
+<g id="L12f2-text_20">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 268.969648 37.079297)" x="268.969648" y="37.079297">Gas demanded, compressed at design efficiency</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L12f2-p5cba50d5ce">
+<rect height="245.64" width="413.184375" x="37.821523" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Electrical power against the gas demanded by the process. K-101's power falls steeply with flow; K-102's stops falling at its control line (73 %) and stays at about 2.75 MW below it. The dotted line is the power K-102 would need with no recycle at design efficiency; the dashed line the same machine at fixed speed.</figcaption></figure><aside class="box result"><div class="box-label">Result</div><p>At half demand K-101 draws 0.59 MW and K-102 draws 2.75 MW, 16 % and 75 % of the 3.64 MW design draw. K-102 recycles 4.7 kg/s, and the recycle plus the lower efficiency near surge cost about 930 kW, SAR 1.56 million a year at 20 halalas/kWh and SAR 1.79 million a year at 23 halalas/kWh. The rough estimate of 0.6 MW for K-101 holds; the 2.6 MW for K-102 is about 5 % low, and the gap is the efficiency loss near surge. The detailed case adds that loss and shows that the variable-speed drive saves only about 0.4 MW on K-102's duty.</p></aside><h2 id="the-economic-dimension"><span class="secno">§ 6</span><span class="sectitle">The Economic Dimension</span></h2><p>Suppose K-102's downstream user will take only half the design flow for several years. Before spending money, try the free levers from Section 4: a lower header pressure, or fewer machines on line. Then three choices, priced at 23 halalas/kWh over 8,400 h a year; the costs of options B and C are illustrative assumptions, not quotes.</p><div class="table-wrap"><table class="data"><tr><th>Option</th><th>Motor draw (kW)</th><th>Electricity (SAR M/y)</th><th>Saving (SAR M/y)</th><th>Cost (SAR M)</th><th>Simple payback (y)</th><th>10-year net present value (NPV) at 10 % (SAR M)</th></tr><tr><td>A Keep recycling, 10 % margin</td><td>2,747</td><td>5.31</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>B Tighten the margin to 5 % (faster, more accurate transmitters, faster valve, surge line confirmed by test)</td><td>2,645</td><td>5.11</td><td>0.20</td><td>0.6</td><td>3.1</td><td>+0.61</td></tr><tr><td>C Re-stage K-102 for the low flow (new impellers and diffusers; recycle shut, <i>η</i><sub>p</sub> 0.77)</td><td>1,843</td><td>3.56</td><td>1.75</td><td>7.0</td><td>4.0</td><td>+3.73</td></tr></table></div><aside class="box result"><div class="box-label">Result</div><p>On paper, re-staging K-102 is worth about SAR 3.7 million over ten years and tightening the control margin about SAR 0.6 million. Option C pays only if the low flow really lasts: a wheel sized for half flow cannot deliver the design flow if the user comes back, and the payback is four years. Option B is cheap, quick and reversible, but it saves only a tenth of the recycle, because the surge line itself, not the margin, sets most of K-102's minimum flow.</p></aside><aside class="box note"><div class="box-label">Note</div><p>Before choosing B or C, get the vendor's re-rate study and quote, and a site surge test to confirm where the line really is; the efficiency of a re-staged machine is a vendor figure, not one to assume. Price the downside too: one surge event can cost more in repairs and lost production than years of recycle, which is why the margin is the last thing to cut.</p></aside><h2 id="cross-disciplinary-connection"><span class="secno">§ 7</span><span class="sectitle">Cross-Disciplinary Connection</span></h2><p>The surge line is a process number with mechanical, control and electrical consequences.</p><p>Mechanical: in surge the flow through the wheel reverses every cycle, so the axial thrust on the rotor swings back and forth. Surge can severely damage thrust bearings, seals and impellers <a class="cite" href="#ref-3">3</a>, and a single surge cycle can destroy an expensive machine <a class="cite" href="#ref-6">6</a>. A compressor that has surged hard should have its thrust-bearing temperatures and rotor axial position reviewed before it is trusted again.</p><aside class="gloss"><b>reduced coordinates</b> Surge-control variables built from pressure ratio and differential pressure in which gas temperature, molar mass and compressibility cancel.</aside><p>Instruments and control: the anti-surge controller compares the operating point with its control line many times a second. A common rule opens the recycle valve at a preset margin, typically 10 % <a class="cite" href="#ref-4">4</a>. Because the margins being policed are a few per cent, the transmitters need to be accurate to about 0.1 % <a class="cite" href="#ref-1">1</a>. Good controllers work in reduced coordinates (pressure ratio against a flow term built from the flow-element differential pressure and the suction pressure), in which the gas temperature, molar mass and compressibility cancel, so the control line does not drift when the gas changes <a class="cite" href="#ref-1">1</a>. The valve has to be large and quick: on a trip a compressor typically loses 20 to 30 % of its speed in the first second, and since head goes with the square of speed that takes away a third to a half of its head <a class="cite" href="#ref-1">1</a>. The gas trapped between the compressor discharge, the recycle valve and the check valve must be relieved through the recycle valve before the machine runs out of head, so designers keep that volume small, and where it is large a second, hot recycle loop is added <a class="cite" href="#ref-1">1</a>; the position of the check valve is critical in trip studies <a class="cite" href="#ref-3">3</a>.</p><p>Thermal: every kilowatt of recycle power ends up as heat. In an uncooled ("hot") recycle that heat comes straight back to the suction, and at significant recycle it eventually overheats the discharge <a class="cite" href="#ref-1">1</a>. That is why K-102's recycle is taken off after E-102, at the price of the cooler's pressure loss, typically 2 to 5 % of the pressure rise <a class="cite" href="#ref-1">1</a>.</p><p>Electrical: a variable-speed drive is worth most where the system curve is steep, as on K-101; on a flat-curve duty like K-102 it trims only the excess head.</p><h2 id="engineering-judgment"><span class="secno">§ 8</span><span class="sectitle">Engineering Judgment</span></h2><p>Scenario. A few months after the plant starts taking a lighter feed gas, the night shift hears a deep thump from K-102 during a fast cut in header demand; the discharge pressure swings and the thrust-bearing temperature alarm sounds. FV-102 was found only partly open. The supervisor asks whether to restart, raise the margin, or call the vendor.</p><p>Investigation procedure:</p><aside class="brush"><b>Sharpen</b><a href="L05.html" title="Lesson 05: Why Loops Oscillate. How a sticking valve hides from its controller and how to test for it.">Valve stiction</a><span class="b-src">ChE Mētis</span></aside><ol><li>Confirm it was surge. Pull the fast historian data: a sudden drop and reversal of FT-102, a sawtooth on PT-103, a rise in suction temperature and a jump in rotor axial position together are surge; a lone pressure spike is not.</li><li>Check the mechanical state before restarting: thrust-bearing temperatures and axial position against their limits, seal leakage, vibration trend. If any is abnormal, inspect first.</li><li>Place the event on the map. Recompute the head with the actual gas (Equation 1). At the same pressure ratio a molar mass of 17 needs about 18 % more head than 20, so the minimum inlet volume flow at the header's head moves from about 0.67 to about 0.72 of design. (In mass terms it is lower, because the gas is lighter, but the recycle power still rises by about 8 %.) Did the operating point cross the surge line?</li><li>Check how UIC-102 builds head and flow. If it does not use reduced coordinates, recompute the operating point with the actual gas; real surge lines are not exact parabolas, and a change of gas can shift them.</li><li>Check the valve. Stroke-test FV-102 open and closed and time it; look for stiction, a slow positioner, an undersized actuator or a manual or limited output. A recycle valve that is right on paper but slow in the field gives no protection during a fast load cut.</li><li>Check the transmitters: FT-102 impulse lines, damping and range; PT-102 and PT-103 calibration. A filter that smooths the flow signal can hide the approach to surge.</li><li>Check what raised the head: suction strainer differential pressure, E-102 outlet temperature, header pressure set point.</li><li>Decide. Restart only with the mechanical checks clear and the control line corrected for the new gas; if the margin is raised as a stopgap, price the extra recycle with Equations 2 and 3 and set a date to fix the cause.</li></ol><h2 id="key-takeaways"><span class="secno">§ 9</span><span class="sectitle">Key Takeaways</span></h2><ol><li><strong>A centrifugal compressor has a minimum flow, and recycle is how it lives below it.</strong> Below the surge line flow reverses; the anti-surge valve, never the discharge valve, provides the extra flow.</li><li><strong>The shape of the system curve decides what turndown is worth.</strong> A friction-dominated duty keeps a roughly constant percentage distance from the surge line, so slowing down saves power much faster than the flow falls; a fixed-head duty crosses the surge line at a fixed flow at any speed.</li><li><strong>A variable-speed drive does not remove recycle on a fixed-head duty.</strong> It only trims excess head; K-102 at half demand still draws 75 % of design power, and the recycle costs about SAR 1.8 million a year.</li><li><strong>Whatever raises the head demanded raises the minimum inlet volume flow and the recycle power.</strong> A lighter gas, hotter suction, higher header pressure or blocked strainer moves the operating limit up the surge line, so check those before blaming the controller.</li></ol><h2 id="challenge-my-thinking"><span class="secno">§ 10</span><span class="sectitle">Challenge My Thinking</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>K-102's downstream users say they can accept a header pressure of 10.5 bar a instead of 12.5 bar a for the two years they will take half the design flow, after which they will return to full flow at 12.5 bar a. Using the same gas, map and margin as the lesson: (a) what head does the lower header pressure demand, and what is K-102's new minimum flow; (b) roughly how much electricity does that save at half demand, and what is it worth a year at 23 halalas/kWh; (c) would you still re-stage the compressor, tighten the margin, or neither, and what would you want to know before deciding? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Kurz, R., White, R.C., Brun, K., Winkelmann, B. Tutorial: Surge Control and Dynamic Behavior for Centrifugal Gas Compressors. Proceedings of the 3rd Middle East Turbomachinery Symposium, Doha, 2015. <a href="https://core.ac.uk/download/187120819.pdf" target="_blank" rel="noopener noreferrer">https://core.ac.uk/download/187120819.pdf</a></p><p id="ref-2">[2] Botros, K.K., Grose, J., Hill, S. A New Approach to Designing Centrifugal Compressor Surge Control Systems. Turbomachinery Laboratory, Texas A&amp;M University. <a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf</a></p><p id="ref-3">[3] Garcia-Hernandez, A., Bennett, J.A. Tutorial: Transient Modeling and Analysis of Centrifugal Compressors. Proceedings of the 3rd Middle East Turbomachinery Symposium, Doha, 2015. <a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/172700/1/Tutorial_11.pdf" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/1969.1/172700/1/Tutorial_11.pdf</a></p><p id="ref-4">[4] Five requirements for successful surge avoidance. Turbomachinery Magazine, 18 February 2019 (from Kurz et al., Asia Turbomachinery &amp; Pump Symposium 2018). <a href="https://www.turbomachinerymag.com/view/five-requirements-for-successful-surge-avoidance" target="_blank" rel="noopener noreferrer">https://www.turbomachinerymag.com/view/five-requirements-for-successful-surge-avoidance</a></p><p id="ref-5">[5] Khader, A., White, N., Deshpande, A., Abdelghafour, M. Tutorial: End User's Approach to Calculating Compressor Performance. Proceedings of the 3rd Middle East Turbomachinery Symposium, Doha, 2015. <a href="https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf" target="_blank" rel="noopener noreferrer">https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf</a></p><p id="ref-6">[6] Japikse, D. Stall, Stage Stall, and Surge. Proceedings of the Tenth Turbomachinery Symposium, Texas A&amp;M University. <a href="https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/163705/T101-14.pdf?sequence=1" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/163705/T101-14.pdf?sequence=1</a></p><p id="ref-7">[7] Argaam. What Saudi Arabia's new power tariffs mean for two utilities. 17 November 2026. <a href="https://www.argaam.com/en/article/articledetail/id/1954484" target="_blank" rel="noopener noreferrer">https://www.argaam.com/en/article/articledetail/id/1954484</a></p><p id="ref-8">[8] MIT OpenCourseWare. 16.50 Introduction to Propulsion Systems, Lecture 25: Velocity triangles; compressor performance maps. Spring 2012. <a href="https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf" target="_blank" rel="noopener noreferrer">https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ol><li>Kurz, White, Brun and Winkelmann, Surge Control and Dynamic Behavior for Centrifugal Gas Compressors (METS 2015). The best free single source: system types, the surge limit, valve sizing for trips, hot and cold recycle. <a href="https://core.ac.uk/download/187120819.pdf" target="_blank" rel="noopener noreferrer">https://core.ac.uk/download/187120819.pdf</a></li><li>Botros, Grose and Hill, A New Approach to Designing Centrifugal Compressor Surge Control Systems. How valve stroke time, pre-stroke delay and piping volume decide whether a trip ends in surge, with a field case. <a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf</a></li><li>Garcia-Hernandez and Bennett, Transient Modeling and Analysis of Centrifugal Compressors (METS 2015). When a dynamic simulation is worth doing, and why the check-valve position matters. <a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/172700/1/Tutorial_11.pdf" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/1969.1/172700/1/Tutorial_11.pdf</a></li><li>Khader, White, Deshpande and Abdelghafour, End User's Approach to Calculating Compressor Performance (METS 2015). How to read a vendor map, compute polytropic head with real gas properties, and where the fan laws stop working. <a href="https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf" target="_blank" rel="noopener noreferrer">https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf</a></li><li>Japikse, Stall, Stage Stall, and Surge. The classic explanation of why surge is a system phenomenon, not just a compressor one. <a href="https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/163705/T101-14.pdf?sequence=1" target="_blank" rel="noopener noreferrer">https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/163705/T101-14.pdf?sequence=1</a></li><li>MIT OCW 16.50, Lecture 25. A short look at compressor maps, stall and surge from the aero-engine side, where the same physics sets the limits. <a href="https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf" target="_blank" rel="noopener noreferrer">https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf</a></li></ol>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 12 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://core.ac.uk/download/187120819.pdf" target="_blank" rel="noopener">Tutorial: Surge Control and Dynamic Behavior for Centrifugal Gas Compressors (Kurz, White, Brun, Winkelmann; METS III 2015)</a></li><li><a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/162142/1/T12.pdf" target="_blank" rel="noopener">A New Approach to Designing Centrifugal Compressor Surge Control Systems (Botros, Grose, Hill; TAMU Turbomachinery Lab)</a></li><li><a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/172700/1/Tutorial_11.pdf" target="_blank" rel="noopener">Tutorial: Transient Modeling and Analysis of Centrifugal Compressors (Garcia-Hernandez, Bennett; METS III 2015)</a></li><li><a href="https://www.turbomachinerymag.com/view/five-requirements-for-successful-surge-avoidance" target="_blank" rel="noopener">Five requirements for successful surge avoidance (Turbomachinery Magazine, 2019)</a></li><li><a href="https://www.argaam.com/en/article/articledetail/id/1954484" target="_blank" rel="noopener">What Saudi Arabia&#x27;s new power tariffs mean for two utilities (Argaam, 17 Nov 2026)</a></li><li><a href="https://marafiq.com.sa/en/partnering-with-us/power-tariff/" target="_blank" rel="noopener">Power tariff (Marafiq, effective 28 May 2025)</a></li><li><a href="https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/6242f54646f5274f1b7d809400e6fe00_MIT16_50S12_lec25.pdf" target="_blank" rel="noopener">16.50 Introduction to Propulsion Systems, Lecture 25: compressor performance maps (MIT OCW, 2012)</a></li><li><a href="https://web1.eng.famu.fsu.edu/~shih/propulsion/lecture%20notes/polytropic%20efficiency.pdf" target="_blank" rel="noopener">Polytropic Efficiency, lecture notes (FAMU-FSU College of Engineering)</a></li><li><a href="https://turbolab.tamu.edu/wp-content/uploads/2018/08/Tutorial_6.pdf" target="_blank" rel="noopener">Tutorial: End User&#x27;s Approach to Calculating Compressor Performance (Khader et al.; METS III 2015)</a></li><li><a href="https://oaktrust.library.tamu.edu/bitstream/1969.1/166794/1/04_Moore.pdf" target="_blank" rel="noopener">Short Course: Centrifugal Compressors 201 (TAMU Turbomachinery Lab)</a></li><li><a href="https://oaktrust.library.tamu.edu/bitstream/handle/1969.1/163705/T101-14.pdf?sequence=1" target="_blank" rel="noopener">Stall, Stage Stall, and Surge (Japikse; 10th Turbomachinery Symposium)</a></li><li><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/compth.html" target="_blank" rel="noopener">Compressor Thermodynamics (NASA Glenn Research Center)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">12</span> sources read · <span class="num">8</span> cited · <span class="num">51</span> claims fact-checked (<span class="num">18</span> corrected) · <span class="num">3</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,137</span> words · <span class="num">81,016</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L11.html"><span>← Lesson XI</span>The Plume That Lies: Failed Steam Traps and the Price of a 3 mm Hole</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=4d3722cc" defer></script>
+</body>
+</html>

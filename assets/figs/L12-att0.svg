@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="940" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="900" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">TWO IDENTICAL COMPRESSORS, TWO SYSTEMS: K-101 AND K-102 ANTI-SURGE RECYCLE</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Same machine and speed control; K-101 feeds a pipeline, K-102 a fixed-pressure header protected by UIC-102 and FV-102</text>
+<path d="M 113.0,360 L 525.0,360.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 595.0,360.0 L 758.57,360.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 821.43,360.0 L 937.43,360.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 962.57,360.0 L 1272.0,360" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 250,360 L 250,590 L 525.0,590.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 595.0,590.0 L 1272.0,590" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 870,360 L 870,150 L 320,150 L 320,356" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.131" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(95,360) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="K-102" data-iso="CP-1">
+<path transform="translate(560,360) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)" d="M0,0L36,11V25L0,36Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(560,360) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)" d="M0,0L36,11V25L0,36Z" fill="none" stroke="#343a46" stroke-width="0.823" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="560.0" y="423.0" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">K-102</text>
+<g id="hx" data-iso="HX-1">
+<path transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="1.120" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="1.120" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="1.120" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(790,360) rotate(0) scale(1.4286,1.4286) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="1.120" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="check_valve" data-iso="VL-4">
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M1.5,6.9H17.5V10.1H1.5Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M1.5,1.5V15.5" fill="none" stroke="#343a46" stroke-width="1.018" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M17.5,1.5V15.5" fill="none" stroke="#343a46" stroke-width="1.018" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M1.5,1.5L12.98,11.49" fill="none" stroke="#343a46" stroke-width="1.018" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M16.9,14.9L10.03,12.9L13.97,8.37Z" fill="#343a46" stroke="none" stroke-width="0.215" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(950,360) rotate(0) scale(1.5714,1.5714) translate(-9.50,-8.50)" d="M3,1.5C3,2.33,2.33,3,1.5,3C0.67,3,0,2.33,0,1.5C0,0.67,0.67,0,1.5,0C2.33,0,3,0.67,3,1.5Z" fill="#343a46" stroke="none" stroke-width="0.215" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.131" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1290,360) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="K-101" data-iso="CP-1">
+<path transform="translate(560,590) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)" d="M0,0L36,11V25L0,36Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(560,590) rotate(0) scale(1.9444,1.9444) translate(-18.00,-18.00)" d="M0,0L36,11V25L0,36Z" fill="none" stroke="#343a46" stroke-width="0.823" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="560.0" y="653.0" font-size="13" font-weight="bold" fill="#111418" text-anchor="middle">K-101</text>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.131" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1290,590) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.622" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M 586,142 L 586,158 L 600,150 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<path d="M 614,142 L 614,158 L 600,150 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<line x1="600" y1="150" x2="600" y2="163" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 588,163 C 588,169.6 593.4,175 600,175 C 606.6,175 612,169.6 612,163 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="600" cy="150" r="1.8" fill="#343a46"/>
+<text x="600" y="130" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">FV-102  (FO)</text>
+<line x1="400" y1="360" x2="400" y2="322" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="400" cy="300" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="400" y="298" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">FT</text>
+<text x="400" y="312" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">102</text>
+<line x1="480" y1="360" x2="480" y2="322" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="480" cy="300" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="480" y="298" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PT</text>
+<text x="480" y="312" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">102</text>
+<line x1="690" y1="360" x2="690" y2="322" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="690" cy="300" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="690" y="298" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PT</text>
+<text x="690" y="312" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">103</text>
+<rect x="578" y="203" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="600" cy="225" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="600" y="223" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">UIC</text>
+<text x="600" y="237" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">102</text>
+<path d="M 400,278 L 400,215 L 578,215" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 480,278 L 480,238 L 578,238" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 690,278 L 690,225 L 622,225" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 600,203 L 600,175" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<text x="95" y="326" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">PROCESS GAS</text>
+<text x="95" y="394" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">5.0 bar a, 40 °C</text>
+<text x="95" y="408" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">MW 20</text>
+<text x="560" y="440" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">variable-speed motor drive</text>
+<text x="560" y="670" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">variable-speed motor drive</text>
+<text x="790" y="402" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">E-102</text>
+<text x="790" y="416" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">after/recycle cooler</text>
+<text x="950" y="394" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">check valve</text>
+<text x="1290" y="326" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">TO FIXED-PRESSURE HEADER</text>
+<text x="1290" y="394" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">held at 12.5 bar a</text>
+<text x="1290" y="556" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">TO PIPELINE</text>
+<text x="1290" y="624" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle">pressure set by friction</text>
+<text x="595" y="116" font-size="10.5" font-weight="normal" fill="#5a6472" text-anchor="middle">ANTI-SURGE RECYCLE (cooled)</text>
+<text x="705" y="222" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">surge controller</text>
+<text x="705" y="236" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">(head vs flow)</text>
+<text x="700" y="740" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Basis (illustrative): two identical centrifugal compressors, design 20 kg/s, 5.0 → 12.5 bar a (ratio 2.5), polytropic head 133 kJ/kg, about 3.6 MW electrical each</text>
+<text x="700" y="758" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Conceptual PFD: only what the lesson uses is shown. K-101's own anti-surge loop and cooler, isolation, relief, suction scrubbers, seal systems and line numbers are omitted.</text>
+<line x1="60" y1="886" x2="105" y2="886" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="115" y="891" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Process gas</text>
+<line x1="320" y1="886" x2="365" y2="886" stroke="#50565f" stroke-width="1.6" stroke-dasharray="7,5.5"/>
+<text x="375" y="891" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">DCS signal / lead</text>
+<text x="1345" y="890" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Rev A  |  conceptual</text>
+</svg>

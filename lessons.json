@@ -189,5 +189,25 @@
    "seconds": 589
   },
   "teaser": "Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how…"
+ },
+ {
+  "number": 12,
+  "date": "2026-12-08",
+  "date_human": "8 Dec 2026",
+  "title": "Why Slowing Down Doesn't Save It: Compressor Surge, the System Curve and the Price of Recycle",
+  "subtitle": "Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on another, and what the anti-surge recycle really costs.",
+  "kicker": "ROTATING EQUIPMENT · COMPRESSOR SURGE · LESSON 12",
+  "read_min": 16,
+  "tags": [
+   "Fluid mechanics",
+   "Process control",
+   "Economics"
+  ],
+  "audio": {
+   "file": "audio/L12.mp3",
+   "bytes": 3602306,
+   "seconds": 600
+  },
+  "teaser": "Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on…"
  }
 ]

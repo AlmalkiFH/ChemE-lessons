@@ -1,0 +1,25 @@
+{
+ "number": 12,
+ "date": "2026-12-08",
+ "tags": [
+  "Fluid mechanics",
+  "Process control",
+  "Economics"
+ ],
+ "synopsis": "Two identical variable-speed compressors lose half their gas demand: one cuts its power by more than four-fifths, the other by only a quarter while its recycle valve opens, because a centrifugal compressor cannot run below a minimum flow without surging. This lesson builds the surge line from the fan laws, sets it against each system's head demand, and prices K-102's recycle at about SAR 1.8 million a year.",
+ "fact_checked": true,
+ "sources_consulted": 12,
+ "fact_check": {
+  "checked": 51,
+  "corrected": 18,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 81016
+ },
+ "audio": {
+  "file": "audio/L12.mp3",
+  "bytes": 3602306,
+  "seconds": 600
+ }
+}
