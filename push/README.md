@@ -16,10 +16,9 @@ The site reads `src/push.json` (`worker_url`, `vapid_public`). With `worker_url`
 Delivery confirmation (Dec 2026):
 - Each alert carries the lesson number; the site's service worker (`sw.js`) shows it with tag `lesson-NN` and then posts a
   receipt to `POST /ack`. The Worker stores it as `ack:<lesson>:<subscriber>` (kept 60 days).
-- Phones with no receipt get the same alert again 20 min after the send and once more 40 min after that (`RETRY_MIN`).
-  Re-sends use the same push `Topic` (`lesson-NN`, sent base64url-encoded because Apple rejects anything else) and tag, so a copy still held by the push service is replaced, and a
-  late duplicate on the phone replaces the first without sounding twice.
-- `delivery` in `/status`: `received` (phones that confirmed), `first_received`, `last_received`, `next_retry`.
+- Each lesson is alerted once; there are no re-sends. The push `Topic` (`lesson-NN`) is sent base64url-encoded,
+  because Apple's push service rejects anything else (BadWebPushTopic).
+- `delivery` in `/status`: `received` (phones that confirmed), `first_received`, `last_received`.
   The **Lesson alerts status** action prints it; the daily lesson run reads it once and reports it.
 - The site re-sends the phone's subscription to the Worker at most once a day when opened, so a changed push address is
   picked up without turning alerts off and on.

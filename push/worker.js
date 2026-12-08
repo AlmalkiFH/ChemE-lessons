@@ -63,7 +63,6 @@ export async function vapidAuth(endpoint, env) {
 // Free-plan budget: one invocation may make ~50 outgoing requests and use ~10 ms CPU,
 // so each cron run sends to at most BATCH subscribers and the next run continues from a saved cursor.
 const BATCH = 25;
-const RETRY_MIN = [20, 40];   // re-send to phones with no receipt 20 min after the alert, then 40 min after that
 
 // Push Topic (RFC 8030): at most 32 characters of base64url. Apple's service also rejects a Topic that is not
 // decodable base64url (e.g. 'lesson-12', 9 characters, gave BadWebPushTopic), so send the label base64url-encoded.
@@ -88,7 +87,6 @@ async function sendBatch(env, job) {
   let sent = 0, removed = 0;
   for (const k of page.keys) {
     const sub = k.metadata; if (!sub || !sub.endpoint) continue;
-    if (job.retry && await env.SUBS.get(`ack:${job.lesson}:${k.name}`)) continue;   // already on the phone
     try {
       const aud = new URL(sub.endpoint).origin;
       auths[aud] = auths[aud] || await vapidAuth(sub.endpoint, env);      // one signature per push service per run
@@ -104,15 +102,7 @@ async function sendBatch(env, job) {
     for (const name of job.dead || []) await env.SUBS.delete(name);
     const now = new Date().toISOString();
     const rep = { lesson: job.lesson, at: now, sent: job.sent, removed: job.removed, codes: job.codes || {}, err: job.err || null };
-    if (job.retry) {
-      const prev = await env.SUBS.get('lastsend', 'json') || rep;
-      prev.retries = [...(prev.retries || []), { at: now, sent: job.sent }];
-      await env.SUBS.put('lastsend', JSON.stringify(prev));
-    } else await env.SUBS.put('lastsend', JSON.stringify(rep));
-    const round = job.retry || 0;                                       // schedule the next check for missing receipts
-    if (round < RETRY_MIN.length) await env.SUBS.put('retry', JSON.stringify({ lesson: job.lesson, round: round + 1,
-      due: Date.now() + RETRY_MIN[round] * 60e3, payload: job.payload }));
-    else await env.SUBS.delete('retry');
+    await env.SUBS.put('lastsend', JSON.stringify(rep));
     await env.SUBS.delete('job'); return { done: true, ...rep };
   }
   job.cursor = page.cursor; await env.SUBS.put('job', JSON.stringify(job));
@@ -131,11 +121,6 @@ function alertFor(l, nn, env) {
 async function tick(env) {
   const pending = await env.SUBS.get('job', 'json');
   if (pending) return sendBatch(env, pending);                      // finish the current lesson first
-  const retry = await env.SUBS.get('retry', 'json');
-  if (retry && Date.now() >= retry.due && retry.lesson === Number(await env.SUBS.get('last') || 0)) {
-    const p = JSON.parse(retry.payload); p.retry = retry.round;
-    return sendBatch(env, { lesson: retry.lesson, retry: retry.round, cursor: null, sent: 0, removed: 0, payload: JSON.stringify(p) });
-  }
   const r = await fetch(`${env.SITE}/lessons.json?t=${Date.now()}`, { cf: { cacheTtl: 0 } });
   if (!r.ok) return { error: `site ${r.status}` };
   const list = await r.json();
@@ -147,7 +132,6 @@ async function tick(env) {
   const job = { lesson: latest.number, cursor: null, sent: 0, removed: 0,
     payload: JSON.stringify(alertFor(latest, nn, env)) };
   await env.SUBS.put('last', String(latest.number));               // claim it before sending, so it is sent once
-  await env.SUBS.delete('retry');
   return sendBatch(env, job);
 }
 
@@ -165,11 +149,9 @@ export default {
       const last = Number(await env.SUBS.get('last') || 0);
       const acks = []; let c2; do { const p = await env.SUBS.list({ prefix: `ack:${last}:`, cursor: c2 });
         for (const k of p.keys) acks.push(k.metadata && k.metadata.at); c2 = p.list_complete ? null : p.cursor; } while (c2);
-      const retry = await env.SUBS.get('retry', 'json');
       acks.sort();
       return json(env, { subscribers: n, last, sending: !!(await env.SUBS.get('job')), lastsend: await env.SUBS.get('lastsend', 'json'),
-        delivery: { lesson: last, received: acks.length, first_received: acks[0] || null, last_received: acks[acks.length - 1] || null,
-          next_retry: retry && retry.lesson === last ? new Date(retry.due).toISOString() : null } });
+        delivery: { lesson: last, received: acks.length, first_received: acks[0] || null, last_received: acks[acks.length - 1] || null } });
     }
     if (req.method !== 'POST') return json(env, { error: 'not found' }, 404);
     let body; try { body = await req.json(); } catch { return json(env, { error: 'bad json' }, 400); }

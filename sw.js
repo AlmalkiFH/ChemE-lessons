@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
 });
 
 // Lesson alerts: show the notification and open the lesson when tapped.
-// Each lesson has its own tag, so a new lesson never silently replaces the last one; a re-send of the same lesson
+// Each lesson has its own tag, so a new lesson never silently replaces the last one; a duplicate of the same lesson
 // replaces its earlier copy without sounding twice. After showing it, the phone sends a receipt to the alert service.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
