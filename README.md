@@ -4,6 +4,8 @@ Phone-friendly archive of daily chemical-engineering lessons, served by GitHub P
 
 Site: https://almalkifh.github.io/ChemE-lessons/
 
+This file covers file layout, formats and build mechanics. What to write (topic and title wording, synopsis, Sharpen-note sources, PFD scope, podcast content) lives in the daily lesson and Thursday Note scheduled tasks and is not repeated here.
+
 ## Layout
 
 | Path | What |
@@ -20,11 +22,11 @@ Site: https://almalkifh.github.io/ChemE-lessons/
 
 Each lesson can have a two-voice episode (American English: host `af_heart`, engineer `am_michael`, Kokoro-82M on CPU).
 
-Show name: **ChE Metis** (spoken "Chem-E MEE-tis"). Write it as `Chem-E Metis` in scripts; `render.py` respells it for the voice and also converts the old name "Daily Chem-E". Close with "See you in the next lesson." (no daily wording).
+Show name: **ChE Metis** (spoken "Chem-E MEE-tis"). Write it as `Chem-E Metis` in scripts; `render.py` respells it for the voice.
 
 1. Write `src/podcast/LNN.txt`: one turn per line, `HOST: …` or `ENGINEER: …`; `HOST[1.1]: …` sets that turn's speed; `||` inserts a short pause.
-2. `bash tools/podcast/get_model.sh` (fetches the model from npm with pinned SHA-256 hashes; cached in `~/.cache/ej-tts`).
-3. `python3 tools/podcast/render.py NN --budget 500` — repeat until it prints `DONE` (it resumes where it stopped). Writes `audio/LNN.mp3` and adds `audio` to `src/LNN.meta.json`.
+2. `bash tools/podcast/get_model.sh` (fetches the model from npm with pinned SHA-256 hashes; cached in `~/.cache/ej-tts`). If it stops on a hash mismatch, skip the audio.
+3. `python3 tools/podcast/render.py NN --budget 480` with a 10-minute timeout — repeat until it prints `DONE` (it resumes where it stopped; exit code 3 means run again). Writes `audio/LNN.mp3` and adds `audio` to `src/LNN.meta.json`.
 4. Rebuild. The page gets a player.
 
 Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move older audio elsewhere before `audio/` passes ~700 MB.
@@ -33,12 +35,12 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 
 1. Save the email body as `src/LNN.email.html` and each inline figure as `src/figs/LNN-attK.png`.
 2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "topic": "Cooling-Tower Performance", "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
-   **Topic (required):** the lesson's title on the site: a plain name for the subject, 2–6 words, specific to this lesson but not a statement or a hook (e.g. "High-Temperature Hydrogen Attack", "Control-Valve Stiction", "Thermal Runaway in Semi-Batch Reactors"). The headline title from the email header becomes the subtitle shown under it (a leading "Topic:" part is dropped when it repeats the topic), and the email's one-line subtitle is kept as `dek` for link previews, the podcast feed and the lesson alert.
-   **Synopsis (required):** two sentences, 55–70 words, plain prose, no equations or symbols. Sentence 1 states the lesson's puzzle or central fact; sentence 2 says what the lesson builds, names the case, and gives its headline result in numbers. Do not list the section names. It is shown under the title as "Synopsis.—". Example (Lesson 06): "Two exchangers on the same crude run 0.8 m/s apart: one loses an eighth of its duty in a year, the other barely fouls. This lesson explains the fouling threshold, why the same deposit hurts a high-coefficient exchanger most, and how the square-root law sets a cleaning interval, which for a hot-end crude exchanger comes out at about every eight to nine months at an opportunity gas value."
+   **Topic (required):** the lesson's title on the site, a plain subject name (wording rules are in the daily lesson task). The headline title from the email header becomes the subtitle shown under it (a leading "Topic:" part is dropped when it repeats the topic), and the email's one-line subtitle is kept as `dek` for link previews, the podcast feed and the lesson alert. The build warns if it is missing.
+   **Synopsis (required):** shown under the title as "Synopsis.—" (wording rules are in the daily lesson task). The build warns if it is missing.
    Reuse existing tag names where they fit so the filter chips stay short.
 3. Write `src/eqs/LNN.tex` with one TeX block per equation box, same order and names as the email.
    The build stops if the count does not match or any TeX fails to compile; fix the .tex file, never the generated page.
-4. Run `python3 tools/build.py` (needs Python `beautifulsoup4` and `markdown`, plus Node; KaTeX is installed from `tools/package-lock.json` on first run).
+4. Run `python3 tools/build.py` (needs Python `beautifulsoup4` and `markdown` — `pip install --break-system-packages` if missing — plus Node; KaTeX is installed from `tools/package-lock.json` on first run). Fix and rerun until it passes with no warnings; each warning names the source file to fix.
 5. Commit everything (sources and built pages) and push to `main`.
 
 Title, subtitle, kicker and read time are taken from the email header, then rearranged by `topic` as above; `subtitle`, `dek`, kicker and read time can be overridden in the meta file.
@@ -81,13 +83,7 @@ Do not show the author's name anywhere on the site.
 
 ## Process flow diagrams (required when a lesson has one)
 
-Draw every PFD with the `anthropic-skills:pfd-generator` skill and save its SVG as the lesson's figure 0. A lesson PFD is generic, so scope it to what the lesson needs:
-- Show only the equipment, streams and instruments the text uses. Every tag in the text appears on the drawing, and every tag on the drawing is mentioned in the text.
-- Show the internals that are the point of the main unit: the fill and spray distribution of a cooling tower, the trays or packing of a column, the tube bundle or passes of an exchanger, the bed of a reactor.
-- Leave out level, analyser and other loops, relief, isolation, standby equipment, chemical dosing and line numbers unless the lesson discusses them, and say so in a one-line note on the sheet.
-- No "NOT FOR CONSTRUCTION" stamp; mark vessel levels HH/H/L/LL rather than an NLL label.
-
-Lesson 09's CT-101 drawing is the reference example.
+Draw every PFD with the `anthropic-skills:pfd-generator` skill and save its SVG as the lesson's figure 0 (`src/figs/LNN-att0.svg`, with the PNG). Scope and drawing rules are in the daily lesson task. Lesson 09's CT-101 drawing is the reference example.
 
 ## Site design (switchable)
 `src/site.json` picks the design the build uses: `"textbook"` (current) or `"classic"` (the original paper-and-grid design).
@@ -103,7 +99,7 @@ Lesson 09's CT-101 drawing is the reference example.
 
 ## Sharpen notes (left margin, required)
 
-`src/side/LNN.json` may hold `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note shows the word Sharpen, the topic (linked) and the publisher. It sits in the left margin beside the first paragraph containing `anchor`, and points to a short refresher on a prerequisite the lesson assumes. Use only high-quality, free sources: university course notes or open textbooks from universities, standards bodies, national labs or government agencies, or an earlier ChE Metis lesson (`"url": "L01.html"`). No blogs, vendor marketing or forums. Two to five per lesson (three to five for new lessons); every lesson has them. No Wikipedia or paywalled pages; open every link before adding it.
+`src/side/LNN.json` holds `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note shows the word Sharpen, the topic (linked) and the publisher, and sits in the left margin beside the first paragraph containing `anchor` (the build warns if the anchor is not found). An earlier lesson is linked as `"url": "L01.html"`. Which sources qualify and how many notes a lesson gets are in the daily lesson task.
 
 ## Colophon (effort ledger, required fields when available)
 
@@ -114,25 +110,9 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 
 ## Notes (Thursdays, required format)
 
-Notes are short pieces published on Thursdays in place of the daily lesson: one quick concept, a 3–5 minute
-read (about 400–550 words) carried by one figure, with its own page, a Notes list on the home page, `notes.html`, and its own
-phone alert. A note is standalone (not tied to the week's lessons) and is fact-checked independently like a
-lesson. It has no podcast and no equations, and exactly one figure (below).
+Notes are short pieces published on Thursdays in place of the daily lesson, with their own page, a Notes list on the home page, `notes.html` and their own phone alert. What a Note contains and how it is written and fact-checked are in the Thursday Note task; `src/notes/N001.json` is the worked example.
 
-- Source: `src/notes/NNN.json` (three-digit number, starting at `N001.json`). Fields:
-  `number`, `date`, `title`, `subtitle` (one line: the question the note answers), `tags` (reuse lesson tags),
-  `body` (Markdown: the plain explanation in short paragraphs, citations inline as `[1]`), `field` (Markdown:
-  one field sign or practical rule, shown in the "On the Plant" box), `figure` (`{"file", "alt", "caption",
-  "credit"}`, the file in `src/notes/`), `references` (`[{"text", "url"}]`,
-  numbered in order), `sources_consulted`, `fact_check` `{checked, corrected, removed}`, `fact_checked`, and
-  `tokens` `{fact_check, input, output}` as for lessons (never estimated; leave out what was not reported).
-- `python3 tools/build.py` writes `notes/NNN.html`, `notes.html`, `notes.json` and the home-page section.
-- Alerts: the alert service reads `notes.json` and sends each new note once (title "Note N · title"); its
-  status shows `note.lastsend` and `note.delivery`.
-- Reading time is computed from the text; the page shows sources, the fact-check tally and the token line.
-- Figure (one per note, required): it carries the idea, and the caption explains how to read it. Either draw it
-  for the note with `tools/figstyle.py` as `src/notes/NNN-fig1.svg` (about 5.4 × 4.6 in, text at least 12 pt so it
-  reads on a phone), from data or definitions in a cited credible source, with a credit such as "Drawn for this
-  note after <source> [n]"; or use a public-domain image from a government body (for example the US Chemical
-  Safety Board, DOE, NIST or NASA), saved in `src/notes/` with a credit naming the agency. Never copy a
-  copyrighted figure or photo.
+- Source: `src/notes/NNN.json` (three-digit number, starting at `N001.json`). Fields: `number`, `date`, `title`, `subtitle`, `tags`, `body` (Markdown, citations inline as `[1]`), `field` (Markdown, shown in the "On the Plant" box), `figure` (`{"file", "alt", "caption", "credit"}`, the file in `src/notes/`), `references` (`[{"text", "url"}]`, numbered in order), `sources_consulted`, `fact_check` `{checked, corrected, removed}`, `fact_checked`, and `tokens` `{fact_check, input, output}` as for lessons (never estimated; leave out what was not reported).
+- Figure: drawn with `tools/figstyle.py` as `src/notes/NNN-fig1.svg`, or a public-domain image saved in `src/notes/`.
+- `python3 tools/build.py` writes `notes/NNN.html`, `notes.html`, `notes.json` and the home-page section. Reading time is computed from the text; the page shows sources, the fact-check tally and the token line.
+- Alerts: the alert service reads `notes.json` and sends each new note once (title "Note N · title"); its status shows `note.lastsend` and `note.delivery`.
