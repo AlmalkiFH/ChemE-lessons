@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 13 — Below the Curve, Still Cracking: High-Temperature Hydrogen Attack and the Nelson Curve</title>
+<meta name="description" content="How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry&#x27;s safe-operating line says it should not, and how an engineer decides what to do with old carbon steel in hydrogen service.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 13 — Below the Curve, Still Cracking: High-Temperature Hydrogen Attack and the Nelson Curve"><meta property="og:description" content="How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry&#x27;s safe-operating line says it should not, and how an engineer decides what to do with old carbon steel in hydrogen service."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L13.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=943b62db">
+</head>
+<body class="lesson ink" data-lesson="13">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L13</span><span class="tb-sec" id="tb-sec">Below the Curve, Still Cracking: High-Temperature Hydrogen Attack and the Nelson Curve</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XIII</p>
+<p class="area">Materials</p>
+<h1>Below the Curve, Still Cracking: High-Temperature Hydrogen Attack and the Nelson Curve</h1>
+<p class="dek-sub">How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry&#x27;s safe-operating line says it should not, and how an engineer decides what to do with old carbon steel in hydrogen service.</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—Hot hydrogen slips into ordinary steel and reacts with its carbon to make methane that cannot get out, so the metal cracks from the inside with no warning on any trend. This lesson explains why the methane push rises with the square of hydrogen partial pressure while temperature sets its pace, why an exchanger cracked where the industry&#x27;s chart said it was safe, and how to judge old carbon steel.</p>
+<p class="facts">Published 9 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 22 sources consulted</a> · <a href="#references">9 cited sources</a> · 5 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/><path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button><span class="ep-label">Listen</span><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="658" aria-valuenow="0"><span class="ep-fill"></span></span><span class="ep-time">10:58</span><button class="rate" type="button" aria-label="Playback speed">1×</button><audio id="ep" preload="none" src="../audio/L13.mp3?v=47a5a6c0"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#case-history">§ 4 Case History</a></li><li><a href="#where-the-rule-breaks">§ 5 Where the Rule Breaks</a></li><li><a href="#measurement-and-data">§ 6 Measurement and Data</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#case-history">Case History</a></li><li><a href="#where-the-rule-breaks">Where the Rule Breaks</a></li><li><a href="#measurement-and-data">Measurement and Data</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">Refineries and chemical plants push hydrogen through hot equipment every day: hydrotreaters that strip sulphur from fuels, hydrocrackers, ammonia and methanol plants. Most of that equipment is steel, and steel is iron with a little carbon in it. Some of the carbon sits in hard particles called carbides, which give the steel much of its strength.</p><aside class="gloss"><b>high-temperature hydrogen attack</b> Damage in which hydrogen dissolved in hot steel reacts with the carbon in its carbides to form methane, whose trapped pockets grow into fissures and cracks.</aside><p>Hot hydrogen does not stay on the inside surface of a pipe or vessel. At the wall the molecules split into single atoms, which are small enough to slip between the iron atoms and wander through the metal. Inside, where they meet carbon, they combine with it to make methane. A methane molecule is far too big to wander back out, so it stays where it formed, in tiny pockets along the boundaries between the steel's grains. More methane keeps arriving, the pockets swell, join up and become cracks. The steel is eaten from the inside while its surfaces look perfect. This is <strong>high-temperature hydrogen attack (HTHA)</strong>.</p><p>Think of a cellar with a narrow door. Small visitors slip in easily, and inside each one links arms with a resident who was already there; linked together, the pair is too wide to leave through the door. Visitors keep arriving, the pairs pile up, and the cellar fills until the walls bulge. Hydrogen atoms are the visitors, carbon is the resident, and methane is the pair that cannot get out.</p><aside class="gloss"><b>Nelson curve</b> An API RP 941 chart line, drawn from plant experience, giving for each steel the temperature and hydrogen partial pressure below which attack has not been reported.</aside><aside class="gloss"><b>post-weld heat treatment</b> A controlled reheating of a finished weld that relaxes residual stresses and tempers hard heat-affected zones.</aside><p>Four terms carry the lesson. The <strong>hydrogen partial pressure</strong> is the share of the total gas pressure that is due to hydrogen. The <strong>carbide</strong> is the carbon-rich particle the hydrogen attacks. <strong>Post-weld heat treatment (PWHT)</strong> is a controlled reheating of a finished weld to relax its locked-in stresses. The <strong>Nelson curve</strong> is the industry chart, published by the American Petroleum Institute (API), that marks for each steel a line of temperature and hydrogen partial pressure drawn just below the conditions where attack has been reported in service.</p><p>The lesson follows one chain: how much hydrogen gets in sets how much methane can form, temperature sets how fast it happens, and stress at welds sets where the cracks appear first. It will show why each link matters, and why a chart built from experience can only be as good as that experience.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>On 2 April 2010 a heat exchanger shell burst at the Tesoro refinery in Anacortes, Washington, and seven people died. The shell, E-6600E, was carbon steel, about 38 years in hydrogen service on the naphtha hydrotreater, with a design basis of 504 °F (262 °C) and 291 psia (20.1 bar) of hydrogen.</p><p>Its designers chose carbon steel because its design conditions sat below the carbon steel Nelson curve, the line on the chart meant to separate safe from unsafe. When the US Chemical Safety and Hazard Investigation Board (CSB) later reconstructed its temperatures, it found something stranger. The hottest section of the shell, the one estimated to run at times above the curve, had no attack found in it. The damage was in the cooler sections, and it reached spots the investigators estimated had run up to 120 °F (about 67 K) below the curve.</p><p>How can steel be eaten where the rule says it is safe and stay sound where the rule says it is not?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="brush"><b>Sharpen</b><a href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Chem1_(Lower)/06%3A_Properties_of_Gases/6.03%3A_Dalton's_Law" rel="noopener noreferrer" target="_blank" title="6.3: Dalton's Law. How each gas in a mixture carries its own share of the total pressure.">Partial pressure</a><span class="b-src">Chemistry LibreTexts</span></aside><p>Start with what reaches the steel. In a gas mixture each component pushes with its own share of the pressure, so the pressure that drives hydrogen into the wall is its partial pressure, not the total:</p><aside class="gloss eqnote">Hydrogen Partial Pressure</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub><mo>=</mo><msub><mi>y</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub><mtext> </mtext><mi>P</mi></mrow><annotation encoding="application/x-tex">p_{\text{H}_2} = y_{\text{H}_2}\,P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9334em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub></mrow><annotation encoding="application/x-tex">p_{\text{H}_2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">hydrogen partial pressure</span><span class="w-unit">, bar a</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub></mrow><annotation encoding="application/x-tex">y_{\text{H}_2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mole fraction of hydrogen in the gas or vapour phase</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">total pressure</span><span class="w-unit">, bar a</span>.</div></div></div><p>That is why the Nelson curve is drawn against hydrogen partial pressure and not against total pressure: a 33 bar a recycle gas that is 80 % hydrogen pushes as hard as pure hydrogen at 26 bar a.</p><aside class="brush"><b>Sharpen</b><a href="https://faculty.sites.iastate.edu/tec/files/inline-files/L12%20%26%20L13%20-%20Diffusion%201.pdf" rel="noopener noreferrer" target="_blank" title="MAT E 2150 Diffusion 1 (interstitial diffusion). Why small atoms such as hydrogen and carbon move quickly through iron.">Interstitial diffusion</a><span class="b-src">Iowa State University</span></aside><p>Once inside, hydrogen atoms travel between the iron atoms. This kind of movement, through the gaps of the crystal rather than by swapping places with its atoms, is fast, which is why hydrogen soaks through a thick wall in a working plant. The hydrogen concentration falls from the process side, where it enters, to the outer surface, where it escapes back to air, so the inner part of the wall feels the strongest push.</p><aside class="gloss"><b>cementite</b> Iron carbide, Fe3C, the plain carbide in carbon steel and the one hydrogen attacks most readily.</aside><aside class="brush"><b>Sharpen</b><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Equilibria/Chemical_Equilibria/Kp" rel="noopener noreferrer" target="_blank" title="Kp. Writing an equilibrium constant from partial pressures raised to their coefficients.">Kp with partial pressures</a><span class="b-src">Chemistry LibreTexts</span></aside><p>Inside the steel the hydrogen meets carbon. The carbon comes from the carbides, and the reaction is the one written for the plain iron carbide of carbon steel, cementite: Fe3C + 2 H2 ⇌ 3 Fe + CH4. Methane molecules are too large to diffuse back out of the steel <a class="cite" href="#ref-5">5</a>, so in each pocket the reaction runs towards equilibrium, and the equilibrium sets how hard the methane pushes on the walls of its pocket:</p><aside class="gloss eqnote">Methane Equilibrium</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mtext>CH</mtext><mn>4</mn></msub></msub><mo>=</mo><mi>K</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mtext>  </mtext><msub><mi>a</mi><mtext>C</mtext></msub><mtext>  </mtext><msubsup><mi>p</mi><msub><mtext>H</mtext><mn>2</mn></msub><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">p_{\text{CH}_4} = K(T)\;a_{\text{C}}\;p_{\text{H}_2}^{2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">CH</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2112em;vertical-align:-0.3471em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">C</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3471em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mtext>CH</mtext><mn>4</mn></msub></msub></mrow><annotation encoding="application/x-tex">p_{\text{CH}_4}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">CH</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">methane pressure the reaction can build in a pocket</span><span class="w-unit">, bar a</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> = </span><span class="w-def">equilibrium constant of C + 2 H₂ ⇌ CH₄ at the metal temperature</span><span class="w-unit">, bar⁻¹</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = </span><span class="w-def">metal temperature</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mtext>C</mtext></msub></mrow><annotation encoding="application/x-tex">a_{\text{C}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">C</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">activity of carbon, set by how stable the carbide holding it is</span>.</div></div></div><p>Read it in four parts. Hydrogen enters squared, because two hydrogen molecules make each methane molecule: double the hydrogen partial pressure and the pressure inside the pockets can rise fourfold. The carbon activity is high for the loosely held carbon of cementite and much lower for the tightly held carbon of chromium, molybdenum and vanadium carbides; that term is the main reason alloy steels resist attack, though heat treatment and microstructure matter too <a class="cite" href="#ref-5">5</a>. The equation says nothing about time: it tells you how hard the methane can push, not how fast the pockets fill. And K(T) actually falls as the metal gets hotter, because forming methane releases heat, so the damage that grows with temperature is a matter of rate, not of a bigger push. Treat it as a guide to scaling: at the hundreds to thousands of bar that pockets can reach, real gas behaviour replaces the simple pressures.</p><p>How big is the square law? After the Tesoro investigation the CSB proposed that carbon steel should not be used above 50 psia (3.4 bar) of hydrogen at more than 400 °F (204 °C); Tesoro's design basis was 291 psia. That is 5.8 times the hydrogen and, by Equation 2, about 34 times the methane push at the same temperature (Figure 1).</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 1" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.915273 281.520898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-09T03:23:46.788207</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L13f0-figure_1">
+<g id="L13f0-patch_1">
+<path d="M 0 281.520898 
+L 511.915273 281.520898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f0-axes_1">
+<g id="L13f0-patch_2">
+<path d="M 44.502148 239.88 
+L 496.594648 239.88 
+L 496.594648 12.62877 
+L 44.502148 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f0-matplotlib.axis_1">
+<g id="L13f0-xtick_1">
+<g id="L13f0-line2d_1">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 239.88 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L13f0-m10a80e8740" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 254.857539)" x="44.502148" y="254.857539">0</text>
+</g>
+</g>
+<g id="L13f0-xtick_2">
+<g id="L13f0-line2d_3">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 119.850898 239.88 
+L 119.850898 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="119.850898" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 119.850898 254.857539)" x="119.850898" y="254.857539">5</text>
+</g>
+</g>
+<g id="L13f0-xtick_3">
+<g id="L13f0-line2d_5">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 195.199648 239.88 
+L 195.199648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="195.199648" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 195.199648 254.857539)" x="195.199648" y="254.857539">10</text>
+</g>
+</g>
+<g id="L13f0-xtick_4">
+<g id="L13f0-line2d_7">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 270.548398 239.88 
+L 270.548398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="270.548398" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 270.548398 254.857539)" x="270.548398" y="254.857539">15</text>
+</g>
+</g>
+<g id="L13f0-xtick_5">
+<g id="L13f0-line2d_9">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 345.897148 239.88 
+L 345.897148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="345.897148" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 345.897148 254.857539)" x="345.897148" y="254.857539">20</text>
+</g>
+</g>
+<g id="L13f0-xtick_6">
+<g id="L13f0-line2d_11">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 421.245898 239.88 
+L 421.245898 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="421.245898" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 421.245898 254.857539)" x="421.245898" y="254.857539">25</text>
+</g>
+</g>
+<g id="L13f0-xtick_7">
+<g id="L13f0-line2d_13">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 496.594648 239.88 
+L 496.594648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.594648" xlink:href="#L13f0-m10a80e8740" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.594648 254.857539)" x="496.594648" y="254.857539">30</text>
+</g>
+</g>
+<g id="L13f0-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 270.548398 270.118203)" x="270.548398" y="270.118203">Hydrogen partial pressure, bar a</text>
+</g>
+</g>
+<g id="L13f0-matplotlib.axis_2">
+<g id="L13f0-ytick_1">
+<g id="L13f0-line2d_15">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 239.88 
+L 496.594648 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L13f0-m8a4cf03040" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="239.88"></use>
+</g>
+</g>
+<g id="L13f0-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 243.86877)" x="37.502148" y="243.86877">0</text>
+</g>
+</g>
+<g id="L13f0-ytick_2">
+<g id="L13f0-line2d_17">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 211.473596 
+L 496.594648 211.473596 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="211.473596"></use>
+</g>
+</g>
+<g id="L13f0-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 215.462366)" x="37.502148" y="215.462366">10</text>
+</g>
+</g>
+<g id="L13f0-ytick_3">
+<g id="L13f0-line2d_19">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 183.067192 
+L 496.594648 183.067192 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="183.067192"></use>
+</g>
+</g>
+<g id="L13f0-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 187.055962)" x="37.502148" y="187.055962">20</text>
+</g>
+</g>
+<g id="L13f0-ytick_4">
+<g id="L13f0-line2d_21">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 154.660789 
+L 496.594648 154.660789 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="154.660789"></use>
+</g>
+</g>
+<g id="L13f0-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 158.649558)" x="37.502148" y="158.649558">30</text>
+</g>
+</g>
+<g id="L13f0-ytick_5">
+<g id="L13f0-line2d_23">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 126.254385 
+L 496.594648 126.254385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="126.254385"></use>
+</g>
+</g>
+<g id="L13f0-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 130.243154)" x="37.502148" y="130.243154">40</text>
+</g>
+</g>
+<g id="L13f0-ytick_6">
+<g id="L13f0-line2d_25">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 97.847981 
+L 496.594648 97.847981 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="97.847981"></use>
+</g>
+</g>
+<g id="L13f0-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 101.83675)" x="37.502148" y="101.83675">50</text>
+</g>
+</g>
+<g id="L13f0-ytick_7">
+<g id="L13f0-line2d_27">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 69.441577 
+L 496.594648 69.441577 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="69.441577"></use>
+</g>
+</g>
+<g id="L13f0-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 73.430347)" x="37.502148" y="73.430347">60</text>
+</g>
+</g>
+<g id="L13f0-ytick_8">
+<g id="L13f0-line2d_29">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 41.035173 
+L 496.594648 41.035173 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="41.035173"></use>
+</g>
+</g>
+<g id="L13f0-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 45.023943)" x="37.502148" y="45.023943">70</text>
+</g>
+</g>
+<g id="L13f0-ytick_9">
+<g id="L13f0-line2d_31">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 12.62877 
+L 496.594648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f0-m8a4cf03040" y="12.62877"></use>
+</g>
+</g>
+<g id="L13f0-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 16.617539)" x="37.502148" y="16.617539">80</text>
+</g>
+</g>
+<g id="L13f0-text_18">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 126.254385)" x="17.378203" y="126.254385">Relative to the value at 50 psia</text>
+</g>
+</g>
+<g id="L13f0-line2d_33">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 239.88 
+L 496.594648 215.160006 
+L 496.594648 215.160006 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_34">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 44.502148 239.88 
+L 55.086254 239.762094 
+L 65.670359 239.408378 
+L 76.254464 238.81885 
+L 86.83857 237.993512 
+L 97.422675 236.932362 
+L 108.006781 235.635401 
+L 118.590886 234.102629 
+L 129.174991 232.334046 
+L 139.759097 230.329653 
+L 150.343202 228.089448 
+L 160.927307 225.613432 
+L 171.511413 222.901605 
+L 182.095518 219.953966 
+L 192.679623 216.770517 
+L 203.263729 213.351257 
+L 213.847834 209.696186 
+L 224.431939 205.805303 
+L 235.016045 201.67861 
+L 245.60015 197.316106 
+L 256.184255 192.71779 
+L 266.768361 187.883664 
+L 277.352466 182.813726 
+L 287.936572 177.507978 
+L 298.520677 171.966418 
+L 309.104782 166.189047 
+L 319.688888 160.175866 
+L 330.272993 153.926873 
+L 340.857098 147.442069 
+L 351.441204 140.721454 
+L 362.025309 133.765028 
+L 372.609414 126.572791 
+L 384.705535 118.064344 
+L 396.801655 109.247898 
+L 408.897776 100.123454 
+L 420.993896 90.691012 
+L 433.090016 80.950572 
+L 445.186137 70.902134 
+L 457.282257 60.545698 
+L 469.378378 49.881263 
+L 481.474498 38.908831 
+L 493.570618 27.6284 
+L 496.594648 24.760168 
+L 496.594648 24.760168 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-line2d_35">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 96.453303 239.88 
+L 96.453303 12.62877 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.4"></path>
+</g>
+<g id="L13f0-line2d_36">
+<path clip-path="url(#L13f0-pd762b9b5e9)" d="M 346.857869 239.88 
+L 346.857869 12.62877 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L13f0-line2d_37">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L13f0-md5654c389d" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L13f0-pd762b9b5e9)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="346.857869" xlink:href="#L13f0-md5654c389d" y="143.660693"></use>
+</g>
+</g>
+<g id="L13f0-patch_3">
+<path d="M 44.502148 239.88 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-patch_4">
+<path d="M 44.502148 239.88 
+L 496.594648 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-text_19">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(105.495153 202.311502)">CSB limit</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(105.495153 214.314237)">50 psia (3.4 bar)</text>
+</g>
+<g id="L13f0-text_20">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(355.899719 108.932835)">Tesoro design</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(355.899719 120.93557)">291 psia (20.1 bar)</text>
+</g>
+<g id="L13f0-legend_1">
+<g id="L13f0-line2d_38">
+<path d="M 53.052148 25.072285 
+L 62.552148 25.072285 
+L 72.052148 25.072285 
+" style="fill: none; stroke: #4a5561; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 28.397285)" x="79.652148" y="28.397285">Hydrogen partial pressure (× the 50 psia level)</text>
+</g>
+<g id="L13f0-line2d_39">
+<path d="M 53.052148 39.323027 
+L 62.552148 39.323027 
+L 72.052148 39.323027 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L13f0-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 42.648027)" x="79.652148" y="42.648027">Methane driving pressure, square law (× its value at 50 psia)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L13f0-pd762b9b5e9">
+<rect height="227.25123" width="452.0925" x="44.502148" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—Hydrogen partial pressure and the square-law methane driving pressure, both relative to their values at 50 psia. At Tesoro's design basis of 291 psia the hydrogen is 5.8 times higher and the methane push about 34 times. Drawn for this lesson from Equation 2 with temperature and carbon activity held constant.</figcaption></figure><aside class="brush"><b>Sharpen</b><a href="L04.html" title="Lesson 04: Why Colder Can Be Deadlier. An earlier lesson on how steeply reaction rate climbs with temperature.">Rates and temperature</a><span class="b-src">ChE Mētis</span></aside><p>Temperature does the rest. The reaction, the movement of hydrogen and carbon, and the slow creep that lets a pocket grow all speed up steeply with temperature, the way most chemical rates do. Below roughly 200 °C they are too slow to matter in a plant's life; well above it they are not. An early survey of plant experience found coarse-grained carbon steel attacked slightly in long exposure at about 390 °F (199 °C) and usually severely at 570 °F (299 °C) and above <a class="cite" href="#ref-7">7</a>. So the Nelson curve is really a rate boundary: the line where, in the plants that reported, attack became noticeable over their years of service.</p><p>Now the Puzzle's two halves. The hottest section first. It was the only part of the shell lined on the inside with stainless steel, which hydrogen crosses far more slowly than carbon steel; the CSB judged that the lining cut the hydrogen reaching the carbon steel behind it and probably spared it <a class="cite" href="#ref-1">1</a>. By Equation 1 and the square law, a lower hydrogen pressure at the carbon steel means a much smaller methane push. The rule was right about that section; the steel was not bare.</p><aside class="brush"><b>Sharpen</b><a href="https://www.doitpoms.ac.uk/tlplib/diffusion/temperature.php" rel="noopener noreferrer" target="_blank" title="Diffusion: Temperature Effects. How an activation energy turns a few kelvin into a large change in rate.">Arrhenius temperature dependence</a><span class="b-src">University of Cambridge (DoITPoMS)</span></aside><p>The other half is harder: bare carbon steel cracked below the curve, and not only at its hottest point. Put a number on how steeply temperature should have protected the colder parts. With an activation energy of 100 kJ/mol, an illustrative value for a thermally activated process of this kind, the rate near 260 °C doubles about every 16 to 17 K, and a spot 67 K colder runs at about one twenty-fourth of the rate (Figure 2). Even with half that activation energy it would run at one fifth. If temperature were the whole story, the coldest damaged spots should have lasted many times longer than the hottest unclad weld, which the CSB estimated ran just below the curve and was badly attacked <a class="cite" href="#ref-1">1</a>.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="274.321719pt" role="img" version="1.1" viewbox="0 0 503.150876 274.321719" width="503.150876pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-09T03:23:47.153049</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L13f1-figure_1">
+<g id="L13f1-patch_1">
+<path d="M 0 274.321719 
+L 503.150876 274.321719 
+L 503.150876 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f1-axes_1">
+<g id="L13f1-patch_2">
+<path d="M 55.815898 232.68082 
+L 494.510876 232.68082 
+L 494.510876 22.618359 
+L 55.815898 22.618359 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f1-matplotlib.axis_1">
+<g id="L13f1-xtick_1">
+<g id="L13f1-line2d_1">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 102.344154 232.68082 
+L 102.344154 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L13f1-mc7307c76bb" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="102.344154" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 102.344154 247.658359)" x="102.344154" y="247.658359">160</text>
+</g>
+</g>
+<g id="L13f1-xtick_2">
+<g id="L13f1-line2d_3">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 155.519302 232.68082 
+L 155.519302 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="155.519302" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 155.519302 247.658359)" x="155.519302" y="247.658359">180</text>
+</g>
+</g>
+<g id="L13f1-xtick_3">
+<g id="L13f1-line2d_5">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 208.694451 232.68082 
+L 208.694451 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="208.694451" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 208.694451 247.658359)" x="208.694451" y="247.658359">200</text>
+</g>
+</g>
+<g id="L13f1-xtick_4">
+<g id="L13f1-line2d_7">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 261.8696 232.68082 
+L 261.8696 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="261.8696" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 261.8696 247.658359)" x="261.8696" y="247.658359">220</text>
+</g>
+</g>
+<g id="L13f1-xtick_5">
+<g id="L13f1-line2d_9">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 315.044749 232.68082 
+L 315.044749 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="315.044749" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 315.044749 247.658359)" x="315.044749" y="247.658359">240</text>
+</g>
+</g>
+<g id="L13f1-xtick_6">
+<g id="L13f1-line2d_11">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 368.219897 232.68082 
+L 368.219897 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="368.219897" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 368.219897 247.658359)" x="368.219897" y="247.658359">260</text>
+</g>
+</g>
+<g id="L13f1-xtick_7">
+<g id="L13f1-line2d_13">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 421.395046 232.68082 
+L 421.395046 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="421.395046" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 421.395046 247.658359)" x="421.395046" y="247.658359">280</text>
+</g>
+</g>
+<g id="L13f1-xtick_8">
+<g id="L13f1-line2d_15">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 474.570195 232.68082 
+L 474.570195 22.618359 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="474.570195" xlink:href="#L13f1-mc7307c76bb" y="232.68082"></use>
+</g>
+</g>
+<g id="L13f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 474.570195 247.658359)" x="474.570195" y="247.658359">300</text>
+</g>
+</g>
+<g id="L13f1-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 275.163387 262.919023)" x="275.163387" y="262.919023">Metal temperature, °C</text>
+</g>
+</g>
+<g id="L13f1-matplotlib.axis_2">
+<g id="L13f1-ytick_1">
+<g id="L13f1-line2d_17">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 55.815898 188.398084 
+L 494.510876 188.398084 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L13f1-m4dc7a3d0ad" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L13f1-m4dc7a3d0ad" y="188.398084"></use>
+</g>
+</g>
+<g id="L13f1-text_10">
+<g style="fill: #4a5561" transform="translate(24.140898 193.333084)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">−</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="19.619824" y="-4.542187">2</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_2">
+<g id="L13f1-line2d_19">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 55.815898 129.289187 
+L 494.510876 129.289187 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L13f1-m4dc7a3d0ad" y="129.289187"></use>
+</g>
+</g>
+<g id="L13f1-text_11">
+<g style="fill: #4a5561" transform="translate(24.140898 134.171687)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">−</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="19.619824" y="-4.640625">1</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_3">
+<g id="L13f1-line2d_21">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 55.815898 70.18029 
+L 494.510876 70.18029 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L13f1-m4dc7a3d0ad" y="70.18029"></use>
+</g>
+</g>
+<g id="L13f1-text_12">
+<g style="fill: #4a5561" transform="translate(30.335898 75.11529)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">0</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_4">
+<g id="L13f1-line2d_23">
+<defs>
+<path d="M 0 0 
+L -2 0 
+" id="L13f1-m64e192975b" style="stroke: #4a5561; stroke-width: 0.6"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="229.71343"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_5">
+<g id="L13f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="219.30487"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_6">
+<g id="L13f1-line2d_25">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="211.919879"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_7">
+<g id="L13f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="206.191635"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_8">
+<g id="L13f1-line2d_27">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="201.511319"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_9">
+<g id="L13f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="197.554168"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_10">
+<g id="L13f1-line2d_29">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="194.126328"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_11">
+<g id="L13f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="191.102759"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_12">
+<g id="L13f1-line2d_31">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="170.604533"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_13">
+<g id="L13f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="160.195973"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_14">
+<g id="L13f1-line2d_33">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="152.810982"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_15">
+<g id="L13f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="147.082738"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_16">
+<g id="L13f1-line2d_35">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="142.402422"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_17">
+<g id="L13f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="138.445271"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_18">
+<g id="L13f1-line2d_37">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="135.017431"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_19">
+<g id="L13f1-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="131.993862"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_20">
+<g id="L13f1-line2d_39">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="111.495636"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_21">
+<g id="L13f1-line2d_40">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="101.087076"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_22">
+<g id="L13f1-line2d_41">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="93.702085"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_23">
+<g id="L13f1-line2d_42">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="87.973841"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_24">
+<g id="L13f1-line2d_43">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="83.293525"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_25">
+<g id="L13f1-line2d_44">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="79.336374"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_26">
+<g id="L13f1-line2d_45">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="75.908534"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_27">
+<g id="L13f1-line2d_46">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="72.884965"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_28">
+<g id="L13f1-line2d_47">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="52.386739"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_29">
+<g id="L13f1-line2d_48">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="41.978179"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_30">
+<g id="L13f1-line2d_49">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="34.593188"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_31">
+<g id="L13f1-line2d_50">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="28.864944"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-ytick_32">
+<g id="L13f1-line2d_51">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L13f1-m64e192975b" y="24.184628"></use>
+</g>
+</g>
+</g>
+<g id="L13f1-text_13">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 127.64959)" x="17.378203" y="127.64959">Relative rate (log scale)</text>
+</g>
+</g>
+<g id="L13f1-line2d_52">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 75.756579 223.132527 
+L 90.428652 213.739099 
+L 106.43455 203.763732 
+L 122.440447 194.060891 
+L 138.446345 184.61956 
+L 154.452243 175.429305 
+L 170.45814 166.480244 
+L 187.797863 157.046749 
+L 205.137585 147.874048 
+L 222.477307 138.951474 
+L 239.81703 130.268932 
+L 258.490577 121.17599 
+L 277.164124 112.339065 
+L 295.837671 103.747493 
+L 314.511219 95.391196 
+L 334.518591 86.688283 
+L 354.525963 78.23344 
+L 374.533335 70.016208 
+L 395.874532 61.501942 
+L 417.215728 53.235481 
+L 438.556925 45.206161 
+L 459.898122 37.403924 
+L 474.570195 32.166653 
+L 474.570195 32.166653 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-line2d_53">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 374.128247 232.68082 
+L 374.128247 22.618359 
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #1f1d1a; stroke-width: 1.2"></path>
+</g>
+<g id="L13f1-line2d_54">
+<path clip-path="url(#L13f1-p15b52baa44)" d="M 196.877751 232.68082 
+L 196.877751 22.618359 
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.2"></path>
+</g>
+<g id="L13f1-line2d_55">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L13f1-ma4b2d2cd54" style="stroke: #d9822b"></path>
+</defs>
+<g clip-path="url(#L13f1-p15b52baa44)">
+<use style="fill: #d9822b; stroke: #d9822b" x="196.877751" xlink:href="#L13f1-ma4b2d2cd54" y="152.211658"></use>
+</g>
+</g>
+<g id="L13f1-patch_3">
+<path d="M 55.815898 232.68082 
+L 55.815898 22.618359 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-patch_4">
+<path d="M 55.815898 232.68082 
+L 494.510876 232.68082 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f1-text_14">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 384.172442 105.767392)" x="384.172442" y="105.767392">reference: 262 °C = 1</text>
+</g>
+<g id="L13f1-patch_5">
+<path d="M 154.649892 125.354988 
+Q 174.919728 138.246485 195.189565 151.137981 
+" style="fill: none; stroke: #d9822b; stroke-linecap: round"></path>
+</g>
+<g id="L13f1-text_15">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(75.756579 106.877893)">67 K colder:</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(75.756579 118.880627)">about 1/24 of the rate</text>
+</g>
+<g id="L13f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 275.163387 16.618359)" x="275.163387" y="16.618359">Illustrative thermally activated rate, activation energy 100 kJ/mol</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L13f1-p15b52baa44">
+<rect height="210.062461" width="438.694977" x="55.815898" y="22.618359"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—How steeply a thermally activated rate falls with temperature, for an illustrative activation energy of 100 kJ/mol, relative to its value at 262 °C (Tesoro's design basis). A spot 67 K colder runs at about 1/24 of the rate. Illustrative, not a damage model.</figcaption></figure><aside class="gloss"><b>heat-affected zones</b> The bands of base metal beside a weld whose microstructure and hardness were changed by the welding heat without being melted.</aside><p>They did not, so something else was at work, and it is where the pockets form and grow. A pocket grows when the methane inside pushes harder than the surrounding metal resists, and any stress already pulling on that metal helps it open. Welds left without post-weld heat treatment keep high residual stresses and hard heat-affected zones, the band of steel beside the weld whose structure the welding heat changed. The UK Health and Safety Executive (HSE) notes that attack is particularly acute where welds are not stress relieved <a class="cite" href="#ref-3">3</a>. At Tesoro the attack sat in exactly those zones, after 38 years of exposure <a class="cite" href="#ref-1">1</a>. Equation 2 sets how hard the methane pushes; temperature sets how fast; the weld decides where the steel gives way first, and time decides when.</p><h2 id="case-history"><span class="secno">§ 4</span><span class="sectitle">Case History</span></h2><p>At about 12:30 a.m. on 2 April 2010, operators at Tesoro's Anacortes refinery were bringing a bank of three heat exchanger shells (A, B, C) back into service after cleaning, while a parallel bank (D, E, F) stayed on line <a class="cite" href="#ref-1">1</a>. The middle shell of the running bank, E-6600E, split open at its weld seams and released hydrogen and naphtha at more than 500 °F; the mixture ignited, and the fire burned for more than three hours. A shift supervisor and six operators died <a class="cite" href="#ref-1">1</a>.</p><p>The shell had been built in 1971 from SA-515-70 carbon steel and had run about 38 years. Only its hottest section had a stainless-steel lining on the process side; the rest was bare carbon steel, and the shell welds had not been post-weld heat treated, although some thicker components had been <a class="cite" href="#ref-1">1</a>. Laboratory examination, reviewed by the National Institute of Standards and Technology (NIST), found high-temperature hydrogen attack in the heat-affected zones next to the welds and along the weld boundaries, not in the plain plate away from them; NIST judged that without that damage the shell was unlikely to have ruptured under the start-up conditions <a class="cite" href="#ref-1">1</a>. The sister shell B, examined afterwards, had a crack in a circumferential weld zone running more than half way round the shell and more than a third of the way through the wall <a class="cite" href="#ref-1">1</a>.</p><p>Nobody had measured the shell's temperatures: there were no temperature instruments on shells B and E, and the CSB had to estimate them with a process simulation <a class="cite" href="#ref-1">1</a>. Tesoro's own procedure called for an HTHA inspection only if operating conditions came within 25 °F or 25 psia of the Nelson curve, a judgement that could not be made without measured temperatures, and shells B and E were never inspected for HTHA <a class="cite" href="#ref-1">1</a>.</p><p>The CSB's findings went beyond one refinery. It found the carbon steel Nelson curve inaccurate and unable to be relied on, noted at least eight recent refinery incidents where attack was reported below it, and recommended that API forbid carbon steel above 400 °F and 50 psia of hydrogen, require inherently safer materials, and require verification of actual operating conditions <a class="cite" href="#ref-1">1</a>. API's eighth edition of its Recommended Practice 941 (API RP 941), published in February 2016, added a separate, lower curve for carbon steel without post-weld heat treatment, drawn below 13 newly reported failures <a class="cite" href="#ref-2">2</a>. The CSB judged that still not enough, because the new curve still allowed operation where Tesoro's shell was damaged, and issued a safety alert with four steps: identify carbon steel in hydrogen service that could harm people if it failed, verify its actual operating conditions, replace carbon steel that runs above 400 °F and 50 psia, and use inherently safer materials such as steels with more chromium and molybdenum <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-6">6</a>. In 2018 the HSE told UK operators that the 2016 edition is relevant good practice for existing plant and that operating above the curve is not acceptable <a class="cite" href="#ref-3">3</a>.</p><h2 id="where-the-rule-breaks"><span class="secno">§ 5</span><span class="sectitle">Where the Rule Breaks</span></h2><p>The Nelson curve is not a law of physics. It is a line drawn on a chart through decades of plant experience: each point is a piece of equipment that was, or was not, attacked, plotted at the temperature and hydrogen partial pressure its owner reported. That origin explains where it breaks.</p><p><strong>The conditions behind it are self-reported and rough.</strong> The CSB found the curves rested on ill-defined, inconsistent conditions reported by operators, that the original data had been lost, and that the reporting form asked only for average and maximum temperatures and a single hydrogen partial pressure <a class="cite" href="#ref-1">1</a>. A curve drawn through uncertain points is uncertain by at least as much.</p><p><strong>It has no clock.</strong> The curve marks where attack appeared within the service lives that were reported; the HSE notes that exposure time is not taken into account <a class="cite" href="#ref-3">3</a>. One engineering consultancy's analysis reads the eighth-edition carbon steel curve as conditions that cause failure after about 20 years <a class="cite" href="#ref-8">8</a>. Tesoro's shell had run 38. Below the curve means slower, not never; a line that is safe for twenty years need not be safe for forty.</p><p><strong>It treated welds as one.</strong> Until 2016 there was a single carbon steel curve; the eighth edition added a separate, lower curve for steel without post-weld heat treatment only after new failures below the old one were reported <a class="cite" href="#ref-2">2</a>. Post-weld heat treatment helps, but the CSB called its benefit modest <a class="cite" href="#ref-1">1</a>. Time-dependent curves fitted to around one hundred case histories, with as-welded and heat-treated versions, have since been developed by consultants for possible inclusion in the standard <a class="cite" href="#ref-9">9</a>.</p><p><strong>It is not a no-attack line.</strong> In the HSE's words, operating close to but beneath the curve still comes at some risk <a class="cite" href="#ref-3">3</a>.</p><p>You notice the rule breaking when several of these stack up on one piece of equipment: carbon steel, welds not heat treated, decades of service, conditions known only from design or simulation, and a margin to the curve that is small compared with the uncertainty in the conditions. That combination described Tesoro's shell.</p><h2 id="measurement-and-data"><span class="secno">§ 6</span><span class="sectitle">Measurement and Data</span></h2><p>Everything in Sections 3 and 5 depends on two numbers, the metal temperature and the hydrogen partial pressure, and in practice both are often estimates.</p><p><strong>Temperature.</strong> Exchanger shells in hydrogen service often have no temperature instrument of their own. Tesoro had one external reading from 1998 <a class="cite" href="#ref-1">1</a>; the CSB had to simulate the rest. A simulation gives a steady design-day picture, but start-ups, end-of-run conditions, bypasses and fouling move temperatures up and down along a shell. A point the model puts 25 °F below the curve may spend periods above it, as Tesoro's hot section did when the exchangers fouled <a class="cite" href="#ref-1">1</a>.</p><p><strong>Hydrogen partial pressure.</strong> Equation 1 is simple, but its inputs vary: hydrogen purity changes with make-up gas and purge rate, and where liquid is present only the vapour composition counts. Tesoro's design figure was 291 psia; a 2008 review of the same exchanger used 240 psia <a class="cite" href="#ref-1">1</a>. By the square law that 51 psia difference is a factor of about 1.5 in the methane push.</p><p><strong>Inspection.</strong> Early HTHA is microscopic. The HSE warns that it is very difficult to diagnose early and may already threaten integrity by the time it is detected, and asks operators to use validated techniques, at least two complementary methods, and to examine all susceptible areas such as welds rather than a sample <a class="cite" href="#ref-3">3</a>. Its research on ultrasonic testing for HTHA sets out the limits of these techniques and the newer ones that may improve detection <a class="cite" href="#ref-4">4</a>. A clean inspection report on a susceptible weld is a weak "not yet detected", not a "not there". The CSB put it more bluntly: inspection results can be unreliable and misleading, and inspection ranks low on the hierarchy of controls <a class="cite" href="#ref-1">1</a>.</p><p><strong>Risk scores.</strong> A risk ranking is only as good as its inputs: when the CSB ran API's risk-based inspection method (API RP 581) on the design conditions, it rated Tesoro's B and E shells as low susceptibility <a class="cite" href="#ref-1">1</a>.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p>HTHA gives no process symptom. Duty, pressure drop and outlet temperatures stay normal until the wall leaks or splits. The field signs are in the records and on the equipment list:</p><ul><li><strong>Material and fabrication:</strong> carbon steel or carbon–half-molybdenum steel in hot hydrogen; welds not post-weld heat treated; fabrication records missing.</li><li><strong>Conditions:</strong> metal above about 204 °C (400 °F) with more than 3.4 bar (50 psia) of hydrogen partial pressure, the line above which the CSB says carbon steel should be replaced; no temperature instrument on the item; temperatures known only from design or a model.</li><li><strong>Exposure:</strong> decades of service; repeated start-ups and end-of-run periods that push the hot end hotter; the hot end of feed–effluent exchanger trains.</li></ul><p>What to check first: list every carbon steel item in hydrogen service above the CSB's 400 °F and 50 psia line; for each, compute the hydrogen partial pressure from the actual vapour composition with Equation 1, measure the metal temperature rather than trust the design sheet, and pull the fabrication record for post-weld heat treatment. Then plot each item on the current Nelson chart for its steel and weld condition, with honest error bars.</p><p>The common misdiagnoses are well worn. "It is below the curve, so it is safe": below the curve is slower, not immune. "We inspected and found nothing": early damage is hard to find. "We'll cut the hydrogen purity a little": the square law helps, but not enough to turn carbon steel into a safe choice. "It runs liquid-full, so there is no hydrogen": dissolved hydrogen still reaches the wall, and API RP 941 has a separate assessment route for liquid service <a class="cite" href="#ref-3">3</a>. "PWHT fixes it": it helps modestly.</p><aside class="gloss"><b>cladding</b> A thin layer of a corrosion-resistant alloy bonded to the inside of a carbon steel wall, such as a stainless steel.</aside><p>The practical rules follow. Operating above the curve for the steel is not acceptable, and any significant excursion should go to a competent materials specialist at the earliest opportunity <a class="cite" href="#ref-3">3</a>. For new equipment, choose steels that resist attack: the CSB cites API's guidance that 300-series stainless steels and 5, 9 and 12 % chromium steels are not susceptible at normal refinery conditions <a class="cite" href="#ref-1">1</a>. A stainless lining protects the steel behind it, as Tesoro's hot section showed, but API RP 941 advises against taking credit for cladding when judging the base steel <a class="cite" href="#ref-1">1</a>. For existing carbon steel above the CSB line, the inherently safer answer is replacement; inspection and tighter operating limits manage the risk until then, they do not remove it <a class="cite" href="#ref-2">2</a>.</p><p><strong>Scenario.</strong> You are the process engineer on a diesel hydrotreater. The hot-end feed–effluent exchanger E-201 (an illustrative case) is carbon steel, built in the 1980s; nobody can find a post-weld heat treatment record for its shell welds; there is no temperature instrument on the shell. The simulation puts the effluent entering the shell at 240 °C, and the recycle gas is 80 % hydrogen at 33 bar a. The unit is due a turnaround in 14 months.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="295.92pt" role="img" version="1.1" viewbox="0 0 511.914336 295.92" width="511.914336pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-09T03:23:46.894634</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L13f2-figure_1">
+<g id="L13f2-patch_1">
+<path d="M 0 295.92 
+L 511.914336 295.92 
+L 511.914336 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f2-axes_1">
+<g id="L13f2-patch_2">
+<path d="M 44.502148 254.28 
+L 493.253398 254.28 
+L 493.253398 12.62877 
+L 44.502148 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L13f2-matplotlib.axis_1">
+<g id="L13f2-xtick_1">
+<g id="L13f2-line2d_1">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 254.28 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L13f2-ma8d2fd32d0" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 269.257539)" x="44.502148" y="269.257539">100</text>
+</g>
+</g>
+<g id="L13f2-xtick_2">
+<g id="L13f2-line2d_3">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 119.294023 254.28 
+L 119.294023 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="119.294023" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 119.294023 269.257539)" x="119.294023" y="269.257539">150</text>
+</g>
+</g>
+<g id="L13f2-xtick_3">
+<g id="L13f2-line2d_5">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 194.085898 254.28 
+L 194.085898 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="194.085898" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 194.085898 269.257539)" x="194.085898" y="269.257539">200</text>
+</g>
+</g>
+<g id="L13f2-xtick_4">
+<g id="L13f2-line2d_7">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 268.877773 254.28 
+L 268.877773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="268.877773" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 268.877773 269.257539)" x="268.877773" y="269.257539">250</text>
+</g>
+</g>
+<g id="L13f2-xtick_5">
+<g id="L13f2-line2d_9">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 343.669648 254.28 
+L 343.669648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="343.669648" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 343.669648 269.257539)" x="343.669648" y="269.257539">300</text>
+</g>
+</g>
+<g id="L13f2-xtick_6">
+<g id="L13f2-line2d_11">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 418.461523 254.28 
+L 418.461523 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="418.461523" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 418.461523 269.257539)" x="418.461523" y="269.257539">350</text>
+</g>
+</g>
+<g id="L13f2-xtick_7">
+<g id="L13f2-line2d_13">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 493.253398 254.28 
+L 493.253398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="493.253398" xlink:href="#L13f2-ma8d2fd32d0" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 493.253398 269.257539)" x="493.253398" y="269.257539">400</text>
+</g>
+</g>
+<g id="L13f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 268.877773 284.517305)" x="268.877773" y="284.517305">Temperature, °C</text>
+</g>
+</g>
+<g id="L13f2-matplotlib.axis_2">
+<g id="L13f2-ytick_1">
+<g id="L13f2-line2d_15">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 254.28 
+L 493.253398 254.28 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L13f2-m654f8b240e" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="254.28"></use>
+</g>
+</g>
+<g id="L13f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 258.26877)" x="37.502148" y="258.26877">0</text>
+</g>
+</g>
+<g id="L13f2-ytick_2">
+<g id="L13f2-line2d_17">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 219.758396 
+L 493.253398 219.758396 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="219.758396"></use>
+</g>
+</g>
+<g id="L13f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 223.747165)" x="37.502148" y="223.747165">5</text>
+</g>
+</g>
+<g id="L13f2-ytick_3">
+<g id="L13f2-line2d_19">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 185.236791 
+L 493.253398 185.236791 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="185.236791"></use>
+</g>
+</g>
+<g id="L13f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 189.225561)" x="37.502148" y="189.225561">10</text>
+</g>
+</g>
+<g id="L13f2-ytick_4">
+<g id="L13f2-line2d_21">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 150.715187 
+L 493.253398 150.715187 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="150.715187"></use>
+</g>
+</g>
+<g id="L13f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 154.703956)" x="37.502148" y="154.703956">15</text>
+</g>
+</g>
+<g id="L13f2-ytick_5">
+<g id="L13f2-line2d_23">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 116.193583 
+L 493.253398 116.193583 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="116.193583"></use>
+</g>
+</g>
+<g id="L13f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 120.182352)" x="37.502148" y="120.182352">20</text>
+</g>
+</g>
+<g id="L13f2-ytick_6">
+<g id="L13f2-line2d_25">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 81.671978 
+L 493.253398 81.671978 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="81.671978"></use>
+</g>
+</g>
+<g id="L13f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 85.660748)" x="37.502148" y="85.660748">25</text>
+</g>
+</g>
+<g id="L13f2-ytick_7">
+<g id="L13f2-line2d_27">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 47.150374 
+L 493.253398 47.150374 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="47.150374"></use>
+</g>
+</g>
+<g id="L13f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 51.139143)" x="37.502148" y="51.139143">30</text>
+</g>
+</g>
+<g id="L13f2-ytick_8">
+<g id="L13f2-line2d_29">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 12.62877 
+L 493.253398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L13f2-m654f8b240e" y="12.62877"></use>
+</g>
+</g>
+<g id="L13f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 16.617539)" x="37.502148" y="16.617539">35</text>
+</g>
+</g>
+<g id="L13f2-text_17">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 133.454385)" x="17.378203" y="133.454385">Hydrogen partial pressure, bar a</text>
+</g>
+</g>
+<g id="L13f2-patch_3">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 200.734065 230.478182 
+L 493.253398 230.478182 
+L 493.253398 -45.694653 
+L 200.734065 -45.694653 
+z
+" style="fill: #b03a2e; opacity: 0.1"></path>
+</g>
+<g id="L13f2-line2d_31">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 200.734065 254.28 
+L 200.734065 12.62877 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_32">
+<path clip-path="url(#L13f2-pb9a7f64462)" d="M 44.502148 230.478182 
+L 493.253398 230.478182 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-line2d_33">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L13f2-m3bdb0c4e3c" style="stroke: #1f1d1a"></path>
+</defs>
+<g clip-path="url(#L13f2-pb9a7f64462)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="287.160232" xlink:href="#L13f2-m3bdb0c4e3c" y="115.753421"></use>
+</g>
+</g>
+<g id="L13f2-line2d_34">
+<defs>
+<path d="M -4 4 
+L 4 4 
+L 4 -4 
+L -4 -4 
+z
+" id="L13f2-mdb056eadae" style="stroke: #0b5e6b; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L13f2-pb9a7f64462)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b; stroke-linejoin: miter" x="253.919398" xlink:href="#L13f2-mdb056eadae" y="72.005929"></use>
+</g>
+</g>
+<g id="L13f2-patch_4">
+<path d="M 44.502148 254.28 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-patch_5">
+<path d="M 44.502148 254.28 
+L 493.253398 254.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L13f2-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(316.744573 197.288366)">CSB 2014/2016: no carbon steel</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(316.744573 209.2911)">above 400 °F (204 °C) and</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(316.744573 221.293835)">50 psia (3.4 bar) hydrogen</text>
+</g>
+<g id="L13f2-patch_6">
+<path d="M 355.722663 87.830313 
+Q 322.368363 101.414366 289.014062 114.99842 
+" style="fill: none; stroke: #4a5561; stroke-linecap: round"></path>
+</g>
+<g id="L13f2-text_19">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(301.786198 69.669244)">Tesoro E-6600E design basis</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(301.786198 81.671978)">504 °F (262 °C), 291 psia (20.1 bar)</text>
+</g>
+<g id="L13f2-patch_7">
+<path d="M 187.91551 86.264619 
+Q 219.940529 79.346317 251.965548 72.428015 
+" style="fill: none; stroke: #0b5e6b; stroke-linecap: round"></path>
+</g>
+<g id="L13f2-text_20">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(51.981336 97.286527)">E-201 (illustrative scenario)</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(51.981336 109.289262)">240 °C, 26.4 bar</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L13f2-pb9a7f64462">
+<rect height="241.65123" width="448.75125" x="44.502148" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—The CSB's proposed limit for carbon steel in hydrogen service (shaded: above 400 °F and 50 psia), with Tesoro's design basis and the illustrative E-201. Both sit deep inside the region the CSB says carbon steel should not occupy. The API RP 941 curves themselves are not reproduced.</figcaption></figure><ol><li>Hydrogen partial pressure: 0.80 × 33 = 26.4 bar a (383 psia), about 7.7 times the CSB's 50 psia line. Even at 70 % purity it is 23.1 bar, which cuts the square-law push by only about a quarter.</li><li>Temperature: 240 °C (464 °F) is already above 204 °C, and the simulation is a design-day number. Fit temporary surface thermocouples at the shell inlet and welds, pull the reactor outlet temperature history, and look for end-of-run and start-up peaks. Treat the highest credible temperature as the operating point.</li><li>Fabrication: assume the welds are not heat treated unless a record proves otherwise.</li><li>Assessment: plot E-201 on the current API RP 941 chart for non-heat-treated carbon steel (Figure 3). Wherever it falls, it sits well inside the region the CSB says carbon steel should not occupy, and it has decades of exposure.</li><li>Inspection: ask a qualified specialist team to examine every shell weld and nozzle weld with at least two complementary, validated advanced ultrasonic methods. Read a clean result as "not yet detected".</li><li>Decision: order a replacement shell in a chromium–molybdenum steel chosen from API RP 941 for the actual conditions, for installation at the turnaround. Until then, keep the hot end as cool as the process allows, avoid fast heat-ups, keep people away from the exchanger bank during start-ups and transients, and set a review point if the measured temperatures turn out higher than the model. The cost of the shell is small beside the consequence of a rupture; the decision turns on hazard, not on price.</li></ol><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Hydrogen attacks steel from the inside.</strong> Atomic hydrogen dissolves in hot steel, reacts with carbon in carbides to form methane, and the trapped methane opens pockets that link into cracks, with no warning on any process trend.</li><li><strong>The methane push rises with the square of hydrogen partial pressure.</strong> Use the partial pressure from the actual vapour composition; six times the hydrogen means about thirty-six times the push at the same temperature.</li><li><strong>Temperature sets the pace, welds set the place.</strong> Rates climb steeply with temperature, but residual stress and hard heat-affected zones in welds without post-weld heat treatment decide where the steel fails first.</li><li><strong>The Nelson curve is experience, not a guarantee.</strong> It is drawn from self-reported plant cases, has no clock and is not a no-attack line; equipment beneath it can still be damaged, especially old as-welded carbon steel whose conditions were never measured.</li><li><strong>Replace, don't just inspect.</strong> Early damage is hard to find, so for carbon steel above the CSB line the inherently safer answer is a resistant alloy; inspection and operating limits buy time.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] U.S. Chemical Safety and Hazard Investigation Board. Investigation Report: Catastrophic Rupture of Heat Exchanger (Seven Fatalities), Tesoro Anacortes Refinery, Anacortes, Washington, April 2, 2010. Report No. 2010-08-I-WA, May 2014. <a href="https://www.csb.gov/assets/1/6/tesoro_anacortes_2014-may-01.pdf" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/6/tesoro_anacortes_2014-may-01.pdf</a></p><p id="ref-2">[2] U.S. Chemical Safety and Hazard Investigation Board. Safety Alert: Preventing High Temperature Hydrogen Attack (HTHA). 2016. <a href="https://www.csb.gov/assets/1/20/Safety_Alert_HTHA_Final.pdf" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/20/Safety_Alert_HTHA_Final.pdf</a></p><p id="ref-3">[3] Health and Safety Executive. High Temperature Hydrogen Attack: Safe use of carbon steel. Safety Bulletin CEMHD 2-2018, December 2018. <a href="https://www.hse.gov.uk/safetybulletins/high-temperature-hydrogen-attack.htm" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/safetybulletins/high-temperature-hydrogen-attack.htm</a></p><p id="ref-4">[4] Health and Safety Executive. RR1133: Maintaining the integrity of process plant susceptible to high temperature hydrogen attack. Part 1: analysis of non-destructive testing techniques. <a href="https://www.hse.gov.uk/research/rrhtm/rr1133.htm" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/research/rrhtm/rr1133.htm</a></p><p id="ref-5">[5] Alshahrani, M.A.M., Ooi, S.W., Hörnqvist Colliander, M., El-Fallah, G.M.A.M., Bhadeshia, H.K.D.H. High-Temperature Hydrogen Attack on 2.25Cr-1Mo Steel: The Roles of Residual Carbon, Initial Microstructure and Carbide Stability. Metallurgical and Materials Transactions A 53 (2022) 4221–4232. <a href="https://doi.org/10.1007/s11661-022-06809-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11661-022-06809-9</a></p><p id="ref-6">[6] U.S. Chemical Safety and Hazard Investigation Board. CSB Issues Safety Alert Stemming from Fatal Tesoro Anacortes Investigation. News release, 11 August 2016. <a href="https://www.csb.gov/csb-issues-safety-alert-stemming-from-fatal-tesoro-anacortes-investigation/" target="_blank" rel="noopener noreferrer">https://www.csb.gov/csb-issues-safety-alert-stemming-from-fatal-tesoro-anacortes-investigation/</a></p><p id="ref-7">[7] Fletcher, E.E., Elsea, A.R. The Effects of High-Pressure, High-Temperature Hydrogen on Steel. DMIC Report 202, Defense Metals Information Center, Battelle Memorial Institute, 1964. <a href="https://apps.dtic.mil/sti/pdfs/AD0601389.pdf" target="_blank" rel="noopener noreferrer">https://apps.dtic.mil/sti/pdfs/AD0601389.pdf</a></p><p id="ref-8">[8] Sutton, N. Reassessing Equipment in High-Temperature Hydrogen Service Using the New Time-Dependent Nelson Curves. Equity Engineering Group, 2026. <a href="https://e2g.com/industry-insights-ar/reassessing-equipment-in-high-temperature-hydrogen-service-using-the-new-time-dependent-nelson-curves/" target="_blank" rel="noopener noreferrer">https://e2g.com/industry-insights-ar/reassessing-equipment-in-high-temperature-hydrogen-service-using-the-new-time-dependent-nelson-curves/</a></p><p id="ref-9">[9] Dewees, D. Recent Advances in Becht's HTHA Damage Modeling Approach – Part 5: Time-Dependent Nelson Curves for Carbon and C-0.5Mo Steels. Becht, 2020. <a href="https://becht.com/becht-blog/entry/recent-advances-in-bechts-htha-damage-modeling-approach-part-5-time-dependent-nelson-curves-for-carbon-and-c-0-5mo-steels/" target="_blank" rel="noopener noreferrer">https://becht.com/becht-blog/entry/recent-advances-in-bechts-htha-damage-modeling-approach-part-5-time-dependent-nelson-curves-for-carbon-and-c-0-5mo-steels/</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ol><li>CSB, Tesoro Anacortes investigation report (2014): read Section 4 on the damage and Section 6 on the Nelson curve for the full argument that an experience-based line is not enough. <a href="https://www.csb.gov/assets/1/6/tesoro_anacortes_2014-may-01.pdf" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/6/tesoro_anacortes_2014-may-01.pdf</a></li><li>HSE RR1134, Part 2: factors affecting carbon steels — welds, stress, steel type and operating history in one place. <a href="https://www.hse.gov.uk/research/rrhtm/rr1134.htm" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/research/rrhtm/rr1134.htm</a></li><li>Alshahrani et al., Mitigating high temperature hydrogen attack with interphase precipitation (International Journal of Hydrogen Energy, 2024): how carbide stability, the <i>a</i><sub>C</sub> of Equation 2, is engineered into new steels. <a href="https://www.phase-trans.msm.cam.ac.uk/2023/hydrogen2.pdf" target="_blank" rel="noopener noreferrer">https://www.phase-trans.msm.cam.ac.uk/2023/hydrogen2.pdf</a></li><li>TWI, Exploring assessment methodologies for HTHA of C-steels: why crack-like flaws at welds change the assessment. <a href="https://www.twi-global.com/media-and-events/insights/exploring-assessment-methodologies-for-htha-of-c-steels" target="_blank" rel="noopener noreferrer">https://www.twi-global.com/media-and-events/insights/exploring-assessment-methodologies-for-htha-of-c-steels</a></li><li>DoITPoMS, Diffusion teaching and learning package (University of Cambridge): how atoms move through crystals and why it speeds up with temperature. <a href="https://www.doitpoms.ac.uk/tlplib/diffusion/" target="_blank" rel="noopener noreferrer">https://www.doitpoms.ac.uk/tlplib/diffusion/</a></li></ol>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 22 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.csb.gov/assets/1/6/tesoro_anacortes_2014-may-01.pdf?15244" target="_blank" rel="noopener">CSB Investigation Report: Tesoro Anacortes Refinery heat exchanger rupture (2014)</a></li><li><a href="https://www.csb.gov/assets/1/20/Safety_Alert_HTHA_Final.pdf" target="_blank" rel="noopener">CSB Safety Alert: Preventing High Temperature Hydrogen Attack</a></li><li><a href="https://www.csb.gov/csb-issues-safety-alert-stemming-from-fatal-tesoro-anacortes-investigation/" target="_blank" rel="noopener">CSB Issues Safety Alert Stemming from Fatal Tesoro Anacortes Investigation</a></li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2022/attack_Alshahrani_MMTA_2022.pdf" target="_blank" rel="noopener">Alshahrani et al., High-Temperature Hydrogen Attack on 2.25Cr-1Mo Steel (MMTA 2022)</a></li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2023/hydrogen2.pdf" target="_blank" rel="noopener">Alshahrani et al., Mitigating high temperature hydrogen attack with interphase precipitation (IJHE 2024)</a></li><li><a href="https://e2g.com/industry-insights-ar/reassessing-equipment-in-high-temperature-hydrogen-service-using-the-new-time-dependent-nelson-curves/" target="_blank" rel="noopener">e2g: Reassessing Equipment in High-Temperature Hydrogen Service Using the New Time-Dependent Nelson Curves</a></li><li><a href="https://becht.com/becht-blog/entry/recent-advances-in-bechts-htha-damage-modeling-approach-part-5-time-dependent-nelson-curves-for-carbon-and-c-0-5mo-steels/" target="_blank" rel="noopener">Becht: Time-Dependent Nelson Curves for Carbon and C-0.5Mo Steels</a></li><li><a href="https://www.hse.gov.uk/safetybulletins/high-temperature-hydrogen-attack.htm" target="_blank" rel="noopener">HSE Safety Bulletin: High Temperature Hydrogen Attack: Safe use of carbon steel</a></li><li><a href="https://hse.gov.uk/Research/rrhtm/rr1133.htm" target="_blank" rel="noopener">HSE RR1133: HTHA Part 1, NDT techniques</a></li><li><a href="https://hse.gov.uk/researcH/rrhtm/rr1134.htm" target="_blank" rel="noopener">HSE RR1134: HTHA Part 2, factors affecting carbon steels</a></li><li><a href="https://www.twi-global.com/media-and-events/insights/exploring-assessment-methodologies-for-htha-of-c-steels" target="_blank" rel="noopener">TWI: Exploring assessment methodologies for HTHA of C-steels</a></li><li><a href="https://janaf.nist.gov/tables/Fe-index.html" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: iron species index</a></li><li><a href="https://apps.dtic.mil/sti/pdfs/AD0601389.pdf" target="_blank" rel="noopener">Fletcher &amp; Elsea, The Effects of High-Pressure, High-Temperature Hydrogen on Steel (DMIC 202, 1964)</a></li><li><a href="https://www.doitpoms.ac.uk/tlplib/diffusion/temperature.php" target="_blank" rel="noopener">DoITPoMS Diffusion: Temperature Effects</a></li><li><a href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Chem1_(Lower)/06%3A_Properties_of_Gases/6.03%3A_Dalton&#x27;s_Law" target="_blank" rel="noopener">LibreTexts: 6.3 Dalton&#x27;s Law</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Equilibria/Chemical_Equilibria/Kp" target="_blank" rel="noopener">LibreTexts: Kp</a></li><li><a href="https://faculty.sites.iastate.edu/tec/files/inline-files/L12%20%26%20L13%20-%20Diffusion%201.pdf" target="_blank" rel="noopener">Iowa State MAT E 2150: Diffusion 1</a></li><li><a href="https://knowledge.bsigroup.com/products/steels-for-hydrogen-service-at-elevated-temperatures-and-pressures-in-petroleum-refineries-and-petrochemical-plants" target="_blank" rel="noopener">BSI Knowledge: API RP 941:2016</a></li><li><a href="https://inspectioneering.com/tag/api+rp+941" target="_blank" rel="noopener">Inspectioneering: API RP 941 topic page</a></li><li><a href="https://link.springer.com/article/10.1007/s11661-022-06809-9" target="_blank" rel="noopener">Alshahrani et al. 2022, MMTA (Springer article page)</a></li><li><a href="https://catalog.hathitrust.org/Record/102326620" target="_blank" rel="noopener">HathiTrust catalogue record: DMIC Report 202</a></li><li><a href="https://www.doitpoms.ac.uk/tlplib/diffusion/" target="_blank" rel="noopener">DoITPoMS Diffusion teaching and learning package</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">22</span> sources read · <span class="num">9</span> cited · <span class="num">36</span> claims fact-checked (<span class="num">19</span> corrected) · <span class="num">2</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,881</span> words · <span class="num">112,323</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L12.html"><span>← Lesson XII</span>Why Slowing Down Doesn&#x27;t Save It: Compressor Surge, the System Curve and the Price of Recycle</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=9482c5e6" defer></script>
+</body>
+</html>

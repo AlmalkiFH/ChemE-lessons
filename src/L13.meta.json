@@ -1,0 +1,24 @@
+{
+ "number": 13,
+ "date": "2026-12-09",
+ "tags": [
+  "Materials & corrosion",
+  "Process safety"
+ ],
+ "synopsis": "Hot hydrogen slips into ordinary steel and reacts with its carbon to make methane that cannot get out, so the metal cracks from the inside with no warning on any trend. This lesson explains why the methane push rises with the square of hydrogen partial pressure while temperature sets its pace, why an exchanger cracked where the industry's chart said it was safe, and how to judge old carbon steel.",
+ "fact_checked": true,
+ "sources_consulted": 22,
+ "fact_check": {
+  "checked": 36,
+  "corrected": 19,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 112323
+ },
+ "audio": {
+  "file": "audio/L13.mp3",
+  "bytes": 3945890,
+  "seconds": 658
+ }
+}

@@ -209,5 +209,24 @@
    "seconds": 600
   },
   "teaser": "Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on…"
+ },
+ {
+  "number": 13,
+  "date": "2026-12-09",
+  "date_human": "9 Dec 2026",
+  "title": "Below the Curve, Still Cracking: High-Temperature Hydrogen Attack and the Nelson Curve",
+  "subtitle": "How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry's safe-operating line says it should not, and how an engineer decides what to do with old carbon steel in hydrogen service.",
+  "kicker": "MATERIALS · HYDROGEN SERVICE · LESSON 13",
+  "read_min": 16,
+  "tags": [
+   "Materials & corrosion",
+   "Process safety"
+  ],
+  "audio": {
+   "file": "audio/L13.mp3",
+   "bytes": 3945890,
+   "seconds": 658
+  },
+  "teaser": "How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry's…"
  }
 ]

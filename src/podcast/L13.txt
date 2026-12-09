@@ -1,0 +1,57 @@
+HOST[1.08]: Here's a heat exchanger shell that ran for thirty-eight years. || The rulebook said it was safe. Its hottest section was the one running past the line. || And it split open somewhere else entirely.
+ENGINEER: That's high-temperature hydrogen attack. And it eats steel from the inside, where no trend on your screen can see it.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson thirteen: high-temperature hydrogen attack, and the Nelson curve.
+HOST[1.06]: So start me from zero. Hydrogen and steel. What's actually going on?
+ENGINEER: Refineries push hot hydrogen through steel every day. || Now, steel is iron with a little carbon in it, and some of that carbon sits in hard little particles called carbides.
+ENGINEER: At the hot wall, hydrogen molecules split into single atoms. They're tiny, and slip right between the iron atoms and wander through the metal.
+HOST[1.1]: And then?
+ENGINEER: Inside, they meet carbon and make methane. || And a methane molecule is far too big to wander back out. So it stays where it formed, in tiny pockets along the grain boundaries. More keeps arriving, the pockets swell, they join up, and they become cracks.
+HOST[1.08]: So the surface looks perfect, and the wall is rotting from the inside.
+ENGINEER: Exactly. Picture a cellar with a narrow door. Small visitors slip in easily. Inside, each one links arms with a resident who was already there, and the pair is too wide to get back out. || Hydrogen is the visitor, carbon is the resident, and methane is the pair that's stuck.
+HOST[1.06]: Love it. And the Nelson curve?
+ENGINEER: It's the industry chart, published by the American Petroleum Institute, A-P-I. For each steel it draws a line of temperature against hydrogen partial pressure, just below where attack has been reported in plants.
+HOST[1.08]: Which brings us to the puzzle.
+ENGINEER: April second, twenty ten. The Tesoro refinery in Anacortes, Washington. An exchanger shell on the naphtha hydrotreater bursts, and seven people die. || Carbon steel. About thirty-eight years in service. Designed for about two hundred sixty degrees Celsius and about twenty bar of hydrogen. And its designers chose carbon steel because that sat below the Nelson curve.
+HOST[1.1]: So it was supposed to be safe.
+ENGINEER: Here's the strange part. When the U.S. Chemical Safety Board reconstructed the temperatures, the hottest section, the one that sometimes ran above the curve, had no attack found in it. || The damage was in cooler sections. Some spots were estimated at up to sixty-seven degrees below the curve.
+HOST[1.1]: Wait. Eaten where the rule says safe, and sound where the rule says unsafe?
+ENGINEER: That's the puzzle. Let's build it up from first principles.
+HOST[1.06]: Go.
+ENGINEER: First, what pushes hydrogen into the wall isn't the total pressure. It's the hydrogen partial pressure: the mole fraction of hydrogen in the gas, times the total pressure. || So thirty-three bar of recycle gas that's eighty percent hydrogen pushes like pure hydrogen at about twenty-six bar.
+HOST[1.08]: Okay. And once it's in?
+ENGINEER: It reacts with the carbon, and the methane can't leave. So each pocket heads toward equilibrium. And the equilibrium says the methane pressure goes with the square of the hydrogen partial pressure.
+HOST[1.1]: Squared!
+ENGINEER: Squared. Two hydrogen molecules make one methane. Double the hydrogen, and the push inside the pockets can go up fourfold. || The same equation has a carbon activity term. Cementite, the plain iron carbide in carbon steel, holds its carbon loosely. Chromium, molybdenum and vanadium carbides hold it tightly. That's the main reason alloy steels resist attack.
+HOST[1.06]: Give me a sense of scale.
+ENGINEER: After Tesoro, the Safety Board said no carbon steel above fifty P-S-I-A of hydrogen at more than four hundred Fahrenheit, that's about three and a half bar and two hundred four Celsius. || Tesoro's design was two hundred ninety-one P-S-I-A. That's five point eight times the hydrogen... || and about thirty-four times the methane push.
+HOST[1.1]: Wow. And temperature?
+ENGINEER: Temperature sets the pace. The reaction, the diffusion, the slow creep that lets a pocket grow, they all speed up steeply. Below roughly two hundred Celsius they're too slow to matter in a plant's lifetime. || Funny thing: the equilibrium push actually gets a bit smaller as it gets hotter, because making methane releases heat. So the danger of heat is all about rate.
+HOST[1.08]: Okay, so solve the puzzle for me.
+ENGINEER: Two halves. || The hottest section was the only part lined inside with stainless steel. Hydrogen crosses stainless far more slowly. So the carbon steel behind it saw much less hydrogen, and by the square law, a much smaller push. The rule was right about that section. The steel just wasn't bare.
+HOST[1.1]: And the other half?
+ENGINEER: Bare carbon steel cracked below the curve, and not only at its hottest point. || Take an illustrative activation energy, a hundred kilojoules per mole. Near two hundred sixty Celsius, the rate doubles about every sixteen or seventeen degrees. A spot sixty-seven degrees colder runs at about one twenty-fourth of the rate.
+HOST[1.08]: So the cold spots should have lasted way longer.
+ENGINEER: Many times longer. And they didn't. || Because the damage sat in the heat-affected zones beside the welds, and those welds were never post-weld heat treated. They kept high residual stress and hard microstructure. Stress already pulling on the metal helps a pocket open. || So: the methane equation sets how hard it pushes, temperature sets how fast, the weld decides where it gives way... and time decides when.
+HOST[1.06]: Let's do the full story, then.
+ENGINEER: Around half past midnight, operators were bringing one bank of shells back on line after cleaning. The middle shell of the parallel, running bank split at its weld seams. Hydrogen and naphtha above two hundred sixty Celsius came out, ignited, and burned for more than three hours. A shift supervisor and six operators died.
+HOST[1.04]: And nobody had looked at those welds?
+ENGINEER: There were no temperature instruments on those shells at all. The Safety Board had to simulate the temperatures. Tesoro's procedure only triggered an inspection within twenty-five degrees Fahrenheit or twenty-five P-S-I-A of the curve, and you can't make that call without measurements. Those shells were never inspected for hydrogen attack.
+HOST[1.08]: What changed afterwards?
+ENGINEER: The Safety Board found the carbon steel curve inaccurate, and listed at least eight recent incidents below it. || In twenty sixteen, A-P-I's eighth edition added a separate, lower curve for carbon steel without post-weld heat treatment, drawn below thirteen newly reported failures. The Board said that still wasn't enough, and put out four steps: find your carbon steel in hydrogen service, verify the real conditions, replace it above four hundred Fahrenheit and fifty P-S-I-A, and use steels with more chromium and molybdenum.
+HOST[1.1]: So where does the rule break?
+ENGINEER: Four places. || The data behind it are self-reported and rough. || It has no clock. One consultancy reads the current carbon steel curve as failure after about twenty years. Tesoro ran thirty-eight. Below the curve means slower, not never. || It treated welds as one until twenty sixteen. || And it's not a no-attack line. The U-K's Health and Safety Executive says that plainly.
+HOST[1.06]: And measurement? You said nobody measured the temperature.
+ENGINEER: Both inputs are usually estimates. A simulation gives you a design day, but start-ups, end of run and fouling move temperatures around. || Even the hydrogen: two estimates for Tesoro differed by a factor of one and a half in the push. || And inspection: early damage is microscopic. Use at least two complementary methods, look at every susceptible weld, and read a clean result as not yet detected.
+HOST[1.08]: Okay, I'm on the plant. What do I actually see?
+ENGINEER: Nothing on the process side! Duty, pressure drop, outlet temperatures, all normal until it leaks. || The signs are in the records: carbon steel in hot hydrogen, welds with no heat treatment record, no temperature instrument, decades of service.
+HOST[1.06]: And what do I check first?
+ENGINEER: List every carbon steel item above that line. Compute the hydrogen partial pressure from the real vapour composition. Measure the metal temperature, don't trust the data sheet. Pull the weld records. || And watch the misdiagnoses. Below the curve isn't safe. Nothing found isn't nothing there. And heat treatment helps, but only modestly.
+HOST[1.1]: Walk me through a real decision.
+ENGINEER: An illustrative diesel hydrotreater. Hot-end feed-effluent exchanger, carbon steel from the nineteen eighties, no heat treatment record, no temperature instrument. The model says two hundred forty Celsius. Recycle gas is eighty percent hydrogen at thirty-three bar. Turnaround in fourteen months.
+HOST[1.06]: Numbers?
+ENGINEER: Twenty-six point four bar of hydrogen, about seven point seven times the Board's line. Even at seventy percent purity, the push drops only about a quarter. || Two hundred forty Celsius is already above two hundred four, and that's a design-day number. So fit temporary thermocouples and look for the end-of-run and start-up peaks. Assume the welds weren't heat treated. Inspect every weld with two complementary ultrasonic methods.
+HOST[1.08]: And the call?
+ENGINEER: Order a replacement shell in a chromium-molybdenum steel for the turnaround. Until then, keep the hot end cool and keep people away from that bank during start-ups. || The shell is cheap next to a rupture. This decision turns on hazard, not price.
+HOST[1.06]: Give me the takeaways.
+ENGINEER: One. Hydrogen attacks steel from the inside, with no warning on any trend. || Two. The methane push rises with the square of the hydrogen partial pressure. || Three. Temperature sets the pace, welds set the place. || Four. The Nelson curve is experience, not a guarantee. || And five. Replace, don't just inspect.
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.
