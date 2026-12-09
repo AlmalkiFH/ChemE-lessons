@@ -8,7 +8,7 @@ Site: https://almalkifh.github.io/ChemE-lessons/
 
 | Path | What |
 |---|---|
-| `src/LNN.meta.json` | Lesson number, date (YYYY-MM-DD), filter tags and a `synopsis`. Required. |
+| `src/LNN.meta.json` | Lesson number, `topic`, date (YYYY-MM-DD), filter tags and a `synopsis`. Required. |
 | `src/LNN.email.html` | The lesson's HTML email body, exactly as sent. Converted automatically. |
 | `src/LNN.md` | Alternative source: Markdown with `::: eq NAME`, `::: result`, `::: note`, `::: challenge`, `::: sketch` blocks. |
 | `src/eqs/LNN.tex` | The lesson's equations in LaTeX, typeset with KaTeX at build time. One block per equation box, in page order: a line `%% EQUATION NAME (n)` followed by the TeX. Top-level `\qquad` splits a block onto separate lines on phones. |
@@ -32,7 +32,8 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 ## Adding a lesson
 
 1. Save the email body as `src/LNN.email.html` and each inline figure as `src/figs/LNN-attK.png`.
-2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
+2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "topic": "Cooling-Tower Performance", "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
+   **Topic (required):** the lesson's title on the site: a plain name for the subject, 2–6 words, specific to this lesson but not a statement or a hook (e.g. "High-Temperature Hydrogen Attack", "Control-Valve Stiction", "Thermal Runaway in Semi-Batch Reactors"). The headline title from the email header becomes the subtitle shown under it (a leading "Topic:" part is dropped when it repeats the topic), and the email's one-line subtitle is kept as `dek` for link previews, the podcast feed and the lesson alert.
    **Synopsis (required):** two sentences, 55–70 words, plain prose, no equations or symbols. Sentence 1 states the lesson's puzzle or central fact; sentence 2 says what the lesson builds, names the case, and gives its headline result in numbers. Do not list the section names. It is shown under the title as "Synopsis.—". Example (Lesson 06): "Two exchangers on the same crude run 0.8 m/s apart: one loses an eighth of its duty in a year, the other barely fouls. This lesson explains the fouling threshold, why the same deposit hurts a high-coefficient exchanger most, and how the square-root law sets a cleaning interval, which for a hot-end crude exchanger comes out at about every eight to nine months at an opportunity gas value."
    Reuse existing tag names where they fit so the filter chips stay short.
 3. Write `src/eqs/LNN.tex` with one TeX block per equation box, same order and names as the email.
@@ -40,7 +41,7 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 4. Run `python3 tools/build.py` (needs Python `beautifulsoup4` and `markdown`, plus Node; KaTeX is installed from `tools/package-lock.json` on first run).
 5. Commit everything (sources and built pages) and push to `main`.
 
-Title, subtitle, kicker and read time are taken from the email header; any of them can be overridden in the meta file.
+Title, subtitle, kicker and read time are taken from the email header, then rearranged by `topic` as above; `subtitle`, `dek`, kicker and read time can be overridden in the meta file.
 
 Content is public. Keep site-specific or confidential plant data out of the lessons.
 

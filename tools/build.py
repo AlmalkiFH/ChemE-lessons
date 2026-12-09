@@ -734,7 +734,7 @@ def page(meta, body, prev_l, next_l):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson {n:02d} — {e(meta['title'])}</title>
-<meta name="description" content="{e(meta.get('subtitle', ''))}">
+<meta name="description" content="{e(meta.get('dek') or meta.get('subtitle', ''))}">
 <meta name="theme-color" content="#F4F1E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -864,6 +864,19 @@ def build():
         body = brushups(body, num)
         meta["_sources"] = count_sources(body)
         full = {**auto, **meta}
+        topic = (meta.get("topic") or "").strip()
+        if topic:
+            # Title = the lesson's subject; the source's headline title becomes the subtitle;
+            # the source's one-line subtitle is kept as "dek" for link previews, the feed and alerts.
+            head = auto.get("title") or ""
+            pre, sep, rest = head.partition(":")
+            if sep and rest.strip() and pre.strip().lower() in topic.lower():
+                head = rest.strip()  # "Data Reconciliation: Why…" under topic "Plant Data Reconciliation"
+            full["title"] = topic
+            full["subtitle"] = meta.get("subtitle") or head
+            full["dek"] = meta.get("dek") or auto.get("subtitle", "")
+        else:
+            print(f"WARNING: {mf.name} has no topic (required, see README)")
         full["number"] = num
         full["date_human"] = human_date(full["date"])
         lessons.append((full, body))
@@ -880,9 +893,9 @@ def build():
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
         html_out = TB.lesson_page(m, body, prev_l, next_l, B) if TB else page(m, body, prev_l, next_l)
         (OUT_LESSONS / f"L{m['number']:02d}.html").write_text(ext_links(html_out))
-        entry = {k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "kicker",
+        entry = {k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "dek", "kicker",
                                         "read_min", "tags", "audio")}
-        entry["teaser"] = m.get("teaser") or teaser(m.get("subtitle", ""))
+        entry["teaser"] = m.get("teaser") or teaser(m.get("dek") or m.get("subtitle", ""))
         index.append(entry)
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     notes = []
@@ -1000,7 +1013,7 @@ def feed(index):
         link = f"{SITE_URL}lessons/L{m['number']:02d}.html"
         items.append(f"""<item>
 <title>Lesson {m['number']:02d} — {x(m['title'])}</title>
-<description>{x(m.get('subtitle'))} Read the full lesson: {link}</description>
+<description>{x(m.get('dek') or m.get('subtitle'))} Read the full lesson: {link}</description>
 <link>{link}</link>
 <guid isPermaLink="false">ej-lesson-{m['number']:02d}</guid>
 <pubDate>{format_datetime(pub)}</pubDate>

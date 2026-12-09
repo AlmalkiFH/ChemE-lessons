@@ -267,8 +267,8 @@ def lesson_page(meta, body, prev_l, next_l, B):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lesson {n:02d} — {e(meta['title'])}</title>
-<meta name="description" content="{e(meta.get('subtitle', ''))}">
-{og(f"Lesson {n:02d} — {meta['title']}", meta.get('subtitle', ''), f"lessons/L{n:02d}.html", B)}
+<meta name="description" content="{e(meta.get('dek') or meta.get('subtitle', ''))}">
+{og(f"Lesson {n:02d} — {meta['title']}", meta.get('dek') or meta.get('subtitle', ''), f"lessons/L{n:02d}.html", B)}
 {HEAD_LINKS.format(r='../')}
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">

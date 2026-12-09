@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lesson 01 — Throttling, Static Head and the Limits of the Affinity Laws</title>
+<title>Lesson 01 — Pump Energy and Variable-Speed Drives</title>
 <meta name="description" content="Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 01 — Throttling, Static Head and the Limits of the Affinity Laws"><meta property="og:description" content="Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L01.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 01 — Pump Energy and Variable-Speed Drives"><meta property="og:description" content="Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L01.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -19,13 +19,13 @@
 </head>
 <body class="lesson ink" data-lesson="1">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L01</span><span class="tb-sec" id="tb-sec">Throttling, Static Head and the Limits of the Affinity Laws</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L01</span><span class="tb-sec" id="tb-sec">Pump Energy and Variable-Speed Drives</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
 <article class="book">
 <header class="opener">
 <p class="lesson-no">Lesson I</p>
 <p class="area">Fluid Mechanics</p>
-<h1>Throttling, Static Head and the Limits of the Affinity Laws</h1>
-<p class="dek-sub">Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart before buying one.</p>
+<h1>Pump Energy and Variable-Speed Drives</h1>
+<p class="dek-sub">Throttling, Static Head and the Limits of the Affinity Laws</p>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="synopsis"><b>Synopsis.</b>—Two transfer systems need the same 50 m at 400 m³/h, yet a variable speed drive halves the power on one and saves only about a third on the other. This lesson builds the system curve from static head and friction, shows why the affinity-law “cube law” misleads whenever static head is present, and gives the speed floor and efficiency penalty to check before buying a drive.</p>
 <p class="facts">Published 28 Nov 2026 · About 12 minutes to read</p>
@@ -1416,7 +1416,7 @@ L 223.254805 42.132949
 </main>
 
 <p class="colophon"><b>Colophon</b><br><span class="num">9</span> cited · <span class="num">6</span> equations · <span class="num">3</span> figures · <span class="num">5</span> terms defined · <span class="num">1,358</span> words</p>
-<nav class="prevnext"><span></span><a class="pn next" href="L02.html"><span>Lesson II →</span>Blocked-In Liquids: Why a Few Degrees Can Burst a Pipe</a></nav>
+<nav class="prevnext"><span></span><a class="pn next" href="L02.html"><span>Lesson II →</span>Thermal Expansion of Blocked-In Liquids</a></nav>
 <footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
 <script src="../assets/app.js?v=9482c5e6" defer></script>
