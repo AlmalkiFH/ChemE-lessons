@@ -198,6 +198,20 @@ def index_page(notes, B):
 """
 
 
+def alert_title(title, limit=40):
+    """Phone-alert title: the subject before the colon ("Flash Point"), or the whole title when it is short."""
+    head = title.split(":", 1)[0].strip()
+    return head if ":" in title and len(head) <= limit else title
+
+
+def alert_teaser(sub, limit=70):
+    """Fallback alert line when a note has no "teaser": the subtitle's first clause, cut at a word."""
+    t = re.split(r"(?<=[.!?])\s|[,;]\s", (sub or "").strip())[0].rstrip(" .;:,")
+    if len(t) > limit:
+        t = t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return t + ("" if t.endswith(("?", "!", "…")) else ".")
+
+
 def build(B, ROOT):
     """Write every note page, notes.html and notes.json. Returns the notes (for the home page and sitemap)."""
     notes = load(B)
@@ -208,6 +222,8 @@ def build(B, ROOT):
             note_page(n, notes[i - 1] if i else None, notes[i + 1] if i + 1 < len(notes) else None, B))
     (ROOT / "notes.html").write_text(index_page(notes, B))
     (ROOT / "notes.json").write_text(json.dumps(
-        [{k: n.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "read_min", "tags")} for n in notes],
+        [{**{k: n.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "read_min", "tags")},
+          "alert_title": alert_title(n["title"]), "teaser": n.get("teaser") or alert_teaser(n.get("subtitle", ""))}
+         for n in notes],
         ensure_ascii=False, indent=1))
     return notes

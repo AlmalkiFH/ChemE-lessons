@@ -118,10 +118,10 @@ function alertFor(l, nn, env) {
            url: `${env.SITE}/lessons/L${nn}.html`, lesson: l.number, ack: env.ALERTS_URL ? `${env.ALERTS_URL}/ack` : undefined };
 }
 
-// Note alert: title = note number and title; body = the question it answers, then the read time.
+// Note alert: title = note number and its subject; body = one short line on the point, then the read time.
 function noteAlertFor(n, env) {
   const nnn = String(n.number).padStart(3, '0');
-  return { title: `Note ${n.number} · ${n.title}`, body: [n.subtitle || '', n.read_min ? `${n.read_min} min read` : ''].filter(Boolean).join('\n'),
+  return { title: `Note ${n.number} · ${n.alert_title || n.title}`, body: [n.teaser || n.subtitle || '', n.read_min ? `${n.read_min} min read` : ''].filter(Boolean).join('\n'),
            url: `${env.SITE}/notes/N${nnn}.html`, note: n.number, ack: env.ALERTS_URL ? `${env.ALERTS_URL}/ack` : undefined };
 }
 

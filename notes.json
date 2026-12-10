@@ -9,7 +9,9 @@
   "tags": [
    "Fluid mechanics",
    "Reliability"
-  ]
+  ],
+  "alert_title": "NPSH",
+  "teaser": "The NPSH figure on a pump curve already allows some cavitation."
  },
  {
   "number": 2,
@@ -21,6 +23,8 @@
   "tags": [
    "Process safety",
    "Thermodynamics"
-  ]
+  ],
+  "alert_title": "Flash Point",
+  "teaser": "The high-flash tank can be the flammable one on a hot day."
  }
 ]

@@ -3,6 +3,7 @@
  "date": "2026-12-08",
  "title": "NPSH: Why the Number on the Pump Curve Is Not a Safe Limit",
  "subtitle": "What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.",
+ "teaser": "The NPSH figure on a pump curve already allows some cavitation.",
  "tags": [
   "Fluid mechanics",
   "Reliability"
