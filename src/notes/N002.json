@@ -1,0 +1,50 @@
+{
+ "number": 2,
+ "date": "2026-12-10",
+ "title": "Flash Point: Where a Tank's Flammable Window Opens, Not a Line Above Which Everything Burns",
+ "subtitle": "What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day.",
+ "tags": [
+  "Process safety",
+  "Thermodynamics"
+ ],
+ "body": "Every flammable liquid gives off vapour. In a closed tank that vapour fills the **headspace**, the gas space above the liquid, until it reaches the amount the liquid's temperature allows. The mixture burns only between two limits: the **lower flammable limit (LFL)**, below which there is too little fuel to carry a flame, and the **upper flammable limit (UFL)**, above which there is too little air. For toluene that range is about 1.1 % to 7.1 % vapour by volume [2]. The **flash point** is the lowest liquid temperature at which the vapour near the surface can be lit in a standard closed test cup [1]: roughly where the vapour first reaches the LFL.\n\nThe trap is reading the flash point as a line, with everything above it equally dangerous. It only marks where a window opens. Figure 1 plots the vapour in a closed, settled headspace against liquid temperature for three pure liquids, worked out from published vapour pressures [3]. Each curve enters the flammable range close to its flash point: toluene's at about 4 °C, against a listed flash point of 40 °F, or 4 °C [2]. Warm the liquid further and the vapour keeps rising until it passes the UFL. Above about 38 °C a settled toluene headspace is too rich to burn, and n-hexane, a volatile liquid, has crossed its whole window by about 4 °C.\n\nA gasoline or crude tank's headspace is usually too rich whenever it is above freezing, while kerosene and gas-oil tanks stay too lean below about 40 °C and can enter the window as they warm past it [4]. On a hot day, then, the \"safer\" high-flash product can hold the flammable headspace. The centre wing tank of TWA Flight 800 held Jet A, a kerosene, at about 38 to 54 °C, and its vapour was flammable [5]. A rich tank turns dangerous when it is cold, or when air gets in: air drawn in while it is emptied or ventilated dilutes the vapour down through the flammable range before the space is clean.",
+ "field": "**Judge a tank by its liquid temperature against both edges of the window, not by its flash point alone.** For diesel, kerosene or jet fuel, the sign to watch is liquid temperature closing on the flash point: a sun-baked tank, a heated tank, or hot product run down from a unit. Check the measured liquid temperature first, not the air temperature. For gasoline, naphtha or crude, the risky moments are cold spells and anything that lets air in: air breathing in through the vent as the tank is pumped out or cools, and gas-freeing. The common misreading is \"high flash point, so the headspace is safe\", and its mirror, \"gasoline is the worst headspace\". Inside the window a fire still needs an ignition source [5], so **rule:** whenever a headspace may be inside its window, treat it as flammable and keep ignition sources out.",
+ "figure": {
+  "file": "N002-fig1.svg",
+  "alt": "Vapour share in a closed headspace against liquid temperature for n-hexane, toluene and n-decane, with the flammable stretch of each curve drawn thick: n-hexane from about −28 to 4 °C, toluene from about 3 to 38 °C, and n-decane from about 49 °C to beyond the right edge of the chart at 65 °C.",
+  "caption": "How much vapour a settled, closed headspace holds as the liquid warms, on a log scale. The thick part of each curve is the flammable range: it starts near the liquid's flash point (open circles) and, for n-hexane and toluene, ends where the vapour passes the upper limit. n-Decane, standing in for kerosene, is still inside its window at the right edge of the chart.",
+  "credit": "Computed for this note from vapour pressures in Růžička and Majer [3] (n-hexane, n-decane) and the NIST Chemistry WebBook (toluene), with flammable limits from the NIOSH Pocket Guide [2] and NOAA CAMEO Chemicals (n-decane); assumes a saturated headspace at 1 atm and room-temperature limits, so the edges are approximate. Pure liquids, not fuels."
+ },
+ "references": [
+  {
+   "text": "U.S. Occupational Safety and Health Administration. 29 CFR 1910.106, Flammable liquids, paragraph (a)(14) Flashpoint. OSHA regulations web page, accessed December 2026.",
+   "url": "https://osha.gov/laws-regs/regulations/standardnumber/1910/1910.106"
+  },
+  {
+   "text": "NIOSH. NIOSH Pocket Guide to Chemical Hazards: Toluene. Centers for Disease Control and Prevention; page last reviewed 30 October 2019.",
+   "url": "https://www.cdc.gov/NIOSH/NPG/npgd0619.html"
+  },
+  {
+   "text": "Růžička, K. and Majer, V. Simultaneous Treatment of Vapor Pressures and Related Thermal Data Between the Triple and Normal Boiling Temperatures for n-Alkanes C5–C20. Journal of Physical and Chemical Reference Data 23(1), 1994.",
+   "url": "https://srd.nist.gov/jpcrdreprint/1.555942.pdf"
+  },
+  {
+   "text": "Tamimi, A. Explosion Hazards in Crude, Distillate Storage Tanks Assessed. Oil & Gas Journal, 19 November 1990.",
+   "url": "https://ogj.com/refining-processing/gas-processing/lpg-markets/article/17213859/explosion-hazards-in-crude-distillate-storage-tanks-assessed"
+  },
+  {
+   "text": "Shepherd, J. E. Aviation Kerosene (Jet A) Combustion: Misconceptions. Explosion Dynamics Laboratory, California Institute of Technology. Undated; accessed December 2026.",
+   "url": "https://shepherd.caltech.edu/EDL/projects/JetA/misconceptions.html"
+  }
+ ],
+ "sources_consulted": 15,
+ "fact_check": {
+  "checked": 20,
+  "corrected": 8,
+  "removed": 0
+ },
+ "fact_checked": true,
+ "tokens": {
+  "fact_check": 73707
+ }
+}

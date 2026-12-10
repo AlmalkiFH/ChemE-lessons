@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Note 2: Flash Point: Where a Tank&#x27;s Flammable Window Opens, Not a Line Above Which Everything Burns — ChE Mētis</title>
+<meta name="description" content="What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Note 2: Flash Point: Where a Tank&#x27;s Flammable Window Opens, Not a Line Above Which Everything Burns"><meta property="og:description" content="What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/notes/N002.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=943b62db">
+</head>
+<body class="page note" data-note="2">
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-sec" id="tb-sec">Note 2</span></span><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener"><p class="lesson-no">Note 2</p><h1>Flash Point: Where a Tank&#x27;s Flammable Window Opens, Not a Line Above Which Everything Burns</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day.</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span>10 Dec 2026 · About 2 minutes to read</p>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p></header>
+<main class="prose note-body"><p class="opening">Every flammable liquid gives off vapour. In a closed tank that vapour fills the <strong>headspace</strong>, the gas space above the liquid, until it reaches the amount the liquid's temperature allows. The mixture burns only between two limits: the <strong>lower flammable limit (LFL)</strong>, below which there is too little fuel to carry a flame, and the <strong>upper flammable limit (UFL)</strong>, above which there is too little air. For toluene that range is about 1.1 % to 7.1 % vapour by volume <a class="cite" href="#nref-2">2</a>. The <strong>flash point</strong> is the lowest liquid temperature at which the vapour near the surface can be lit in a standard closed test cup <a class="cite" href="#nref-1">1</a>: roughly where the vapour first reaches the LFL.</p>
+<p>The trap is reading the flash point as a line, with everything above it equally dangerous. It only marks where a window opens. Figure 1 plots the vapour in a closed, settled headspace against liquid temperature for three pure liquids, worked out from published vapour pressures <a class="cite" href="#nref-3">3</a>. Each curve enters the flammable range close to its flash point: toluene's at about 4 °C, against a listed flash point of 40 °F, or 4 °C <a class="cite" href="#nref-2">2</a>. Warm the liquid further and the vapour keeps rising until it passes the UFL. Above about 38 °C a settled toluene headspace is too rich to burn, and n-hexane, a volatile liquid, has crossed its whole window by about 4 °C.</p><figure><div class="plate" tabindex="0">
+
+<svg role="img" aria-label="Vapour share in a closed headspace against liquid temperature for n-hexane, toluene and n-decane, with the flammable stretch of each curve drawn thick: n-hexane from about −28 to 4 °C, toluene from about 3 to 38 °C, and n-decane from about 49 °C to beyond the right edge of the chart at 65 °C." xmlns:xlink="http://www.w3.org/1999/xlink" width="380.729779pt" height="321.480469pt" viewBox="0 0 380.729779 321.480469" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T03:21:03.711884</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="N2f-figure_1">
+  <g id="N2f-patch_1">
+   <path d="M 0 321.480469 
+L 380.729779 321.480469 
+L 380.729779 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="N2f-axes_1">
+   <g id="N2f-patch_2">
+    <path d="M 51.724766 276.839453 
+L 342.617936 276.839453 
+L 342.617936 8.64 
+L 51.724766 8.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="N2f-matplotlib.axis_1">
+    <g id="N2f-xtick_1">
+     <g id="N2f-line2d_1">
+      <path d="M 82.345099 276.839453 
+L 82.345099 8.64 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_2">
+      <defs>
+       <path id="N2f-m5dcdae369c" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5561; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#N2f-m5dcdae369c" x="82.345099" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_1">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="82.345099" y="292.956641" transform="rotate(-0 82.345099 292.956641)">−20</text>
+     </g>
+    </g>
+    <g id="N2f-xtick_2">
+     <g id="N2f-line2d_3">
+      <path d="M 143.585767 276.839453 
+L 143.585767 8.64 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_4">
+      <g>
+       <use xlink:href="#N2f-m5dcdae369c" x="143.585767" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_2">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="143.585767" y="292.956641" transform="rotate(-0 143.585767 292.956641)">0</text>
+     </g>
+    </g>
+    <g id="N2f-xtick_3">
+     <g id="N2f-line2d_5">
+      <path d="M 204.826434 276.839453 
+L 204.826434 8.64 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_6">
+      <g>
+       <use xlink:href="#N2f-m5dcdae369c" x="204.826434" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_3">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="204.826434" y="292.956641" transform="rotate(-0 204.826434 292.956641)">20</text>
+     </g>
+    </g>
+    <g id="N2f-xtick_4">
+     <g id="N2f-line2d_7">
+      <path d="M 266.067102 276.839453 
+L 266.067102 8.64 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_8">
+      <g>
+       <use xlink:href="#N2f-m5dcdae369c" x="266.067102" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_4">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="266.067102" y="292.956641" transform="rotate(-0 266.067102 292.956641)">40</text>
+     </g>
+    </g>
+    <g id="N2f-xtick_5">
+     <g id="N2f-line2d_9">
+      <path d="M 327.307769 276.839453 
+L 327.307769 8.64 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_10">
+      <g>
+       <use xlink:href="#N2f-m5dcdae369c" x="327.307769" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_5">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" x="327.307769" y="292.956641" transform="rotate(-0 327.307769 292.956641)">60</text>
+     </g>
+    </g>
+    <g id="N2f-text_6">
+     <text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" x="197.171351" y="309.717422" transform="rotate(-0 197.171351 309.717422)">Liquid temperature, °C</text>
+    </g>
+   </g>
+   <g id="N2f-matplotlib.axis_2">
+    <g id="N2f-ytick_1">
+     <g id="N2f-line2d_11">
+      <path d="M 51.724766 250.61947 
+L 342.617936 250.61947 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_12">
+      <defs>
+       <path id="N2f-mc3b06a5311" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5561; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="250.61947" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_7">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="255.178064" transform="rotate(-0 44.724766 255.178064)">0.1</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_2">
+     <g id="N2f-line2d_13">
+      <path d="M 51.724766 209.06178 
+L 342.617936 209.06178 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_14">
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="209.06178" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_8">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="213.620374" transform="rotate(-0 44.724766 213.620374)">0.3</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_3">
+     <g id="N2f-line2d_15">
+      <path d="M 51.724766 163.518572 
+L 342.617936 163.518572 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_16">
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="163.518572" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_9">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="168.077165" transform="rotate(-0 44.724766 168.077165)">1</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_4">
+     <g id="N2f-line2d_17">
+      <path d="M 51.724766 121.960882 
+L 342.617936 121.960882 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_18">
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="121.960882" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_10">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="126.519475" transform="rotate(-0 44.724766 126.519475)">3</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_5">
+     <g id="N2f-line2d_19">
+      <path d="M 51.724766 76.417673 
+L 342.617936 76.417673 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_20">
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="76.417673" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_11">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="80.976267" transform="rotate(-0 44.724766 80.976267)">10</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_6">
+     <g id="N2f-line2d_21">
+      <path d="M 51.724766 34.859983 
+L 342.617936 34.859983 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="N2f-line2d_22">
+      <g>
+       <use xlink:href="#N2f-mc3b06a5311" x="51.724766" y="34.859983" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="N2f-text_12">
+      <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" x="44.724766" y="39.418577" transform="rotate(-0 44.724766 39.418577)">30</text>
+     </g>
+    </g>
+    <g id="N2f-ytick_7">
+     <g id="N2f-line2d_23">
+      <defs>
+       <path id="N2f-mc908fbcad0" d="M 0 0 
+L -2 0 
+" style="stroke: #4a5561; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="276.839453" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_8">
+     <g id="N2f-line2d_24">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="269.942695" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_9">
+     <g id="N2f-line2d_25">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="264.11157" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_10">
+     <g id="N2f-line2d_26">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="259.060419" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_11">
+     <g id="N2f-line2d_27">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="254.604989" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_12">
+     <g id="N2f-line2d_28">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="224.399487" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_13">
+     <g id="N2f-line2d_29">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="198.179504" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_14">
+     <g id="N2f-line2d_30">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="189.738555" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_15">
+     <g id="N2f-line2d_31">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="182.841797" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_16">
+     <g id="N2f-line2d_32">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="177.010671" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_17">
+     <g id="N2f-line2d_33">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="171.959521" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_18">
+     <g id="N2f-line2d_34">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="167.50409" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_19">
+     <g id="N2f-line2d_35">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="137.298588" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_20">
+     <g id="N2f-line2d_36">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="111.078605" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_21">
+     <g id="N2f-line2d_37">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="102.637656" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_22">
+     <g id="N2f-line2d_38">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="95.740898" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_23">
+     <g id="N2f-line2d_39">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="89.909773" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_24">
+     <g id="N2f-line2d_40">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="84.858622" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_25">
+     <g id="N2f-line2d_41">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="80.403192" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_26">
+     <g id="N2f-line2d_42">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="50.19769" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_27">
+     <g id="N2f-line2d_43">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="23.977707" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_28">
+     <g id="N2f-line2d_44">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="15.536758" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-ytick_29">
+     <g id="N2f-line2d_45">
+      <g>
+       <use xlink:href="#N2f-mc908fbcad0" x="51.724766" y="8.64" style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="N2f-text_13">
+     <text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" x="18.517969" y="142.739727" transform="rotate(-90 18.517969 142.739727)">Vapour in a closed headspace, % vol</text>
+    </g>
+   </g>
+   <g id="N2f-line2d_46">
+    <path d="M 51.724766 165.781071 
+L 61.931544 157.011426 
+L 72.138321 148.520172 
+L 83.074155 139.717601 
+L 94.009988 131.206682 
+L 104.945822 122.974141 
+L 115.881655 115.00744 
+L 127.546544 106.789294 
+L 139.211433 98.846545 
+L 150.876322 91.166371 
+L 163.270267 83.28036 
+L 175.664212 75.663416 
+L 188.058156 68.302631 
+L 201.181156 60.774544 
+L 214.304157 53.50638 
+L 227.427157 46.485318 
+L 241.279212 39.328933 
+L 255.131268 32.421037 
+L 269.712379 25.404193 
+L 284.293491 18.63494 
+L 299.603658 11.779518 
+L 314.913824 5.168679 
+L 329.709513 -1 
+L 329.709513 -1 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke-dasharray: 3.9,2.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.3"/>
+   </g>
+   <g id="N2f-line2d_47">
+    <path d="M 59.015321 159.488086 
+L 69.222099 150.918555 
+L 80.157933 142.035871 
+L 91.093766 133.448507 
+L 102.0296 125.142987 
+L 112.965433 117.106582 
+L 124.630322 108.817495 
+L 136.295211 100.807128 
+L 147.9601 93.062472 
+L 156.708767 87.420939 
+L 156.708767 87.420939 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #b03a2e; stroke-width: 5"/>
+   </g>
+   <g id="N2f-line2d_48">
+    <path d="M 51.724766 251.933286 
+L 61.202488 242.084017 
+L 70.68021 232.541395 
+L 80.886988 222.591507 
+L 91.093766 212.964404 
+L 101.300544 203.644631 
+L 111.507322 194.617703 
+L 122.443155 185.255539 
+L 133.378989 176.198298 
+L 144.314822 167.431323 
+L 155.250656 158.940879 
+L 166.915545 150.174707 
+L 178.580434 141.693874 
+L 190.245323 133.484672 
+L 202.639267 125.04567 
+L 215.033212 116.8844 
+L 227.427157 108.987375 
+L 240.550157 100.897219 
+L 253.673157 93.070086 
+L 266.796157 85.49739 
+L 280.648213 77.768445 
+L 294.500269 70.299651 
+L 308.352324 63.084738 
+L 322.933436 55.744449 
+L 337.514547 48.651204 
+L 342.617936 46.224638 
+L 342.617936 46.224638 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke-dasharray: 3.9,2.6; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.3"/>
+   </g>
+   <g id="N2f-line2d_49">
+    <path d="M 154.5216 159.498568 
+L 166.186489 150.714086 
+L 177.851378 142.21583 
+L 189.516267 133.990037 
+L 201.181156 126.023808 
+L 213.575101 117.830582 
+L 225.969046 109.90314 
+L 239.092046 101.783082 
+L 252.215046 93.927006 
+L 259.505602 89.673668 
+L 259.505602 89.673668 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #d9822b; stroke-width: 5"/>
+   </g>
+   <g id="N2f-line2d_50">
+    <path d="M 124.679581 322.480469 
+L 134.8371 311.214807 
+L 145.043878 300.226706 
+L 155.250656 289.558555 
+L 165.457434 279.197971 
+L 176.393267 268.425271 
+L 187.329101 257.978332 
+L 198.264934 247.844057 
+L 209.200768 238.009998 
+L 220.136601 228.464316 
+L 231.80149 218.587426 
+L 243.466379 209.012837 
+L 255.131268 199.728206 
+L 266.796157 190.721806 
+L 278.461046 181.982489 
+L 290.854991 172.977754 
+L 303.248935 164.250473 
+L 315.64288 155.789167 
+L 328.76588 147.107928 
+L 341.88888 138.700365 
+L 342.617936 138.241066 
+L 342.617936 138.241066 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke-dasharray: 3.9,2.6; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 1.3"/>
+   </g>
+   <g id="N2f-line2d_51">
+    <path d="M 292.313102 171.936842 
+L 293.042157 171.41782 
+L 293.771213 170.89975 
+L 294.500269 170.382631 
+L 295.229324 169.86646 
+L 295.95838 169.351234 
+L 296.687435 168.836952 
+L 297.416491 168.32361 
+L 298.145546 167.811207 
+L 298.874602 167.299741 
+L 299.603658 166.789208 
+L 300.332713 166.279607 
+L 301.061769 165.770935 
+L 301.790824 165.263191 
+L 302.51988 164.756371 
+L 303.248935 164.250473 
+L 303.977991 163.745496 
+L 304.707047 163.241437 
+L 305.436102 162.738293 
+L 306.165158 162.236062 
+L 306.894213 161.734743 
+L 307.623269 161.234332 
+L 308.352324 160.734829 
+L 309.08138 160.236229 
+L 309.810435 159.738532 
+L 310.539491 159.241735 
+L 311.268547 158.745835 
+L 311.997602 158.250831 
+L 312.726658 157.75672 
+L 313.455713 157.263501 
+L 314.184769 156.77117 
+L 314.913824 156.279726 
+L 315.64288 155.789167 
+L 316.371936 155.29949 
+L 317.100991 154.810693 
+L 317.830047 154.322775 
+L 318.559102 153.835733 
+L 319.288158 153.349564 
+L 320.017213 152.864267 
+L 320.746269 152.37984 
+L 321.475324 151.89628 
+L 322.20438 151.413585 
+L 322.933436 150.931754 
+L 323.662491 150.450784 
+L 324.391547 149.970672 
+L 325.120602 149.491418 
+L 325.849658 149.013019 
+L 326.578713 148.535472 
+L 327.307769 148.058776 
+L 328.036825 147.582929 
+L 328.76588 147.107928 
+L 329.494936 146.633772 
+L 330.223991 146.160458 
+L 330.953047 145.687985 
+L 331.682102 145.21635 
+L 332.411158 144.745551 
+L 333.140214 144.275587 
+L 333.869269 143.806455 
+L 334.598325 143.338153 
+L 335.32738 142.87068 
+L 336.056436 142.404033 
+L 336.785491 141.93821 
+L 337.514547 141.47321 
+L 338.243602 141.00903 
+L 338.972658 140.545668 
+L 339.701714 140.083123 
+L 340.430769 139.621392 
+L 341.159825 139.160473 
+L 341.88888 138.700365 
+L 342.617936 138.241066 
+" clip-path="url(#N2f-p4738018a79)" style="fill: none; stroke: #0b5e6b; stroke-width: 5"/>
+   </g>
+   <g id="N2f-patch_3">
+    <path d="M 51.724766 276.839453 
+L 51.724766 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="N2f-patch_4">
+    <path d="M 51.724766 276.839453 
+L 342.617936 276.839453 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="N2f-text_14">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(57.848832 43.167924)">n-hexane</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(57.848832 58.171342)">(gasoline-like)</text>
+   </g>
+   <g id="N2f-text_15">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #d9822b" x="168.082034" y="112.135703" transform="rotate(-0 168.082034 112.135703)">toluene</text>
+   </g>
+   <g id="N2f-text_16">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(296.687435 192.35071)">n-decane</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(296.687435 207.354127)">(kerosene-</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(296.687435 222.357545)">like)</text>
+   </g>
+   <g id="N2f-text_17">
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(235.905902 254.065254)">Thick: flammable</text>
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(218.198402 268.468535)">Dashed: lean or rich</text>
+   </g>
+   <g id="N2f-patch_5">
+    <path d="M 173.302017 168.7759 
+Q 164.557821 164.761626 155.813625 160.747352 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="N2f-text_18">
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(168.082034 181.930616)">flash point:</text>
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(168.082034 196.333897)">window opens</text>
+   </g>
+   <g id="N2f-patch_6">
+    <path d="M 271.121221 94.414656 
+Q 266.444995 92.30564 261.768769 90.196625 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="N2f-text_19">
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(266.067102 107.5576)">too rich:</text>
+    <text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(266.067102 121.960882)">window closes</text>
+   </g>
+   <g id="N2f-line2d_52">
+    <defs>
+     <path id="N2f-m808fe24a0b" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #b03a2e; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#N2f-p4738018a79)">
+     <use xlink:href="#N2f-m808fe24a0b" x="58.517419" y="159.913231" style="fill: #ffffff; stroke: #b03a2e; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="N2f-line2d_53">
+    <defs>
+     <path id="N2f-maadff0f5b4" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #d9822b; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#N2f-p4738018a79)">
+     <use xlink:href="#N2f-maadff0f5b4" x="153.99668" y="159.913231" style="fill: #ffffff; stroke: #d9822b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="N2f-line2d_54">
+    <defs>
+     <path id="N2f-m55a6253ad4" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #0b5e6b; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#N2f-p4738018a79)">
+     <use xlink:href="#N2f-m55a6253ad4" x="292.281276" y="171.959521" style="fill: #ffffff; stroke: #0b5e6b; stroke-width: 2"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="N2f-p4738018a79">
+   <rect x="51.724766" y="8.64" width="290.89317" height="268.199453"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—How much vapour a settled, closed headspace holds as the liquid warms, on a log scale. The thick part of each curve is the flammable range: it starts near the liquid's flash point (open circles) and, for n-hexane and toluene, ends where the vapour passes the upper limit. n-Decane, standing in for kerosene, is still inside its window at the right edge of the chart. <span class="fig-credit">Computed for this note from vapour pressures in Růžička and Majer <a class="cite" href="#nref-3">3</a> (n-hexane, n-decane) and the NIST Chemistry WebBook (toluene), with flammable limits from the NIOSH Pocket Guide <a class="cite" href="#nref-2">2</a> and NOAA CAMEO Chemicals (n-decane); assumes a saturated headspace at 1 atm and room-temperature limits, so the edges are approximate. Pure liquids, not fuels.</span></figcaption></figure>
+<p>A gasoline or crude tank's headspace is usually too rich whenever it is above freezing, while kerosene and gas-oil tanks stay too lean below about 40 °C and can enter the window as they warm past it <a class="cite" href="#nref-4">4</a>. On a hot day, then, the "safer" high-flash product can hold the flammable headspace. The centre wing tank of TWA Flight 800 held Jet A, a kerosene, at about 38 to 54 °C, and its vapour was flammable <a class="cite" href="#nref-5">5</a>. A rich tank turns dangerous when it is cold, or when air gets in: air drawn in while it is emptied or ventilated dilutes the vapour down through the flammable range before the space is clean.</p>
+<aside class="box field"><div class="box-label">On the Plant</div><p><strong>Judge a tank by its liquid temperature against both edges of the window, not by its flash point alone.</strong> For diesel, kerosene or jet fuel, the sign to watch is liquid temperature closing on the flash point: a sun-baked tank, a heated tank, or hot product run down from a unit. Check the measured liquid temperature first, not the air temperature. For gasoline, naphtha or crude, the risky moments are cold spells and anything that lets air in: air breathing in through the vent as the tank is pumped out or cools, and gas-freeing. The common misreading is "high flash point, so the headspace is safe", and its mirror, "gasoline is the worst headspace". Inside the window a fire still needs an ignition source <a class="cite" href="#nref-5">5</a>, so <strong>rule:</strong> whenever a headspace may be inside its window, treat it as flammable and keep ignition sources out.</p></aside>
+<h2 id="references"><span class="sectitle">References</span></h2><p id="nref-1">[1] U.S. Occupational Safety and Health Administration. 29 CFR 1910.106, Flammable liquids, paragraph (a)(14) Flashpoint. OSHA regulations web page, accessed December 2026. <a href="https://osha.gov/laws-regs/regulations/standardnumber/1910/1910.106" target="_blank" rel="noopener noreferrer">https://osha.gov/laws-regs/regulations/standardnumber/1910/1910.106</a></p><p id="nref-2">[2] NIOSH. NIOSH Pocket Guide to Chemical Hazards: Toluene. Centers for Disease Control and Prevention; page last reviewed 30 October 2019. <a href="https://www.cdc.gov/NIOSH/NPG/npgd0619.html" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/NIOSH/NPG/npgd0619.html</a></p><p id="nref-3">[3] Růžička, K. and Majer, V. Simultaneous Treatment of Vapor Pressures and Related Thermal Data Between the Triple and Normal Boiling Temperatures for n-Alkanes C5–C20. Journal of Physical and Chemical Reference Data 23(1), 1994. <a href="https://srd.nist.gov/jpcrdreprint/1.555942.pdf" target="_blank" rel="noopener noreferrer">https://srd.nist.gov/jpcrdreprint/1.555942.pdf</a></p><p id="nref-4">[4] Tamimi, A. Explosion Hazards in Crude, Distillate Storage Tanks Assessed. Oil &amp; Gas Journal, 19 November 1990. <a href="https://ogj.com/refining-processing/gas-processing/lpg-markets/article/17213859/explosion-hazards-in-crude-distillate-storage-tanks-assessed" target="_blank" rel="noopener noreferrer">https://ogj.com/refining-processing/gas-processing/lpg-markets/article/17213859/explosion-hazards-in-crude-distillate-storage-tanks-assessed</a></p><p id="nref-5">[5] Shepherd, J. E. Aviation Kerosene (Jet A) Combustion: Misconceptions. Explosion Dynamics Laboratory, California Institute of Technology. Undated; accessed December 2026. <a href="https://shepherd.caltech.edu/EDL/projects/JetA/misconceptions.html" target="_blank" rel="noopener noreferrer">https://shepherd.caltech.edu/EDL/projects/JetA/misconceptions.html</a></p>
+<p class="colophon"><b>Colophon</b><br><span class="num">15</span> sources read · <span class="num">5</span> cited · <span class="num">20</span> claims fact-checked (<span class="num">8</span> corrected) · <span class="num">73,707</span> AI tokens spent on the independent fact-check</p>
+</main>
+<nav class="prevnext"><a class="pn prev" href="N001.html"><small>Previous note</small>NPSH: Why the Number on the Pump Curve Is Not a Safe Limit</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
+</article>
+<script src="../assets/app.js?v=9482c5e6" defer></script>
+</body>
+</html>
