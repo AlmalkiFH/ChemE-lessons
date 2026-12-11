@@ -406,7 +406,7 @@
 
   // click a figure to view it full size
   var figs = document.querySelectorAll('.prose figure img');
-  if (figs.length) {
+  if (figs.length && !document.querySelector('.prose figure .plate')) {   // textbook plates have their own viewer below
     var z = document.createElement('div'); z.id = 'zoom'; z.innerHTML = '<img alt="">'; document.body.appendChild(z);
     z.addEventListener('click', function () { z.classList.remove('on'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
@@ -423,8 +423,10 @@
   var plates = document.querySelectorAll('.prose figure .plate');
   if (plates.length && !document.getElementById('zoom')) {
     var zz = document.createElement('div'); zz.id = 'zoom'; document.body.appendChild(zz);
-    var close = function () { zz.classList.remove('on'); zz.innerHTML = ''; };
-    zz.addEventListener('click', close);
+    var phone = matchMedia('(max-width: 700px)');
+    var close = function () { zz.classList.remove('on', 'pan'); zz.innerHTML = ''; document.documentElement.classList.remove('zoomed'); };
+    // on a phone a PFD opens large and can be dragged around, so only the close button closes it
+    zz.addEventListener('click', function (e) { if (zz.classList.contains('pan') && !e.target.closest('.zclose')) return; close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     [].forEach.call(plates, function (pl) {
       var open = function () {
@@ -434,8 +436,19 @@
         var fig = pl.closest('figure'), cap = fig && fig.querySelector('figcaption');
         var pfd = /process flow|flow diagram|\bPFD\b|P&ID|flowsheet|process sketch/i.test((cap ? cap.textContent : '') + ' ' + ((fig && fig.querySelector('img')) ? fig.querySelector('img').src : ''))
           || /pfd/i.test(src.getAttribute('src') || src.id || '');
+        // on a phone, any drawing shown at under half its natural size is too dense to read: open it large too
+        var nat = src.tagName === 'IMG' ? src.naturalWidth : ((src.viewBox && src.viewBox.baseVal && src.viewBox.baseVal.width) || +src.getAttribute('width') || 0);
+        var shown = src.getBoundingClientRect().width;
+        if (phone.matches && nat && shown && shown / nat < 0.5) pfd = true;
         box.classList.toggle('pfd', pfd);
         zz.innerHTML = ''; zz.appendChild(box); zz.classList.add('on');
+        if (pfd && phone.matches) {
+          zz.classList.add('pan'); document.documentElement.classList.add('zoomed');
+          zz.insertAdjacentHTML('beforeend', '<button class="zclose" type="button" aria-label="Close the drawing">\u00d7</button>'
+            + '<p class="zhint">Drag to explore the drawing</p>');
+          box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+          box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
+        }
       };
       pl.addEventListener('click', open);
       pl.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });

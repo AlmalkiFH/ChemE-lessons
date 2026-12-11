@@ -754,3 +754,35 @@ html.tb #tq::placeholder { color: var(--muted); font-style: italic; }
 html.tb body.note .opener .dek, html.tb body.notes-index .opener .dek { hyphens: manual; -webkit-hyphens: manual; }
 html.tb body.note .prose figure .plate { max-width: 30rem; margin-left: auto; margin-right: auto; }
 html.tb .prose figcaption .fig-credit { display: block; margin-top: .45rem; font: normal 13px/1.4 var(--serif-tb); color: var(--muted); }
+
+/* phone tap targets: larger touch areas without changing the look */
+@media (pointer: coarse) {
+  html.tb .ep-bar { height: 34px; margin: -6px 0; }
+  html.tb .ep-skip { width: 40px; height: 40px; }
+  html.tb .ep-ctl { gap: .35rem; }
+  html.tb .ep .rate { position: relative; }
+  html.tb .ep .rate::after { content: ""; position: absolute; inset: -9px -4px; }
+  html.tb .chip { position: relative; }
+  html.tb .chip::after { content: ""; position: absolute; inset: -8px 0; }
+  html.tb details.contents > summary { padding: .7rem 0; margin: -.6rem 0 -.2rem; }
+  html.tb .pdf-btn { min-height: 40px; }
+}
+
+/* phones: a PFD opens at about 3x in a full-screen panel you drag around; figures show an enlarge mark */
+@media (max-width: 700px) {
+  html.zoomed, html.zoomed body { overflow: hidden; }
+  html.tb #zoom.pan { padding: 0; align-items: stretch; justify-content: stretch; cursor: default; }
+  html.tb #zoom.pan .zsvg.pfd { display: flex; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0;
+    overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  html.tb #zoom.pan .zsvg.pfd svg, html.tb #zoom.pan .zsvg.pfd img { flex: none; margin: auto; width: 1050px; max-width: none; max-height: none; height: auto; padding: 14px; }
+  html.tb #zoom .zclose { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: var(--ink); color: var(--paper); font: 400 26px/1 var(--serif-tb); display: grid; place-items: center; cursor: pointer; }
+  html.tb #zoom .zhint { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: .45rem .9rem;
+    border-radius: 999px; background: var(--ink); color: var(--paper); font: italic 14px/1 var(--serif-tb); pointer-events: none; white-space: nowrap;
+    animation: tb-hint 3.2s ease forwards; }
+  @keyframes tb-hint { 0%, 70% { opacity: .92; } 100% { opacity: 0; } }
+  html.tb .prose figure .plate { position: relative; }
+  html.tb .prose figure .plate::after { content: "⤢"; position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font: 15px/1 system-ui, sans-serif; color: var(--ink-2); background: color-mix(in srgb, var(--paper) 85%, transparent);
+    border: .75px solid var(--faint); pointer-events: none; }
+}
