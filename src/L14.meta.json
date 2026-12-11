@@ -1,0 +1,25 @@
+{
+ "number": 14,
+ "topic": "Distillation Tray Flooding",
+ "date": "2026-12-11",
+ "tags": [
+  "Separations",
+  "Reliability"
+ ],
+ "synopsis": "A tray column works only while liquid can fall and vapour can rise through the same trays, so a column pushed with more heat can suddenly separate worse, not better. This lesson shows why flooding starts when the rising vapour no longer lets liquid droplets fall back, how it shows on the pressure drop, temperatures and levels, and how to judge how close to that limit a column should run.",
+ "fact_checked": true,
+ "sources_consulted": 17,
+ "fact_check": {
+  "checked": 38,
+  "corrected": 17,
+  "removed": 1
+ },
+ "tokens": {
+  "fact_check": 85601
+ },
+ "audio": {
+  "file": "audio/L14.mp3",
+  "bytes": 3615842,
+  "seconds": 603
+ }
+}

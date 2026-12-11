@@ -1,0 +1,109 @@
+{
+ "nom": [
+  [
+   "u_f",
+   "vapour velocity at flood, based on the tray's net area",
+   "m/s"
+  ],
+  [
+   "C",
+   "capacity factor, read from a flooding chart for the tray spacing and liquid-to-vapour ratio",
+   "m/s"
+  ],
+  [
+   "\\sigma",
+   "liquid surface tension",
+   "mN/m"
+  ],
+  [
+   "\\rho_L,\\ \\rho_V",
+   "liquid and vapour densities",
+   "kg/m³"
+  ],
+  [
+   "h_{dc}",
+   "clear-liquid height backed up in the downcomer",
+   "m liquid"
+  ],
+  [
+   "h_w",
+   "outlet weir height",
+   "m"
+  ],
+  [
+   "h_{ow}",
+   "liquid crest over the outlet weir",
+   "m liquid"
+  ],
+  [
+   "h_t",
+   "tray pressure drop as height of clear liquid",
+   "m liquid"
+  ],
+  [
+   "h_{da}",
+   "head loss as liquid leaves under the downcomer",
+   "m liquid"
+  ]
+ ],
+ "gloss": [
+  [
+   "downcomer",
+   "The vertical channel at the side of a tray that carries liquid from one tray down to the next."
+  ],
+  [
+   "entrainment",
+   "Liquid carried by the rising vapour from a tray up to the tray above."
+  ],
+  [
+   "percent of flood",
+   "The actual vapour velocity through a tray divided by the velocity at which it is predicted to flood."
+  ],
+  [
+   "jet flood",
+   "Flooding caused when rising vapour carries so much liquid to the tray above that liquid accumulates between trays."
+  ],
+  [
+   "system limit",
+   "The vapour velocity above which even large liquid droplets cannot settle against the rising vapour, whatever the tray design."
+  ],
+  [
+   "gamma scan",
+   "A measurement that passes gamma radiation through a column at many heights to show where liquid, froth and vapour are inside it."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "part returns down the column as reflux",
+   "topic": "Reflux and stages",
+   "why": "An earlier lesson on how reflux and the number of trays trade off in a column.",
+   "title": "Lesson 03: Close-Boiling Distillation and the C3 Splitter",
+   "source": "ChE Mētis",
+   "url": "L03.html"
+  },
+  {
+   "anchor": "read from a chart",
+   "topic": "Flooding velocity in sizing",
+   "why": "A worked flooding-velocity calculation with the capacity parameter and fraction of flood.",
+   "title": "Chemical Engineering Separations, Ch. 4 Absorption and Stripping (vapor-phase flooding velocity)",
+   "source": "Iowa State University (open textbook)",
+   "url": "https://iastate.pressbooks.pub/chemicalengineeringseparations/?p=60"
+  },
+  {
+   "anchor": "stacks up until its height balances",
+   "topic": "Downcomer backup check",
+   "why": "The full tray-design check for downcomer backup and residence time, step by step.",
+   "title": "Module 7, Lecture 2: Downcomer backup and residence time",
+   "source": "NPTEL",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/3.html"
+  },
+  {
+   "anchor": "A gamma scan sends radiation",
+   "topic": "Column gamma scanning",
+   "why": "How scans are set up and how flooded, foaming and damaged trays appear.",
+   "title": "IAEA-TECDOC-1925, Section 2.4",
+   "source": "IAEA",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf"
+  }
+ ]
+}

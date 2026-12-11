@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 14 — Distillation Tray Flooding</title>
+<meta name="description" content="What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing a column harder can ruin its separation, and how an engineer recognises flooding and decides how close to run to it.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 14 — Distillation Tray Flooding"><meta property="og:description" content="What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing a column harder can ruin its separation, and how an engineer recognises flooding and decides how close to run to it."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L14.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=943b62db">
+</head>
+<body class="lesson ink" data-lesson="14">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L14</span><span class="tb-sec" id="tb-sec">Distillation Tray Flooding</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XIV</p>
+<p class="area">Separations</p>
+<h1>Distillation Tray Flooding</h1>
+<p class="dek-sub">More Heat, Worse Product: How a Tray Column Floods</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A tray column works only while liquid can fall and vapour can rise through the same trays, so a column pushed with more heat can suddenly separate worse, not better. This lesson shows why flooding starts when the rising vapour no longer lets liquid droplets fall back, how it shows on the pressure drop, temperatures and levels, and how to judge how close to that limit a column should run.</p>
+<p class="facts">Published 11 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 17 sources consulted</a> · <a href="#references">9 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/><path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button><span class="ep-label">Listen</span><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="603" aria-valuenow="0"><span class="ep-fill"></span></span><span class="ep-time">10:03</span><button class="rate" type="button" aria-label="Playback speed">1×</button><audio id="ep" preload="none" src="../audio/L14.mp3?v=ec5f4cc1"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#operating-envelope">§ 4 Operating Envelope</a></li><li><a href="#in-practice">§ 5 In Practice</a></li><li><a href="#troubleshooting-walk-through">§ 6 Troubleshooting Walk-Through</a></li><li><a href="#key-takeaways">§ 7 Key Takeaways</a></li><li><a href="#challenge">§ 8 Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#operating-envelope">Operating Envelope</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#troubleshooting-walk-through">Troubleshooting Walk-Through</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><aside class="brush"><b>Sharpen</b><a href="L03.html" title="Lesson 03: Close-Boiling Distillation and the C3 Splitter. An earlier lesson on how reflux and the number of trays trade off in a column.">Reflux and stages</a><span class="b-src">ChE Mētis</span></aside><p class="opening">A distillation column separates a liquid mixture by boiling it at the bottom and condensing it at the top. A heater called the reboiler boils liquid from the pool at the base; the vapour rises through a stack of metal trays about half a metre apart, through holes or small valves in each. At the top it is condensed; part returns down the column as reflux, the rest leaves as distillate, and the bottoms product leaves from the base. On each tray the vapour bubbles through the falling liquid as a froth, and the lighter components move into the vapour.</p><aside class="gloss"><b>downcomer</b> The vertical channel at the side of a tray that carries liquid from one tray down to the next.</aside><p>Having crossed a tray, the liquid pours over a low wall into a <strong>downcomer</strong>, a channel at the side that carries it to the tray below. The bubbling also throws droplets upward. Most fall back, the way rain falls through a gentle updraught but is blown back up by a strong one.</p><p>Picture people going down a crowded staircase against a crowd coming up: push the upward crowd harder and eventually nobody gets down.</p><aside class="gloss"><b>entrainment</b> Liquid carried by the rising vapour from a tray up to the tray above.</aside><p><strong>Flooding</strong> is that jam: liquid can no longer get down and builds up in the column. <strong>Entrainment</strong> is liquid carried up to the tray above. <strong>Pressure drop</strong> is the pressure the vapour loses pushing through the trays and their liquid.</p><p>The lesson follows one chain: more vapour carries liquid upward, undoing the separation, and liquid held in the column raises the pressure drop, which backs up more liquid. It will show where that starts, how to see it, and how hard to push.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>C-201 is a 30-tray column, 2 metres across with trays 0.6 metres apart, separating light hydrocarbons at about 5 bar. It normally runs on spec with a pressure drop from top to bottom of about 0.15 bar. Figure 1 shows it with the instruments this lesson uses.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L14f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L14f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L14f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L14f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L14f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">TRAYED COLUMN C-201: WHERE FLOODING SHOWS ITSELF</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Column pressure drop, temperatures and levels used in the lesson; reboiler steam and reflux on flow control</text>
+<path d="M 600.0,170.0 L 600.0,110 L 765.43,110.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 834.57,110.0 L 1010,110 L 1010.0,190.0" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1010.0,250.0 L 1010,360.0 L 920.0,360.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 866.67,340.0 L 866.67,263.33 L 655.0,263.33" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 800,263.33 L 800,430 L 1272.0,430" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 348.0,450 L 545.0,450.0" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 600.0,730.0 L 600,810 L 1272.0,810" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 600,770 L 740,770 L 740,650.0 L 765.43,650.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 800.0,628.0 L 800.0,600 L 654.99,600.0" fill="none" marker-end="url(#L14f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1272.0,650 L 834.57,650.0" fill="none" marker-end="url(#L14f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 800.0,672.0 L 800.0,720 L 1272.0,720" fill="none" marker-end="url(#L14f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="TW-1" id="L14f0-tower">
+<path d="M3.00,8.00C3.00,3.58,8.27,0.00,14.79,0.00C21.30,0.00,26.57,3.58,26.57,8.00L26.57,112.00C26.57,116.42,21.30,120.00,14.79,120.00C8.27,120.00,3.00,116.42,3.00,112.00Z" fill="#ffffff" stroke="none" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M3.00,8.00C3.00,3.58,8.27,0.00,14.79,0.00C21.30,0.00,26.57,3.58,26.57,8.00L26.57,112.00C26.57,116.42,21.30,120.00,14.79,120.00C8.27,120.00,3.00,116.42,3.00,112.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.343" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M0.00,8.00H29.57" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.343" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M0.00,112.00H29.57" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.343" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,14.00C9.32,14.50,8.89,14.90,8.36,14.90C7.82,14.90,7.39,14.50,7.39,14.00C7.39,13.50,7.82,13.10,8.36,13.10C8.89,13.10,9.32,13.50,9.32,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,14.00C15.75,14.50,15.32,14.90,14.79,14.90C14.25,14.90,13.82,14.50,13.82,14.00C13.82,13.50,14.25,13.10,14.79,13.10C15.32,13.10,15.75,13.50,15.75,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,14.00C22.18,14.50,21.75,14.90,21.21,14.90C20.68,14.90,20.25,14.50,20.25,14.00C20.25,13.50,20.68,13.10,21.21,13.10C21.75,13.10,22.18,13.50,22.18,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,20.00C12.54,20.50,12.11,20.90,11.57,20.90C11.04,20.90,10.61,20.50,10.61,20.00C10.61,19.50,11.04,19.10,11.57,19.10C12.11,19.10,12.54,19.50,12.54,20.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,20.00C18.96,20.50,18.54,20.90,18.00,20.90C17.46,20.90,17.04,20.50,17.04,20.00C17.04,19.50,17.46,19.10,18.00,19.10C18.54,19.10,18.96,19.50,18.96,20.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,26.00C9.32,26.50,8.89,26.90,8.36,26.90C7.82,26.90,7.39,26.50,7.39,26.00C7.39,25.50,7.82,25.10,8.36,25.10C8.89,25.10,9.32,25.50,9.32,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,26.00C15.75,26.50,15.32,26.90,14.79,26.90C14.25,26.90,13.82,26.50,13.82,26.00C13.82,25.50,14.25,25.10,14.79,25.10C15.32,25.10,15.75,25.50,15.75,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,26.00C22.18,26.50,21.75,26.90,21.21,26.90C20.68,26.90,20.25,26.50,20.25,26.00C20.25,25.50,20.68,25.10,21.21,25.10C21.75,25.10,22.18,25.50,22.18,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,32.00C12.54,32.50,12.11,32.90,11.57,32.90C11.04,32.90,10.61,32.50,10.61,32.00C10.61,31.50,11.04,31.10,11.57,31.10C12.11,31.10,12.54,31.50,12.54,32.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,32.00C18.96,32.50,18.54,32.90,18.00,32.90C17.46,32.90,17.04,32.50,17.04,32.00C17.04,31.50,17.46,31.10,18.00,31.10C18.54,31.10,18.96,31.50,18.96,32.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,38.00C9.32,38.50,8.89,38.90,8.36,38.90C7.82,38.90,7.39,38.50,7.39,38.00C7.39,37.50,7.82,37.10,8.36,37.10C8.89,37.10,9.32,37.50,9.32,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,38.00C15.75,38.50,15.32,38.90,14.79,38.90C14.25,38.90,13.82,38.50,13.82,38.00C13.82,37.50,14.25,37.10,14.79,37.10C15.32,37.10,15.75,37.50,15.75,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,38.00C22.18,38.50,21.75,38.90,21.21,38.90C20.68,38.90,20.25,38.50,20.25,38.00C20.25,37.50,20.68,37.10,21.21,37.10C21.75,37.10,22.18,37.50,22.18,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,44.00C12.54,44.50,12.11,44.90,11.57,44.90C11.04,44.90,10.61,44.50,10.61,44.00C10.61,43.50,11.04,43.10,11.57,43.10C12.11,43.10,12.54,43.50,12.54,44.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,44.00C18.96,44.50,18.54,44.90,18.00,44.90C17.46,44.90,17.04,44.50,17.04,44.00C17.04,43.50,17.46,43.10,18.00,43.10C18.54,43.10,18.96,43.50,18.96,44.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,50.00C9.32,50.50,8.89,50.90,8.36,50.90C7.82,50.90,7.39,50.50,7.39,50.00C7.39,49.50,7.82,49.10,8.36,49.10C8.89,49.10,9.32,49.50,9.32,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,50.00C15.75,50.50,15.32,50.90,14.79,50.90C14.25,50.90,13.82,50.50,13.82,50.00C13.82,49.50,14.25,49.10,14.79,49.10C15.32,49.10,15.75,49.50,15.75,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,50.00C22.18,50.50,21.75,50.90,21.21,50.90C20.68,50.90,20.25,50.50,20.25,50.00C20.25,49.50,20.68,49.10,21.21,49.10C21.75,49.10,22.18,49.50,22.18,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,56.00C12.54,56.50,12.11,56.90,11.57,56.90C11.04,56.90,10.61,56.50,10.61,56.00C10.61,55.50,11.04,55.10,11.57,55.10C12.11,55.10,12.54,55.50,12.54,56.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,56.00C18.96,56.50,18.54,56.90,18.00,56.90C17.46,56.90,17.04,56.50,17.04,56.00C17.04,55.50,17.46,55.10,18.00,55.10C18.54,55.10,18.96,55.50,18.96,56.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,62.00C9.32,62.50,8.89,62.90,8.36,62.90C7.82,62.90,7.39,62.50,7.39,62.00C7.39,61.50,7.82,61.10,8.36,61.10C8.89,61.10,9.32,61.50,9.32,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,62.00C15.75,62.50,15.32,62.90,14.79,62.90C14.25,62.90,13.82,62.50,13.82,62.00C13.82,61.50,14.25,61.10,14.79,61.10C15.32,61.10,15.75,61.50,15.75,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,62.00C22.18,62.50,21.75,62.90,21.21,62.90C20.68,62.90,20.25,62.50,20.25,62.00C20.25,61.50,20.68,61.10,21.21,61.10C21.75,61.10,22.18,61.50,22.18,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,68.00C12.54,68.50,12.11,68.90,11.57,68.90C11.04,68.90,10.61,68.50,10.61,68.00C10.61,67.50,11.04,67.10,11.57,67.10C12.11,67.10,12.54,67.50,12.54,68.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,68.00C18.96,68.50,18.54,68.90,18.00,68.90C17.46,68.90,17.04,68.50,17.04,68.00C17.04,67.50,17.46,67.10,18.00,67.10C18.54,67.10,18.96,67.50,18.96,68.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,74.00C9.32,74.50,8.89,74.90,8.36,74.90C7.82,74.90,7.39,74.50,7.39,74.00C7.39,73.50,7.82,73.10,8.36,73.10C8.89,73.10,9.32,73.50,9.32,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,74.00C15.75,74.50,15.32,74.90,14.79,74.90C14.25,74.90,13.82,74.50,13.82,74.00C13.82,73.50,14.25,73.10,14.79,73.10C15.32,73.10,15.75,73.50,15.75,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,74.00C22.18,74.50,21.75,74.90,21.21,74.90C20.68,74.90,20.25,74.50,20.25,74.00C20.25,73.50,20.68,73.10,21.21,73.10C21.75,73.10,22.18,73.50,22.18,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,80.00C12.54,80.50,12.11,80.90,11.57,80.90C11.04,80.90,10.61,80.50,10.61,80.00C10.61,79.50,11.04,79.10,11.57,79.10C12.11,79.10,12.54,79.50,12.54,80.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,80.00C18.96,80.50,18.54,80.90,18.00,80.90C17.46,80.90,17.04,80.50,17.04,80.00C17.04,79.50,17.46,79.10,18.00,79.10C18.54,79.10,18.96,79.50,18.96,80.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,86.00C9.32,86.50,8.89,86.90,8.36,86.90C7.82,86.90,7.39,86.50,7.39,86.00C7.39,85.50,7.82,85.10,8.36,85.10C8.89,85.10,9.32,85.50,9.32,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,86.00C15.75,86.50,15.32,86.90,14.79,86.90C14.25,86.90,13.82,86.50,13.82,86.00C13.82,85.50,14.25,85.10,14.79,85.10C15.32,85.10,15.75,85.50,15.75,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,86.00C22.18,86.50,21.75,86.90,21.21,86.90C20.68,86.90,20.25,86.50,20.25,86.00C20.25,85.50,20.68,85.10,21.21,85.10C21.75,85.10,22.18,85.50,22.18,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,92.00C12.54,92.50,12.11,92.90,11.57,92.90C11.04,92.90,10.61,92.50,10.61,92.00C10.61,91.50,11.04,91.10,11.57,91.10C12.11,91.10,12.54,91.50,12.54,92.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,92.00C18.96,92.50,18.54,92.90,18.00,92.90C17.46,92.90,17.04,92.50,17.04,92.00C17.04,91.50,17.46,91.10,18.00,91.10C18.54,91.10,18.96,91.50,18.96,92.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M9.32,98.00C9.32,98.50,8.89,98.90,8.36,98.90C7.82,98.90,7.39,98.50,7.39,98.00C7.39,97.50,7.82,97.10,8.36,97.10C8.89,97.10,9.32,97.50,9.32,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M15.75,98.00C15.75,98.50,15.32,98.90,14.79,98.90C14.25,98.90,13.82,98.50,13.82,98.00C13.82,97.50,14.25,97.10,14.79,97.10C15.32,97.10,15.75,97.50,15.75,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M22.18,98.00C22.18,98.50,21.75,98.90,21.21,98.90C20.68,98.90,20.25,98.50,20.25,98.00C20.25,97.50,20.68,97.10,21.21,97.10C21.75,97.10,22.18,97.50,22.18,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M12.54,104.00C12.54,104.50,12.11,104.90,11.57,104.90C11.04,104.90,10.61,104.50,10.61,104.00C10.61,103.50,11.04,103.10,11.57,103.10C12.11,103.10,12.54,103.50,12.54,104.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+<path d="M18.96,104.00C18.96,104.50,18.54,104.90,18.00,104.90C17.46,104.90,17.04,104.50,17.04,104.00C17.04,103.50,17.46,103.10,18.00,103.10C18.54,103.10,18.96,103.50,18.96,104.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.072" transform="translate(600,450) rotate(0) scale(4.6667,4.6667) translate(-14.79,-60.00)"></path>
+</g>
+<g data-iso="HX-1" id="L14f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(800,110) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,110) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,110) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,110) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,110) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="VS-2" id="L14f0-vessel_h">
+<path d="M10.00,0.00L60.00,0.00C65.52,0.00,70.00,5.87,70.00,13.12C70.00,20.38,65.52,26.25,60.00,26.25L10.00,26.25C4.48,26.25,0.00,20.38,0.00,13.12C0.00,5.87,4.48,0.00,10.00,0.00Z" fill="#ffffff" stroke="none" transform="translate(1010,220) rotate(0) scale(2.2857,2.2857) translate(-35.00,-13.12)"></path>
+<path d="M10.00,0.00L60.00,0.00C65.52,0.00,70.00,5.87,70.00,13.12C70.00,20.38,65.52,26.25,60.00,26.25L10.00,26.25C4.48,26.25,0.00,20.38,0.00,13.12C0.00,5.87,4.48,0.00,10.00,0.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.700" transform="translate(1010,220) rotate(0) scale(2.2857,2.2857) translate(-35.00,-13.12)"></path>
+</g>
+<g data-iso="PM-1" id="L14f0-pump">
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="#ffffff" stroke="none" transform="translate(900,360) rotate(0) scale(-1.6667,1.6667) translate(-12.00,-12.00)"></path>
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.960" transform="translate(900,360) rotate(0) scale(-1.6667,1.6667) translate(-12.00,-12.00)"></path>
+<path d="M0,12H24" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.960" transform="translate(900,360) rotate(0) scale(-1.6667,1.6667) translate(-12.00,-12.00)"></path>
+<path d="M12,0H32" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.960" transform="translate(900,360) rotate(0) scale(-1.6667,1.6667) translate(-12.00,-12.00)"></path>
+<path d="M6,22.4L2,28H22L18,22.4" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.960" transform="translate(900,360) rotate(0) scale(-1.6667,1.6667) translate(-12.00,-12.00)"></path>
+</g>
+<g data-iso="HX-1" id="L14f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(800,650) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,650) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,650) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,650) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.018" transform="translate(800,650) rotate(0) scale(1.5714,1.5714) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="PO-1" id="L14f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,430) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,430) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,430) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,430) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L14f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,810) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,810) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,810) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,810) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L14f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,720) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,720) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,720) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,720) rotate(0) scale(2.5714,2.5714) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L14f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(1290,650) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,650) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(1290,650) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(1290,650) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L14f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(330,450) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(330,450) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.131" transform="translate(330,450) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.622" transform="translate(330,450) rotate(0) scale(2.5714,2.5714) translate(-7.00,-7.00)"></path>
+</g>
+<path d="M 716,255.32999999999998 L 716,271.33 L 730,263.33 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 744,255.32999999999998 L 744,271.33 L 730,263.33 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="730" x2="730" y1="263.33" y2="250.32999999999998"></line>
+<path d="M 718,250.32999999999998 C 718,243.73 723.4,238.32999999999998 730,238.32999999999998 C 736.6,238.32999999999998 742,243.73 742,250.32999999999998 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="730" cy="263.33" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="730" y="293.33">FV-202  (FO)</text>
+<path d="M 986,642 L 986,658 L 1000,650 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 1014,642 L 1014,658 L 1000,650 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="1000" x2="1000" y1="650" y2="637"></line>
+<path d="M 988,637 C 988,630.4 993.4,625 1000,625 C 1006.6,625 1012,630.4 1012,637 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="1000" cy="650" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="1000" y="680">FV-201  (FC)</text>
+<path d="M 936,802 L 936,818 L 950,810 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 964,802 L 964,818 L 950,810 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="950" x2="950" y1="810" y2="823"></line>
+<path d="M 938,823 C 938,829.6 943.4,835 950,835 C 956.6,835 962,829.6 962,823 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="950" cy="810" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="950" y="790">LV-201  (FC)</text>
+<line stroke="#343a46" stroke-width="1.2" x1="690" x2="690" y1="263.33" y2="222"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="688" y="178"></rect>
+<circle cx="710" cy="200" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="710" y="198">FIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="710" y="212">202</text>
+<path d="M 732,200 L 730,200 L 730,238.32999999999998" fill="none" marker-end="url(#L14f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="1120" x2="1120" y1="650" y2="572"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="1038" y="528"></rect>
+<circle cx="1060" cy="550" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1060" y="548">FIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1060" y="562">201</text>
+<path d="M 1120,572 L 1120,550 L 1082,550" fill="none" marker-end="url(#L14f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 1060,572 L 1060,600 L 1000,600 L 1000,625" fill="none" marker-end="url(#L14f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="546.18" x2="420" y1="200" y2="200"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="420" x2="420" y1="200" y2="378"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="398" y="378"></rect>
+<circle cx="420" cy="400" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="420" y="398">PDI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="420" y="412">201</text>
+<line stroke="#343a46" stroke-width="1.2" x1="546.18" x2="420" y1="700" y2="700"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="420" x2="420" y1="700" y2="422"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="600" x2="532" y1="140" y2="140"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="488" y="118"></rect>
+<circle cx="510" cy="140" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="510" y="138">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="510" y="152">201</text>
+<line stroke="#343a46" stroke-width="1.2" x1="545.0" x2="492" y1="640" y2="640"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="448" y="618"></rect>
+<circle cx="470" cy="640" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="470" y="638">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="470" y="652">202</text>
+<line stroke="#343a46" stroke-width="1.2" x1="555.95" x2="362" y1="715" y2="715"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="362" x2="362" y1="715" y2="738"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="340" y="738"></rect>
+<circle cx="362" cy="760" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="362" y="758">LIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="362" y="772">201</text>
+<path d="M 362,782 L 362,848 L 950,848 L 950,835" fill="none" marker-end="url(#L14f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="1060" x2="1060" y1="190" y2="152"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="1038" y="108"></rect>
+<circle cx="1060" cy="130" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1060" y="128">LI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1060" y="142">202</text>
+<text fill="#111418" font-size="11" font-weight="bold" text-anchor="start" x="668" y="330">C-201</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="668" y="345">30 trays,</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="668" y="359">0.6 m spacing</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="800" y="80">E-202 condenser</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="1010" y="275">D-201 reflux drum</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="900" y="400">P-201</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="start" x="860" y="690">E-201 reboiler</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="330" y="420">FEED</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="400">DISTILLATE</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="780">BOTTOMS</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="620">LP STEAM</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="middle" x="1290" y="750">CONDENSATE</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="447" y="384">top to</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="447" y="398">bottom</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="870">Basis (illustrative): 2.0 m diameter, 30 sieve trays at 0.6 m spacing, light hydrocarbons at about 5 bar.</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="700" y="884">Conceptual PFD: only what the lesson uses. Pressure and condenser control, drum level control, relief, isolation, spare pump and line numbers omitted.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="908" y2="908"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="115" y="913">Process</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="300" x2="345" y1="908" y2="908"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="355" y="913">Steam / condensate</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="540" x2="585" y1="908" y2="908"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="595" y="913">DCS signal / lead</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="908">Rev A  |  conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—C-201, an illustrative trayed column: overhead vapour is condensed in E-202 and collected in the reflux drum D-201, from which P-201 returns reflux; steam to the reboiler E-201 and the reflux are on flow control, and the column pressure drop, two temperatures and two levels are the instruments used to recognise flooding. Drawn for this lesson; other loops and equipment are omitted.</figcaption></figure><p>One night the bottoms product carries too much of the light component. The operator does the obvious thing: he raises the reboiler steam by about a fifth to boil more of the lights up the column, and the reflux with it to keep the top product clean. For half an hour the bottoms improves. Then the column pressure drop climbs past 0.4 bar and starts to swing, the base level falls, the top temperature rises, and both products go off spec, the bottoms now worse than before.</p><p>More heat is what drives a distillation. Why did more heat make both ends worse?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="brush"><b>Sharpen</b><a href="https://iastate.pressbooks.pub/chemicalengineeringseparations/?p=60" rel="noopener noreferrer" target="_blank" title="Chemical Engineering Separations, Ch. 4 Absorption and Stripping (vapor-phase flooding velocity). A worked flooding-velocity calculation with the capacity parameter and fraction of flood.">Flooding velocity in sizing</a><span class="b-src">Iowa State University (open textbook)</span></aside><p>Follow one droplet. The vapour leaving the froth on a tray throws droplets into the space above. Gravity pulls each droplet down, less a little buoyancy from the vapour around it; the rising vapour drags it up. Drag grows with the vapour's density and with the square of its speed. As long as the drag on a typical droplet is smaller than its weight, the droplet falls back and the liquid stays on its tray. Set drag equal to weight and solve for the vapour speed, and the droplet size and drag coefficient collapse into one empirical factor, fitted to data for each tray spacing and read from a chart. What is left is the relation engineers have used since Souders and Brown published it in 1934, here in the form with a surface tension correction that most designers use <a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-4">4</a>:</p><aside class="gloss eqnote">Souders–brown Flood Velocity</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>f</mi></msub><mo>=</mo><mi>C</mi><msup><mrow><mo fence="true">(</mo><mfrac><mi>σ</mi><mn>20</mn></mfrac><mo fence="true">)</mo></mrow><mn>0.2</mn></msup><msqrt><mfrac><mrow><msub><mi>ρ</mi><mi>L</mi></msub><mo>−</mo><msub><mi>ρ</mi><mi>V</mi></msub></mrow><msub><mi>ρ</mi><mi>V</mi></msub></mfrac></msqrt></mrow><annotation encoding="application/x-tex">u_f = C\left(\frac{\sigma}{20}\right)^{0.2}\sqrt{\frac{\rho_L-\rho_V}{\rho_V}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.44em;vertical-align:-0.9162em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.354em;"><span style="top:-3.6029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5238em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.4838em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg height="2.48em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 2592" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9162em;"><span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">u_f</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">vapour velocity at flood, based on the tray's net area</span><span class="w-unit">, m/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> = </span><span class="w-def">capacity factor, read from a flooding chart for the tray spacing and liquid-to-vapour ratio</span><span class="w-unit">, m/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span> = </span><span class="w-def">liquid surface tension</span><span class="w-unit">, mN/m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>L</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>ρ</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">\rho_L,\ \rho_V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">liquid and vapour densities</span><span class="w-unit">, kg/m³</span>.</div></div></div><p>where <i>u</i><sub>f</sub> is the vapour velocity at flood through the tray's net area (column area minus one downcomer), C the capacity factor read from a chart for the tray spacing and the liquid-to-vapour ratio, σ the liquid surface tension in mN/m, <i>ρ</i><sub>L</sub> and <i>ρ</i><sub>V</sub> the liquid and vapour densities.</p><aside class="gloss"><b>jet flood</b> Flooding caused when rising vapour carries so much liquid to the tray above that liquid accumulates between trays.</aside><p>Read it as a statement about droplets. The square root compares how hard gravity pulls the liquid down (the density difference) with how hard the vapour can push (the vapour density). A wider tray spacing gives a droplet more room to slow and turn, so C rises with spacing. A lower surface tension makes smaller droplets that are easier to carry, so capacity falls a little. To a first approximation nothing in the equation depends on the holes in the tray: this limit, jet flood, is set by the space between trays. Designers apply small corrections to C for a tray with little open hole area and for liquids that foam.</p><aside class="gloss"><b>percent of flood</b> The actual vapour velocity through a tray divided by the velocity at which it is predicted to flood.</aside><p>The ratio of the actual vapour velocity to <i>u</i><sub>f</sub> is the column's <strong>percent of flood</strong>. Designers size trays for about 80 to 85 % of flood for liquids that do not foam and 75 % or less for those that do <a class="cite" href="#ref-3">3</a>. That margin is not waste. Entrainment grows as the vapour velocity rises toward flood <a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-9">9</a>. Every drop carried up takes heavy components back up to a tray that was trying to get rid of them, so the trays do less separating even before the column floods.</p><aside class="brush"><b>Sharpen</b><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/3.html" rel="noopener noreferrer" target="_blank" title="Module 7, Lecture 2: Downcomer backup and residence time. The full tray-design check for downcomer backup and residence time, step by step.">Downcomer backup check</a><span class="b-src">NPTEL</span></aside><p>The second limit is the downcomer. Liquid in the downcomer must flow from a tray into the tray below, which is at a higher pressure, because the vapour lost pressure coming up through it. So the liquid in the downcomer stacks up until its height balances everything in its way:</p><aside class="gloss eqnote">Downcomer Backup</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>d</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>h</mi><mi>w</mi></msub><mo>+</mo><msub><mi>h</mi><mrow><mi>o</mi><mi>w</mi></mrow></msub><mo>+</mo><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><msub><mi>h</mi><mrow><mi>d</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{dc} = h_w + h_{ow} + h_t + h_{da}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>d</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{dc}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">clear-liquid height backed up in the downcomer</span><span class="w-unit">, m liquid</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">h_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">outlet weir height</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>o</mi><mi>w</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{ow}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">liquid crest over the outlet weir</span><span class="w-unit">, m liquid</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">tray pressure drop as height of clear liquid</span><span class="w-unit">, m liquid</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>d</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{da}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">head loss as liquid leaves under the downcomer</span><span class="w-unit">, m liquid</span>.</div></div></div><p>where <i>h</i><sub>dc</sub> is the clear-liquid height backed up in the downcomer, <i>h</i><sub>w</sub> the outlet weir height, <i>h</i><sub>ow</sub> the liquid crest over the weir, <i>h</i><sub>t</sub> the tray pressure drop and <i>h</i><sub>da</sub> the loss as liquid leaves under the downcomer, all as metres of clear liquid. A small term for the slope of the liquid across the tray is neglected.</p><p>The liquid in a downcomer is still frothy, so it takes up more height than this clear-liquid figure. The usual design check is that the backup stays below half the sum of the tray spacing and the weir height <a class="cite" href="#ref-3">3</a>; above that, the froth reaches the tray above and liquid can no longer get down. That is downcomer flood. Notice <i>h</i><sub>t</sub>: the tray pressure drop sits inside the downcomer balance. More vapour means more pressure drop, which backs more liquid up the downcomer. The two limits feed each other.</p><p>Now the puzzle can be tied together. The chain that ends in flooding is self-reinforcing: entrained liquid that reaches the tray above adds to that tray's liquid, which raises its pressure drop, which raises the backup in its downcomer, which holds more liquid up. Once it starts, liquid accumulates in the column instead of reaching the bottom. That is why the base level fell, why the pressure drop broke upward and swung, and why heavy material reached the top. The separation collapses at both ends because the trays have stopped being trays.</p><p>How big is it? Take C-201 with illustrative properties at the top: liquid 520 kg/m³, vapour 10 kg/m³ and surface tension 10 mN/m. Take C about 0.09 m/s, an illustrative reading from the Fair chart for 0.6 m spacing at C-201's ratio of liquid to vapour (a course example reads 0.36 ft/s, 0.11 m/s, at a lighter liquid load <a class="cite" href="#ref-4">4</a>). Equation 1 then gives a flood velocity of about 0.55 m/s. C-201's design rating put it at 82 % of flood, so it had only about 22 % more vapour available before the correlation says flood, and a fifth more steam takes it to about 98 %. Correlations are estimates, and a real tray can flood a little early or late, so at 98 % of a predicted limit you should expect to be in flood. Meanwhile Equation 2 barely moves: on these illustrative tray dimensions the downcomer backup rises from about 63 % to 75 % of its limit with 20 % more vapour and liquid. In C-201 it is the space between trays that runs out first.</p><p>The same equation explains why high-pressure columns feel different. At atmospheric pressure, with a vapour of 3 kg/m³, a liquid of 700 kg/m³ and a surface tension of 20 mN/m, the same tray with the same capacity factor would flood at about 1.3 m/s. A pressure column floods at a much lower velocity, yet because its vapour is so much denser it carries more vapour mass per square metre: about 5.5 kg/s per m² of net area at flood for C-201, against about 4.0 for the atmospheric case. At high pressure the density difference shrinks and froth separates slowly in the downcomers, which is why downcomer limits matter more there.</p><h2 id="operating-envelope"><span class="secno">§ 4</span><span class="sectitle">Operating Envelope</span></h2><p>Every tray has a window it works in, bounded by four edges. Figure 2 draws them on a chart of vapour load against liquid load. The shapes are illustrative; the real lines for a given tray come from the vendor's or a rating program's calculation.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="315.456756pt" role="img" version="1.1" viewbox="0 0 511.916172 315.456756" width="511.916172pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-11T03:32:08.786619</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L14f1-figure_1">
+<g id="L14f1-patch_1">
+<path d="M 0 315.456756 
+L 511.916172 315.456756 
+L 511.916172 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L14f1-axes_1">
+<g id="L14f1-patch_2">
+<path d="M 67.288164 217.368872 
+L 503.276172 217.368872 
+L 503.276172 8.64 
+L 67.288164 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L14f1-matplotlib.axis_1">
+<g id="L14f1-xtick_1">
+<g id="L14f1-line2d_1">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 217.368872 
+L 67.288164 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L14f1-m9137c21c30" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 67.288164 232.346411)" x="67.288164" y="232.346411">0</text>
+</g>
+</g>
+<g id="L14f1-xtick_2">
+<g id="L14f1-line2d_3">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 146.558711 217.368872 
+L 146.558711 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="146.558711" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 146.558711 232.346411)" x="146.558711" y="232.346411">20</text>
+</g>
+</g>
+<g id="L14f1-xtick_3">
+<g id="L14f1-line2d_5">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 225.829258 217.368872 
+L 225.829258 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="225.829258" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 225.829258 232.346411)" x="225.829258" y="232.346411">40</text>
+</g>
+</g>
+<g id="L14f1-xtick_4">
+<g id="L14f1-line2d_7">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 305.099805 217.368872 
+L 305.099805 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="305.099805" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 305.099805 232.346411)" x="305.099805" y="232.346411">60</text>
+</g>
+</g>
+<g id="L14f1-xtick_5">
+<g id="L14f1-line2d_9">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 384.370352 217.368872 
+L 384.370352 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="384.370352" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 384.370352 232.346411)" x="384.370352" y="232.346411">80</text>
+</g>
+</g>
+<g id="L14f1-xtick_6">
+<g id="L14f1-line2d_11">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 463.640898 217.368872 
+L 463.640898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="463.640898" xlink:href="#L14f1-m9137c21c30" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 463.640898 232.346411)" x="463.640898" y="232.346411">100</text>
+</g>
+</g>
+<g id="L14f1-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 285.282168 247.607075)" x="285.282168" y="247.607075">Liquid load (m³/h per metre of outlet weir)</text>
+</g>
+</g>
+<g id="L14f1-matplotlib.axis_2">
+<g id="L14f1-ytick_1">
+<g id="L14f1-line2d_13">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 217.368872 
+L 503.276172 217.368872 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L14f1-m889e71dff2" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="217.368872"></use>
+</g>
+</g>
+<g id="L14f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 221.357641)" x="60.288164" y="221.357641">0</text>
+</g>
+</g>
+<g id="L14f1-ytick_2">
+<g id="L14f1-line2d_15">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 181.068199 
+L 503.276172 181.068199 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="181.068199"></use>
+</g>
+</g>
+<g id="L14f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 185.056968)" x="60.288164" y="185.056968">20</text>
+</g>
+</g>
+<g id="L14f1-ytick_3">
+<g id="L14f1-line2d_17">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 144.767525 
+L 503.276172 144.767525 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="144.767525"></use>
+</g>
+</g>
+<g id="L14f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 148.756295)" x="60.288164" y="148.756295">40</text>
+</g>
+</g>
+<g id="L14f1-ytick_4">
+<g id="L14f1-line2d_19">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 108.466852 
+L 503.276172 108.466852 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="108.466852"></use>
+</g>
+</g>
+<g id="L14f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 112.455621)" x="60.288164" y="112.455621">60</text>
+</g>
+</g>
+<g id="L14f1-ytick_5">
+<g id="L14f1-line2d_21">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 72.166178 
+L 503.276172 72.166178 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="72.166178"></use>
+</g>
+</g>
+<g id="L14f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 76.154948)" x="60.288164" y="76.154948">80</text>
+</g>
+</g>
+<g id="L14f1-ytick_6">
+<g id="L14f1-line2d_23">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 67.288164 35.865505 
+L 503.276172 35.865505 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L14f1-m889e71dff2" y="35.865505"></use>
+</g>
+</g>
+<g id="L14f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 39.854275)" x="60.288164" y="39.854275">100</text>
+</g>
+</g>
+<g id="L14f1-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(18.529326 189.812756) rotate(-90)">Vapour load (% of jet-flood</text>
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(32.332471 190.456037) rotate(-90)">capacity at low liquid load)</text>
+</g>
+</g>
+<g id="L14f1-FillBetweenPolyCollection_1">
+<defs>
+<path d="M 114.943284 -245.873434 
+L 114.943284 -151.527574 
+L 116.335158 -151.60406 
+L 117.727032 -151.680547 
+L 119.118906 -151.757033 
+L 120.51078 -151.83352 
+L 121.902655 -151.910006 
+L 123.294529 -151.986492 
+L 124.686403 -152.062979 
+L 126.078277 -152.139465 
+L 127.470151 -152.215951 
+L 128.862025 -152.292438 
+L 130.253899 -152.368924 
+L 131.645774 -152.44541 
+L 133.037648 -152.521897 
+L 134.429522 -152.598383 
+L 135.821396 -152.67487 
+L 137.21327 -152.751356 
+L 138.605144 -152.827842 
+L 139.997019 -152.904329 
+L 141.388893 -152.980815 
+L 142.780767 -153.057301 
+L 144.172641 -153.133788 
+L 145.564515 -153.210274 
+L 146.956389 -153.286761 
+L 148.348263 -153.363247 
+L 149.740138 -153.439733 
+L 151.132012 -153.51622 
+L 152.523886 -153.592706 
+L 153.91576 -153.669192 
+L 155.307634 -153.745679 
+L 156.699508 -153.822165 
+L 158.091382 -153.898651 
+L 159.483257 -153.975138 
+L 160.875131 -154.051624 
+L 162.267005 -154.128111 
+L 163.658879 -154.204597 
+L 165.050753 -154.281083 
+L 166.442627 -154.35757 
+L 167.834502 -154.434056 
+L 169.226376 -154.510542 
+L 170.61825 -154.587029 
+L 172.010124 -154.663515 
+L 173.401998 -154.740002 
+L 174.793872 -154.816488 
+L 176.185746 -154.892974 
+L 177.577621 -154.969461 
+L 178.969495 -155.045947 
+L 180.361369 -155.122433 
+L 181.753243 -155.19892 
+L 183.145117 -155.275406 
+L 184.536991 -155.351892 
+L 185.928865 -155.428379 
+L 187.32074 -155.504865 
+L 188.712614 -155.581352 
+L 190.104488 -155.657838 
+L 191.496362 -155.734324 
+L 192.888236 -155.810811 
+L 194.28011 -155.887297 
+L 195.671985 -155.963783 
+L 197.063859 -156.04027 
+L 198.455733 -156.116756 
+L 199.847607 -156.193243 
+L 201.239481 -156.269729 
+L 202.631355 -156.346215 
+L 204.023229 -156.422702 
+L 205.415104 -156.499188 
+L 206.806978 -156.575674 
+L 208.198852 -156.652161 
+L 209.590726 -156.728647 
+L 210.9826 -156.805133 
+L 212.374474 -156.88162 
+L 213.766349 -156.958106 
+L 215.158223 -157.034593 
+L 216.550097 -157.111079 
+L 217.941971 -157.187565 
+L 219.333845 -157.264052 
+L 220.725719 -157.340538 
+L 222.117593 -157.417024 
+L 223.509468 -157.493511 
+L 224.901342 -157.569997 
+L 226.293216 -157.646484 
+L 227.68509 -157.72297 
+L 229.076964 -157.799456 
+L 230.468838 -157.875943 
+L 231.860712 -157.952429 
+L 233.252587 -158.028915 
+L 234.644461 -158.105402 
+L 236.036335 -158.181888 
+L 237.428209 -158.258374 
+L 238.820083 -158.334861 
+L 240.211957 -158.411347 
+L 241.603832 -158.487834 
+L 242.995706 -158.56432 
+L 244.38758 -158.640806 
+L 245.779454 -158.717293 
+L 247.171328 -158.793779 
+L 248.563202 -158.870265 
+L 249.955076 -158.946752 
+L 251.346951 -159.023238 
+L 252.738825 -159.099725 
+L 254.130699 -159.176211 
+L 255.522573 -159.252697 
+L 256.914447 -159.329184 
+L 258.306321 -159.40567 
+L 259.698195 -159.482156 
+L 261.09007 -159.558643 
+L 262.481944 -159.635129 
+L 263.873818 -159.711615 
+L 265.265692 -159.788102 
+L 266.657566 -159.864588 
+L 268.04944 -159.941075 
+L 269.441315 -160.017561 
+L 270.833189 -160.094047 
+L 272.225063 -160.170534 
+L 273.616937 -160.24702 
+L 275.008811 -160.323506 
+L 276.400685 -160.399993 
+L 277.792559 -160.476479 
+L 279.184434 -160.552966 
+L 280.576308 -160.629452 
+L 281.968182 -160.705938 
+L 283.360056 -160.782425 
+L 284.75193 -160.858911 
+L 286.143804 -160.935397 
+L 287.535678 -161.011884 
+L 288.927553 -161.08837 
+L 290.319427 -161.164856 
+L 291.711301 -161.241343 
+L 293.103175 -161.317829 
+L 294.495049 -161.394316 
+L 295.886923 -161.470802 
+L 297.278798 -161.547288 
+L 298.670672 -161.623775 
+L 300.062546 -161.700261 
+L 301.45442 -161.776747 
+L 302.846294 -161.853234 
+L 304.238168 -161.92972 
+L 305.630042 -162.006207 
+L 307.021917 -162.082693 
+L 308.413791 -162.159179 
+L 309.805665 -162.235666 
+L 311.197539 -162.312152 
+L 312.589413 -162.388638 
+L 313.981287 -162.465125 
+L 315.373162 -162.541611 
+L 316.765036 -162.618097 
+L 318.15691 -162.694584 
+L 319.548784 -162.77107 
+L 320.940658 -162.847557 
+L 322.332532 -162.924043 
+L 323.724406 -163.000529 
+L 325.116281 -163.077016 
+L 326.508155 -163.153502 
+L 327.900029 -163.229988 
+L 329.291903 -163.306475 
+L 330.683777 -163.382961 
+L 332.075651 -163.459448 
+L 333.467525 -163.535934 
+L 334.8594 -163.61242 
+L 336.251274 -163.688907 
+L 337.643148 -163.765393 
+L 339.035022 -163.841879 
+L 340.426896 -163.918366 
+L 341.81877 -163.994852 
+L 343.210645 -164.071338 
+L 344.602519 -164.147825 
+L 345.994393 -164.224311 
+L 347.386267 -164.300798 
+L 348.778141 -164.377284 
+L 350.170015 -164.45377 
+L 351.561889 -164.530257 
+L 352.953764 -164.606743 
+L 354.345638 -164.683229 
+L 355.737512 -164.759716 
+L 357.129386 -164.836202 
+L 358.52126 -164.912689 
+L 359.913134 -164.989175 
+L 361.305008 -165.065661 
+L 362.696883 -165.142148 
+L 364.088757 -165.218634 
+L 365.480631 -165.29512 
+L 366.872505 -165.371607 
+L 368.264379 -165.448093 
+L 369.656253 -165.52458 
+L 371.048128 -165.601066 
+L 372.440002 -165.677552 
+L 373.831876 -165.754039 
+L 375.22375 -165.830525 
+L 376.615624 -165.907011 
+L 378.007498 -165.983498 
+L 379.399372 -166.059984 
+L 380.791247 -166.13647 
+L 382.183121 -166.212957 
+L 383.574995 -166.289443 
+L 384.966869 -166.36593 
+L 386.358743 -166.442416 
+L 387.750617 -166.518902 
+L 389.142492 -166.595389 
+L 390.534366 -166.671875 
+L 391.92624 -166.748361 
+L 393.318114 -166.824848 
+L 394.709988 -166.901334 
+L 396.101862 -166.977821 
+L 397.493736 -167.054307 
+L 398.885611 -167.130793 
+L 400.277485 -167.20728 
+L 401.669359 -167.283766 
+L 403.061233 -167.360252 
+L 404.453107 -167.436739 
+L 405.844981 -167.513225 
+L 407.236855 -167.589711 
+L 408.62873 -167.666198 
+L 410.020604 -167.742684 
+L 411.412478 -167.819171 
+L 412.804352 -167.895657 
+L 414.196226 -167.972143 
+L 415.5881 -168.04863 
+L 416.979975 -168.125116 
+L 418.371849 -168.201602 
+L 419.763723 -168.278089 
+L 421.155597 -168.354575 
+L 422.547471 -168.431062 
+L 423.939345 -168.507548 
+L 423.939345 -203.777249 
+L 423.939345 -203.777249 
+L 422.547471 -203.966871 
+L 421.155597 -204.156494 
+L 419.763723 -204.346116 
+L 418.371849 -204.535739 
+L 416.979975 -204.725361 
+L 415.5881 -204.914983 
+L 414.196226 -205.104606 
+L 412.804352 -205.294228 
+L 411.412478 -205.483851 
+L 410.020604 -205.673473 
+L 408.62873 -205.863096 
+L 407.236855 -206.052718 
+L 405.844981 -206.242341 
+L 404.453107 -206.431963 
+L 403.061233 -206.621586 
+L 401.669359 -206.811208 
+L 400.277485 -207.00083 
+L 398.885611 -207.190453 
+L 397.493736 -207.380075 
+L 396.101862 -207.569698 
+L 394.709988 -207.75932 
+L 393.318114 -207.948943 
+L 391.92624 -208.138565 
+L 390.534366 -208.328188 
+L 389.142492 -208.51781 
+L 387.750617 -208.707433 
+L 386.358743 -208.897055 
+L 384.966869 -209.086677 
+L 383.574995 -209.2763 
+L 382.183121 -209.465922 
+L 380.791247 -209.655545 
+L 379.399372 -209.845167 
+L 378.007498 -210.03479 
+L 376.615624 -210.224412 
+L 375.22375 -210.414035 
+L 373.831876 -210.603657 
+L 372.440002 -210.79328 
+L 371.048128 -210.982902 
+L 369.656253 -211.172525 
+L 368.264379 -211.362147 
+L 366.872505 -211.551769 
+L 365.480631 -211.741392 
+L 364.088757 -211.931014 
+L 362.696883 -212.120637 
+L 361.305008 -212.310259 
+L 359.913134 -212.499882 
+L 358.52126 -212.689504 
+L 357.129386 -212.879127 
+L 355.737512 -213.068749 
+L 354.345638 -213.258372 
+L 352.953764 -213.447994 
+L 351.561889 -213.637616 
+L 350.170015 -213.827239 
+L 348.778141 -214.016861 
+L 347.386267 -214.206484 
+L 345.994393 -214.396106 
+L 344.602519 -214.585729 
+L 343.210645 -214.775351 
+L 341.81877 -214.964974 
+L 340.426896 -215.154596 
+L 339.035022 -215.344219 
+L 337.643148 -215.533841 
+L 336.251274 -215.723463 
+L 334.8594 -215.913086 
+L 333.467525 -216.102708 
+L 332.075651 -216.292331 
+L 330.683777 -216.481953 
+L 329.291903 -216.671576 
+L 327.900029 -216.861198 
+L 326.508155 -217.050821 
+L 325.116281 -217.240443 
+L 323.724406 -217.430066 
+L 322.332532 -217.619688 
+L 320.940658 -217.80931 
+L 319.548784 -217.998933 
+L 318.15691 -218.188555 
+L 316.765036 -218.378178 
+L 315.373162 -218.5678 
+L 313.981287 -218.757423 
+L 312.589413 -218.947045 
+L 311.197539 -219.136668 
+L 309.805665 -219.32629 
+L 308.413791 -219.515913 
+L 307.021917 -219.705535 
+L 305.630042 -219.895157 
+L 304.238168 -220.08478 
+L 302.846294 -220.274402 
+L 301.45442 -220.464025 
+L 300.062546 -220.653647 
+L 298.670672 -220.84327 
+L 297.278798 -221.032892 
+L 295.886923 -221.222515 
+L 294.495049 -221.412137 
+L 293.103175 -221.60176 
+L 291.711301 -221.791382 
+L 290.319427 -221.981004 
+L 288.927553 -222.170627 
+L 287.535678 -222.360249 
+L 286.143804 -222.549872 
+L 284.75193 -222.739494 
+L 283.360056 -222.929117 
+L 281.968182 -223.118739 
+L 280.576308 -223.308362 
+L 279.184434 -223.497984 
+L 277.792559 -223.687607 
+L 276.400685 -223.877229 
+L 275.008811 -224.066851 
+L 273.616937 -224.256474 
+L 272.225063 -224.446096 
+L 270.833189 -224.635719 
+L 269.441315 -224.825341 
+L 268.04944 -225.014964 
+L 266.657566 -225.204586 
+L 265.265692 -225.394209 
+L 263.873818 -225.583831 
+L 262.481944 -225.773454 
+L 261.09007 -225.963076 
+L 259.698195 -226.152698 
+L 258.306321 -226.342321 
+L 256.914447 -226.531943 
+L 255.522573 -226.721566 
+L 254.130699 -226.911188 
+L 252.738825 -227.100811 
+L 251.346951 -227.290433 
+L 249.955076 -227.480056 
+L 248.563202 -227.669678 
+L 247.171328 -227.859301 
+L 245.779454 -228.048923 
+L 244.38758 -228.238546 
+L 242.995706 -228.428168 
+L 241.603832 -228.61779 
+L 240.211957 -228.807413 
+L 238.820083 -228.997035 
+L 237.428209 -229.186658 
+L 236.036335 -229.37628 
+L 234.644461 -229.565903 
+L 233.252587 -229.755525 
+L 231.860712 -229.945148 
+L 230.468838 -230.13477 
+L 229.076964 -230.324393 
+L 227.68509 -230.514015 
+L 226.293216 -230.703637 
+L 224.901342 -230.89326 
+L 223.509468 -231.082882 
+L 222.117593 -231.272505 
+L 220.725719 -231.462127 
+L 219.333845 -231.65175 
+L 217.941971 -231.841372 
+L 216.550097 -232.030995 
+L 215.158223 -232.220617 
+L 213.766349 -232.41024 
+L 212.374474 -232.599862 
+L 210.9826 -232.789484 
+L 209.590726 -232.979107 
+L 208.198852 -233.168729 
+L 206.806978 -233.358352 
+L 205.415104 -233.547974 
+L 204.023229 -233.737597 
+L 202.631355 -233.927219 
+L 201.239481 -234.116842 
+L 199.847607 -234.306464 
+L 198.455733 -234.496087 
+L 197.063859 -234.685709 
+L 195.671985 -234.875331 
+L 194.28011 -235.064954 
+L 192.888236 -235.254576 
+L 191.496362 -235.444199 
+L 190.104488 -235.633821 
+L 188.712614 -235.823444 
+L 187.32074 -236.013066 
+L 185.928865 -236.202689 
+L 184.536991 -236.392311 
+L 183.145117 -236.581934 
+L 181.753243 -236.771556 
+L 180.361369 -236.961178 
+L 178.969495 -237.150801 
+L 177.577621 -237.340423 
+L 176.185746 -237.530046 
+L 174.793872 -237.719668 
+L 173.401998 -237.909291 
+L 172.010124 -238.098913 
+L 170.61825 -238.288536 
+L 169.226376 -238.478158 
+L 167.834502 -238.667781 
+L 166.442627 -238.857403 
+L 165.050753 -239.047025 
+L 163.658879 -239.236648 
+L 162.267005 -239.42627 
+L 160.875131 -239.615893 
+L 159.483257 -239.805515 
+L 158.091382 -239.995138 
+L 156.699508 -240.18476 
+L 155.307634 -240.374383 
+L 153.91576 -240.564005 
+L 152.523886 -240.753628 
+L 151.132012 -240.94325 
+L 149.740138 -241.132872 
+L 148.348263 -241.322495 
+L 146.956389 -241.512117 
+L 145.564515 -241.70174 
+L 144.172641 -241.891362 
+L 142.780767 -242.080985 
+L 141.388893 -242.270607 
+L 139.997019 -242.46023 
+L 138.605144 -242.649852 
+L 137.21327 -242.839475 
+L 135.821396 -243.029097 
+L 134.429522 -243.218719 
+L 133.037648 -243.408342 
+L 131.645774 -243.597964 
+L 130.253899 -243.787587 
+L 128.862025 -243.977209 
+L 127.470151 -244.166832 
+L 126.078277 -244.356454 
+L 124.686403 -244.546077 
+L 123.294529 -244.735699 
+L 121.902655 -244.925322 
+L 120.51078 -245.114944 
+L 119.118906 -245.304567 
+L 117.727032 -245.494189 
+L 116.335158 -245.683811 
+L 114.943284 -245.873434 
+z
+" id="L14f1-mac10121aa3" style="stroke: #0b5e6b; stroke-opacity: 0.1"></path>
+</defs>
+<g clip-path="url(#L14f1-pe70ad7c90e)">
+<use style="fill: #0b5e6b; fill-opacity: 0.1; stroke: #0b5e6b; stroke-opacity: 0.1" x="0" xlink:href="#L14f1-mac10121aa3" y="315.456756"></use>
+</g>
+</g>
+<g id="L14f1-line2d_25">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 87.105801 39.041814 
+L 503.276172 105.744301 
+L 503.276172 105.744301 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_26">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 87.105801 65.790873 
+L 503.276172 122.487987 
+L 503.276172 122.487987 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2.2"></path>
+</g>
+<g id="L14f1-line2d_27">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 87.105801 165.458909 
+L 503.276172 142.589485 
+L 503.276172 142.589485 
+" style="fill: none; stroke: #7b5ea7; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_28">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 424.005625 217.368872 
+L 424.005625 8.64 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-line2d_29">
+<path clip-path="url(#L14f1-pe70ad7c90e)" d="M 114.850492 217.368872 
+L 114.850492 8.64 
+" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 2.2"></path>
+</g>
+<g id="L14f1-line2d_30">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L14f1-me03dabdd1d" style="stroke: #1f1d1a"></path>
+</defs>
+<g clip-path="url(#L14f1-pe70ad7c90e)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="225.829258" xlink:href="#L14f1-me03dabdd1d" y="89.372698"></use>
+</g>
+</g>
+<g id="L14f1-patch_3">
+<path d="M 67.288164 217.368872 
+L 67.288164 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-patch_4">
+<path d="M 67.288164 217.368872 
+L 503.276172 217.368872 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-patch_5">
+<path d="M 227.318484 88.042635 
+Q 237.717488 78.755036 246.782295 70.659041 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 1.6; stroke-linecap: round"></path>
+<path d="M 242.035126 71.949152 
+L 246.782295 70.659041 
+L 244.966082 75.230843 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L14f1-text_15">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 233.756313 105.708001)" x="233.756313" y="105.708001">normal point</text>
+</g>
+<g id="L14f1-text_16">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 257.537477 60.873039)" x="257.537477" y="60.873039">+20 % boil-up</text>
+</g>
+<g id="L14f1-legend_1">
+<g id="L14f1-line2d_31">
+<path d="M 98.823262 270.90324 
+L 107.823262 270.90324 
+L 116.823262 270.90324 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-text_17">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 124.023262 274.05324)" x="124.023262" y="274.05324">Jet flood</text>
+</g>
+<g id="L14f1-line2d_32">
+<path d="M 98.823262 284.403943 
+L 107.823262 284.403943 
+L 116.823262 284.403943 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2.2"></path>
+</g>
+<g id="L14f1-text_18">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 124.023262 287.553943)" x="124.023262" y="287.553943">Heavy entrainment (about 85 % of flood)</text>
+</g>
+<g id="L14f1-line2d_33">
+<path d="M 98.823262 297.904646 
+L 107.823262 297.904646 
+L 116.823262 297.904646 
+" style="fill: none; stroke: #7b5ea7; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-text_19">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 124.023262 301.054646)" x="124.023262" y="301.054646">Weeping</text>
+</g>
+<g id="L14f1-line2d_34">
+<path d="M 327.451387 270.90324 
+L 336.451387 270.90324 
+L 345.451387 270.90324 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L14f1-text_20">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 352.651387 274.05324)" x="352.651387" y="274.05324">Downcomer flood</text>
+</g>
+<g id="L14f1-line2d_35">
+<path d="M 327.451387 284.403943 
+L 336.451387 284.403943 
+L 345.451387 284.403943 
+" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 2.2"></path>
+</g>
+<g id="L14f1-text_21">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 352.651387 287.553943)" x="352.651387" y="287.553943">Too little liquid on the weir</text>
+</g>
+<g id="L14f1-patch_6">
+<path d="M 327.451387 301.054646 
+L 345.451387 301.054646 
+L 345.451387 294.754646 
+L 327.451387 294.754646 
+z
+" style="fill: #0b5e6b; fill-opacity: 0.1; stroke: #0b5e6b; stroke-opacity: 0.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L14f1-text_22">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 352.651387 301.054646)" x="352.651387" y="301.054646">Stable operation</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L14f1-pe70ad7c90e">
+<rect height="208.728872" width="435.988008" x="67.288164" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—The operating window of a tray, with illustrative shapes. The arrow is C-201's move in the puzzle: about a fifth more boil-up and reflux carries the operating point from about 82 % of jet flood to the edge.</figcaption></figure><p>Jet flood (the top edge) is Equation 1. It slopes down as liquid load rises, because a heavier liquid load means more froth and less clear space between trays. Just below it lies the region of heavy entrainment, where the column still runs but its trays separate less well.</p><p>Downcomer flood (the right edge) is Equation 2 plus the downcomer's capacity to let froth settle. A downcomer needs time for vapour to escape from the liquid before it leaves at the bottom; a common design guide is a residence time of more than 3 seconds, often 3 to 7 <a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-4">4</a>. Too much liquid, a foaming liquid, or anything that blocks the clearance under the downcomer pushes this edge to the left.</p><p><strong>Weeping</strong> (the bottom edge) happens when vapour is too weak to hold liquid on the tray, so liquid rains through the holes. A little weeping costs only a small loss of tray efficiency; worse is dumping, when most of the liquid falls through the holes and bypasses the tray <a class="cite" href="#ref-9">9</a>. The weep line rises with liquid load because a deeper liquid layer needs a stronger vapour push to hold it.</p><p>Too little liquid (the left edge) leaves the weir so thinly covered that the liquid does not spread evenly across the tray, and parts of the tray dry out.</p><aside class="gloss"><b>system limit</b> The vapour velocity above which even large liquid droplets cannot settle against the rising vapour, whatever the tray design.</aside><p>There is also an upper limit no tray can beat. Stupin and Kister called it the system limit: the vapour velocity at which even large droplets cannot settle against the rising vapour, in which case better trays or wider spacing will not help <a class="cite" href="#ref-2">2</a>. Ordinary columns rarely reach it, but very high-capacity designs can.</p><p>How close to run? The width of the window is the column's turndown: for sieve trays the stable range is about a factor of two in vapour rate <a class="cite" href="#ref-9">9</a>, and valve trays usually stretch it further. The practical rule is to run below 85 % of flood on a clean, well-understood tray and lower for a liquid known to foam. Hold more margin when feed composition swings, when the column has a history of fouling, or when the operating point is a simulation number nobody has checked against a flood test. Running right at the edge does not gain capacity; it only gains off-spec product.</p><h2 id="in-practice"><span class="secno">§ 5</span><span class="sectitle">In Practice</span></h2><p>Flooding is one of the most common operating problems on trayed columns, and it is usually recognised from a handful of instruments: the column pressure drop (PDI-201 on Figure 1), the top and bottom temperatures (TI-201 and TI-202), the base level (LIC-201, which moves the bottoms valve LV-201), the reflux drum level (LI-202), and the reboiler steam and reflux flows (FIC-201 and FIC-202, with their valves FV-201 and FV-202).</p><p>Field signs. In flood the column pressure drop rises faster than the load and often swings; a healthy column's pressure drop rises smoothly and more gently, because only the part spent pushing through the dry tray grows with the square of the vapour rate. The temperature profile flattens, because the trays are mixing instead of separating. Heavy components show up in the distillate, sometimes as colour or a high final boiling point. The base level falls while the reflux drum level wanders, because liquid is held up on the trays. Both products go off spec together, which is the clearest single sign: a column short of stages or reflux loses one end; a flooded column loses both.</p><p>What to check first. Start with the base level, and do not trust the transmitter blindly. In Kister's survey of about 900 tower malfunctions, a liquid level rising above the reboiler return nozzle was a common cause of premature flooding, and faulty level measurement or control was the leading reason the level got there <a class="cite" href="#ref-1">1</a>. A level transmitter can read normal while froth or foam fills the base. Then check the pressure-drop instrument: blocked or liquid-filled impulse lines read wrong, so confirm that a rise is real. Then find which section is flooding from section pressure drops or a temperature survey: flooding usually starts in one section and works up.</p><p>Common misdiagnoses. Treating off-spec product as a control problem and adding reflux or steam, which pushes a flooding column further into flood. Blaming the analyser. Assuming foaming when the cause is a blocked downcomer or damaged trays, or the reverse. Trusting a simulation that says the column is at 70 % of flood when the trays are fouled, damaged or missing valves, which the simulation does not know about.</p><p>Rules engineers act on. Design and run below 80 to 85 % of jet flood for non-foaming systems and 75 % or less for foaming ones <a class="cite" href="#ref-3">3</a>. Keep the downcomer clear-liquid backup below half the tray spacing plus weir height <a class="cite" href="#ref-3">3</a>. Keep the base level well below the reboiler return nozzle. When a column floods at rates it used to handle, suspect fouling, damage or a level problem before you suspect the tray design.</p><p>Scenario. Operations want 10 % more feed through C-201, the column from the puzzle. The rating study done at design says 82 % of flood at today's rate. The last turnaround was four years ago, the base level transmitter has been questioned before, and no one has done a flood test. What do you do?</p><aside class="gloss"><b>gamma scan</b> A measurement that passes gamma radiation through a column at many heights to show where liquid, froth and vapour are inside it.</aside><ol><li>Recalculate percent of flood from today's measured flows and the lab's current compositions, not the design case. If 10 % more feed means about 10 % more vapour, the predicted 82 % becomes about 90 %, past the 85 % rule.</li><li>Check whether the column is still the column on the drawing: compare today's pressure drop at a known load with the commissioning or post-turnaround figure. A clean column at the same load should show much the same pressure drop; a steadily higher one points to fouling.</li><li>Prove the base level independently (a gauge glass, a second transmitter or a quick gamma scan of the base) before relying on it.</li><li>Run a flood test in daylight with operators briefed: raise steam in small steps, letting the column settle each time, and plot pressure drop against steam flow. The point where it breaks upward is this column's real flood point, whatever the correlation says.</li><li>Decide. If the knee sits comfortably above the new rate, take the feed increase with the reflux trimmed to the lowest that holds spec, and set a high pressure-drop alarm just below the knee. If it sits close to or below it, the answer is not this column without changes: cut steam back, accept the current rate, and scope higher-capacity trays or a wider downcomer for the next turnaround. The risk on one side is a few hours of off-spec product from the test; on the other it is running every day in heavy entrainment and losing both products.</li></ol><h2 id="troubleshooting-walk-through"><span class="secno">§ 6</span><span class="sectitle">Troubleshooting Walk-Through</span></h2><p>A real case shows the method. Pless and colleagues described a debutaniser in a steam cracker, with valve trays at 600 mm spacing, that began flooding at loads it used to handle <a class="cite" href="#ref-6">6</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf" rel="noopener noreferrer" target="_blank" title="IAEA-TECDOC-1925, Section 2.4. How scans are set up and how flooded, foaming and damaged trays appear.">Column gamma scanning</a><span class="b-src">IAEA</span></aside><ol><li>Symptom. From October 2017 the pressure drop across its bottom section rose from about 180 to 350 mbar, and across the middle and upper sections from about 160 to 370 mbar. The bottoms purity was lost first, then the overhead. The plant had to cut feed, and ethylene production was held to about 80 % of capacity <a class="cite" href="#ref-6">6</a>.</li><li>Locate it. The section pressure-drop trends pointed to the bottom section, where the rise began <a class="cite" href="#ref-6">6</a>.</li><li>Rule out design. A hydraulic rating using actual plant data matched the measured pressure drop at high load and showed the tray design itself was not the limit <a class="cite" href="#ref-6">6</a>. A column that floods below its rated capacity is telling you something has changed inside it.</li><li>Look inside without opening it. A gamma scan sends radiation through the column from a source on one side to a detector on the other and records how much gets through at each height; liquid and froth absorb more than vapour, so a flooded section shows as dense material filling the spaces between trays <a class="cite" href="#ref-8">8</a>. On this column an earlier scan showed froth on tray 2 at about two-thirds of the tray spacing, against about a third to two-fifths on the neighbouring trays; a similar signal had earlier been traced to a downcomer clearance blocked by fouling <a class="cite" href="#ref-6">6</a>.</li><li>Root cause. Polymer fouling from butadiene polymerisation in the bottom section, blocking tray area and downcomers <a class="cite" href="#ref-6">6</a>.</li></ol><p>Two other published cases follow the same pattern. In an atmospheric crude column, gamma scans showed flooding on trays 4 to 6 although hydraulic calculations with intact trays predicted no flood; at inspection about 90 % of the valve floats were missing from trays 1 to 4, and the authors traced the flood to vapour channelling through the open holes <a class="cite" href="#ref-5">5</a>. In a chloromethane column, a leaking reboiler let water in, the water formed hydrochloric acid that attacked carbon steel, and the iron chloride salt fouled the top trays until a gamma scan showed the column flooded; cleaning the trays with water, with two smaller fixes, restored its capacity <a class="cite" href="#ref-7">7</a>. In all three, the calculation said the trays should not flood. The lesson is to believe the calculation only for a column that is still in the condition it assumes.</p><h2 id="key-takeaways"><span class="secno">§ 7</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Flooding is a traffic jam between rising vapour and falling liquid.</strong> It starts when the vapour can no longer let liquid droplets fall back, or when liquid cannot get down a downcomer fast enough, and it feeds itself through the tray pressure drop.</li><li><strong>The Souders–Brown relation sets the scale.</strong> Flood velocity rises with the square root of the liquid–vapour density difference over the vapour density, so pressure columns flood at lower velocities but carry more vapour mass per square metre.</li><li><strong>A flooding column loses both products at once.</strong> A rising, swinging pressure drop, a flat temperature profile and a falling base level confirm it; more steam or reflux makes it worse.</li><li><strong>Check the base level and the instruments first.</strong> A level above the reboiler return and misleading level readings are among the most common causes of premature flood.</li><li><strong>A column that floods below its rated capacity has changed inside.</strong> Fouling, damage and missing valves do not appear in a simulation; a flood test and a gamma scan show what the column can really do.</li></ul><h2 id="challenge"><span class="secno">§ 8</span><span class="sectitle">Challenge</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>C-201 is running at its measured flood point and operations propose raising the column pressure from 5 to 6 bar to gain capacity. Assume the vapour density rises in proportion to pressure, from 10 to 12 kg/m³, while the liquid density and surface tension barely change. (a) Using Equation 1, how do the flood velocity and the vapour mass that can pass per square metre change? (b) What does the higher pressure do to the reboiler temperature and to how easily the two components separate (Lesson 03)? (c) Would you make the change, and what would you check first? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Kister, H.Z. What caused tower malfunctions in the last 50 years? Trans IChemE, Part A, Chemical Engineering Research and Design 81 (2003) 5–26. Free author copy: <a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/pl1.pdf" target="_blank" rel="noopener noreferrer">https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/pl1.pdf</a></p><p id="ref-2">[2] Stupin, W.J., Kister, H.Z. System Limit: The Ultimate Capacity of Fractionators. Distillation &amp; Absorption 2002. <a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/22-7.pdf" target="_blank" rel="noopener noreferrer">https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/22-7.pdf</a></p><p id="ref-3">[3] NPTEL. Process Design of Mass Transfer Column, Module 7, Lecture 2: Effect of Vapor Flow Conditions on Tray Design. <a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/1.html" target="_blank" rel="noopener noreferrer">https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/1.html</a></p><p id="ref-4">[4] Fermeglia, M. Staged Column Design (Separation Processes lecture slides). University of Trieste, 2021. <a href="https://moodle2.units.it/pluginfile.php/395399/mod_resource/content/1/09_StagedColumnDesign.pdf" target="_blank" rel="noopener noreferrer">https://moodle2.units.it/pluginfile.php/395399/mod_resource/content/1/09_StagedColumnDesign.pdf</a></p><p id="ref-5">[5] Kister, H.Z., Olsson, M. An Investigation of Premature Flooding in a Distillation Column. Chemical Engineering, January 2019. <a href="https://www.chemengonline.com/investigation-premature-flooding-distillation-column/" target="_blank" rel="noopener noreferrer">https://www.chemengonline.com/investigation-premature-flooding-distillation-column/</a></p><p id="ref-6">[6] Pless, L., Perschmann, A., Bruder, D., Walter, T. Troubleshooting premature tower flooding. PTQ (Petroleum Technology Quarterly), 2020; Digital Refining, August 2020. <a href="https://www.digitalrefining.com/article/1002477/troubleshooting-premature-tower-flooding" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1002477/troubleshooting-premature-tower-flooding</a></p><p id="ref-7">[7] Löw, S., Ohligschläger, A., Gummala, V.B.R., Rogalinski, T., Ziegler, R. Troubleshooting a Trayed Distillation Column. Chemical Engineering, January 2025. <a href="https://www.chemengonline.com/troubleshooting-a-trayed-distillation-column/" target="_blank" rel="noopener noreferrer">https://www.chemengonline.com/troubleshooting-a-trayed-distillation-column/</a></p><p id="ref-8">[8] International Atomic Energy Agency. Industrial Applications of Sealed Radioactive Sources. IAEA-TECDOC-1925, Vienna, 2020. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf" target="_blank" rel="noopener noreferrer">https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf</a></p><p id="ref-9">[9] Bennett, D.L., Kovak, K.W. Optimize Distillation Columns, Part I: Trayed Columns. Chemical Engineering Progress, May 2000, 19–26. <a href="https://userpages.umbc.edu/~dfrey1/ench445/0005benn" target="_blank" rel="noopener noreferrer">https://userpages.umbc.edu/~dfrey1/ench445/0005benn</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ol><li>Kister, What caused tower malfunctions in the last 50 years? — 900 real cases ranked by cause; read the sections on the tower base and on misleading measurements. <a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/pl1.pdf" target="_blank" rel="noopener noreferrer">https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/pl1.pdf</a></li><li>Pless et al., Troubleshooting premature tower flooding (PTQ 2020) — the debutaniser case in full, with the pressure-drop trends and gamma scans. <a href="https://www.digitalrefining.com/article/1002477/troubleshooting-premature-tower-flooding" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1002477/troubleshooting-premature-tower-flooding</a></li><li>Kister and Olsson, An Investigation of Premature Flooding (Chemical Engineering 2019) — how missing valves let vapour channel and flood a crude column early. <a href="https://www.chemengonline.com/investigation-premature-flooding-distillation-column/" target="_blank" rel="noopener noreferrer">https://www.chemengonline.com/investigation-premature-flooding-distillation-column/</a></li><li>IAEA-TECDOC-1925, Sections 2.4 and 3.2 — how a column gamma scan is set up and read, with case studies of flooded and damaged trays. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf" target="_blank" rel="noopener noreferrer">https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf</a></li><li>Stupin and Kister, System Limit — the capacity ceiling no tray can beat, and why. <a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/22-7.pdf" target="_blank" rel="noopener noreferrer">https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/22-7.pdf</a></li><li>Bennett and Kovak, Optimize Distillation Columns (CEP 2000) — the operating regimes of a tray and how designers trade capacity against efficiency. <a href="https://userpages.umbc.edu/~dfrey1/ench445/0005benn" target="_blank" rel="noopener noreferrer">https://userpages.umbc.edu/~dfrey1/ench445/0005benn</a></li></ol>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 17 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/pl1.pdf" target="_blank" rel="noopener">Kister, What Caused Tower Malfunctions in the Last 50 Years?</a></li><li><a href="https://doi.org/10.1205/026387603321158159" target="_blank" rel="noopener">Kister, What Caused Tower Malfunctions in the Last 50 Years? (CHERD, DOI)</a></li><li><a href="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/22-7.pdf" target="_blank" rel="noopener">Stupin &amp; Kister, System Limit: The Ultimate Capacity of Fractionators</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/1.html" target="_blank" rel="noopener">NPTEL, Process Design of Mass Transfer Column, Module 7 Lecture 2 (page 1)</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/2.html" target="_blank" rel="noopener">NPTEL, Process Design of Mass Transfer Column, Module 7 Lecture 2 (page 2)</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module7/lec2/3.html" target="_blank" rel="noopener">NPTEL, Process Design of Mass Transfer Column, Module 7 Lecture 2 (page 3)</a></li><li><a href="https://iastate.pressbooks.pub/chemicalengineeringseparations/?p=60" target="_blank" rel="noopener">Iowa State University, Chemical Engineering Separations, Ch. 4 Absorption and Stripping</a></li><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1925web.pdf" target="_blank" rel="noopener">IAEA-TECDOC-1925, Industrial Applications of Sealed Radioactive Sources</a></li><li><a href="https://aiche.org/resources/publications/cep/2017/january/use-downcomer-gamma-scans-troubleshoot-your-process" target="_blank" rel="noopener">AIChE CEP, Use Downcomer Gamma Scans to Troubleshoot Your Process (abstract)</a></li><li><a href="https://www.chemengonline.com/investigation-premature-flooding-distillation-column/" target="_blank" rel="noopener">Kister &amp; Olsson, An Investigation of Premature Flooding in a Distillation Column</a></li><li><a href="https://www.digitalrefining.com/article/1002477/troubleshooting-premature-tower-flooding" target="_blank" rel="noopener">Pless et al., Troubleshooting premature tower flooding</a></li><li><a href="https://tracerco.com/downloads/whitepapers/ptq-troubleshooting-premature-tower-flooding/" target="_blank" rel="noopener">Tracerco, PTQ: Troubleshooting premature tower flooding</a></li><li><a href="https://www.chemengonline.com/troubleshooting-a-trayed-distillation-column/" target="_blank" rel="noopener">Löw et al., Troubleshooting a Trayed Distillation Column</a></li><li><a href="https://userpages.umbc.edu/~dfrey1/ench445/0005benn" target="_blank" rel="noopener">Bennett &amp; Kovak, Optimize Distillation Columns (CEP 2000)</a></li><li><a href="https://ocw.unican.es/pluginfile.php/2992/course/section/2870/topic_5.4.pdf" target="_blank" rel="noopener">Universidad de Cantabria OCW, Chemical Process Design Topic 5.4 Distillation and absorption</a></li><li><a href="https://moodle2.units.it/pluginfile.php/395399/mod_resource/content/1/09_StagedColumnDesign.pdf" target="_blank" rel="noopener">Fermeglia, Staged Column Design, University of Trieste</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103104043/lecture26/26_5.htm" target="_blank" rel="noopener">NPTEL, Lecture 26: Creeping flow, Stokes-law and terminal velocity</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">17</span> sources read · <span class="num">9</span> cited · <span class="num">38</span> claims fact-checked (<span class="num">17</span> corrected, <span class="num">1</span> removed) · <span class="num">2</span> equations · <span class="num">2</span> figures · <span class="num">6</span> terms defined · <span class="num">3,483</span> words · <span class="num">85,601</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L13.html"><span>← Lesson XIII</span>High-Temperature Hydrogen Attack</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=9482c5e6" defer></script>
+</body>
+</html>

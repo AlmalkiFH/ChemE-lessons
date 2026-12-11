@@ -241,5 +241,25 @@
    "seconds": 658
   },
   "teaser": "How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry's…"
+ },
+ {
+  "number": 14,
+  "date": "2026-12-11",
+  "date_human": "11 Dec 2026",
+  "title": "Distillation Tray Flooding",
+  "subtitle": "More Heat, Worse Product: How a Tray Column Floods",
+  "dek": "What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing a column harder can ruin its separation, and how an engineer recognises flooding and decides how close to run to it.",
+  "kicker": "SEPARATIONS · TRAY HYDRAULICS · LESSON 14",
+  "read_min": 15,
+  "tags": [
+   "Separations",
+   "Reliability"
+  ],
+  "audio": {
+   "file": "audio/L14.mp3",
+   "bytes": 3615842,
+   "seconds": 603
+  },
+  "teaser": "What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing…"
  }
 ]
