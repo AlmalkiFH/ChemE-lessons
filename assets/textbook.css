@@ -169,28 +169,52 @@ html.tb .opener .provenance { max-width: none; margin: 0; padding: 0; font: ital
 html.tb .opener .provenance a { color: var(--ink-2); text-decoration-color: var(--faint); }
 @media (min-width: 1101px) { html.tb .opener .dek, html.tb .opener .facts { margin-left: auto; margin-right: auto; } }
 
-/* the episode player: one quiet line, the rule draggable */
-html.tb .ep { display: flex; align-items: center; gap: .75rem; max-width: 26rem; margin: 1rem auto 0; padding: 0;
-  font: italic 15px/1 var(--serif-tb); color: var(--ink-2); }
+/* the episode player: a framed panel; large play button, track, elapsed / remaining, skips and speed */
+html.tb .ep { display: flex; align-items: center; gap: 1rem; max-width: 27rem; margin: 1.1rem auto 0; padding: .8rem 1rem .7rem .85rem;
+  border: .75px solid var(--rule); border-radius: 3px; background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+  font: italic 15px/1 var(--serif-tb); color: var(--ink-2); text-align: left; }
 html.tb .ep audio { display: none; }
-html.tb .ep-play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: .75px solid var(--rule); background: transparent;
-  color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
-html.tb .ep-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
-html.tb .ep-play:hover { background: var(--ink); color: var(--paper); }
+html.tb .ep button { -webkit-tap-highlight-color: transparent; }
+html.tb .ep-play { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--ink);
+  color: var(--paper); display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform .12s, background .15s; }
+html.tb .ep-play svg { width: 15px; height: 15px; fill: currentColor; margin-left: 3px; }
+html.tb .ep-play:hover { background: var(--red); }
+html.tb .ep-play:active { transform: scale(.94); }
 html.tb .ep .i-pause { display: none; }
 html.tb .ep.playing .i-play { display: none; }
 html.tb .ep.playing .i-pause { display: inline; }
 html.tb .ep.playing .ep-play svg { margin-left: 0; }
-html.tb .ep-label { flex: none; color: var(--ink); }
-html.tb .ep-bar { position: relative; flex: 1; min-width: 4rem; height: 28px; cursor: pointer; touch-action: none; }
+html.tb .ep-spin { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid transparent; border-top-color: var(--red); opacity: 0; }
+html.tb .ep.loading .ep-spin { opacity: 1; animation: tb-ep-spin .8s linear infinite; }
+@keyframes tb-ep-spin { to { transform: rotate(360deg); } }
+html.tb .ep-main { flex: 1; min-width: 0; }
+html.tb .ep-top { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+html.tb .ep-label { font: 400 11.5px/1.2 var(--serif-tb); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+html.tb .ep-dur { font-size: 13.5px; color: var(--ink-2); }
+html.tb .ep-bar { position: relative; display: block; height: 22px; cursor: pointer; touch-action: none; }
 html.tb .ep.dragging .ep-bar { cursor: grabbing; }
-html.tb .ep-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: .75px solid var(--faint); }
-html.tb .ep-fill { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: 0; background: var(--ink); }
-html.tb .ep-fill::after { content: ""; position: absolute; right: -4.5px; top: -3.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); transition: transform .12s; }
-html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1.45); }
-html.tb .ep-time { flex: none; min-width: 6.6em; text-align: right; font-variant-numeric: lining-nums tabular-nums; font-size: 14px; }
-html.tb .ep .rate { flex: none; border: 0; background: none; padding: .3rem .1rem; font: italic 14px/1 var(--serif-tb); color: var(--ink-2); cursor: pointer; }
-html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+html.tb .ep-bar::before, html.tb .ep-buf, html.tb .ep-fill { position: absolute; left: 0; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; }
+html.tb .ep-bar::before { content: ""; right: 0; background: color-mix(in srgb, var(--faint) 55%, transparent); }
+html.tb .ep-buf { width: 0; background: var(--faint); }
+html.tb .ep-fill { width: 0; background: var(--ink); }
+html.tb .ep-fill::after { content: ""; position: absolute; right: -6px; top: -4.5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 3px var(--paper); transform: scale(.75); transition: transform .12s; }
+html.tb .ep.playing .ep-fill::after, html.tb .ep-bar:hover .ep-fill::after, html.tb .ep.dragging .ep-fill::after { transform: scale(1); }
+html.tb .ep.dragging .ep-fill::after { transform: scale(1.25); }
+html.tb .ep-bot { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-top: -1px; }
+html.tb .ep-cur, html.tb .ep-left { flex: 0 0 3.6em; font-style: normal; font-size: 12.5px; font-variant-numeric: lining-nums tabular-nums; color: var(--ink-2); }
+html.tb .ep-left { text-align: right; }
+html.tb .ep-ctl { display: flex; align-items: center; gap: .9rem; }
+html.tb .ep-skip { width: 30px; height: 30px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; border-radius: 50%; display: grid; place-items: center; }
+html.tb .ep-skip svg { width: 26px; height: 26px; overflow: visible; }
+html.tb .ep-skip .arc { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; }
+html.tb .ep-skip .hd { fill: currentColor; }
+html.tb .ep-skip text { fill: currentColor; font: 500 8.6px var(--serif-tb); font-variant-numeric: lining-nums; }
+html.tb .ep-skip:hover, html.tb .ep .rate:hover { color: var(--red); }
+html.tb .ep .rate { min-width: 3.1em; border: .75px solid var(--faint); border-radius: 999px; background: none; padding: .28rem .55rem;
+  font: 400 12.5px/1 var(--serif-tb); font-variant-numeric: lining-nums; color: var(--ink); cursor: pointer; }
+html.tb .ep-bar:focus-visible, html.tb .ep-play:focus-visible, html.tb .ep .rate:focus-visible, html.tb .ep-skip:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html.tb .ep.loading .ep-spin { animation-duration: 2.4s; } }
 
 /* contents: a foldable block, open on wide screens, one line on phones */
 html.tb .contents { max-width: var(--measure); margin: 0 0 2.8rem; border-top: .75px solid var(--rule); border-bottom: .75px solid var(--rule); padding: .6rem 0 .8rem; }
@@ -427,7 +451,7 @@ html.tb .td-sub { margin: .7rem auto 0; max-width: 32rem; font: italic 17px/1.45
 html.tb .td-read { margin: 1.1rem 0 0; font: italic 15px/1 var(--serif-tb); }
 html.tb .td-read a { color: var(--ink); text-decoration: none; border-bottom: .75px solid var(--red); padding-bottom: 2px; }
 html.tb .td-read a:hover { color: var(--red); }
-html.tb .today .ep { max-width: 24rem; margin: 1rem auto 0; }
+html.tb .today .ep { max-width: 27rem; margin: 1rem auto 0; }
 
 /* contents: search and subjects in the left margin, the list in the measure, right margin empty */
 html.tb .home-main { display: grid; grid-template-columns: minmax(0, var(--margin)) minmax(0, var(--measure)) minmax(0, var(--margin)); column-gap: var(--gap);
@@ -560,7 +584,9 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
   html.tb .facts { font-size: 12px; letter-spacing: .04em; margin-bottom: .2rem; }
   html.tb .opener .provenance { font-size: 12px; line-height: 1.45; }
   html.tb .opener .provenance a { text-decoration: none; }
-  html.tb .ep { max-width: none; gap: .6rem; margin-top: .9rem; }
+  html.tb .ep { max-width: none; gap: .8rem; margin-top: .9rem; padding: .75rem .8rem .65rem .7rem; }
+  html.tb .ep-play { width: 46px; height: 46px; }
+  html.tb .ep-ctl { gap: .6rem; }
   /* contents: one line until tapped */
   html.tb .contents ol { columns: 1; }
   html.tb details.contents { margin: 0 0 1.8rem; padding: .55rem 0; }

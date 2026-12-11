@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-11",
+  "title": "Updates",
+  "items": [
+   "A new episode player: larger play button, a clearer progress track with elapsed and remaining time, 15-second skips, and lock-screen skip controls."
+  ]
+ },
+ {
   "date": "2026-12-10",
   "title": "Updates",
   "items": [

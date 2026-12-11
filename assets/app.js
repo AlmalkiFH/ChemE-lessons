@@ -245,53 +245,67 @@
     var n2 = document.body.getAttribute('data-lesson'), apos = store.get('ej-apos') || {};
     ep.addEventListener('loadedmetadata', function () { if (apos[n2] && apos[n2] < ep.duration - 5) ep.currentTime = apos[n2]; });
     ep.addEventListener('timeupdate', function () { apos[n2] = Math.floor(ep.currentTime); store.set('ej-apos', apos); });
-    // one-line player (textbook design): play/pause, hairline progress rule, time
+    // episode player (textbook design): play/pause, track with buffered range, elapsed / remaining, skips
     var box = document.querySelector('.ep');
     if (box) {
       var pb = box.querySelector('.ep-play'), bar = box.querySelector('.ep-bar'), fill = box.querySelector('.ep-fill'),
-          tm = box.querySelector('.ep-time'), total = tm.textContent;
+          buf = box.querySelector('.ep-buf'), cur = box.querySelector('.ep-cur'), left = box.querySelector('.ep-left');
       var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-      var paint = function () {
-        var d = ep.duration || +bar.getAttribute('aria-valuemax') || 1, c = ep.currentTime || 0;
-        fill.style.width = Math.min(100, 100 * c / d) + '%';
-        tm.textContent = c > 0 ? fmt(c) + ' / ' + (isFinite(ep.duration) ? fmt(ep.duration) : total) : total;
+      var dur = function () { return isFinite(ep.duration) && ep.duration > 0 ? ep.duration : +bar.getAttribute('aria-valuemax') || 1; };
+      var show = function (c) {
+        var d = dur(); c = Math.min(d, Math.max(0, c || 0));
+        fill.style.width = (100 * c / d) + '%';
+        cur.textContent = fmt(c); left.textContent = '−' + fmt(d - c);
         bar.setAttribute('aria-valuenow', Math.floor(c));
+        bar.setAttribute('aria-valuetext', fmt(c) + ' of ' + fmt(d));
       };
-      pb.addEventListener('click', function () { if (ep.paused) ep.play(); else ep.pause(); });
+      var paint = function () { show(ep.currentTime); };
+      var paintBuf = function () {
+        try { if (ep.buffered.length) buf.style.width = Math.min(100, 100 * ep.buffered.end(ep.buffered.length - 1) / dur()) + '%'; } catch (_) {}
+      };
+      var whenReady = function (fn) {
+        if (isFinite(ep.duration)) fn(); else { ep.addEventListener('loadedmetadata', fn, { once: true }); if (ep.readyState === 0) ep.load(); }
+      };
+      var jump = function (t) { whenReady(function () { ep.currentTime = Math.min(dur() - 0.5, Math.max(0, t)); paint(); }); };
+      pb.addEventListener('click', function () {
+        if (ep.paused) { box.classList.add('loading'); var p = ep.play(); if (p && p.catch) p.catch(function () { box.classList.remove('loading'); }); }
+        else ep.pause();
+      });
       ep.addEventListener('play', function () { box.classList.add('playing'); pb.setAttribute('aria-label', 'Pause the episode'); });
-      ep.addEventListener('pause', function () { box.classList.remove('playing'); pb.setAttribute('aria-label', 'Play the episode'); });
-      ep.addEventListener('timeupdate', function () { if (!box.classList.contains('dragging')) paint(); }); ep.addEventListener('loadedmetadata', paint);
-      var seekTo = function (x) {
-        var r = bar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width));
-        var go = function () { ep.currentTime = f * ep.duration; paint(); };
-        if (isFinite(ep.duration)) go(); else { ep.addEventListener('loadedmetadata', go, { once: true }); ep.load(); }
-      };
-      // drag the knob (mouse, pen or finger): the rule follows the pointer, the audio jumps on release
+      ep.addEventListener('playing', function () { box.classList.remove('loading'); });
+      ep.addEventListener('waiting', function () { if (!ep.paused) box.classList.add('loading'); });
+      ep.addEventListener('pause', function () { box.classList.remove('playing', 'loading'); pb.setAttribute('aria-label', 'Play the episode'); });
+      ep.addEventListener('ended', function () { box.classList.remove('playing', 'loading'); });
+      ep.addEventListener('timeupdate', function () { if (!box.classList.contains('dragging')) paint(); });
+      ep.addEventListener('loadedmetadata', paint);
+      ep.addEventListener('progress', paintBuf);
+      [].forEach.call(box.querySelectorAll('.ep-skip'), function (b) {
+        b.addEventListener('click', function () { jump((ep.currentTime || apos[n2] || 0) + (+b.getAttribute('data-skip'))); });
+      });
+      // drag the knob (mouse, pen or finger): the track follows the pointer, the audio jumps on release
       var dragging = false;
       var frac = function (x) { var r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
-      var preview = function (x) {
-        var f = frac(x), d = isFinite(ep.duration) ? ep.duration : +bar.getAttribute('aria-valuemax');
-        fill.style.width = (100 * f) + '%'; tm.textContent = fmt(f * d) + ' / ' + (isFinite(ep.duration) ? fmt(ep.duration) : total);
-      };
       bar.addEventListener('pointerdown', function (e) {
         dragging = true; box.classList.add('dragging');
         try { bar.setPointerCapture(e.pointerId); } catch (_) {}
-        preview(e.clientX); e.preventDefault();
+        show(frac(e.clientX) * dur()); e.preventDefault();
       });
-      bar.addEventListener('pointermove', function (e) { if (dragging) preview(e.clientX); });
-      var end = function (e) {
-        if (!dragging) return; dragging = false; box.classList.remove('dragging');
-        seekTo(e.clientX);
-      };
-      bar.addEventListener('pointerup', end);
+      bar.addEventListener('pointermove', function (e) { if (dragging) show(frac(e.clientX) * dur()); });
+      bar.addEventListener('pointerup', function (e) {
+        if (!dragging) return; dragging = false; box.classList.remove('dragging'); jump(frac(e.clientX) * dur());
+      });
       bar.addEventListener('pointercancel', function () { dragging = false; box.classList.remove('dragging'); paint(); });
       bar.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault();
-          ep.currentTime = Math.max(0, (ep.currentTime || 0) + (e.key === 'ArrowRight' ? 10 : -10)); paint(); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); jump((ep.currentTime || 0) + (e.key === 'ArrowRight' ? 15 : -15)); }
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pb.click(); }
       });
-      if (apos[n2]) { var d0 = +bar.getAttribute('aria-valuemax'); fill.style.width = Math.min(100, 100 * apos[n2] / d0) + '%';
-        tm.textContent = fmt(apos[n2]) + ' / ' + total; }
+      if (apos[n2]) show(apos[n2]);
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler('seekbackward', function () { jump((ep.currentTime || 0) - 15); });
+          navigator.mediaSession.setActionHandler('seekforward', function () { jump((ep.currentTime || 0) + 15); });
+        } catch (_) {}
+      }
     }
     ep.addEventListener('play', function () {
       ep.playbackRate = store.get('ej-rate') || 1;

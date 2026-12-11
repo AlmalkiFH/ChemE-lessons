@@ -115,20 +115,32 @@ def colophon(meta, body):
     return f'<p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>'
 
 
+SKIP_BACK = '<button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button>'
+SKIP_FWD = '<button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button>'
+
+
 def tb_player(meta, B, root="../"):
-    """A one-line episode player: play button, 'Listen', a hairline progress rule, time, speed."""
+    """Episode player: a framed panel with a large play button, progress track, elapsed and remaining time,
+    15-second skips and playback speed."""
     a = meta.get("audio")
     if not a:
         return ""
+    total = B.mmss(a["seconds"])
+    mins = round(a["seconds"] / 60)
     return (f'<div class="ep" role="group" aria-label="Listen to this lesson">'
             '<button class="ep-play" type="button" aria-label="Play the episode">'
-            '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.6v8.8L10.2 6z"/>'
-            '<path class="i-pause" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button>'
-            '<span class="ep-label">Listen</span>'
+            '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/>'
+            '<path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button>'
+            '<div class="ep-main">'
+            f'<div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">{mins} min</span></div>'
             '<span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" '
-            f'aria-valuemax="{int(a["seconds"])}" aria-valuenow="0"><span class="ep-fill"></span></span>'
-            f'<span class="ep-time">{B.mmss(a["seconds"])}</span>'
+            f'aria-valuemax="{int(a["seconds"])}" aria-valuenow="0" aria-valuetext="0:00 of {total}">'
+            '<span class="ep-buf"></span><span class="ep-fill"></span></span>'
+            '<div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl">'
+            + SKIP_BACK +
             '<button class="rate" type="button" aria-label="Playback speed">1×</button>'
+            + SKIP_FWD +
+            f'</span><span class="ep-left">−{total}</span></div></div>'
             f'<audio id="ep" preload="none" src="{root}{a["file"]}"></audio></div>')
 
 
