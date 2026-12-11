@@ -444,7 +444,7 @@
         zz.innerHTML = ''; zz.appendChild(box); zz.classList.add('on');
         if (pfd && phone.matches) {
           zz.classList.add('pan'); document.documentElement.classList.add('zoomed');
-          zz.insertAdjacentHTML('beforeend', '<button class="zclose" type="button" aria-label="Close the drawing">\u00d7</button>'
+          zz.insertAdjacentHTML('beforeend', '<button class="zclose" type="button" aria-label="Close the drawing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>'
             + '<p class="zhint">Drag to explore the drawing</p>');
           box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
           box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
