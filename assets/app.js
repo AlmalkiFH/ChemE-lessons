@@ -422,36 +422,104 @@
   }
   var plates = document.querySelectorAll('.prose figure .plate');
   if (plates.length && !document.getElementById('zoom')) {
-    var zz = document.createElement('div'); zz.id = 'zoom'; document.body.appendChild(zz);
-    var phone = matchMedia('(max-width: 700px)');
-    var close = function () { zz.classList.remove('on', 'pan'); zz.innerHTML = ''; document.documentElement.classList.remove('zoomed'); };
-    // on a phone a PFD opens large and can be dragged around, so only the close button closes it
-    zz.addEventListener('click', function (e) { if (zz.classList.contains('pan') && !e.target.closest('.zclose')) return; close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    // figure viewer (all screens): opens full screen fitted, zoom with + / -, wheel, pinch or double-tap, drag to move, x or Esc to close
+    var zz = document.createElement('div'); zz.id = 'zoom'; zz.setAttribute('role', 'dialog'); zz.setAttribute('aria-modal', 'true');
+    zz.innerHTML = '<div class="zstage"></div>'
+      + '<button class="zclose" type="button" aria-label="Close the figure"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>'
+      + '<div class="zbar"><button class="zout" type="button" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>'
+      + '<button class="zfit" type="button" aria-label="Fit to screen">100%</button>'
+      + '<button class="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></div>';
+    document.body.appendChild(zz);
+    var stage = zz.querySelector('.zstage'), zfit = zz.querySelector('.zfit');
+    var el = null, nw = 1, fit = 1, sc = 1, last = null;
+    var PAD = 16;
+    var apply = function (ns, cx, cy) {
+      ns = Math.min(Math.max(ns, fit), Math.max(fit * 8, 3));
+      var r = stage.getBoundingClientRect();
+      if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+      var e0 = el.getBoundingClientRect();                       // the point under (cx, cy), in drawing units
+      var px = (r.left + cx - e0.left) / sc, py = (r.top + cy - e0.top) / sc;
+      sc = ns; el.style.width = Math.round(nw * sc) + 'px';
+      var e1 = el.getBoundingClientRect();
+      stage.scrollLeft += (e1.left + px * sc) - (r.left + cx);
+      stage.scrollTop += (e1.top + py * sc) - (r.top + cy);
+      zfit.textContent = Math.round(100 * sc / fit) + '%';
+      zz.classList.toggle('zoomed-in', sc > fit * 1.01);
+    };
+    var open = function (pl) {
+      var src = pl.querySelector('svg, img'); if (!src) return;
+      el = src.cloneNode(true); el.removeAttribute('width'); el.removeAttribute('height'); el.classList.add('zimg');
+      if (el.tagName === 'IMG') nw = src.naturalWidth || src.getBoundingClientRect().width * 2;
+      else nw = (src.viewBox && src.viewBox.baseVal && src.viewBox.baseVal.width) || src.getBoundingClientRect().width * 2;
+      var nh = el.tagName === 'IMG' ? (src.naturalHeight || nw * .7) : ((src.viewBox && src.viewBox.baseVal && src.viewBox.baseVal.height) || nw * .7);
+      stage.innerHTML = ''; stage.appendChild(el);
+      zz.classList.add('on'); document.documentElement.classList.add('zoomed'); last = pl;
+      var r = stage.getBoundingClientRect();
+      fit = Math.min((r.width - 2 * PAD) / nw, (r.height - PAD - 84) / nh);
+      sc = fit; el.style.width = Math.round(nw * fit) + 'px';
+      // a dense drawing that fits only below half its natural size (a PFD on a phone) opens at a readable size
+      if (fit < 0.5 && nw * fit < 700) apply(Math.min(1, 1050 / nw));
+      else apply(fit);
+      zz.querySelector('.zclose').focus({ preventScroll: true });
+    };
+    var close = function () {
+      zz.classList.remove('on', 'zoomed-in'); stage.innerHTML = ''; el = null; document.documentElement.classList.remove('zoomed');
+      if (last) last.focus({ preventScroll: true });
+    };
+    zz.querySelector('.zclose').addEventListener('click', close);
+    zz.querySelector('.zin').addEventListener('click', function () { apply(sc * 1.5); });
+    zz.querySelector('.zout').addEventListener('click', function () { apply(sc / 1.5); });
+    zfit.addEventListener('click', function () { apply(fit); });
+    document.addEventListener('keydown', function (e) {
+      if (!zz.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') apply(sc * 1.5);
+      else if (e.key === '-') apply(sc / 1.5);
+      else if (e.key === '0') apply(fit);
+    });
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault(); var r = stage.getBoundingClientRect();
+      apply(sc * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    // drag to move, pinch to zoom, double-tap to zoom in or back to fit; a tap on the dark area outside closes
+    var pts = {}, moved = false, pinch0 = 0, sc0 = 1, lastTap = 0;
+    stage.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = false;
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      var ids = Object.keys(pts);
+      if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); sc0 = sc; }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var p = pts[e.pointerId]; if (!p) return;
+      var ids = Object.keys(pts), dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      if (ids.length === 1) { stage.scrollLeft -= dx; stage.scrollTop -= dy; zz.classList.add('grabbing'); }
+      p.x = e.clientX; p.y = e.clientY;
+      if (ids.length === 2 && pinch0) {
+        var a = pts[ids[0]], b = pts[ids[1]], r = stage.getBoundingClientRect();
+        apply(sc0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      }
+    });
+    var up = function (e) {
+      var had = !!pts[e.pointerId]; delete pts[e.pointerId]; zz.classList.remove('grabbing');
+      if (Object.keys(pts).length < 2) pinch0 = 0;
+      if (!had || moved || e.type === 'pointercancel') return;
+      if (!e.target.closest('.zimg')) { close(); return; }
+      var now = Date.now(), r = stage.getBoundingClientRect();
+      if (now - lastTap < 320) { apply(sc > fit * 1.05 ? fit : sc * 2.2, e.clientX - r.left, e.clientY - r.top); lastTap = 0; }
+      else lastTap = now;
+    };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    window.addEventListener('resize', function () {
+      if (!el) return; var r = stage.getBoundingClientRect(), old = fit;
+      var nh = el.getBoundingClientRect().height / sc;
+      fit = Math.min((r.width - 2 * PAD) / nw, (r.height - PAD - 84) / nh);
+      apply(sc * fit / old);
+    });
     [].forEach.call(plates, function (pl) {
-      var open = function () {
-        var src = pl.querySelector('svg, img'); if (!src) return;
-        var box = document.createElement('div'); box.className = 'zsvg'; box.appendChild(src.cloneNode(true));
-        // process flow diagrams are dense drawings: open them large, not at half the screen
-        var fig = pl.closest('figure'), cap = fig && fig.querySelector('figcaption');
-        var pfd = /process flow|flow diagram|\bPFD\b|P&ID|flowsheet|process sketch/i.test((cap ? cap.textContent : '') + ' ' + ((fig && fig.querySelector('img')) ? fig.querySelector('img').src : ''))
-          || /pfd/i.test(src.getAttribute('src') || src.id || '');
-        // on a phone, any drawing shown at under half its natural size is too dense to read: open it large too
-        var nat = src.tagName === 'IMG' ? src.naturalWidth : ((src.viewBox && src.viewBox.baseVal && src.viewBox.baseVal.width) || +src.getAttribute('width') || 0);
-        var shown = src.getBoundingClientRect().width;
-        if (phone.matches && nat && shown && shown / nat < 0.5) pfd = true;
-        box.classList.toggle('pfd', pfd);
-        zz.innerHTML = ''; zz.appendChild(box); zz.classList.add('on');
-        if (pfd && phone.matches) {
-          zz.classList.add('pan'); document.documentElement.classList.add('zoomed');
-          zz.insertAdjacentHTML('beforeend', '<button class="zclose" type="button" aria-label="Close the drawing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>'
-            + '<p class="zhint">Drag to explore the drawing</p>');
-          box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
-          box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
-        }
-      };
-      pl.addEventListener('click', open);
-      pl.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+      pl.setAttribute('role', 'button'); pl.setAttribute('aria-label', 'Open the figure full screen');
+      pl.addEventListener('click', function () { open(pl); });
+      pl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(pl); } });
     });
   }
 
