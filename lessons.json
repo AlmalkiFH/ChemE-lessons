@@ -261,5 +261,25 @@
    "seconds": 603
   },
   "teaser": "What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing…"
+ },
+ {
+  "number": 15,
+  "date": "2026-12-12",
+  "date_human": "12 Dec 2026",
+  "title": "Water Hammer in Liquid Pipelines",
+  "subtitle": "Fifteen Seconds Is Not Slow: Why a Valve's Stroke Is Not Its Closure",
+  "dek": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it takes to stop the flow, and how an engineer judges whether a closure, a pump trip or a shutdown sequence is safe.",
+  "kicker": "FLUID MECHANICS · WATER HAMMER · LESSON 15",
+  "read_min": 16,
+  "tags": [
+   "Fluid mechanics",
+   "Process safety"
+  ],
+  "audio": {
+   "file": "audio/L15.mp3",
+   "bytes": 3582866,
+   "seconds": 597
+  },
+  "teaser": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it…"
  }
 ]

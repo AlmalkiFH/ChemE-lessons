@@ -1,0 +1,25 @@
+{
+ "number": 15,
+ "topic": "Water Hammer in Liquid Pipelines",
+ "date": "2026-12-12",
+ "tags": [
+  "Fluid mechanics",
+  "Process safety"
+ ],
+ "synopsis": "A liquid in a long pipe cannot be stopped at once: a closing valve stops the layer next to it, and the news travels back as a pressure wave that can add tens of bar in seconds. This lesson shows where that pressure comes from, why the last part of a valve's travel decides most of it, and how to judge a closure or pump trip before it does damage.",
+ "fact_checked": true,
+ "sources_consulted": 17,
+ "fact_check": {
+  "checked": 47,
+  "corrected": 17,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 79616
+ },
+ "audio": {
+  "file": "audio/L15.mp3",
+  "bytes": 3582866,
+  "seconds": 597
+ }
+}

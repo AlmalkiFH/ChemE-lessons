@@ -1,0 +1,99 @@
+{
+ "nom": [
+  [
+   "\\Delta P",
+   "pressure rise at the point where the flow is stopped",
+   "Pa (or bar)"
+  ],
+  [
+   "\\rho",
+   "liquid density",
+   "kg/m³"
+  ],
+  [
+   "a",
+   "pressure-wave speed in the liquid-filled pipe",
+   "m/s"
+  ],
+  [
+   "\\Delta v",
+   "change in flow velocity",
+   "m/s"
+  ],
+  [
+   "T_p",
+   "pipe period: time for the wave to travel to the far end and back",
+   "s"
+  ],
+  [
+   "L",
+   "pipe length",
+   "m"
+  ],
+  [
+   "t_c",
+   "effective closure time, over which the flow actually stops",
+   "s"
+  ]
+ ],
+ "gloss": [
+  [
+   "pipe period",
+   "The time a pressure wave takes to travel from a disturbance to the far end of the line and back, twice the length divided by the wave speed."
+  ],
+  [
+   "effective closure time",
+   "The part of a valve's stroke during which the flow is actually being reduced, often much shorter than the full stroke."
+  ],
+  [
+   "column separation",
+   "The break-up of a liquid column into liquid and a vapour cavity when the local pressure falls to the liquid's vapour pressure."
+  ],
+  [
+   "hydraulic shock",
+   "A sudden local pressure spike caused by a rapid change in the velocity of a liquid, including liquid driven by vapour or by condensing vapour."
+  ],
+  [
+   "surge relief valve",
+   "A fast-acting relief valve that opens on a pressure surge and discharges liquid to a tank to cap the peak pressure in a pipeline."
+  ],
+  [
+   "transient study",
+   "A computer simulation of how pressures and flows change along a pipe system during events such as valve closures and pump trips."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "compressibility",
+   "topic": "Liquid compressibility",
+   "why": "An earlier lesson on how little liquids compress and how the pipe wall's stretch adds to it.",
+   "title": "Lesson 02: Thermal Expansion of Blocked-In Liquids",
+   "source": "ChE Mētis",
+   "url": "L02.html"
+  },
+  {
+   "anchor": "often credited to Michaud",
+   "topic": "Sudden vs gradual closure",
+   "why": "Lecture notes on the Joukowsky equation, wave speed, and how sudden and gradual closures differ.",
+   "title": "Water Hammer Flows (lecture notes: Joukowsky equation, sudden and gradual closure)",
+   "source": "Florida International University",
+   "url": "https://web.eng.fiu.edu/arleon/courses/Transient_flows/Lectures/Waterhammer.pdf"
+  },
+  {
+   "anchor": "stretches the pipe wall",
+   "topic": "Wave speed in pipes",
+   "why": "The rigid-pipe wave speed and the correction for an elastic pipe wall, with a lab check.",
+   "title": "Waterhammer Lab (theory section: wave speed and effective bulk modulus)",
+   "source": "Memorial University of Newfoundland",
+   "url": "https://www.engr.mun.ca/~mhinchey/6961/LABS/HAMMER.pdf"
+  },
+  {
+   "anchor": "This is column separation",
+   "topic": "Column separation",
+   "why": "How vapour cavities form at low pressure and why their collapse produces sharp pressure spikes.",
+   "title": "Water Hammer with Column Separation: A Review of Research in the Twentieth Century",
+   "source": "University of Adelaide",
+   "url": "https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c"
+  }
+ ]
+}

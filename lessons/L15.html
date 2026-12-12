@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 15 — Water Hammer in Liquid Pipelines</title>
+<meta name="description" content="Why stopping a moving liquid column sends a pressure wave down the line, why a valve&#x27;s stroke time is not the time it takes to stop the flow, and how an engineer judges whether a closure, a pump trip or a shutdown sequence is safe.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 15 — Water Hammer in Liquid Pipelines"><meta property="og:description" content="Why stopping a moving liquid column sends a pressure wave down the line, why a valve&#x27;s stroke time is not the time it takes to stop the flow, and how an engineer judges whether a closure, a pump trip or a shutdown sequence is safe."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L15.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="15">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L15</span><span class="tb-sec" id="tb-sec">Water Hammer in Liquid Pipelines</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XV</p>
+<p class="area">Fluid Mechanics</p>
+<h1>Water Hammer in Liquid Pipelines</h1>
+<p class="dek-sub">Fifteen Seconds Is Not Slow: Why a Valve&#x27;s Stroke Is Not Its Closure</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A liquid in a long pipe cannot be stopped at once: a closing valve stops the layer next to it, and the news travels back as a pressure wave that can add tens of bar in seconds. This lesson shows where that pressure comes from, why the last part of a valve&#x27;s travel decides most of it, and how to judge a closure or pump trip before it does damage.</p>
+<p class="facts">Published 12 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 17 sources consulted</a> · <a href="#references">10 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">10 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="597" aria-valuenow="0" aria-valuetext="0:00 of 9:57"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:57</span></div></div><audio id="ep" preload="none" src="../audio/L15.mp3?v=1f446126"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#common-misconceptions">§ 5 Common Misconceptions</a></li><li><a href="#case-history">§ 6 Case History</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#common-misconceptions">Common Misconceptions</a></li><li><a href="#case-history">Case History</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">Water hammer is the pressure spike that appears when the flow of a liquid in a pipe changes suddenly: a valve shuts, a pump trips, a check valve slams. In plant pipes it can blow gaskets and shift pipes off their supports.</p><p>A closing valve stops only the liquid touching it. The liquid behind, still carrying its momentum, squeezes into it, so the pressure there rises, and that squeezed zone stops the next layer, and the next. A front of high pressure runs back up the pipe, stopping the flow as it goes. It is like a motorway queue after hard braking: each car stops on reaching the queue, which grows backwards faster than any car was moving.</p><aside class="brush"><b>Sharpen</b><a href="L02.html" title="Lesson 02: Thermal Expansion of Blocked-In Liquids. An earlier lesson on how little liquids compress and how the pipe wall's stretch adds to it.">Liquid compressibility</a><span class="b-src">ChE Mētis</span></aside><p>The front's speed is set by the liquid's compressibility and by how much the pipe swells. Liquid barely gives when squeezed, so the front is fast and the rise large.</p><aside class="gloss"><b>pipe period</b> The time a pressure wave takes to travel from a disturbance to the far end of the line and back, twice the length divided by the wave speed.</aside><p>Four terms carry the lesson. <strong>Pressure wave</strong>: that moving front of changed pressure. <strong>Wave speed</strong>: how fast it travels, about a kilometre per second in liquid-filled steel pipe. <strong>Pipe period</strong>: the time for the wave to reach the far end and come back. <strong>Closure time</strong>: how long the flow actually takes to stop, which is not always how long the valve takes to move.</p><p>The lesson follows one chain: momentum, the wave that removes it, the time the wave needs, and how the closure compares with that time. It will show why a closure that looks slow to a person can be fast to the pipe.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>Picture a shore-to-ship loading line, used as an illustrative case throughout: 2 km of 16-inch steel pipe carrying diesel at 1,500 m³/h, with a design pressure of 19 barg and a ball valve at the ship end. In normal loading the pressure just upstream of that valve is about 2 barg.</p><aside class="gloss"><b>transient study</b> A computer simulation of how pressures and flows change along a pipe system during events such as valve closures and pump trips.</aside><p>The valve is set to close in 15 seconds. To an operator that is a gentle, deliberate closure; nobody would call it slamming a valve. Yet a transient study of this line says that a 15-second closure drives the pressure at the valve above what the piping code allows for this line.</p><p>Why can fifteen seconds be "fast" for a pipe, what decides how fast is fast, and what would you change?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p>Start with momentum. Suppose the valve stops the flow instantly. In a short time the pressure front moves a distance equal to the wave speed times that time, and all the liquid it passes goes from full speed to rest. Momentum lost per second must equal the force pushing back, which is the pressure rise times the pipe area. Working that through gives the most useful equation in the subject, named after Nikolai Joukowsky, who measured it on Moscow's water mains in the 1890s and published it in 1898 <a class="cite" href="#ref-1">1</a>:</p><aside class="gloss eqnote">Joukowsky Pressure Rise</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi><mo>=</mo><mi>ρ</mi><mtext> </mtext><mi>a</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\Delta P = \rho\, a\, \Delta v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\Delta P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">pressure rise at the point where the flow is stopped</span><span class="w-unit">, Pa (or bar)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> = </span><span class="w-def">liquid density</span><span class="w-unit">, kg/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> = </span><span class="w-def">pressure-wave speed in the liquid-filled pipe</span><span class="w-unit">, m/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\Delta v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> = </span><span class="w-def">change in flow velocity</span><span class="w-unit">, m/s</span>.</div></div></div><p>where ΔP is the pressure rise, ρ the liquid density, a the pressure-wave speed and Δv the change in flow velocity. It applies when the flow is stopped within one pipe period, a time defined below.</p><p>Notice what is missing: pipe length, diameter and the original pressure. The rise depends only on how dense the liquid is, how fast the wave runs and how much velocity you take away. The derivation is a short momentum balance <a class="cite" href="#ref-1">1</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://www.engr.mun.ca/~mhinchey/6961/LABS/HAMMER.pdf" rel="noopener noreferrer" target="_blank" title="Waterhammer Lab (theory section: wave speed and effective bulk modulus). The rigid-pipe wave speed and the correction for an elastic pipe wall, with a lab check.">Wave speed in pipes</a><span class="b-src">Memorial University of Newfoundland</span></aside><p>The wave speed is the stiffness of the system divided by its inertia. For liquid in a perfectly rigid pipe it is the square root of the liquid's bulk modulus (its stiffness against squeezing) over its density. A real pipe is not rigid: the pressure rise stretches the pipe wall a little, the pipe holds a little more liquid, and the wave slows. For thick steel pipe the correction is modest; for plastic pipe it is large. Typical values in steel pipe are about 1,000 to 1,400 m/s for water, crude and refined liquid fuels; they are lower for liquefied gases such as LPG and much lower in plastic pipe.</p><p>The wave does not stop at the far end. When it reaches a tank at the upstream end, it reflects and returns as a wave that relieves the pressure; a running pump reflects it only partly, because the pump pushes harder as its flow falls. The time for that round trip is:</p><aside class="gloss eqnote">Pipe Period</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">T_p = \frac{2L}{a}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">T_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">pipe period: time for the wave to travel to the far end and back</span><span class="w-unit">, s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> = </span><span class="w-def">pipe length</span><span class="w-unit">, m</span>.</div></div></div><p>where <i>T</i><sub>p</sub> is the pipe period and L the pipe length.</p><aside class="brush"><b>Sharpen</b><a href="https://web.eng.fiu.edu/arleon/courses/Transient_flows/Lectures/Waterhammer.pdf" rel="noopener noreferrer" target="_blank" title="Water Hammer Flows (lecture notes: Joukowsky equation, sudden and gradual closure). Lecture notes on the Joukowsky equation, wave speed, and how sudden and gradual closures differ.">Sudden vs gradual closure</a><span class="b-src">Florida International University</span></aside><p>This is the clock the pipe runs on. If the flow is stopped faster than one pipe period, no relief wave has come back yet, and the valve sees the full Joukowsky rise. If the flow is stopped more slowly, relief waves arrive while the closure is still going on and cancel part of the rise <a class="cite" href="#ref-3">3</a>. A common screening estimate, often credited to Michaud, scales the full rise by the ratio of the pipe period to the closure time:</p><aside class="gloss eqnote">Slow-closure Estimate</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi><mo>≈</mo><mfrac><mrow><mn>2</mn><mi>ρ</mi><mi>L</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>v</mi></mrow><msub><mi>t</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta P \approx \frac{2\rho L\,\Delta v}{t_c}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">ρ</span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>c</mi></msub><mo>&gt;</mo><msub><mi>T</mi><mi>p</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t_c &gt; T_p)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">t_c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">effective closure time, over which the flow actually stops</span><span class="w-unit">, s</span>.</div></div></div><p>where <i>t</i><sub>c</sub> is the time over which the flow actually stops.</p><p>Equation (3) is equation (1) multiplied by T_p/t_c. It says that doubling the closure time halves the surge, and doubling the pipe length doubles it. It is a screening rule only: it ignores friction, the pump's response and the shape of the closure.</p><p>How big is it? For crude and refined liquid fuels in steel pipe, each 1 m/s of velocity stopped quickly adds roughly 10 bar; for water it is about 12 to 15 bar; for LPG it is much less, around 3 to 4 bar. A 2 km line has a pipe period of about 3 to 4 seconds. So a fast stop of a typical 3 to 4 m/s loading flow is worth 30 to 40 bar, about one and a half to two times the design pressure of an ordinary low-pressure line (flanges of the common ASME Class 150 rating are good for about 20 bar at ambient temperature). That is why the closure time, and what "closure time" really means, decides almost everything.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><p>The line from The Puzzle, with the illustrative basis spelled out.</p><strong>Basis &amp; Assumptions (all illustrative, not any real terminal)</strong><div class="table-wrap"><table class="data"><tr><th>Item</th><th>Value</th></tr><tr><td>Line</td><td>2,000 m, 16-inch steel, 387 mm bore, 9.53 mm wall, level</td></tr><tr><td>Liquid</td><td>Diesel, density 830 kg/m³, bulk modulus 1.5 GPa (typical value)</td></tr><tr><td>Flow</td><td>1,500 m³/h, velocity 3.54 m/s</td></tr><tr><td>Friction loss at full flow</td><td>4.0 bar (Darcy friction factor 0.015)</td></tr><tr><td>Pressure at the valve, normal loading</td><td>2.2 barg (ship side held at 2.0 barg)</td></tr><tr><td>Shore pump</td><td>6.2 barg discharge at full flow, 8.2 barg at zero flow; keeps running through the closure</td></tr><tr><td>Design pressure</td><td>19 barg; surge allowed up to 110 % = 20.9 barg</td></tr><tr><td>Valve</td><td>Ball valve at the ship end; flow capacity taken as proportional to opening to the power 2.5 (illustrative characteristic)</td></tr></table></div><p>Step 1, wave speed. In a rigid pipe, diesel would carry the wave at the square root of 1.5 GPa over 830 kg/m³, about 1,340 m/s. The steel wall's stretch lowers this to about 1,180 m/s.</p><p>Step 2, the instant-closure ceiling. Equation (1): 830 × 1,180 × 3.54 ≈ 34.7 bar of rise. Added to the 2.2 barg already at the valve, and with friction recovered as the line packs, an instant closure would take the valve end to about 41 barg in the transient model.</p><p>Step 3, the pipe period. Equation (2): 2 × 2,000 / 1,180 ≈ 3.4 s.</p><p>Step 4, the textbook verdict on 15 seconds. A 15 s closure is 4.4 pipe periods, so by the usual rule it is a "slow" closure. Equation (3) gives 2 × 830 × 2,000 × 3.54 / 15 ≈ 7.8 bar. Add that to 2.2 barg and the answer looks safe at about 10 barg.</p><aside class="gloss"><b>effective closure time</b> The part of a valve's stroke during which the flow is actually being reduced, often much shorter than the full stroke.</aside><p>Step 5, what the flow actually does. At full open the valve takes only 0.2 bar against the line's 4 bar of friction, so the first part of the stroke barely changes the flow. Even at half stroke the valve's resistance is only comparable with the line's, and the inertia of 2 km of moving liquid keeps the flow up. In the transient model, with the 15 s valve, flow is still 86 % of normal at half stroke and 30 % at three-quarter stroke; it falls from 90 % to zero in about 8 seconds, nearly all of it in the second half of the stroke. The effective closure time is about 8 s, not 15 s (FIGURE 1).</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 1" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.912461 281.520898" width="511.912461pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-12T03:13:51.251024</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L15f0-figure_1">
+<g id="L15f0-patch_1">
+<path d="M 0 281.520898 
+L 511.912461 281.520898 
+L 511.912461 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L15f0-axes_1">
+<g id="L15f0-patch_2">
+<path d="M 51.182773 239.88 
+L 493.251523 239.88 
+L 493.251523 8.64 
+L 51.182773 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L15f0-matplotlib.axis_1">
+<g id="L15f0-xtick_1">
+<g id="L15f0-line2d_1">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 239.88 
+L 51.182773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L15f0-mb2b3c35739" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.182773 254.857539)" x="51.182773" y="254.857539">0</text>
+</g>
+</g>
+<g id="L15f0-xtick_2">
+<g id="L15f0-line2d_3">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 139.596523 239.88 
+L 139.596523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="139.596523" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 139.596523 254.857539)" x="139.596523" y="254.857539">20</text>
+</g>
+</g>
+<g id="L15f0-xtick_3">
+<g id="L15f0-line2d_5">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 228.010273 239.88 
+L 228.010273 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="228.010273" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 228.010273 254.857539)" x="228.010273" y="254.857539">40</text>
+</g>
+</g>
+<g id="L15f0-xtick_4">
+<g id="L15f0-line2d_7">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 316.424023 239.88 
+L 316.424023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="316.424023" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 316.424023 254.857539)" x="316.424023" y="254.857539">60</text>
+</g>
+</g>
+<g id="L15f0-xtick_5">
+<g id="L15f0-line2d_9">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 404.837773 239.88 
+L 404.837773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="404.837773" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 404.837773 254.857539)" x="404.837773" y="254.857539">80</text>
+</g>
+</g>
+<g id="L15f0-xtick_6">
+<g id="L15f0-line2d_11">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 493.251523 239.88 
+L 493.251523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="493.251523" xlink:href="#L15f0-mb2b3c35739" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 493.251523 254.857539)" x="493.251523" y="254.857539">100</text>
+</g>
+</g>
+<g id="L15f0-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 272.217148 270.118203)" x="272.217148" y="270.118203">Valve stroke completed (%)</text>
+</g>
+</g>
+<g id="L15f0-matplotlib.axis_2">
+<g id="L15f0-ytick_1">
+<g id="L15f0-line2d_13">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 239.88 
+L 493.251523 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L15f0-mdf383a0a5d" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="239.88"></use>
+</g>
+</g>
+<g id="L15f0-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 243.86877)" x="44.182773" y="243.86877">0</text>
+</g>
+</g>
+<g id="L15f0-ytick_2">
+<g id="L15f0-line2d_15">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 195.834286 
+L 493.251523 195.834286 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="195.834286"></use>
+</g>
+</g>
+<g id="L15f0-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 199.823055)" x="44.182773" y="199.823055">20</text>
+</g>
+</g>
+<g id="L15f0-ytick_3">
+<g id="L15f0-line2d_17">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 151.788571 
+L 493.251523 151.788571 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="151.788571"></use>
+</g>
+</g>
+<g id="L15f0-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 155.777341)" x="44.182773" y="155.777341">40</text>
+</g>
+</g>
+<g id="L15f0-ytick_4">
+<g id="L15f0-line2d_19">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 107.742857 
+L 493.251523 107.742857 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="107.742857"></use>
+</g>
+</g>
+<g id="L15f0-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 111.731627)" x="44.182773" y="111.731627">60</text>
+</g>
+</g>
+<g id="L15f0-ytick_5">
+<g id="L15f0-line2d_21">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 63.697143 
+L 493.251523 63.697143 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="63.697143"></use>
+</g>
+</g>
+<g id="L15f0-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 67.685912)" x="44.182773" y="67.685912">80</text>
+</g>
+</g>
+<g id="L15f0-ytick_6">
+<g id="L15f0-line2d_23">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 19.651429 
+L 493.251523 19.651429 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L15f0-mdf383a0a5d" y="19.651429"></use>
+</g>
+</g>
+<g id="L15f0-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 23.640198)" x="44.182773" y="23.640198">100</text>
+</g>
+</g>
+<g id="L15f0-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Percent of initial value</text>
+</g>
+</g>
+<g id="L15f0-line2d_25">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 19.651429 
+L 85.47584 20.250615 
+L 111.663272 20.924224 
+L 132.862622 21.688468 
+L 150.32091 22.534553 
+L 155.932503 22.948812 
+L 169.026219 24.094678 
+L 180.872914 25.356297 
+L 191.472589 26.710292 
+L 200.825244 28.119919 
+L 209.554388 29.652602 
+L 217.660022 31.296304 
+L 225.142145 33.032223 
+L 232.000758 34.834602 
+L 238.859372 36.865911 
+L 245.094475 38.935523 
+L 251.329577 41.247203 
+L 256.94117 43.595363 
+L 262.552763 46.176024 
+L 268.164355 49.008885 
+L 273.775948 52.113849 
+L 278.76403 55.118236 
+L 283.752113 58.366642 
+L 288.740195 61.871664 
+L 293.728277 65.644682 
+L 298.71636 69.695407 
+L 303.704442 74.031389 
+L 308.692524 78.657517 
+L 313.680607 83.575504 
+L 318.668689 88.783405 
+L 324.280282 94.981145 
+L 329.891874 101.522656 
+L 336.126977 109.165971 
+L 342.36208 117.162237 
+L 349.844204 127.145814 
+L 358.573348 139.192585 
+L 384.13727 174.739573 
+L 390.995883 183.763584 
+L 396.607476 190.8176 
+L 402.219068 197.510062 
+L 407.207151 203.11116 
+L 412.195233 208.349924 
+L 416.559805 212.614286 
+L 420.924377 216.564293 
+L 425.288949 220.188405 
+L 429.030011 223.029518 
+L 432.771073 225.623132 
+L 436.512134 227.969103 
+L 440.253196 230.069588 
+L 443.994258 231.929042 
+L 447.73532 233.554202 
+L 451.476381 234.953878 
+L 455.217443 236.139054 
+L 459.582015 237.268514 
+L 463.946587 238.14856 
+L 468.311159 238.806696 
+L 473.299242 239.325859 
+L 478.910834 239.670504 
+L 485.769448 239.848083 
+L 493.251571 239.88 
+L 493.251571 239.88 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-line2d_26">
+<path clip-path="url(#L15f0-pece7a998ca)" d="M 51.182773 19.651429 
+L 60.024148 30.498238 
+L 68.865523 41.018027 
+L 77.706898 51.21415 
+L 86.548273 61.089998 
+L 95.389648 70.648994 
+L 104.231023 79.894603 
+L 113.072398 88.830327 
+L 121.913773 97.459706 
+L 130.755148 105.786325 
+L 139.596523 113.81381 
+L 148.437898 121.54583 
+L 157.279273 128.986104 
+L 166.120648 136.138395 
+L 174.962023 143.00652 
+L 183.803398 149.594343 
+L 192.644773 155.905787 
+L 201.486148 161.944828 
+L 210.327523 167.715502 
+L 219.168898 173.221907 
+L 228.010273 178.468206 
+L 236.851648 183.458628 
+L 245.693023 188.197474 
+L 254.534398 192.689122 
+L 263.375773 196.938024 
+L 272.217148 200.948721 
+L 281.058523 204.725838 
+L 289.899898 208.274094 
+L 298.741273 211.59831 
+L 307.582648 214.703411 
+L 316.424023 217.594435 
+L 325.265398 220.276544 
+L 334.106773 222.755026 
+L 342.948148 225.035316 
+L 351.789523 227.122998 
+L 360.630898 229.023826 
+L 371.682617 231.146157 
+L 382.734336 232.997857 
+L 393.786055 234.591531 
+L 404.837773 235.940432 
+L 415.889492 237.058573 
+L 426.941211 237.960881 
+L 437.99293 238.663398 
+L 451.254992 239.267392 
+L 464.517055 239.642777 
+L 479.989461 239.84567 
+L 493.251523 239.88 
+L 493.251523 239.88 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L15f0-patch_3">
+<path d="M 51.182773 239.88 
+L 51.182773 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-patch_4">
+<path d="M 51.182773 239.88 
+L 493.251523 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-legend_1">
+<g id="L15f0-line2d_27">
+<path d="M 59.732773 211.472031 
+L 69.232773 211.472031 
+L 78.732773 211.472031 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L15f0-text_15">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 214.797031)" x="86.332773" y="214.797031">Flow through the line (15 s ball valve)</text>
+</g>
+<g id="L15f0-line2d_28">
+<path d="M 59.732773 225.722773 
+L 69.232773 225.722773 
+L 78.732773 225.722773 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.6"></path>
+</g>
+<g id="L15f0-text_16">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 86.332773 229.047773)" x="86.332773" y="229.047773">Valve capacity (Cv) left</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L15f0-pece7a998ca">
+<rect height="231.24" width="442.06875" x="51.182773" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—Flow through the illustrative 2 km diesel line (solid) and the ball valve's remaining flow capacity, Cv (dashed), against the share of the 15 s stroke completed, from the transient model. The valve gives up most of its capacity early, but the flow barely changes until the second half of the stroke.</figcaption></figure><p>Step 6, rerun the estimate with the effective time. Equation (3) with 8.1 s gives about 14.5 bar. On top of that the pump climbs its curve as flow falls (adding about 2 bar), and the friction pressure is recovered as the line packs. The transient model, which solves the full wave equations along the pipe, gives a peak of 22.0 barg at the valve, above the 20.9 barg allowance (FIGURE 2).</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="303.539704pt" role="img" version="1.1" viewbox="0 0 511.916172 303.539704" width="511.916172pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-12T03:13:51.440319</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L15f1-figure_1">
+<g id="L15f1-patch_1">
+<path d="M 0 303.539704 
+L 511.916172 303.539704 
+L 511.916172 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L15f1-axes_1">
+<g id="L15f1-patch_2">
+<path d="M 60.607539 218.688581 
+L 496.595547 218.688581 
+L 496.595547 8.64 
+L 60.607539 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L15f1-matplotlib.axis_1">
+<g id="L15f1-xtick_1">
+<g id="L15f1-line2d_1">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 218.688581 
+L 60.607539 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L15f1-mdcc4f29a5f" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 60.607539 233.66612)" x="60.607539" y="233.66612">0</text>
+</g>
+</g>
+<g id="L15f1-xtick_2">
+<g id="L15f1-line2d_3">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 109.050651 218.688581 
+L 109.050651 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.050651" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 109.050651 233.66612)" x="109.050651" y="233.66612">5</text>
+</g>
+</g>
+<g id="L15f1-xtick_3">
+<g id="L15f1-line2d_5">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 157.493763 218.688581 
+L 157.493763 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="157.493763" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 157.493763 233.66612)" x="157.493763" y="233.66612">10</text>
+</g>
+</g>
+<g id="L15f1-xtick_4">
+<g id="L15f1-line2d_7">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 205.936875 218.688581 
+L 205.936875 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="205.936875" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 205.936875 233.66612)" x="205.936875" y="233.66612">15</text>
+</g>
+</g>
+<g id="L15f1-xtick_5">
+<g id="L15f1-line2d_9">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 254.379987 218.688581 
+L 254.379987 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="254.379987" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 254.379987 233.66612)" x="254.379987" y="233.66612">20</text>
+</g>
+</g>
+<g id="L15f1-xtick_6">
+<g id="L15f1-line2d_11">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 302.823099 218.688581 
+L 302.823099 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="302.823099" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 302.823099 233.66612)" x="302.823099" y="233.66612">25</text>
+</g>
+</g>
+<g id="L15f1-xtick_7">
+<g id="L15f1-line2d_13">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 351.266211 218.688581 
+L 351.266211 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="351.266211" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 351.266211 233.66612)" x="351.266211" y="233.66612">30</text>
+</g>
+</g>
+<g id="L15f1-xtick_8">
+<g id="L15f1-line2d_15">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 399.709323 218.688581 
+L 399.709323 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="399.709323" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 399.709323 233.66612)" x="399.709323" y="233.66612">35</text>
+</g>
+</g>
+<g id="L15f1-xtick_9">
+<g id="L15f1-line2d_17">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 448.152435 218.688581 
+L 448.152435 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="448.152435" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 448.152435 233.66612)" x="448.152435" y="233.66612">40</text>
+</g>
+</g>
+<g id="L15f1-xtick_10">
+<g id="L15f1-line2d_19">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 496.595547 218.688581 
+L 496.595547 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.595547" xlink:href="#L15f1-mdcc4f29a5f" y="218.688581"></use>
+</g>
+</g>
+<g id="L15f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.595547 233.66612)" x="496.595547" y="233.66612">45</text>
+</g>
+</g>
+<g id="L15f1-text_11">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 278.601543 248.926784)" x="278.601543" y="248.926784">Time from start of valve closure (s)</text>
+</g>
+</g>
+<g id="L15f1-matplotlib.axis_2">
+<g id="L15f1-ytick_1">
+<g id="L15f1-line2d_21">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 213.682811 
+L 496.595547 213.682811 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_22">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L15f1-m6717c1f10c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="213.682811"></use>
+</g>
+</g>
+<g id="L15f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 217.67158)" x="53.607539" y="217.67158">0</text>
+</g>
+</g>
+<g id="L15f1-ytick_2">
+<g id="L15f1-line2d_23">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 188.653959 
+L 496.595547 188.653959 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="188.653959"></use>
+</g>
+</g>
+<g id="L15f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 192.642729)" x="53.607539" y="192.642729">5</text>
+</g>
+</g>
+<g id="L15f1-ytick_3">
+<g id="L15f1-line2d_25">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 163.625107 
+L 496.595547 163.625107 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="163.625107"></use>
+</g>
+</g>
+<g id="L15f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 167.613877)" x="53.607539" y="167.613877">10</text>
+</g>
+</g>
+<g id="L15f1-ytick_4">
+<g id="L15f1-line2d_27">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 138.596256 
+L 496.595547 138.596256 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="138.596256"></use>
+</g>
+</g>
+<g id="L15f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 142.585025)" x="53.607539" y="142.585025">15</text>
+</g>
+</g>
+<g id="L15f1-ytick_5">
+<g id="L15f1-line2d_29">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 113.567404 
+L 496.595547 113.567404 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="113.567404"></use>
+</g>
+</g>
+<g id="L15f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 117.556173)" x="53.607539" y="117.556173">20</text>
+</g>
+</g>
+<g id="L15f1-ytick_6">
+<g id="L15f1-line2d_31">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 88.538552 
+L 496.595547 88.538552 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="88.538552"></use>
+</g>
+</g>
+<g id="L15f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 92.527322)" x="53.607539" y="92.527322">25</text>
+</g>
+</g>
+<g id="L15f1-ytick_7">
+<g id="L15f1-line2d_33">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 63.5097 
+L 496.595547 63.5097 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="63.5097"></use>
+</g>
+</g>
+<g id="L15f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 67.49847)" x="53.607539" y="67.49847">30</text>
+</g>
+</g>
+<g id="L15f1-ytick_8">
+<g id="L15f1-line2d_35">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 38.480848 
+L 496.595547 38.480848 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="38.480848"></use>
+</g>
+</g>
+<g id="L15f1-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 42.469618)" x="53.607539" y="42.469618">35</text>
+</g>
+</g>
+<g id="L15f1-ytick_9">
+<g id="L15f1-line2d_37">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 13.451997 
+L 496.595547 13.451997 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="60.607539" xlink:href="#L15f1-m6717c1f10c" y="13.451997"></use>
+</g>
+</g>
+<g id="L15f1-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 53.607539 17.440766)" x="53.607539" y="17.440766">40</text>
+</g>
+</g>
+<g id="L15f1-text_21">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(18.529326 179.805463) rotate(-90)">Pressure just upstream</text>
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(32.332471 167.165345) rotate(-90)">of the valve (barg)</text>
+</g>
+</g>
+<g id="L15f1-line2d_39">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 202.670116 
+L 64.50212 202.157847 
+L 67.371811 201.573814 
+L 69.831546 200.851199 
+L 71.881325 200.017366 
+L 73.726127 199.011391 
+L 75.36595 197.839179 
+L 76.800795 196.528671 
+L 78.030663 195.13392 
+L 79.260531 193.425139 
+L 80.490398 191.328171 
+L 81.720266 188.753675 
+L 82.950133 185.596428 
+L 84.180001 181.736459 
+L 85.409868 177.043225 
+L 86.639736 171.384158 
+L 87.869604 164.638531 
+L 89.099471 156.716588 
+L 90.534317 145.943119 
+L 92.17414 131.715814 
+L 94.223919 111.735935 
+L 99.14339 62.836385 
+L 100.578235 50.913279 
+L 101.808103 42.251583 
+L 103.03797 35.225639 
+L 104.06286 30.687146 
+L 104.882772 27.921754 
+L 105.702683 25.90458 
+L 106.317617 24.860004 
+L 106.932551 24.191502 
+L 107.547485 23.86918 
+L 108.162419 23.855198 
+L 108.777352 24.09911 
+L 109.802242 24.844351 
+L 110.827132 25.855289 
+L 111.852021 27.180232 
+L 112.876911 28.883948 
+L 113.901801 31.043968 
+L 114.92669 33.751966 
+L 115.95158 37.115074 
+L 116.97647 41.256012 
+L 118.001359 46.312119 
+L 119.026249 52.431967 
+L 120.051138 59.769412 
+L 121.281006 70.391038 
+L 122.510874 83.202641 
+L 123.740741 98.349051 
+L 125.175587 118.992175 
+L 126.81541 146.145022 
+L 129.070167 187.767345 
+L 130.505013 215.139429 
+L 130.505013 215.139429 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_40">
+<defs>
+<path d="M -4.5 4.5 
+L 4.5 -4.5 
+M -4.5 -4.5 
+L 4.5 4.5 
+" id="L15f1-mb22a512d4c" style="stroke: #b03a2e; stroke-width: 2"></path>
+</defs>
+<g clip-path="url(#L15f1-pf7594ddb88)">
+<use style="fill: #b03a2e; stroke: #b03a2e; stroke-width: 2" x="130.505013" xlink:href="#L15f1-mb22a512d4c" y="213.682811"></use>
+</g>
+</g>
+<g id="L15f1-line2d_41">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 202.670116 
+L 72.086303 202.169005 
+L 80.900354 201.572837 
+L 88.074582 200.872269 
+L 94.018941 200.076856 
+L 99.14339 199.182973 
+L 103.652904 198.177938 
+L 107.752463 197.034743 
+L 111.442065 195.770237 
+L 114.721712 194.415567 
+L 117.796381 192.907997 
+L 120.666072 191.25561 
+L 123.330785 189.474353 
+L 125.995498 187.419905 
+L 128.660211 185.067473 
+L 131.119947 182.591869 
+L 133.579682 179.792859 
+L 136.039417 176.642252 
+L 138.499152 173.115609 
+L 140.958887 169.194918 
+L 143.418622 164.871788 
+L 146.083335 159.740226 
+L 148.953026 153.725994 
+L 152.232673 146.327909 
+L 157.152144 134.592587 
+L 162.071614 123.00415 
+L 164.736327 117.254264 
+L 166.991084 112.910767 
+L 168.835886 109.831283 
+L 170.475709 107.529328 
+L 171.910554 105.901536 
+L 173.140422 104.825 
+L 174.37029 104.06786 
+L 175.395179 103.697101 
+L 176.420069 103.575752 
+L 177.444959 103.714838 
+L 178.469848 104.124221 
+L 179.494738 104.81247 
+L 180.519627 105.786689 
+L 181.544517 107.05239 
+L 182.774385 108.961148 
+L 184.004252 111.297834 
+L 185.439098 114.56273 
+L 186.873943 118.397922 
+L 188.513767 123.454281 
+L 190.358568 129.94725 
+L 192.408347 138.048782 
+L 194.868082 148.743198 
+L 198.557685 165.947803 
+L 202.862222 185.854628 
+L 205.116979 195.316933 
+L 206.96178 202.188097 
+L 208.601604 207.47286 
+L 210.036449 211.377692 
+L 211.266317 214.142614 
+L 212.496184 216.336194 
+L 213.521074 217.708506 
+L 213.93103 218.13838 
+L 213.93103 218.13838 
+" style="fill: none; stroke: #d9822b; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_42">
+<defs>
+<path d="M -4.5 4.5 
+L 4.5 -4.5 
+M -4.5 -4.5 
+L 4.5 4.5 
+" id="L15f1-md19d721de6" style="stroke: #d9822b; stroke-width: 2"></path>
+</defs>
+<g clip-path="url(#L15f1-pf7594ddb88)">
+<use style="fill: #d9822b; stroke: #d9822b; stroke-width: 2" x="213.93103" xlink:href="#L15f1-md19d721de6" y="213.682811"></use>
+</g>
+</g>
+<g id="L15f1-line2d_43">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 202.670116 
+L 83.565067 202.16872 
+L 101.603125 201.559063 
+L 116.156558 200.851987 
+L 128.250256 200.047903 
+L 138.70413 199.13871 
+L 147.928137 198.11439 
+L 156.127254 196.979797 
+L 163.506459 195.737357 
+L 170.270731 194.375627 
+L 176.420069 192.917578 
+L 182.159451 191.337853 
+L 187.693855 189.587358 
+L 193.023281 187.667509 
+L 198.147729 185.587052 
+L 203.0672 183.355785 
+L 207.98667 180.884709 
+L 212.90614 178.16988 
+L 218.030588 175.088502 
+L 223.564993 171.49367 
+L 230.124286 166.947459 
+L 249.187234 153.521017 
+L 253.286792 151.028625 
+L 256.771417 149.156615 
+L 259.846086 147.738298 
+L 262.715777 146.643839 
+L 265.38049 145.849323 
+L 268.045203 145.287653 
+L 270.504938 144.98956 
+L 272.964673 144.912969 
+L 275.424409 145.06433 
+L 277.884144 145.446483 
+L 280.343879 146.058282 
+L 282.803614 146.894282 
+L 285.468327 148.041285 
+L 288.338018 149.535925 
+L 291.412687 151.400318 
+L 294.897312 153.780715 
+L 299.406826 157.145685 
+L 309.450745 164.733329 
+L 312.93537 167.043868 
+L 316.010038 168.821037 
+L 318.879729 170.214077 
+L 321.544443 171.253864 
+L 324.004178 171.987044 
+L 326.463913 172.502538 
+L 329.128626 172.825031 
+L 331.793339 172.922866 
+L 334.868008 172.797663 
+L 338.352633 172.42245 
+L 344.092015 171.533991 
+L 349.831397 170.716485 
+L 353.930955 170.369241 
+L 357.41558 170.291089 
+L 360.695227 170.432087 
+L 364.179852 170.807682 
+L 368.074432 171.45619 
+L 374.838704 172.862192 
+L 379.963152 173.820939 
+L 383.857733 174.317635 
+L 387.752314 174.582426 
+L 391.236938 174.593333 
+L 394.516585 174.385926 
+L 398.00121 173.946957 
+L 402.305747 173.165911 
+L 413.784511 170.933203 
+L 417.474113 170.517091 
+L 421.163716 170.309146 
+L 424.648341 170.33953 
+L 427.927988 170.585211 
+L 431.61759 171.092121 
+L 436.127105 171.950489 
+L 445.761067 173.850162 
+L 449.655648 174.333207 
+L 453.550229 174.584795 
+L 457.034854 174.581973 
+L 460.3145 174.362029 
+L 464.004103 173.879503 
+L 468.513618 173.03901 
+L 478.762514 171.026173 
+L 482.452117 170.575979 
+L 486.346697 170.325397 
+L 489.831322 170.328206 
+L 493.110969 170.547263 
+L 496.390616 170.963875 
+L 496.390616 170.963875 
+" style="fill: none; stroke: #7b5ea7; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_44">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 202.670116 
+L 67.371811 202.172658 
+L 72.701237 201.563944 
+L 77.005773 200.850117 
+L 80.490398 200.057186 
+L 83.565067 199.133723 
+L 86.22978 198.10564 
+L 88.689515 196.911712 
+L 90.944273 195.554169 
+L 92.994052 194.047331 
+L 95.043831 192.236204 
+L 96.888632 190.286436 
+L 98.528456 188.249543 
+L 99.553346 187.037986 
+L 108.367396 184.536096 
+L 121.485984 180.789787 
+L 125.380565 179.937371 
+L 128.045278 179.558487 
+L 130.505013 179.42139 
+L 132.554792 179.340241 
+L 144.64849 175.088498 
+L 154.077475 171.860922 
+L 158.996945 170.402032 
+L 162.686548 169.542914 
+L 165.966195 168.79988 
+L 174.985223 165.763614 
+L 181.749495 163.711941 
+L 187.488877 162.198791 
+L 192.613325 161.076076 
+L 197.327818 160.273393 
+L 201.427376 159.570993 
+L 206.551824 158.868915 
+L 211.471295 158.415721 
+L 216.390765 158.182166 
+L 221.515213 158.166634 
+L 226.844639 158.378888 
+L 232.379043 158.8211 
+L 238.323403 159.536149 
+L 245.292653 160.610268 
+L 254.926616 162.344921 
+L 272.759695 165.584333 
+L 281.573746 166.922166 
+L 290.387797 168.03463 
+L 301.04665 169.140317 
+L 320.724531 170.915869 
+L 336.097876 172.134884 
+L 345.321882 172.637311 
+L 353.111044 172.843112 
+L 360.490249 172.807381 
+L 370.944123 172.50301 
+L 386.317468 172.058142 
+L 393.696674 172.105484 
+L 404.765482 172.43881 
+L 418.908959 172.844956 
+L 426.288164 172.803398 
+L 436.947017 172.488268 
+L 451.910405 172.058298 
+L 459.289611 172.105616 
+L 470.358419 172.438815 
+L 484.501896 172.844801 
+L 491.881101 172.803263 
+L 496.390616 172.693323 
+L 496.390616 172.693323 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-line2d_45">
+<path clip-path="url(#L15f1-pf7594ddb88)" d="M 60.607539 109.06221 
+L 496.595547 109.06221 
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #1f1d1a; stroke-width: 1.2"></path>
+</g>
+<g id="L15f1-patch_3">
+<path d="M 60.607539 218.688581 
+L 60.607539 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-patch_4">
+<path d="M 60.607539 218.688581 
+L 496.595547 218.688581 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 491.751236 105.057594)" x="491.751236" y="105.057594">110 % of design pressure</text>
+</g>
+<g id="L15f1-text_23">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(134.241069 197.87458)">× vapour pressure reached:</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(134.241069 208.677041)">   liquid column separates</text>
+</g>
+<g id="L15f1-legend_1">
+<g id="L15f1-line2d_46">
+<path d="M 86.769355 272.486891 
+L 95.769355 272.486891 
+L 104.769355 272.486891 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-text_24">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 111.969355 275.636891)" x="111.969355" y="275.636891">Ball valve, 5 s stroke</text>
+</g>
+<g id="L15f1-line2d_47">
+<path d="M 86.769355 285.987594 
+L 95.769355 285.987594 
+L 104.769355 285.987594 
+" style="fill: none; stroke: #d9822b; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-text_25">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 111.969355 289.137594)" x="111.969355" y="289.137594">Ball valve, 15 s stroke</text>
+</g>
+<g id="L15f1-line2d_48">
+<path d="M 228.96373 272.486891 
+L 237.96373 272.486891 
+L 246.96373 272.486891 
+" style="fill: none; stroke: #7b5ea7; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-text_26">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 254.16373 275.636891)" x="254.16373" y="275.636891">Ball valve, 30 s stroke</text>
+</g>
+<g id="L15f1-line2d_49">
+<path d="M 228.96373 285.987594 
+L 237.96373 285.987594 
+L 246.96373 285.987594 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L15f1-text_27">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 254.16373 289.137594)" x="254.16373" y="289.137594">Two-stage, 30 s (to 55 % open in 4 s, then slow)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L15f1-pf7594ddb88">
+<rect height="210.048581" width="435.988008" x="60.607539" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Pressure just upstream of the valve for four closures of the same illustrative line, from the transient model, with the shore pump running throughout. A cross marks where the pressure falls to the vapour pressure of diesel and the liquid column separates; the simple model stops there. The dashed line is 110 % of the 19 barg design pressure.</figcaption></figure><div class="table-wrap"><table class="data"><tr><th>Closure</th><th>Effective closure (90 % flow to zero)</th><th>Peak at valve, transient model</th></tr><tr><td>Instant (reference)</td><td>0 s</td><td>40.9 barg</td></tr><tr><td>Ball valve, 5 s stroke</td><td>2.7 s</td><td>37.9 barg</td></tr><tr><td>Ball valve, 15 s stroke</td><td>8.1 s</td><td>22.0 barg</td></tr><tr><td>Ball valve, 30 s stroke</td><td>17.2 s</td><td>13.7 barg</td></tr><tr><td>Two-stage, 30 s total (to 55 % open in 4 s, then slow)</td><td>25.2 s</td><td>11.1 barg</td></tr></table></div><aside class="gloss"><b>column separation</b> The break-up of a liquid column into liquid and a vapour cavity when the local pressure falls to the liquid's vapour pressure.</aside><aside class="brush"><b>Sharpen</b><a href="https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c" rel="noopener noreferrer" target="_blank" title="Water Hammer with Column Separation: A Review of Research in the Twentieth Century. How vapour cavities form at low pressure and why their collapse produces sharp pressure spikes.">Column separation</a><span class="b-src">University of Adelaide</span></aside><p>Two more things show in FIGURE 2. After the first peak of the 5 s closure, the returning wave pulls the pressure at the valve down to the vapour pressure of diesel. The liquid column separates, leaving a vapour pocket; when the columns rejoin, the collapse can produce a second spike, which a simple model like this one cannot represent. This is column separation, and it is the reason the curves stop where they do. And every closure settles at about 8.2 barg, the pump's zero-flow pressure: the steady end state is not the danger, the transient is.</p><aside class="box result"><div class="box-label">Result</div><p>On this illustrative line the full Joukowsky rise is about 35 bar and the pipe period 3.4 s. A 15 s ball-valve closure, "slow" by its stroke time, stops the flow in about 8 s and peaks at 22.0 barg, above the 20.9 barg allowance. The same 30 s spent as a quick first stroke to 55 % open and a slow final stroke peaks at 11.1 barg, lower than a plain 30 s closure (13.7 barg), because the time is spent where the flow is actually being reduced.</p></aside><h2 id="common-misconceptions"><span class="secno">§ 5</span><span class="sectitle">Common Misconceptions</span></h2><p>"A slow valve is a safe valve." The pipe only feels the part of the stroke that reduces flow. A valve whose resistance is small next to the line's friction spends the first part of its stroke doing almost nothing and then stops the flow in the rest. Effective closure time, the time spent actively reducing flow, can be a small fraction of the stroke; one published subsea case gave a sharp pressure response with both a 20 s and a 600 s closure <a class="cite" href="#ref-4">4</a>. Judge a closure by when the flow falls.</p><p>"The control-room trend would have shown it." A surge peak lasts about one pipe period or less: seconds on a long line, a fraction of a second on plant piping. A control system sampling once a second, a damped transmitter or a liquid-filled gauge rounds it off, so a modest bump on the trend can hide a much larger peak. Measuring surge needs a fast pressure logger, sampling hundreds of times a second, near the valve.</p><p>"Water hammer is a water problem." It happens in any liquid, and in two-phase lines often more violently: a vapour-driven slug, or vapour collapsing as it condenses into cold liquid, hurls liquid into a closed end or an elbow. That is how a district steam main in New York ruptured on 18 July 2007: steam met cooled condensate that had collected because the main's steam traps had been impaired by sealant injected to stop a flange leak, a steam bubble collapsed, and Con Edison's investigation estimated a momentary pressure above 1,200 psi, more than seven times the normal operating pressure <a class="cite" href="#ref-7">7</a>.</p><p>"Valve closure is the only cause." Pump trips are as common a cause. When a pump stops, a low-pressure wave runs down the discharge line; at high points and closed ends the pressure can fall to the vapour pressure, causing column separation, and when the cavity collapses the liquid columns collide, causing a large and nearly instantaneous pressure rise <a class="cite" href="#ref-5">5</a>. Starting a pump into a partly drained line can drive a fast liquid front into a closed end with similar results.</p><aside class="gloss"><b>surge relief valve</b> A fast-acting relief valve that opens on a pressure surge and discharges liquid to a tank to cap the peak pressure in a pipeline.</aside><p>"The relief valve will take care of it." An ordinary relief valve on a line is usually sized for other cases, such as thermal expansion of trapped liquid, not for shedding a large flow within a fraction of a second. Pipelines that need surge protection use dedicated surge relief valves discharging to a surge tank; in one published crude-unloading study, a surge relief valve and tank cut the predicted peak from about 52 to 23 barg <a class="cite" href="#ref-9">9</a>.</p><h2 id="case-history"><span class="secno">§ 6</span><span class="sectitle">Case History</span></h2><aside class="gloss"><b>hydraulic shock</b> A sudden local pressure spike caused by a rapid change in the velocity of a liquid, including liquid driven by vapour or by condensing vapour.</aside><p>On 23 August 2010, shortly before 9 a.m., an ammonia refrigeration system at Millard Refrigerated Services in Theodore, Alabama, failed by hydraulic shock <a class="cite" href="#ref-6">6</a>. The day before, the plant had lost power for more than seven hours. After power returned, an operator manually cleared an alarm, which interrupted a hot-gas defrost cycle in progress on a blast-freezer evaporator, and the coil switched straight from defrost back to refrigeration without first bleeding off the hot gas. With the suction valve and liquid feed opening together, liquid ammonia and hot gas met in the same pipework.</p><p>The US Chemical Safety Board (CSB) concluded the shock was likely condensation-induced, driven by a vapour-propelled liquid slug, or both: hot ammonia vapour condensing rapidly in cold liquid shrinks by a factor of about a thousand, accelerating liquid into the piping, and high-pressure vapour can drive a slug of liquid along a partly filled line <a class="cite" href="#ref-6">6</a>. The pressure ruptured an evaporator coil and manifold inside the building and caused a 12-inch suction pipe on the roof to fail. About 32,100 lb of anhydrous ammonia were released. The cloud drifted to a site where contractors were working on the Deepwater Horizon oil-spill response and to ships at the dock. CSB counted 153 reported exposures; 32 people were admitted to hospital and 4 were placed in intensive care <a class="cite" href="#ref-6">6</a>.</p><p>What changed: the CSB's bulletin drew five lessons. Avoid grouping several large-capacity evaporators on one set of control valves; give evaporators with hot-gas defrost their own valve groups. Program the controls so that, after a power outage or interruption, coils in defrost are automatically depressurized before the suction valve opens. Avoid manual interruption of defrost, with password-protected overrides. Make pump-out times long enough, especially after low-load periods or outages. And in an uncontrolled release, use the emergency shutdown switch to stop pumps, compressors and valves rather than trying to isolate leaks with the system still running <a class="cite" href="#ref-6">6</a>.</p><p>The lesson travels beyond refrigeration: nothing was running at an unusual rate. A restart after an upset changed the order of valve movements, and that order decided whether liquid was hurled into a closed pipe.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p>What you see. On a walk-down: pipe shoes slid off their supports or scraped bright, bent U-bolts and guides, cracked small-bore branches and instrument tubing, gaskets that start weeping after a shutdown, and gauges with bent needles. Operators report a bang at shutdown, pump trip or start-up, and pipes or hoses that jump. On the control system: small-looking pressure bumps at a trip or closure, relief valves lifting during trips with no process upset to explain them, and check valves slamming when a pump stops. The timing is the giveaway: damage that follows transients, not steady flow.</p><p>What to check first. Find out exactly what moved: which valve closed or which pump tripped, in what order, and how fast. Stroke-test the valve and work out where in its stroke the flow really falls. Then screen on a phone: the worst case is roughly 10 bar per m/s for liquid fuels and 12 to 15 bar per m/s for water, and the pipe period comes from the length and a wave speed of about 1,000 to 1,400 m/s. If the worst case exceeds design pressure, a transient study is needed.</p><p>Common misdiagnoses: thermal expansion of a blocked-in liquid (which builds over minutes to hours, not in a second), a faulty gauge, pump overpressure, or "just vibration".</p><p>Rules engineers act on: - The full Joukowsky rise applies whenever the flow stops within one pipe period. Manipulations meant to be gentle should take several pipe periods; one Delft guest lecture on pumping stations gives more than five as a rule <a class="cite" href="#ref-2">2</a>. Count the effective closure, not the stroke. - Liquid pipelines designed to ASME B31.4 (the US code for liquid pipelines) must keep surge pressure no more than 10 % above the internal design pressure at any point, and the code asks for surge calculations and protective equipment to make sure of that <a class="cite" href="#ref-8">8</a>. - Stop the push before the valve shuts. If the pumps keep running into a closing valve, the surge has a driving head behind it. Linking the ship and shore emergency shutdown systems, so that pumps trip with or before the valves close, is one of the measures the gas-carrier industry body SIGTTO covers in its surge guidance <a class="cite" href="#ref-10">10</a>. - Watch high points and closed ends after pump trips: that is where column separation starts.</p><p>A scenario with incomplete information. A terminal runs an emergency shutdown test at the end of a loading. Afterwards a gasket at a flange near the jetty weeps and one pipe shoe has slid about 50 mm. The control-room trend, sampled once a second, shows the pressure at the jetty peaking at only 12 barg on a 19 barg design. The line is about 2 km of 16-inch pipe; the jetty valve's nominal stroke is 15 s; nobody is sure whether the shore pumps tripped before or after the valve began to close.</p><ol><li>Treat the 12 barg as a lower bound: a once-a-second trend can miss a peak lasting about one 3.4 s pipe period. The slid shoe and new leak point to a transient.</li><li>Establish the sequence from the shutdown system's event log: when the pumps stopped and when the valve started and finished moving.</li><li>Stroke-test the jetty valve. If it is a ball valve with little pressure drop at full open, expect the flow to fall mainly late in the stroke.</li><li>Screen: about 3.5 m/s gives a worst case of about 35 bar, far above design; the pipe period is about 3.4 s; a 15 s stroke may be an effective closure of only about 8 s, for which the slow-closure estimate already gives about 17 barg before the pump's climb and the friction recovery are added. The screen fails, so commission a transient study before the next loading at this rate.</li><li>Options, cheapest first. (a) Change the shutdown sequence so the shore pumps trip first: removes the driving head, costs logic changes and testing, but a pump trip sends its own low-pressure wave, so the study must check high points for column separation. (b) Give the valve a two-stage closure, quick to about half open and slow for the rest: an actuator or control change. (c) Simply lengthen the stroke: cheap, but every extra second lets more product reach the ship after a shutdown is called, up to about 6 m³ for 15 extra seconds at full rate, which eats into the overfill margin the shutdown exists to protect. (d) A surge relief valve with a receiving tank, or a surge vessel: effective, but a capital project with its own upkeep.</li><li>Decision: limit the loading rate until the study is done; adopt (a) and (b) if the study confirms they bring the peak below 110 % of design pressure; keep (d) in reserve if it does not. Inspect the slid support and the flange, replace the gasket, and re-check the supports after the next shutdown test with a fast pressure logger fitted.</li></ol><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Stopping a liquid column fast costs about ρ a Δv in pressure, whatever the line's size or normal pressure.</strong> For crude and liquid fuels that is roughly 10 bar per m/s; for water 12 to 15; for LPG far less.</li><li><strong>"Fast" is measured against the pipe period, 2L/a.</strong> A closure shorter than one pipe period gets the full rise; only several pipe periods count as gentle, and long lines need long closures.</li><li><strong>The pipe feels the effective closure, not the actuator's stroke.</strong> A valve with little resistance at full open stops the flow in the last part of its travel; shaping the closure (quick first, slow last) can beat simply making it longer.</li><li><strong>Shutdown sequences decide surges.</strong> Trip the pumps with or before the valve, watch pump trips and restarts as closely as closures, and remember that two-phase lines can hammer harder than full liquid lines.</li><li><strong>Trends hide surge; supports and gaskets do not.</strong> Damage that appears after trips and shutdowns is the field sign; measure with a fast logger and confirm with a transient study before trusting a "slow enough" closure.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] M. S. Ghidaoui, M. Zhao, D. A. McInnis, D. H. Axworthy, "A Review of Water Hammer Theory and Practice", Applied Mechanics Reviews 58(1), 49–75, 2005. <a href="https://doi.org/10.1115/1.1828050" target="_blank" rel="noopener noreferrer">https://doi.org/10.1115/1.1828050</a></p><p id="ref-2">[2] A. Heinsbroek, I. Pothof, "CT5550 Pumping Stations and Transport Pipelines: Guest Lecture on Waterhammer", TU Delft OpenCourseWare. <a href="https://ocw.tudelft.nl/wp-content/uploads/CT5550_Waterhammer.pdf" target="_blank" rel="noopener noreferrer">https://ocw.tudelft.nl/wp-content/uploads/CT5550_Waterhammer.pdf</a></p><p id="ref-3">[3] A. S. Leon, "Water Hammer Flows", lecture notes, Transient Flows course, Florida International University. <a href="https://web.eng.fiu.edu/arleon/courses/Transient_flows/Lectures/Waterhammer.pdf" target="_blank" rel="noopener noreferrer">https://web.eng.fiu.edu/arleon/courses/Transient_flows/Lectures/Waterhammer.pdf</a></p><p id="ref-4">[4] "How to Avoid Valve Closure Water Hammer", Pumps &amp; Systems (figures by Applied Flow Technology). <a href="https://www.pumpsandsystems.com/how-avoid-valve-closure-water-hammer" target="_blank" rel="noopener noreferrer">https://www.pumpsandsystems.com/how-avoid-valve-closure-water-hammer</a></p><p id="ref-5">[5] A. Bergant, A. R. Simpson, A. S. Tijsseling, "Water Hammer with Column Separation: A Review of Research in the Twentieth Century", University of Adelaide, 2004. <a href="https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c" target="_blank" rel="noopener noreferrer">https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c</a></p><p id="ref-6">[6] US Chemical Safety Board, "Key Lessons for Preventing Hydraulic Shock in Industrial Refrigeration Systems: Anhydrous Ammonia Release at Millard Refrigerated Services, Inc.", Safety Bulletin No. 2010-13-A-AL, January 2015. <a href="https://www.csb.gov/assets/1/20/final_CSB_CaseStudy_Millard_0114_0543PM.pdf" target="_blank" rel="noopener noreferrer">https://www.csb.gov/assets/1/20/final_CSB_CaseStudy_Millard_0114_0543PM.pdf</a></p><p id="ref-7">[7] Con Edison, "Steam Report: Bubble-Collapse Water Hammer Caused Lexington Avenue Incident", press release, 27 December 2007. <a href="https://investor.conedison.com/news-releases/news-release-details/steam-report-bubble-collapse-water-hammer-caused-lexington" target="_blank" rel="noopener noreferrer">https://investor.conedison.com/news-releases/news-release-details/steam-report-bubble-collapse-water-hammer-caused-lexington</a></p><p id="ref-8">[8] ASME B31.4-2002, Pipeline Transportation Systems for Liquid Hydrocarbons and Other Liquids, para. 402.2.4 (2002 edition as incorporated by reference; later editions renumber the clause). <a href="https://law.resource.org/pub/us/cfr/ibr/002/asme.b31.4.2002.pdf" target="_blank" rel="noopener noreferrer">https://law.resource.org/pub/us/cfr/ibr/002/asme.b31.4.2002.pdf</a></p><p id="ref-9">[9] D. Kondekar, P. Agarwal, M. Ethakota (Technip), "Pressure Surge During Crude Unloading", digitalrefining.com, October 2016. <a href="https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading</a></p><p id="ref-10">[10] SIGTTO, Guidelines for the Alleviation of Excessive Surge Pressures on ESD for Liquefied Gas Transfer Systems, 2nd ed., 2018. <a href="https://www.amnautical.com/es/products/guidelines-for-the-alleviation-of-excessive-surge-pressures-on-esd-for-liquefied-gas-transfer-systems" target="_blank" rel="noopener noreferrer">https://www.amnautical.com/es/products/guidelines-for-the-alleviation-of-excessive-surge-pressures-on-esd-for-liquefied-gas-transfer-systems</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>Ghidaoui et al., "A Review of Water Hammer Theory and Practice" (2005): the standard modern survey of the theory, wave speed, friction and numerical methods; read it when you want the full picture behind equations (1) to (3). <a href="https://doi.org/10.1115/1.1828050" target="_blank" rel="noopener noreferrer">https://doi.org/10.1115/1.1828050</a></li><li>Bergant, Simpson and Tijsseling, "Water Hammer with Column Separation" (2004): what happens when the pressure falls to vapour pressure, and why cavity collapse is so hard to predict. <a href="https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c" target="_blank" rel="noopener noreferrer">https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c</a></li><li>US Chemical Safety Board, "Shock to the System" (video): a short animation of the Millard hydraulic-shock release and its lessons. <a href="https://www.csb.gov/videos/shock-to-the-system/" target="_blank" rel="noopener noreferrer">https://www.csb.gov/videos/shock-to-the-system/</a></li><li>Kondekar, Agarwal and Ethakota, "Pressure Surge During Crude Unloading" (2016): a worked industrial surge study on ship-to-shore crude lines, with relief valves, surge tank and minimum closure time. <a href="https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading</a></li><li>TU Delft, CT5550 guest lecture on waterhammer: compact slides on wave speed, pipe period and mitigation measures for pumping stations. <a href="https://ocw.tudelft.nl/wp-content/uploads/CT5550_Waterhammer.pdf" target="_blank" rel="noopener noreferrer">https://ocw.tudelft.nl/wp-content/uploads/CT5550_Waterhammer.pdf</a></li><li>"Pressure Surge Analysis in Tanker Loading/Unloading Systems" (ISOPE 1995): why mixed pressure ratings between ship, line and tankage make surge a design driver at loading terminals. <a href="https://www.osti.gov/scitech/biblio/256928" target="_blank" rel="noopener noreferrer">https://www.osti.gov/scitech/biblio/256928</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 17 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.csb.gov/assets/1/20/final_CSB_CaseStudy_Millard_0114_0543PM.pdf" target="_blank" rel="noopener">CSB, Key Lessons for Preventing Hydraulic Shock in Industrial Refrigeration Systems (Millard Refrigerated Services)</a></li><li><a href="https://csb.gov/millard-refrigerated-services-ammonia-release" target="_blank" rel="noopener">CSB, Millard Refrigerated Services Ammonia Release (investigation page)</a></li><li><a href="https://investor.conedison.com/news-releases/news-release-details/steam-report-bubble-collapse-water-hammer-caused-lexington" target="_blank" rel="noopener">Con Edison, Steam Report: Bubble-Collapse Water Hammer Caused Lexington Avenue Incident</a></li><li><a href="https://ocw.tudelft.nl/wp-content/uploads/CT5550_Waterhammer.pdf" target="_blank" rel="noopener">Heinsbroek &amp; Pothof, CT5550 Guest Lecture on Waterhammer (TU Delft OCW)</a></li><li><a href="https://web.eng.fiu.edu/arleon/courses/Transient_flows/Lectures/Waterhammer.pdf" target="_blank" rel="noopener">Leon, Water Hammer Flows (FIU lecture notes)</a></li><li><a href="https://www.engr.mun.ca/~mhinchey/6961/LABS/HAMMER.pdf" target="_blank" rel="noopener">Memorial University, Waterhammer Lab handout</a></li><li><a href="https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c" target="_blank" rel="noopener">Bergant, Simpson &amp; Tijsseling, Water Hammer with Column Separation (University of Adelaide)</a></li><li><a href="https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading" target="_blank" rel="noopener">Kondekar, Agarwal &amp; Ethakota, Pressure Surge During Crude Unloading (Digital Refining)</a></li><li><a href="https://www.amnautical.com/es/products/guidelines-for-the-alleviation-of-excessive-surge-pressures-on-esd-for-liquefied-gas-transfer-systems" target="_blank" rel="noopener">SIGTTO, Guidelines for the Alleviation of Excessive Surge Pressures on ESD (product page)</a></li><li><a href="https://www.pumpsandsystems.com/how-avoid-valve-closure-water-hammer" target="_blank" rel="noopener">Pumps &amp; Systems, How to Avoid Valve Closure Water Hammer</a></li><li><a href="https://researchers.westernsydney.edu.au/en/publications/a-review-of-water-hammer-theory-and-practice/" target="_blank" rel="noopener">Ghidaoui et al., A Review of Water Hammer Theory and Practice (Western Sydney University record)</a></li><li><a href="https://www.osti.gov/scitech/biblio/256928" target="_blank" rel="noopener">Pressure Surge Analysis in Tanker Loading/Unloading Systems (OSTI)</a></li><li><a href="https://law.resource.org/pub/us/cfr/ibr/002/asme.b31.4.2002.pdf" target="_blank" rel="noopener">ASME B31.4-2002 (law.resource.org)</a></li><li><a href="https://www.datacor.com/resources/asme-b31-4-surge-analysis-and-allowable-pressure" target="_blank" rel="noopener">Datacor, ASME B31.4 Surge Analysis and Allowable Pressure</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8801354/" target="_blank" rel="noopener">Luning Prak et al., JP-5 and biodiesel properties dataset (PMC)</a></li><li><a href="https://archive.org/details/waterhammerwith00zhukgoog" target="_blank" rel="noopener">Water Hammer: With Special Reference to the Researches of Prof. N. Joukovsky (archive.org)</a></li><li><a href="https://www.csb.gov/videos/shock-to-the-system/" target="_blank" rel="noopener">CSB, Shock to the System (video)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">17</span> sources read · <span class="num">10</span> cited · <span class="num">47</span> claims fact-checked (<span class="num">17</span> corrected) · <span class="num">3</span> equations · <span class="num">2</span> figures · <span class="num">6</span> terms defined · <span class="num">3,630</span> words · <span class="num">79,616</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L14.html"><span>← Lesson XIV</span>Distillation Tray Flooding</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>
