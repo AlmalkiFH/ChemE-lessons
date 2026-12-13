@@ -1,0 +1,26 @@
+{
+ "number": 16,
+ "topic": "Excess Air in Fired Heaters",
+ "date": "2026-12-13",
+ "tags": [
+  "Energy",
+  "Process safety",
+  "Measurement & data"
+ ],
+ "synopsis": "A fired heater must burn its fuel with a little more air than the chemistry demands, yet every extra kilogram of air is heated and thrown up the stack, and air leaking through the casing is counted by the oxygen analyser without ever reaching a flame. This lesson shows how excess air sets efficiency and safety, why a stack reading misleads, and how to set and defend an oxygen target.",
+ "fact_checked": true,
+ "sources_consulted": 18,
+ "fact_check": {
+  "checked": 40,
+  "corrected": 17,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 83340
+ },
+ "audio": {
+  "file": "audio/L16.mp3",
+  "bytes": 3480770,
+  "seconds": 580
+ }
+}

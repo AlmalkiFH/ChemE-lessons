@@ -1,0 +1,122 @@
+{
+ "nom": [
+  [
+   "EA",
+   "excess air, as a fraction of stoichiometric air",
+   "–"
+  ],
+  [
+   "K",
+   "fuel factor: dry flue gas per unit of air at stoichiometric conditions (≈0.90 natural gas, ≈0.94 fuel oil)",
+   "–"
+  ],
+  [
+   "y",
+   "oxygen in the dry flue gas",
+   "% by volume"
+  ],
+  [
+   "\\eta",
+   "fuel efficiency: fraction of the fuel's heat that reaches the process",
+   "–"
+  ],
+  [
+   "\\dot m_{\\text{fg}},\\ \\dot m_{\\text{f}}",
+   "flue-gas and fuel mass flows",
+   "kg/s"
+  ],
+  [
+   "\\bar c_p",
+   "mean heat capacity of the flue gas per unit mass between the two temperatures",
+   "kJ/(kg·K)"
+  ],
+  [
+   "T_{\\text{stack}},\\ T_{\\text{air}}",
+   "stack and combustion-air temperatures",
+   "°C"
+  ],
+  [
+   "\\text{LHV}",
+   "lower heating value of the fuel",
+   "kJ/kg"
+  ],
+  [
+   "a",
+   "air leaking in between the two analysers, as a fraction of the dry flue gas leaving the firebox",
+   "–"
+  ],
+  [
+   "y_{\\text{arch}},\\ y_{\\text{stack}}",
+   "dry oxygen readings at the arch and at the stack",
+   "% by volume"
+  ]
+ ],
+ "gloss": [
+  [
+   "air register",
+   "An adjustable opening on a burner that sets how much combustion air the burner draws in."
+  ],
+  [
+   "arch",
+   "The top of a fired heater's radiant firebox, just below the convection tubes, where the draft is smallest and firebox oxygen is best measured."
+  ],
+  [
+   "wet basis",
+   "An analyser reading taken with the water vapour still in the flue gas, which gives a lower oxygen percentage than the same gas measured dry."
+  ],
+  [
+   "flooding",
+   "Operation of a fired heater with insufficient combustion air, so that unburned fuel or combustibles collect in the firebox or flue gas; also called bogging or stalling."
+  ],
+  [
+   "carbon monoxide breakthrough test",
+   "A tuning test that reduces air, or adds fuel at fixed air, until carbon monoxide starts to rise sharply, to find a burner's minimum workable oxygen."
+  ],
+  [
+   "oxygen trim control",
+   "Automatic adjustment of combustion air to hold a measured flue-gas oxygen setpoint as firing rate and weather change."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "nearly 9.6 volumes of air",
+   "topic": "Combustion stoichiometry",
+   "why": "Lecture notes on air requirement, flue-gas volume and the excess-air factor, worked for gaseous fuels.",
+   "title": "Lecture 6: Combustion — stoichiometric calculations and the excess air factor",
+   "source": "Czech Technical University in Prague",
+   "url": "https://energetika-new.is.cvut.cz/wp-content/uploads/2018/06/HEB-l6.pdf"
+  },
+  {
+   "anchor": "The firebox is under draft",
+   "topic": "Natural draft",
+   "why": "How the density difference between hot flue gas and outside air creates draft in a stack.",
+   "title": "Lecture 25: Design of stack — Natural draft (Module 3, Transport phenomena in furnaces)",
+   "source": "NPTEL",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/113104058/lecture25/25_5.htm"
+  },
+  {
+   "anchor": "zirconia probe",
+   "topic": "Zirconia oxygen sensor",
+   "why": "Derives the Nernst voltage that zirconia oxygen sensors rely on, with the ZrO2 sensor as the worked example.",
+   "title": "2.4.3 Nernst's Equation (Electronic Materials guided tour)",
+   "source": "Kiel University",
+   "url": "https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_2/backbone/guidedtour_2_4_3.html"
+  },
+  {
+   "anchor": "Unburned fuel that accumulates",
+   "topic": "Accumulation hazards",
+   "why": "An earlier lesson on how unreacted material builds up and then releases its energy all at once.",
+   "title": "Lesson 04: Thermal Runaway in Semi-Batch Reactors",
+   "source": "ChE Mētis",
+   "url": "L04.html"
+  },
+  {
+   "anchor": "cross-check it against",
+   "topic": "Checking measurements",
+   "why": "An earlier lesson on testing a suspect instrument against the balances around it.",
+   "title": "Lesson 07: Plant Data Reconciliation",
+   "source": "ChE Mētis",
+   "url": "L07.html"
+  }
+ ]
+}

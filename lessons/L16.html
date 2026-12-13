@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 16 — Excess Air in Fired Heaters</title>
+<meta name="description" content="Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners that are short of air, and how an engineer finds the right target and acts safely when a firebox runs rich.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 16 — Excess Air in Fired Heaters"><meta property="og:description" content="Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners that are short of air, and how an engineer finds the right target and acts safely when a firebox runs rich."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L16.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="16">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L16</span><span class="tb-sec" id="tb-sec">Excess Air in Fired Heaters</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XVI</p>
+<p class="area">Energy</p>
+<h1>Excess Air in Fired Heaters</h1>
+<p class="dek-sub">Six Percent at the Stack, Starving at the Burners: Tramp Air and the Oxygen That Lies</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A fired heater must burn its fuel with a little more air than the chemistry demands, yet every extra kilogram of air is heated and thrown up the stack, and air leaking through the casing is counted by the oxygen analyser without ever reaching a flame. This lesson shows how excess air sets efficiency and safety, why a stack reading misleads, and how to set and defend an oxygen target.</p>
+<p class="facts">Published 13 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 18 sources consulted</a> · <a href="#references">10 cited sources</a> · 5 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">10 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="580" aria-valuenow="0" aria-valuetext="0:00 of 9:40"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:40</span></div></div><audio id="ep" preload="none" src="../audio/L16.mp3?v=7a21775f"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#measurement-and-data">§ 5 Measurement and Data</a></li><li><a href="#hazard-view">§ 6 Hazard View</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge">§ 9 Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#measurement-and-data">Measurement and Data</a></li><li><a href="#hazard-view">Hazard View</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">A fired heater is a large insulated box lined with steel tubes. Process fluid such as crude oil flows through the tubes while burners on the floor burn fuel gas. The flames heat the tubes, mostly by radiation. A controller adjusts the fuel to hold the temperature of the fluid leaving the tube coil.</p><aside class="gloss"><b>air register</b> An adjustable opening on a burner that sets how much combustion air the burner draws in.</aside><p>Burning fuel needs oxygen, and the chemistry fixes exactly how much. No burner mixes perfectly, so heaters run with a little extra air. That extra air does no useful work: it enters cold and leaves hot. Most heaters have no fan. Hot stack gas is lighter than outside air, so it rises and pulls air in through the burners, as a fireplace chimney draws air across a room. Each burner's air register, an adjustable opening, sets its air. Because the box sits below atmospheric pressure, air also creeps in through any casing gap.</p><p>Four terms carry the lesson. <strong>Stoichiometric air</strong> is the exact amount of air the chemistry needs to burn the fuel completely. <strong>Excess air</strong> is any air beyond that, as a percentage of the stoichiometric amount. <strong>Draft</strong> is the slight suction inside the heater that the hot stack gas creates. <strong>Tramp air</strong> is air that leaks in anywhere other than through the burners.</p><p>The chain to follow: air reaching the flames decides whether fuel burns completely; all the air passing through decides the heat lost; the oxygen analyser sees only the mixture. The lesson shows how a heater can waste fuel and starve its burners at once.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>Heater H-101 is a natural-draft, gas-fired process heater absorbing 30 MW, with a stack temperature of about 400 °C. Its stack oxygen analyser, AI-102, reads 6 % oxygen on a dry basis, well above the 2–3 % that energy guides describe as good practice for gas firing <a class="cite" href="#ref-1">1</a>. An energy review asks the operators to close the burner air registers until the stack reads 3.5 %.</p><aside class="gloss"><b>arch</b> The top of a fired heater's radiant firebox, just below the convection tubes, where the draft is smallest and firebox oxygen is best measured.</aside><p>They do. Within an hour the stack reads 3.5 % as asked, but the flames have grown long and lazy, a second analyser, AI-101, at the arch (the top of the firebox, just below the upper tube bank) starts to show carbon monoxide, and the coil outlet temperature sags, so the temperature controller TIC-104 opens the fuel valve TV-104 a little further.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L16f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L16f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L16f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L16f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L16f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+<marker id="L16f0-aRed" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#b02418"></path></marker><marker id="L16f0-aGrey" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#5a6472"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">H-101 NATURAL-DRAFT FIRED HEATER: WHERE THE AIR GOES AND WHERE IT IS MEASURED</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Burner air through hand-set registers, tramp air through casing leaks; O2 and CO at the arch (AI-101), O2 at the stack (AI-102)</text>
+<path d="M 112.0,678.0 L 284.0,678.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 836.0,552.0 L 1273.0,552.0" fill="none" marker-end="url(#L16f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="118" y="664.0">PROCESS FEED</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="1130" y="538.0">TO PROCESS</text>
+<path d="M 1273.0,818 L 452.0,818 L 452.0,768.0" fill="none" marker-end="url(#L16f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 560.0,818 L 560.0,768.0" fill="none" marker-end="url(#L16f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 668.0,818 L 668.0,768.0" fill="none" marker-end="url(#L16f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="1130" y="804">FUEL GAS</text>
+<g data-iso="PI-1" id="L16f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(95,678.0) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(95,678.0) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(95,678.0) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(95,678.0) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L16f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1290,552.0) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1290,552.0) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1290,552.0) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1290,552.0) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L16f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(1290,818) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1290,818) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1290,818) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1290,818) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="FH-1" id="L16f0-fired_heater">
+<path d="M16,100V42L34,26V0H58V26L76,42V100Z" fill="#ffffff" stroke="none" transform="translate(560,450) rotate(0) scale(6.0000,6.0000) translate(-46.00,-50.00)"></path>
+<path d="M16,100V42L34,26V0H58V26L76,42V100Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.333" transform="translate(560,450) rotate(0) scale(6.0000,6.0000) translate(-46.00,-50.00)"></path>
+<path d="M0,88H60L34,81H60L34,74H60L34,67H92" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.333" transform="translate(560,450) rotate(0) scale(6.0000,6.0000) translate(-46.00,-50.00)"></path>
+</g>
+<circle cx="512.0" cy="336.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="536.0" cy="336.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="560.0" cy="336.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="584.0" cy="336.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="608.0" cy="336.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="512.0" cy="372.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="536.0" cy="372.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="560.0" cy="372.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="584.0" cy="372.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<circle cx="608.0" cy="372.0" fill="#ffffff" r="7" stroke="#343a46" stroke-width="1.4"></circle>
+<line stroke="#5a6472" stroke-dasharray="4,4" stroke-width="1.1" x1="384.0" x2="736.0" y1="402.0" y2="402.0"></line>
+<text fill="#5a6472" font-size="10.5" font-weight="bold" letter-spacing="1" text-anchor="middle" x="560.0" y="422.0">ARCH</text>
+<text fill="#5a6472" font-size="11" font-weight="bold" letter-spacing="0.5" text-anchor="start" x="394.0" y="462.0">RADIANT SECTION</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="394.0" y="478.0">(firebox, slight vacuum)</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="394.0" y="606.0">radiant coil</text>
+<rect fill="#ffffff" height="18" stroke="#343a46" stroke-width="1.5" width="32" x="436.0" y="748.0"></rect>
+<path d="M 441.0,747.0 C 437.0,724.0 450.0,714.0 452.0,698.0 C 454.0,714.0 467.0,724.0 463.0,747.0 Z" fill="#f6d7b0" stroke="#d9822b" stroke-width="1.4"></path>
+<path d="M 404.0,794.0 L 432.0,764.0" fill="none" marker-end="url(#L16f0-aCyan)" stroke="#2a7f8f" stroke-width="2.2"></path>
+<rect fill="#ffffff" height="18" stroke="#343a46" stroke-width="1.5" width="32" x="544.0" y="748.0"></rect>
+<path d="M 549.0,747.0 C 545.0,724.0 558.0,714.0 560.0,698.0 C 562.0,714.0 575.0,724.0 571.0,747.0 Z" fill="#f6d7b0" stroke="#d9822b" stroke-width="1.4"></path>
+<path d="M 512.0,794.0 L 540.0,764.0" fill="none" marker-end="url(#L16f0-aCyan)" stroke="#2a7f8f" stroke-width="2.2"></path>
+<rect fill="#ffffff" height="18" stroke="#343a46" stroke-width="1.5" width="32" x="652.0" y="748.0"></rect>
+<path d="M 657.0,747.0 C 653.0,724.0 666.0,714.0 668.0,698.0 C 670.0,714.0 683.0,724.0 679.0,747.0 Z" fill="#f6d7b0" stroke="#d9822b" stroke-width="1.4"></path>
+<path d="M 620.0,794.0 L 648.0,764.0" fill="none" marker-end="url(#L16f0-aCyan)" stroke="#2a7f8f" stroke-width="2.2"></path>
+<text fill="#2a7f8f" font-size="10" font-weight="bold" text-anchor="middle" x="386.0" y="812.0">AIR</text>
+<text fill="#5a6472" font-size="10" font-weight="bold" text-anchor="middle" x="560.0" y="842">BURNERS WITH HAND-SET AIR REGISTERS</text>
+<path d="M 310.0,534.0 L 376.0,534.0" fill="none" marker-end="url(#L16f0-aRed)" stroke="#b02418" stroke-dasharray="6,4" stroke-width="1.8"></path>
+<path d="M 374.25,336.0 L 451.25,336.0" fill="none" marker-end="url(#L16f0-aRed)" stroke="#b02418" stroke-dasharray="6,4" stroke-width="1.8"></path>
+<path d="M 810.0,690.0 L 744.0,690.0" fill="none" marker-end="url(#L16f0-aRed)" stroke="#b02418" stroke-dasharray="6,4" stroke-width="1.8"></path>
+<text fill="#b02418" font-size="10" font-weight="bold" text-anchor="end" x="304.0" y="526.0">TRAMP AIR</text>
+<text fill="#b02418" font-size="9.5" font-weight="normal" text-anchor="end" x="304.0" y="541.0">(peephole)</text>
+<text fill="#b02418" font-size="9.5" font-weight="normal" text-anchor="end" x="368.25" y="340.0">(header box)</text>
+<text fill="#b02418" font-size="9.5" font-weight="normal" text-anchor="start" x="816.0" y="694.0">(tube penetration)</text>
+<line stroke="#343a46" stroke-width="2.4" x1="498.0" x2="622.0" y1="226.0" y2="194.0"></line>
+<circle cx="560.0" cy="210.0" fill="#343a46" r="4"></circle>
+<text fill="#5a6472" font-size="10" font-weight="bold" text-anchor="end" x="474.0" y="214.0">STACK DAMPER</text>
+<path d="M 560,170.0 L 560,120.0" fill="none" marker-end="url(#L16f0-aGrey)" stroke="#5a6472" stroke-width="2.4"></path>
+<text fill="#5a6472" font-size="10.5" font-weight="bold" text-anchor="start" x="574" y="136.0">FLUE GAS</text>
+<line stroke="#343a46" stroke-width="1.2" x1="632.0" x2="728" y1="252.0" y2="252.0"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="728" y="230.0"></rect>
+<circle cx="750" cy="252.0" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="750" y="250.0">AI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="750" y="264.0">102</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="780" y="256.0">STACK O2</text>
+<line stroke="#343a46" stroke-width="1.2" x1="728.75" x2="838" y1="392.0" y2="392.0"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="838" y="370.0"></rect>
+<circle cx="860" cy="392.0" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="860" y="390.0">AI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="860" y="404.0">101</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="890" y="396.0">ARCH O2 + CO</text>
+<line stroke="#343a46" stroke-width="1.2" x1="391.25" x2="282" y1="392.0" y2="392.0"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="238" y="370.0"></rect>
+<circle cx="260" cy="392.0" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="260" y="390.0">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="260" y="404.0">103</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="230" y="396.0">ARCH DRAFT</text>
+<path d="M 986,810 L 986,826 L 1000,818 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 1014,810 L 1014,826 L 1000,818 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="1000" x2="1000" y1="818" y2="805"></line>
+<path d="M 988,805 C 988,798.4 993.4,793 1000,793 C 1006.6,793 1012,798.4 1012,805 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="1000" cy="818" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="1000" y="852">TV-104  (FC)</text>
+<path d="M 1000,552.0 L 1000,618.0" fill="none" marker-end="url(#L16f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="978" y="618.0"></rect>
+<circle cx="1000" cy="640.0" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1000" y="638.0">TIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1000" y="652.0">104</text>
+<path d="M 1000,662.0 L 1000,793" fill="none" marker-end="url(#L16f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1030" y="644.0">COIL OUTLET</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1030" y="658.0">TEMPERATURE</text>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="start" x="756.0" y="594.0">H-101</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" letter-spacing="0.4" text-anchor="start" x="756.0" y="612.0">FIRED HEATER</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="756.0" y="628.0">natural draft, gas fired</text>
+<text fill="#111418" font-size="11" font-weight="bold" letter-spacing="0.4" text-anchor="start" x="940" y="130">BASIS (ILLUSTRATIVE)</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="940" y="150">Generic gas-fired process heater; buoyancy of hot gas</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="940" y="166">holds the firebox below atmospheric pressure.</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="940" y="182">Burner air is set by registers and the stack damper;</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="940" y="198">air leaking in above the burners reaches AI-102</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="940" y="214">but never reaches the flames.</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="start" x="940" y="230">Not shown: burner management and trips, pilots, relief,</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="start" x="940" y="246">isolation, convection coil detail, line numbers.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="890" y2="890"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="115" y="895">Process fluid</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="237.22500000000002" x2="282.225" y1="890" y2="890"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="292.225" y="895">Fuel gas</text>
+<line stroke="#2a7f8f" stroke-width="2.8" x1="407.225" x2="452.225" y1="890" y2="890"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="462.225" y="895">Burner air</text>
+<line stroke="#b02418" stroke-dasharray="7,5.5" stroke-width="1.6" x1="577.225" x2="622.225" y1="890" y2="890"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="632.225" y="895">Tramp air</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="747.225" x2="792.225" y1="890" y2="890"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="802.225" y="895">Instrument signal</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="912">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—H-101: the burners and their air registers, the fuel control loop, and where oxygen and carbon monoxide are measured (AI-101 at the arch, AI-102 at the stack).</figcaption></figure><p>The stack oxygen was brought down to a textbook value. Why are the burners now behaving as if they are short of air, and was the heater really wasting fuel at 6 %?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="brush"><b>Sharpen</b><a href="https://energetika-new.is.cvut.cz/wp-content/uploads/2018/06/HEB-l6.pdf" rel="noopener noreferrer" target="_blank" title="Lecture 6: Combustion — stoichiometric calculations and the excess air factor. Lecture notes on air requirement, flue-gas volume and the excess-air factor, worked for gaseous fuels.">Combustion stoichiometry</a><span class="b-src">Czech Technical University in Prague</span></aside><p>Start with the chemistry. Methane, the main part of natural gas, needs two molecules of oxygen for each molecule of fuel, and because air is only 20.9 % oxygen, that means nearly 9.6 volumes of air for every volume of gas, or about 17 kg of air per kg of methane. The nitrogen that comes with the oxygen does nothing in the flame but has to be heated all the same. If more air is supplied than this, the surplus oxygen and its nitrogen pass straight through and appear in the flue gas. That is why the oxygen left in the flue gas is the standard way to measure excess air: no surplus air, no oxygen.</p><p>A simple mole balance on dry flue gas (water removed, as most analysers report) turns the oxygen reading into excess air:</p><aside class="gloss eqnote">Excess Air From Flue-gas Oxygen</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>K</mi><mtext> </mtext><mi>y</mi></mrow><mrow><mn>20.9</mn><mo>−</mo><mi>y</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">EA = \frac{K\, y}{20.9 - y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">EA</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">excess air, as a fraction of stoichiometric air</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> = </span><span class="w-def">fuel factor: dry flue gas per unit of air at stoichiometric conditions (≈0.90 natural gas, ≈0.94 fuel oil)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> = </span><span class="w-def">oxygen in the dry flue gas</span><span class="w-unit">, % by volume</span>.</div></div></div><p>The fuel factor K is about 0.90 for natural gas and 0.94 for a typical fuel oil. It assumes complete combustion and dry air at 20.9 % oxygen.</p><p>The shape matters more than the constant. At 2 % oxygen the excess air is about 9.5 %; at 3 % it is 15 %; at 6 % it is 36 %; at 8 % it is 56 %. These values agree with the US Department of Energy (DOE) tables, which give 15 % excess air at 3.0 % oxygen and 10 % at 2.1 % for natural gas <a class="cite" href="#ref-1">1</a><span class="cite-sep">,</span><a class="cite" href="#ref-2">2</a>.</p><p>Now the cost. Every kilogram of flue gas leaves at stack temperature, and the heat needed to warm it from air temperature is lost. Per unit of fuel burned:</p><aside class="gloss eqnote">Fuel Efficiency From Stack Loss</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>fg</mtext></msub><mtext> </mtext><msub><mover accent="true"><mi>c</mi><mo>ˉ</mo></mover><mi>p</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mtext>stack</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>air</mtext></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>f</mtext></msub><mtext> </mtext><mtext>LHV</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta = 1 - \frac{\dot m_{\text{fg}}\, \bar c_p\, (T_{\text{stack}} - T_{\text{air}})}{\dot m_{\text{f}}\, \text{LHV}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">f</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">LHV</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">fg</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stack</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">air</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span></span></span></span> = </span><span class="w-def">fuel efficiency: fraction of the fuel's heat that reaches the process</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>fg</mtext></msub><mo separator="true">,</mo><mtext> </mtext><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>f</mtext></msub></mrow><annotation encoding="application/x-tex">\dot m_{\text{fg}},\ \dot m_{\text{f}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.954em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">fg</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">f</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">flue-gas and fuel mass flows</span><span class="w-unit">, kg/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>c</mi><mo>ˉ</mo></mover><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\bar c_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8539em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mean heat capacity of the flue gas per unit mass between the two temperatures</span><span class="w-unit">, kJ/(kg·K)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext>stack</mtext></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mtext>air</mtext></msub></mrow><annotation encoding="application/x-tex">T_{\text{stack}},\ T_{\text{air}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stack</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">air</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">stack and combustion-air temperatures</span><span class="w-unit">, °C</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>LHV</mtext></mrow><annotation encoding="application/x-tex">\text{LHV}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">LHV</span></span></span></span></span> = </span><span class="w-def">lower heating value of the fuel</span><span class="w-unit">, kJ/kg</span>.</div></div></div><p>The equation ignores casing losses and unburned fuel. Excess air raises ṁ_fg in proportion. With equation (1) feeding equation (2), a methane-fired heater with a 400 °C stack and 35 °C air turns about 82.6 % of its fuel's heat into useful duty at 3 % oxygen and about 79.8 % at 6 %. Burning the same duty at 6 % therefore takes about 3.5 % more fuel, roughly 1 % of fuel for every point of oxygen in this range.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.916211 281.520898" width="511.916211pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-13T03:16:54.475889</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L16f1-figure_1">
+<g id="L16f1-patch_1">
+<path d="M 0 281.520898 
+L 511.916211 281.520898 
+L 511.916211 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L16f1-axes_1">
+<g id="L16f1-patch_2">
+<path d="M 44.502148 239.88 
+L 499.935898 239.88 
+L 499.935898 8.64 
+L 44.502148 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L16f1-matplotlib.axis_1">
+<g id="L16f1-xtick_1">
+<g id="L16f1-line2d_1">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 71.292369 239.88 
+L 71.292369 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L16f1-ma31c19bc7c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="71.292369" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 71.292369 254.857539)" x="71.292369" y="254.857539">1</text>
+</g>
+</g>
+<g id="L16f1-xtick_2">
+<g id="L16f1-line2d_3">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 124.87281 239.88 
+L 124.87281 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="124.87281" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 124.87281 254.857539)" x="124.87281" y="254.857539">2</text>
+</g>
+</g>
+<g id="L16f1-xtick_3">
+<g id="L16f1-line2d_5">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 178.453251 239.88 
+L 178.453251 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="178.453251" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 178.453251 254.857539)" x="178.453251" y="254.857539">3</text>
+</g>
+</g>
+<g id="L16f1-xtick_4">
+<g id="L16f1-line2d_7">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 232.033693 239.88 
+L 232.033693 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="232.033693" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 232.033693 254.857539)" x="232.033693" y="254.857539">4</text>
+</g>
+</g>
+<g id="L16f1-xtick_5">
+<g id="L16f1-line2d_9">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 285.614134 239.88 
+L 285.614134 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="285.614134" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 285.614134 254.857539)" x="285.614134" y="254.857539">5</text>
+</g>
+</g>
+<g id="L16f1-xtick_6">
+<g id="L16f1-line2d_11">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 339.194575 239.88 
+L 339.194575 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="339.194575" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 339.194575 254.857539)" x="339.194575" y="254.857539">6</text>
+</g>
+</g>
+<g id="L16f1-xtick_7">
+<g id="L16f1-line2d_13">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 392.775016 239.88 
+L 392.775016 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="392.775016" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 392.775016 254.857539)" x="392.775016" y="254.857539">7</text>
+</g>
+</g>
+<g id="L16f1-xtick_8">
+<g id="L16f1-line2d_15">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 446.355457 239.88 
+L 446.355457 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="446.355457" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 446.355457 254.857539)" x="446.355457" y="254.857539">8</text>
+</g>
+</g>
+<g id="L16f1-xtick_9">
+<g id="L16f1-line2d_17">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 499.935898 239.88 
+L 499.935898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="499.935898" xlink:href="#L16f1-ma31c19bc7c" y="239.88"></use>
+</g>
+</g>
+<g id="L16f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 499.935898 254.857539)" x="499.935898" y="254.857539">9</text>
+</g>
+</g>
+<g id="L16f1-text_10">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 272.219023 270.118203)" x="272.219023" y="270.118203">Flue-gas oxygen, % dry</text>
+</g>
+</g>
+<g id="L16f1-matplotlib.axis_2">
+<g id="L16f1-ytick_1">
+<g id="L16f1-line2d_19">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 227.033333 
+L 499.935898 227.033333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_20">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L16f1-m9ed2623053" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="227.033333"></use>
+</g>
+</g>
+<g id="L16f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 231.022103)" x="37.502148" y="231.022103">76</text>
+</g>
+</g>
+<g id="L16f1-ytick_2">
+<g id="L16f1-line2d_21">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 201.34 
+L 499.935898 201.34 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="201.34"></use>
+</g>
+</g>
+<g id="L16f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 205.32877)" x="37.502148" y="205.32877">78</text>
+</g>
+</g>
+<g id="L16f1-ytick_3">
+<g id="L16f1-line2d_23">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 175.646667 
+L 499.935898 175.646667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="175.646667"></use>
+</g>
+</g>
+<g id="L16f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 179.635436)" x="37.502148" y="179.635436">80</text>
+</g>
+</g>
+<g id="L16f1-ytick_4">
+<g id="L16f1-line2d_25">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 149.953333 
+L 499.935898 149.953333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="149.953333"></use>
+</g>
+</g>
+<g id="L16f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 153.942103)" x="37.502148" y="153.942103">82</text>
+</g>
+</g>
+<g id="L16f1-ytick_5">
+<g id="L16f1-line2d_27">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 124.26 
+L 499.935898 124.26 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="124.26"></use>
+</g>
+</g>
+<g id="L16f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 128.24877)" x="37.502148" y="128.24877">84</text>
+</g>
+</g>
+<g id="L16f1-ytick_6">
+<g id="L16f1-line2d_29">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 98.566667 
+L 499.935898 98.566667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="98.566667"></use>
+</g>
+</g>
+<g id="L16f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 102.555436)" x="37.502148" y="102.555436">86</text>
+</g>
+</g>
+<g id="L16f1-ytick_7">
+<g id="L16f1-line2d_31">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 72.873333 
+L 499.935898 72.873333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="72.873333"></use>
+</g>
+</g>
+<g id="L16f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 76.862103)" x="37.502148" y="76.862103">88</text>
+</g>
+</g>
+<g id="L16f1-ytick_8">
+<g id="L16f1-line2d_33">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 47.18 
+L 499.935898 47.18 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="47.18"></use>
+</g>
+</g>
+<g id="L16f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 51.16877)" x="37.502148" y="51.16877">90</text>
+</g>
+</g>
+<g id="L16f1-ytick_9">
+<g id="L16f1-line2d_35">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 21.486667 
+L 499.935898 21.486667 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L16f1-m9ed2623053" y="21.486667"></use>
+</g>
+</g>
+<g id="L16f1-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 25.475436)" x="37.502148" y="25.475436">92</text>
+</g>
+</g>
+<g id="L16f1-text_20">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Fuel efficiency, % of LHV</text>
+</g>
+</g>
+<g id="L16f1-patch_3">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 239.88 
+L 98.08259 239.88 
+L 98.08259 8.64 
+L 44.502148 8.64 
+z
+" style="fill: #b03a2e; opacity: 0.1"></path>
+</g>
+<g id="L16f1-patch_4">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 124.87281 239.88 
+L 178.453251 239.88 
+L 178.453251 8.64 
+L 124.87281 8.64 
+z
+" style="fill: #0b5e6b; opacity: 0.08"></path>
+</g>
+<g id="L16f1-line2d_37">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 63.760024 
+L 48.329323 64.150265 
+L 52.156497 64.543258 
+L 55.983672 64.939033 
+L 59.810846 65.337618 
+L 63.63802 65.739045 
+L 67.465195 66.143342 
+L 71.292369 66.550543 
+L 75.119543 66.960677 
+L 78.946718 67.373776 
+L 82.773892 67.789873 
+L 86.601067 68.209001 
+L 90.428241 68.631193 
+L 94.255415 69.056482 
+L 98.08259 69.484903 
+L 101.909764 69.91649 
+L 105.736938 70.351279 
+L 109.564113 70.789305 
+L 113.391287 71.230606 
+L 117.218461 71.675216 
+L 121.045636 72.123175 
+L 124.87281 72.57452 
+L 128.699985 73.029289 
+L 132.527159 73.487522 
+L 136.354333 73.949258 
+L 140.181508 74.414537 
+L 144.008682 74.883402 
+L 147.835856 75.355892 
+L 151.663031 75.832051 
+L 155.490205 76.311921 
+L 159.31738 76.795546 
+L 163.144554 77.28297 
+L 166.971728 77.774238 
+L 170.798903 78.269396 
+L 174.626077 78.76849 
+L 178.453251 79.271567 
+L 182.280426 79.778675 
+L 186.1076 80.289863 
+L 189.934774 80.80518 
+L 193.761949 81.324676 
+L 197.589123 81.848403 
+L 201.416298 82.376412 
+L 205.243472 82.908756 
+L 209.070646 83.445489 
+L 212.897821 83.986665 
+L 216.724995 84.53234 
+L 220.552169 85.082569 
+L 224.379344 85.63741 
+L 228.206518 86.196922 
+L 232.033693 86.761164 
+L 235.860867 87.330195 
+L 239.688041 87.904078 
+L 243.515216 88.482874 
+L 247.34239 89.066646 
+L 251.169564 89.65546 
+L 254.996739 90.24938 
+L 258.823913 90.848475 
+L 262.651088 91.45281 
+L 266.478262 92.062456 
+L 270.305436 92.677483 
+L 274.132611 93.297962 
+L 277.959785 93.923966 
+L 281.786959 94.55557 
+L 285.614134 95.192849 
+L 289.441308 95.835879 
+L 293.268482 96.484739 
+L 297.095657 97.139508 
+L 300.922831 97.800268 
+L 304.750006 98.467101 
+L 308.57718 99.140092 
+L 312.404354 99.819325 
+L 316.231529 100.504889 
+L 320.058703 101.196871 
+L 323.885877 101.895364 
+L 327.713052 102.600458 
+L 331.540226 103.312249 
+L 335.367401 104.030831 
+L 339.194575 104.756303 
+L 343.021749 105.488764 
+L 346.848924 106.228316 
+L 350.676098 106.975062 
+L 354.503272 107.729107 
+L 358.330447 108.49056 
+L 362.157621 109.259529 
+L 365.984795 110.036127 
+L 369.81197 110.820468 
+L 373.639144 111.612668 
+L 377.466319 112.412845 
+L 381.293493 113.221122 
+L 385.120667 114.037621 
+L 388.947842 114.862469 
+L 392.775016 115.695794 
+L 396.60219 116.537728 
+L 400.429365 117.388405 
+L 404.256539 118.247962 
+L 408.083714 119.116538 
+L 411.910888 119.994276 
+L 415.738062 120.881322 
+L 419.565237 121.777825 
+L 423.392411 122.683937 
+L 427.219585 123.599813 
+L 431.04676 124.525611 
+L 434.873934 125.461495 
+L 438.701109 126.407629 
+L 442.528283 127.364183 
+L 446.355457 128.331331 
+L 450.182632 129.309248 
+L 454.009806 130.298116 
+L 457.83698 131.29812 
+L 461.664155 132.30945 
+L 465.491329 133.332298 
+L 469.318503 134.366862 
+L 473.145678 135.413345 
+L 476.972852 136.471954 
+L 480.800027 137.542902 
+L 484.627201 138.626404 
+L 488.454375 139.722684 
+L 492.28155 140.831968 
+L 496.108724 141.954489 
+L 499.935898 143.090487 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-line2d_38">
+<path clip-path="url(#L16f1-pefadc64abf)" d="M 44.502148 120.953642 
+L 48.329323 121.495976 
+L 52.156497 122.042135 
+L 55.983672 122.592159 
+L 59.810846 123.14609 
+L 63.63802 123.703968 
+L 67.465195 124.265838 
+L 71.292369 124.831741 
+L 75.119543 125.401721 
+L 78.946718 125.975822 
+L 82.773892 126.554089 
+L 86.601067 127.136568 
+L 90.428241 127.723305 
+L 94.255415 128.314347 
+L 98.08259 128.909741 
+L 101.909764 129.509536 
+L 105.736938 130.11378 
+L 109.564113 130.722524 
+L 113.391287 131.335817 
+L 117.218461 131.95371 
+L 121.045636 132.576257 
+L 124.87281 133.203509 
+L 128.699985 133.835521 
+L 132.527159 134.472346 
+L 136.354333 135.114039 
+L 140.181508 135.760658 
+L 144.008682 136.412258 
+L 147.835856 137.068897 
+L 151.663031 137.730634 
+L 155.490205 138.39753 
+L 159.31738 139.069643 
+L 163.144554 139.747037 
+L 166.971728 140.429772 
+L 170.798903 141.117913 
+L 174.626077 141.811525 
+L 178.453251 142.510671 
+L 182.280426 143.215421 
+L 186.1076 143.925839 
+L 189.934774 144.641997 
+L 193.761949 145.363962 
+L 197.589123 146.091807 
+L 201.416298 146.825603 
+L 205.243472 147.565423 
+L 209.070646 148.311343 
+L 212.897821 149.063437 
+L 216.724995 149.821784 
+L 220.552169 150.58646 
+L 224.379344 151.357546 
+L 228.206518 152.135123 
+L 232.033693 152.919273 
+L 235.860867 153.710079 
+L 239.688041 154.507627 
+L 243.515216 155.312004 
+L 247.34239 156.123296 
+L 251.169564 156.941595 
+L 254.996739 157.766991 
+L 258.823913 158.599577 
+L 262.651088 159.439447 
+L 266.478262 160.286697 
+L 270.305436 161.141425 
+L 274.132611 162.00373 
+L 277.959785 162.873714 
+L 281.786959 163.75148 
+L 285.614134 164.637132 
+L 289.441308 165.530778 
+L 293.268482 166.432525 
+L 297.095657 167.342485 
+L 300.922831 168.26077 
+L 304.750006 169.187496 
+L 308.57718 170.122778 
+L 312.404354 171.066737 
+L 316.231529 172.019493 
+L 320.058703 172.98117 
+L 323.885877 173.951893 
+L 327.713052 174.931792 
+L 331.540226 175.920997 
+L 335.367401 176.91964 
+L 339.194575 177.927859 
+L 343.021749 178.94579 
+L 346.848924 179.973575 
+L 350.676098 181.011359 
+L 354.503272 182.059287 
+L 358.330447 183.117509 
+L 362.157621 184.186177 
+L 365.984795 185.265447 
+L 369.81197 186.355478 
+L 373.639144 187.456431 
+L 377.466319 188.56847 
+L 381.293493 189.691766 
+L 385.120667 190.826488 
+L 388.947842 191.972813 
+L 392.775016 193.13092 
+L 396.60219 194.30099 
+L 400.429365 195.483211 
+L 404.256539 196.677772 
+L 408.083714 197.884868 
+L 411.910888 199.104696 
+L 415.738062 200.337461 
+L 419.565237 201.583368 
+L 423.392411 202.842629 
+L 427.219585 204.115459 
+L 431.04676 205.40208 
+L 434.873934 206.702716 
+L 438.701109 208.017597 
+L 442.528283 209.34696 
+L 446.355457 210.691045 
+L 450.182632 212.050097 
+L 454.009806 213.424368 
+L 457.83698 214.814115 
+L 461.664155 216.2196 
+L 465.491329 217.641094 
+L 469.318503 219.078871 
+L 473.145678 220.533211 
+L 476.972852 222.004404 
+L 480.800027 223.492744 
+L 484.627201 224.998532 
+L 488.454375 226.522077 
+L 492.28155 228.063695 
+L 496.108724 229.623709 
+L 499.935898 231.202451 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-patch_5">
+<path d="M 44.502148 239.88 
+L 44.502148 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-patch_6">
+<path d="M 44.502148 239.88 
+L 499.935898 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-text_21">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(54.711275 179.96949)">CO and</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(53.49276 190.771951)">unburnt</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(53.357057 201.574411)">fuel risk</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(43.002838 212.376872)">(curve omits</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(51.204088 223.179333)">this loss)</text>
+</g>
+<g id="L16f1-text_22">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(130.218421 212.377576)">usual gas</text>
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(137.980218 223.179333)">target</text>
+</g>
+<g id="L16f1-legend_1">
+<g id="L16f1-line2d_39">
+<path d="M 392.717773 22.393359 
+L 403.217773 22.393359 
+L 413.717773 22.393359 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-text_23">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 422.117773 26.068359)" x="422.117773" y="26.068359">Stack 300 °C</text>
+</g>
+<g id="L16f1-line2d_40">
+<path d="M 392.717773 38.14418 
+L 403.217773 38.14418 
+L 413.717773 38.14418 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f1-text_24">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 422.117773 41.81918)" x="422.117773" y="41.81918">Stack 400 °C</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L16f1-pefadc64abf">
+<rect height="231.24" width="455.43375" x="44.502148" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Fuel efficiency against flue-gas oxygen for a methane-fired heater, from equations (1) and (2), stack loss only.</figcaption></figure><p>At a cooler stack the penalty is smaller: the DOE's rule of thumb for boilers is 1 % of efficiency for each 15 % reduction in excess air <a class="cite" href="#ref-2">2</a>. This simple model holds the stack temperature fixed; in a real heater more air also lowers the flame temperature, so the radiant section absorbs a smaller share of the heat; Platvoet estimates that going from 15 % to 25 % excess air cuts radiant efficiency by about 5 % <a class="cite" href="#ref-6">6</a>.</p><p>So why not run at zero excess air? Because the flame is a mixing problem, not a textbook reaction. Some pockets of fuel always meet too little oxygen, and as the average air supply falls toward stoichiometric, those pockets leave unburned as carbon monoxide, hydrogen and soot. Every bit of unburned fuel is lost heat, and unburned fuel in a hot box is a hazard. The DOE tip sheet describes 2–3 % oxygen with only 10–50 parts per million (ppm) of combustibles as ideal for most systems <a class="cite" href="#ref-1">1</a>. The right oxygen level is the lowest at which a particular set of burners still burns completely, and it depends on burner design and condition <a class="cite" href="#ref-4">4</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://archive.nptel.ac.in/content/storage2/courses/113104058/lecture25/25_5.htm" rel="noopener noreferrer" target="_blank" title="Lecture 25: Design of stack — Natural draft (Module 3, Transport phenomena in furnaces). How the density difference between hot flue gas and outside air creates draft in a stack.">Natural draft</a><span class="b-src">NPTEL</span></aside><p>Now the third piece, the one the puzzle turns on. The firebox is under draft, so air enters wherever there is a gap: peepholes, header boxes, tube penetrations, the joints of a tired casing. That tramp air mixes with the flue gas after the flames, so it carries off heat exactly like excess air but does nothing for combustion. Any analyser downstream of a leak counts it. A balance on oxygen between a point before the leaks, such as the arch, and a point after them, such as the stack, gives the leak directly:</p><aside class="gloss eqnote">Air-leak Balance</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mtext>stack</mtext></msub><mo>−</mo><msub><mi>y</mi><mtext>arch</mtext></msub></mrow><mrow><mn>20.9</mn><mo>−</mo><msub><mi>y</mi><mtext>stack</mtext></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{y_{\text{stack}} - y_{\text{arch}}}{20.9 - y_{\text{stack}}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stack</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stack</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">arch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> = </span><span class="w-def">air leaking in between the two analysers, as a fraction of the dry flue gas leaving the firebox</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mtext>arch</mtext></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>y</mi><mtext>stack</mtext></msub></mrow><annotation encoding="application/x-tex">y_{\text{arch}},\ y_{\text{stack}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">arch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stack</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">dry oxygen readings at the arch and at the stack</span><span class="w-unit">, % by volume</span>.</div></div></div><p>How big is it? If the stack reads 4 % and the leaked air equals 10 % of the dry firebox flue gas, the gas leaving the burners carries only about 2.3 % oxygen. With 20 % leaked air it carries about 0.6 %, and the burners are close to running out of air while the stack still looks comfortable.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.917148 281.520898" width="511.917148pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-13T03:16:54.739036</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L16f2-figure_1">
+<g id="L16f2-patch_1">
+<path d="M 0 281.520898 
+L 511.917148 281.520898 
+L 511.917148 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L16f2-axes_1">
+<g id="L16f2-patch_2">
+<path d="M 37.821523 239.88 
+L 496.596523 239.88 
+L 496.596523 8.64 
+L 37.821523 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L16f2-matplotlib.axis_1">
+<g id="L16f2-xtick_1">
+<g id="L16f2-line2d_1">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 239.88 
+L 37.821523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L16f2-mb127bd3bde" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 37.821523 254.857539)" x="37.821523" y="254.857539">0</text>
+</g>
+</g>
+<g id="L16f2-xtick_2">
+<g id="L16f2-line2d_3">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 114.284023 239.88 
+L 114.284023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="114.284023" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 114.284023 254.857539)" x="114.284023" y="254.857539">5</text>
+</g>
+</g>
+<g id="L16f2-xtick_3">
+<g id="L16f2-line2d_5">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 190.746523 239.88 
+L 190.746523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="190.746523" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 190.746523 254.857539)" x="190.746523" y="254.857539">10</text>
+</g>
+</g>
+<g id="L16f2-xtick_4">
+<g id="L16f2-line2d_7">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 267.209023 239.88 
+L 267.209023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="267.209023" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 267.209023 254.857539)" x="267.209023" y="254.857539">15</text>
+</g>
+</g>
+<g id="L16f2-xtick_5">
+<g id="L16f2-line2d_9">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 343.671523 239.88 
+L 343.671523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="343.671523" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 343.671523 254.857539)" x="343.671523" y="254.857539">20</text>
+</g>
+</g>
+<g id="L16f2-xtick_6">
+<g id="L16f2-line2d_11">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 420.134023 239.88 
+L 420.134023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="420.134023" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 420.134023 254.857539)" x="420.134023" y="254.857539">25</text>
+</g>
+</g>
+<g id="L16f2-xtick_7">
+<g id="L16f2-line2d_13">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 496.596523 239.88 
+L 496.596523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.596523" xlink:href="#L16f2-mb127bd3bde" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.596523 254.857539)" x="496.596523" y="254.857539">30</text>
+</g>
+</g>
+<g id="L16f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 267.209023 270.118203)" x="267.209023" y="270.118203">Air leaking in above the burners, % of firebox flue gas</text>
+</g>
+</g>
+<g id="L16f2-matplotlib.axis_2">
+<g id="L16f2-ytick_1">
+<g id="L16f2-line2d_15">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 239.88 
+L 496.596523 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L16f2-m512a78a781" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="239.88"></use>
+</g>
+</g>
+<g id="L16f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 243.86877)" x="30.821523" y="243.86877">0</text>
+</g>
+</g>
+<g id="L16f2-ytick_2">
+<g id="L16f2-line2d_17">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 195.410769 
+L 496.596523 195.410769 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="195.410769"></use>
+</g>
+</g>
+<g id="L16f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 199.399539)" x="30.821523" y="199.399539">1</text>
+</g>
+</g>
+<g id="L16f2-ytick_3">
+<g id="L16f2-line2d_19">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 150.941538 
+L 496.596523 150.941538 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="150.941538"></use>
+</g>
+</g>
+<g id="L16f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 154.930308)" x="30.821523" y="154.930308">2</text>
+</g>
+</g>
+<g id="L16f2-ytick_4">
+<g id="L16f2-line2d_21">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 106.472308 
+L 496.596523 106.472308 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="106.472308"></use>
+</g>
+</g>
+<g id="L16f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 110.461077)" x="30.821523" y="110.461077">3</text>
+</g>
+</g>
+<g id="L16f2-ytick_5">
+<g id="L16f2-line2d_23">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 62.003077 
+L 496.596523 62.003077 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="62.003077"></use>
+</g>
+</g>
+<g id="L16f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 65.991846)" x="30.821523" y="65.991846">4</text>
+</g>
+</g>
+<g id="L16f2-ytick_6">
+<g id="L16f2-line2d_25">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 17.533846 
+L 496.596523 17.533846 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L16f2-m512a78a781" y="17.533846"></use>
+</g>
+</g>
+<g id="L16f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 21.522616)" x="30.821523" y="21.522616">5</text>
+</g>
+</g>
+<g id="L16f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Oxygen leaving the burners, % dry</text>
+</g>
+</g>
+<g id="L16f2-patch_3">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 239.88 
+L 496.596523 239.88 
+L 496.596523 173.176154 
+L 37.821523 173.176154 
+z
+" style="fill: #b03a2e; opacity: 0.1"></path>
+</g>
+<g id="L16f2-line2d_27">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 106.472308 
+L 42.455614 108.884427 
+L 47.089705 111.296545 
+L 51.723796 113.708664 
+L 56.357887 116.120783 
+L 60.991978 118.532902 
+L 65.626069 120.945021 
+L 70.26016 123.35714 
+L 74.894251 125.769259 
+L 79.528342 128.181378 
+L 84.162433 130.593497 
+L 88.796523 133.005615 
+L 93.430614 135.417734 
+L 98.064705 137.829853 
+L 102.698796 140.241972 
+L 107.332887 142.654091 
+L 111.966978 145.06621 
+L 116.601069 147.478329 
+L 121.23516 149.890448 
+L 125.869251 152.302566 
+L 130.503342 154.714685 
+L 135.137433 157.126804 
+L 139.771523 159.538923 
+L 144.405614 161.951042 
+L 149.039705 164.363161 
+L 153.673796 166.77528 
+L 158.307887 169.187399 
+L 162.941978 171.599517 
+L 167.576069 174.011636 
+L 172.21016 176.423755 
+L 176.844251 178.835874 
+L 181.478342 181.247993 
+L 186.112433 183.660112 
+L 190.746523 186.072231 
+L 195.380614 188.48435 
+L 200.014705 190.896469 
+L 204.648796 193.308587 
+L 209.282887 195.720706 
+L 213.916978 198.132825 
+L 218.551069 200.544944 
+L 223.18516 202.957063 
+L 227.819251 205.369182 
+L 232.453342 207.781301 
+L 237.087433 210.19342 
+L 241.721523 212.605538 
+L 246.355614 215.017657 
+L 250.989705 217.429776 
+L 255.623796 219.841895 
+L 260.257887 222.254014 
+L 264.891978 224.666133 
+L 269.526069 227.078252 
+L 274.16016 229.490371 
+L 278.794251 231.90249 
+L 283.428342 234.314608 
+L 288.062433 236.726727 
+L 292.696523 239.138846 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_28">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 62.003077 
+L 42.455614 64.280441 
+L 47.089705 66.557804 
+L 51.723796 68.835168 
+L 56.357887 71.112531 
+L 60.991978 73.389895 
+L 65.626069 75.667259 
+L 70.26016 77.944622 
+L 74.894251 80.221986 
+L 79.528342 82.49935 
+L 84.162433 84.776713 
+L 88.796523 87.054077 
+L 93.430614 89.331441 
+L 98.064705 91.608804 
+L 102.698796 93.886168 
+L 107.332887 96.163531 
+L 111.966978 98.440895 
+L 116.601069 100.718259 
+L 121.23516 102.995622 
+L 125.869251 105.272986 
+L 130.503342 107.55035 
+L 135.137433 109.827713 
+L 139.771523 112.105077 
+L 144.405614 114.382441 
+L 149.039705 116.659804 
+L 153.673796 118.937168 
+L 158.307887 121.214531 
+L 162.941978 123.491895 
+L 167.576069 125.769259 
+L 172.21016 128.046622 
+L 176.844251 130.323986 
+L 181.478342 132.60135 
+L 186.112433 134.878713 
+L 190.746523 137.156077 
+L 195.380614 139.433441 
+L 200.014705 141.710804 
+L 204.648796 143.988168 
+L 209.282887 146.265531 
+L 213.916978 148.542895 
+L 218.551069 150.820259 
+L 223.18516 153.097622 
+L 227.819251 155.374986 
+L 232.453342 157.65235 
+L 237.087433 159.929713 
+L 241.721523 162.207077 
+L 246.355614 164.484441 
+L 250.989705 166.761804 
+L 255.623796 169.039168 
+L 260.257887 171.316531 
+L 264.891978 173.593895 
+L 269.526069 175.871259 
+L 274.16016 178.148622 
+L 278.794251 180.425986 
+L 283.428342 182.70335 
+L 288.062433 184.980713 
+L 292.696523 187.258077 
+L 297.330614 189.535441 
+L 301.964705 191.812804 
+L 306.598796 194.090168 
+L 311.232887 196.367531 
+L 315.866978 198.644895 
+L 320.501069 200.922259 
+L 325.13516 203.199622 
+L 329.769251 205.476986 
+L 334.403342 207.75435 
+L 339.037433 210.031713 
+L 343.671523 212.309077 
+L 348.305614 214.586441 
+L 352.939705 216.863804 
+L 357.573796 219.141168 
+L 362.207887 221.418531 
+L 366.841978 223.695895 
+L 371.476069 225.973259 
+L 376.11016 228.250622 
+L 380.744251 230.527986 
+L 385.378342 232.80535 
+L 390.012433 235.082713 
+L 394.646523 237.360077 
+L 399.280614 239.637441 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-line2d_29">
+<path clip-path="url(#L16f2-pbb7a02efc5)" d="M 37.821523 17.533846 
+L 42.455614 19.676455 
+L 47.089705 21.819063 
+L 51.723796 23.961671 
+L 56.357887 26.10428 
+L 60.991978 28.246888 
+L 65.626069 30.389497 
+L 70.26016 32.532105 
+L 74.894251 34.674713 
+L 79.528342 36.817322 
+L 84.162433 38.95993 
+L 88.796523 41.102538 
+L 93.430614 43.245147 
+L 98.064705 45.387755 
+L 102.698796 47.530364 
+L 107.332887 49.672972 
+L 111.966978 51.81558 
+L 116.601069 53.958189 
+L 121.23516 56.100797 
+L 125.869251 58.243406 
+L 130.503342 60.386014 
+L 135.137433 62.528622 
+L 139.771523 64.671231 
+L 144.405614 66.813839 
+L 149.039705 68.956448 
+L 153.673796 71.099056 
+L 158.307887 73.241664 
+L 162.941978 75.384273 
+L 167.576069 77.526881 
+L 172.21016 79.66949 
+L 176.844251 81.812098 
+L 181.478342 83.954706 
+L 186.112433 86.097315 
+L 190.746523 88.239923 
+L 195.380614 90.382531 
+L 200.014705 92.52514 
+L 204.648796 94.667748 
+L 209.282887 96.810357 
+L 213.916978 98.952965 
+L 218.551069 101.095573 
+L 223.18516 103.238182 
+L 227.819251 105.38079 
+L 232.453342 107.523399 
+L 237.087433 109.666007 
+L 241.721523 111.808615 
+L 246.355614 113.951224 
+L 250.989705 116.093832 
+L 255.623796 118.236441 
+L 260.257887 120.379049 
+L 264.891978 122.521657 
+L 269.526069 124.664266 
+L 274.16016 126.806874 
+L 278.794251 128.949483 
+L 283.428342 131.092091 
+L 288.062433 133.234699 
+L 292.696523 135.377308 
+L 297.330614 137.519916 
+L 301.964705 139.662524 
+L 306.598796 141.805133 
+L 311.232887 143.947741 
+L 315.866978 146.09035 
+L 320.501069 148.232958 
+L 325.13516 150.375566 
+L 329.769251 152.518175 
+L 334.403342 154.660783 
+L 339.037433 156.803392 
+L 343.671523 158.946 
+L 348.305614 161.088608 
+L 352.939705 163.231217 
+L 357.573796 165.373825 
+L 362.207887 167.516434 
+L 366.841978 169.659042 
+L 371.476069 171.80165 
+L 376.11016 173.944259 
+L 380.744251 176.086867 
+L 385.378342 178.229476 
+L 390.012433 180.372084 
+L 394.646523 182.514692 
+L 399.280614 184.657301 
+L 403.914705 186.799909 
+L 408.548796 188.942517 
+L 413.182887 191.085126 
+L 417.816978 193.227734 
+L 422.451069 195.370343 
+L 427.08516 197.512951 
+L 431.719251 199.655559 
+L 436.353342 201.798168 
+L 440.987433 203.940776 
+L 445.621523 206.083385 
+L 450.255614 208.225993 
+L 454.889705 210.368601 
+L 459.523796 212.51121 
+L 464.157887 214.653818 
+L 468.791978 216.796427 
+L 473.426069 218.939035 
+L 478.06016 221.081643 
+L 482.694251 223.224252 
+L 487.328342 225.36686 
+L 491.962433 227.509469 
+L 496.596523 229.652077 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-patch_4">
+<path d="M 37.821523 239.88 
+L 37.821523 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-patch_5">
+<path d="M 37.821523 239.88 
+L 496.596523 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-text_16">
+<text style="font-size: 9px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 481.304023 213.198462)" x="481.304023" y="213.198462">burners near fuel-rich</text>
+</g>
+<g id="L16f2-legend_1">
+<g id="L16f2-line2d_30">
+<path d="M 372.891758 22.393359 
+L 383.391758 22.393359 
+L 393.891758 22.393359 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 402.291758 26.068359)" x="402.291758" y="26.068359">Stack reads 3 %</text>
+</g>
+<g id="L16f2-line2d_31">
+<path d="M 372.891758 38.14418 
+L 383.391758 38.14418 
+L 393.891758 38.14418 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 402.291758 41.81918)" x="402.291758" y="41.81918">Stack reads 4 %</text>
+</g>
+<g id="L16f2-line2d_32">
+<path d="M 372.891758 53.895 
+L 383.391758 53.895 
+L 393.891758 53.895 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L16f2-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 402.291758 57.57)" x="402.291758" y="57.57">Stack reads 5 %</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L16f2-pbb7a02efc5">
+<rect height="231.24" width="458.775" x="37.821523" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Oxygen leaving the burners for a given stack reading, as air leaks in above the flames (equation 3).</figcaption></figure><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><p>Return to H-101 with the data an engineer would gather before touching a register. All values are illustrative, chosen to be typical of a natural-draft gas-fired heater, not taken from any real plant.</p><strong>Basis &amp; Assumptions</strong><ul><li>Fuel: natural gas, treated as pure methane (LHV 802 kJ/mol). Air at 35 °C, dry, 20.9 % oxygen.</li><li>Absorbed duty 30 MW, constant. Stack temperature 400 °C, held constant in both states (conservative; it normally falls a little when the air falls).</li><li>Before: AI-101 at the arch reads 3.5 % dry oxygen; AI-102 at the stack reads 6.0 %.</li><li>After: leaks at peepholes and header boxes sealed, then registers trimmed to an arch reading of 3.0 % and a stack reading of 3.6 %.</li><li>8,400 operating hours a year; fuel valued at an illustrative 3 US$/MMBtu.</li></ul><div class="table-wrap"><table class="data"><tr><th>Quantity</th><th>Before</th><th>After</th></tr><tr><td>Arch O2, % dry (AI-101)</td><td>3.5</td><td>3.0</td></tr><tr><td>Stack O2, % dry (AI-102)</td><td>6.0</td><td>3.6</td></tr><tr><td>Excess air through the burners, %</td><td>18.0</td><td>15.0</td></tr><tr><td>Total air leaving the stack, % excess</td><td>36.1</td><td>18.6</td></tr><tr><td>Leaked air, % of dry firebox flue gas (eq. 3)</td><td>16.8</td><td>3.5</td></tr><tr><td>Leaked air, share of all air entering, %</td><td>13.3</td><td>3.1</td></tr><tr><td>Fuel efficiency, % of LHV (eq. 2)</td><td>79.8</td><td>82.1</td></tr><tr><td>Fuel fired, MW</td><td>37.6</td><td>36.5</td></tr></table></div><p>The first thing the table shows is that, before any change, the burners were already near the right air. Burner excess air was 18 %, close to the 15 % that the American Petroleum Institute's burner practice (API 535) recommends for gas-fired process heaters <a class="cite" href="#ref-6">6</a>. Almost all of the waste the stack analyser reported was tramp air, about one seventh of all the air entering the heater, picked up above the flames.</p><p>That explains the puzzle. Closing the registers took air away from the burners, the one place that had none to spare, and left the leaks untouched; in fact a tighter register raises the draft and pulls more air through the leaks <a class="cite" href="#ref-4">4</a>. If the leaked air stays at 16.8 % of the dry firebox flue gas, bringing the stack down to 3.5 % leaves only about 0.6 % oxygen at the burners, roughly 2.6 % excess air. That is close to fuel-rich, which is exactly what the long flames, the carbon monoxide and the sagging outlet temperature were saying.</p><aside class="box result"><div class="box-label">Result</div><p>Sealing the leaks and trimming to 3.0 % at the arch saves about 1.05 MW of fuel, 2.8 % of firing: about 31,600 GJ a year, around 90,000 US$ a year at the illustrative fuel price, and about 1,700 t of CO2 a year. The saving comes from stopping air that never reached a flame, not from starving the burners.</p></aside><p>The stack reading is the right number for the energy bill, because it counts all the air that is heated. The arch reading is the right number for combustion, because it is what the burners received. Tune on the second; audit on the first.</p><h2 id="measurement-and-data"><span class="secno">§ 5</span><span class="sectitle">Measurement and Data</span></h2><aside class="gloss"><b>wet basis</b> An analyser reading taken with the water vapour still in the flue gas, which gives a lower oxygen percentage than the same gas measured dry.</aside><aside class="brush"><b>Sharpen</b><a href="https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_2/backbone/guidedtour_2_4_3.html" rel="noopener noreferrer" target="_blank" title="2.4.3 Nernst's Equation (Electronic Materials guided tour). Derives the Nernst voltage that zirconia oxygen sensors rely on, with the ZrO2 sensor as the worked example.">Zirconia oxygen sensor</a><span class="b-src">Kiel University</span></aside><p>Oxygen in fired heaters is usually measured with a zirconia probe: a ceramic cell, heated to several hundred degrees, that produces a voltage set by the ratio of oxygen pressure in the flue gas to that in a reference air. The cell sits in the hot gas, so it measures oxygen with the water vapour still present, a wet basis. Extractive analysers that cool and dry a sample report a dry basis. For natural gas the difference is not small: 3.0 % dry is about 2.5 % wet, and 6.0 % dry is about 5.1 % wet. A target copied from a design sheet on one basis and applied to an analyser on the other will be wrong by half a point or more. Always confirm which basis a target and an instrument use.</p><p>Location matters as much as basis. Lieberman recommends measuring oxygen in the firebox below the bottom row of convection tubes, because a stack analyser downstream of leaky convection casing reads high <a class="cite" href="#ref-4">4</a>. Many heaters have only a stack analyser. Where both exist, the gap between them is the leak, by equation (3). A gap of more than about half a point to one point of oxygen is worth a walk-down; this threshold is a practical judgment, not a code value.</p><p>Oxygen alone is not enough. High levels of carbon monoxide and hydrogen in fuel-rich gas can mask the true oxygen concentration at a zirconia probe <a class="cite" href="#ref-3">3</a>. A combustibles or carbon monoxide measurement at the arch shows what oxygen cannot: whether the fuel is burning out. The DOE figure of 10–50 ppm of combustibles at 2–3 % oxygen is a reasonable picture of healthy firing for most gas burners <a class="cite" href="#ref-1">1</a>. Combustion-tuning guides find each heater's own minimum by holding the air steady, slowly adding fuel until carbon monoxide begins to rise, and then setting the operating oxygen a safe margin above that point <a class="cite" href="#ref-9">9</a><span class="cite-sep">,</span><a class="cite" href="#ref-10">10</a>. Lieberman, from a different angle, holds the fuel fixed and finds the oxygen that gives the highest outlet temperature <a class="cite" href="#ref-4">4</a>.</p><aside class="brush"><b>Sharpen</b><a href="L07.html" title="Lesson 07: Plant Data Reconciliation. An earlier lesson on testing a suspect instrument against the balances around it.">Checking measurements</a><span class="b-src">ChE Mētis</span></aside><p>Read the trend, not the snapshot. Stack oxygen creeping up at constant firing, with the arch steady, points to growing leaks. Arch oxygen falling through a hot afternoon with the registers untouched points to the air itself: higher ambient temperature and humidity, or lower barometric pressure, put less oxygen into each cubic metre of air the registers pass <a class="cite" href="#ref-5">5</a>. An oxygen reading that does not move when the registers move points to a fouled or failed probe; cross-check it against the other analyser or a portable one before trusting it.</p><h2 id="hazard-view"><span class="secno">§ 6</span><span class="sectitle">Hazard View</span></h2><aside class="gloss"><b>flooding</b> Operation of a fired heater with insufficient combustion air, so that unburned fuel or combustibles collect in the firebox or flue gas; also called bogging or stalling.</aside><p>The worst outcome in a fired heater is not wasted fuel; it is a fuel-rich firebox. API 535 calls this flooding: operation with insufficient combustion air, so that unburned fuel or combustibles collect in the firebox or flue gas <a class="cite" href="#ref-5">5</a>. Operators also call it stalling, smothering or, at Bahrain's Bapco refinery, bogging <a class="cite" href="#ref-8">8</a>.</p><p>Fuel-rich operation can feed itself through the temperature controller. As air runs short, part of the fuel no longer burns, so less heat reaches the tubes and the coil outlet temperature falls. The controller responds by adding fuel, which makes the shortage worse; Lieberman describes the sequence as more fuel, more carbon monoxide, and a further drop in outlet temperature <a class="cite" href="#ref-4">4</a>. The heater fills with fuel that has not burned. The field signs are long, yellow, smoky flames, a hazy firebox, carbon monoxide or combustibles rising at the arch, oxygen falling toward zero, flames or afterburning in the convection section, and pulsing firebox pressure that operators describe as huffing or panting <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>.</p><aside class="brush"><b>Sharpen</b><a href="L04.html" title="Lesson 04: Thermal Runaway in Semi-Batch Reactors. An earlier lesson on how unreacted material builds up and then releases its energy all at once.">Accumulation hazards</a><span class="b-src">ChE Mētis</span></aside><p>The danger comes when air returns. Unburned fuel that accumulates in a hot box needs only oxygen to ignite. If an operator responds to low oxygen by opening registers or the stack damper quickly, the accumulated fuel can burn all at once. Lieberman reports that a sudden increase in air has caused heater explosions with fatalities, and his rule is to switch the fuel controller to manual and reduce the fuel first, and only then increase air <a class="cite" href="#ref-4">4</a>. The same logic appears in boiler tuning guidance: if excess air is low and combustibles are high, cut fuel to restore the margin <a class="cite" href="#ref-9">9</a>.</p><p>The safeguards and their weak points:</p><ul><li>Oxygen and combustibles analysers detect the condition only if they are in the right place, on the right basis and working; tramp air that bypasses the burners can give an analyser in the firebox or stack an adequate oxygen reading while the burners are unstable <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>.</li><li>Operator response is the main barrier, and it is counterintuitive: low oxygen seems to call for more air. Bapco's 2016 bogging incident in a crude heater was not recognised in time, could not be controlled and was ended with a manual trip; Bapco then issued a refinery-wide procedure to identify, prevent and handle fuel-rich conditions across its 45 heaters <a class="cite" href="#ref-8">8</a>.</li><li>Start-up, when air and fuel are changing fast, is when most fired-heater incidents of all kinds occur: an informal survey cited by Baukal and co-authors put it at about three-quarters <a class="cite" href="#ref-5">5</a>.</li><li>Severity varies. Marszal argues that many fuel-rich events end as flash fires that damage dampers and registers rather than as structural explosions, so the hazard is credible but often overstated in simple risk assessments; the remedy he stresses is operators trained to cut fuel when oxygen is low (see Further Reading).</li></ul><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p>What you see on the control system: stack oxygen well above 3 % with burners that look healthy (leaks, too much air, or both); a gap between arch and stack oxygen; oxygen that drifts through the day with no register changes; carbon monoxide at the arch rising while oxygen falls; and the coil outlet temperature falling while the fuel valve opens, which is the signature of a heater running short of air, not short of fuel.</p><p>What you see on a walk-down: flame shape and colour through the peepholes (short, crisp, blue-to-light-orange flames are healthy; long, lazy, yellow or smoky flames that lick the tubes are not); open or broken peephole covers, gaps around tube penetrations and header boxes, and missing insulation or warped casing panels; burner register positions, which often differ burner to burner; and the draft gauge at the arch.</p><p>What to check first:</p><ol><li>Are the arch and stack analysers both working, and on which basis do they read? Compare with a portable analyser before acting on a surprising number.</li><li>Is there carbon monoxide or combustibles at the arch? If yes, the burners need air, whatever the stack says.</li><li>What is the draft at the arch? Heaters are typically held at a small suction of about 0.05–0.15 inches of water column at the firebox exit, roughly 12–37 Pa or 1.3–3.8 mm of water <a class="cite" href="#ref-7">7</a>. Too little suction risks hot gas leaking out of the casing; too much pulls in more tramp air. The suction grows toward the floor, about 0.01 inches of water per foot of firebox height, so the arch is where the margin is smallest <a class="cite" href="#ref-7">7</a>.</li><li>What is the arch-to-stack oxygen gap? Use equation (3) to size the leak.</li></ol><p>Common misdiagnoses:</p><ul><li>High stack oxygen read as "too much burner air", when the burners are fine and the casing leaks. Closing registers then makes the burners worse.</li><li>A falling outlet temperature read as a need for more fuel, when the heater is short of air.</li><li>A low oxygen reading answered by opening registers wide and fast, when the safe first step is to cut fuel.</li></ul><aside class="gloss"><b>carbon monoxide breakthrough test</b> A tuning test that reduces air, or adds fuel at fixed air, until carbon monoxide starts to rise sharply, to find a burner's minimum workable oxygen.</aside><p>Practical rules an engineer acts on: for gas firing, aim for about 15 % excess air at the burners, roughly 3 % dry oxygen at the arch, which Platvoet attributes to API 535; 20–25 % is common for liquid fuels to avoid soot <a class="cite" href="#ref-6">6</a>; heaters with good burners and tight air control can run lower. Set the final target from a carbon monoxide breakthrough test on that heater, plus a margin, and recheck it periodically because the best point drifts with burner condition and with the weather <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>. Fix leaks before trimming registers. When oxygen is low and carbon monoxide high, cut fuel first.</p><p>Scenario. A gas-fired heater on an Arabian Gulf site runs well on a cool morning at 3.0 % arch oxygen (15 % excess air) with the registers set by hand. By mid-afternoon, with the air at about 45 °C and humid, the arch oxygen has fallen to 1.2 %, carbon monoxide at the arch has climbed from near zero to several hundred ppm, the stack still reads 3.5 %, and the outlet temperature controller has opened the fuel valve by a few percent. No one has touched the registers. You do not know whether the arch probe is drifting.</p><aside class="gloss"><b>oxygen trim control</b> Automatic adjustment of combustion air to hold a measured flue-gas oxygen setpoint as firing rate and weather change.</aside><ol><li>Treat the carbon monoxide as real until proven otherwise; two independent signs (rising carbon monoxide and the controller adding fuel to hold temperature) agree that the burners are short of air.</li><li>Check the physics. Each cubic metre of humid 45 °C air carries about 12 % less oxygen than a cubic metre of drier 20 °C air (illustrative: 4.8 kPa against 0.7 kPa of water vapour). If the registers passed the same volume, the morning's 15 % excess air would fall to under 2 %. The draft also changes with ambient temperature, so the real loss is not exactly this, but the direction and size match what the analysers show.</li><li>Act on fuel first: put the temperature controller in manual and reduce fuel a few percent. If the firebox was running short of air, the outlet temperature may even rise as the remaining fuel burns completely. Watch carbon monoxide fall and oxygen recover.</li><li>Then add air in small steps at the registers, one burner at a time, and confirm the arch oxygen rises without a jump in firebox pressure.</li><li>Afterwards, confirm the arch probe against a portable analyser, and set the register positions for the hottest part of the day, or move the heater onto oxygen trim control, rather than setting them in the cool of the morning.</li></ol><p>The decision weighs a known cost against an uncertain hazard. Running half a point to a point of oxygen higher in summer costs roughly half to one percent of fuel; drifting into a fuel-rich firebox risks a trip, damaged tubes and, at worst, an explosion. Margin plus a combustibles measurement is the cheap insurance.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>The stack analyser counts every molecule of air; the burners use only some of them.</strong> Air that leaks in above the flames dilutes the flue gas and raises the stack oxygen without helping combustion.</li><li><strong>Excess air costs fuel but buys safety margin.</strong> At a 400 °C stack, each point of flue-gas oxygen costs roughly 1 % of fuel, but cutting below a burner's own minimum turns fuel into carbon monoxide and risk.</li><li><strong>Tune on the arch, audit on the stack.</strong> The firebox oxygen and carbon monoxide show what the burners receive; the gap to the stack reading sizes the leaks.</li><li><strong>Fix leaks before trimming registers.</strong> Closing registers on a leaky heater starves the burners and increases the draft that pulls in more tramp air.</li><li><strong>When oxygen is low and carbon monoxide high, cut fuel before adding air.</strong> Fuel that has accumulated in a hot firebox needs only a sudden rush of air to ignite at once.</li></ul><h2 id="challenge"><span class="secno">§ 9</span><span class="sectitle">Challenge</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>A natural-draft gas heater shows: arch oxygen 1.5 % dry and falling, carbon monoxide at the arch 600 ppm and rising, stack oxygen 4.5 % dry and steady, and the outlet temperature controller opening the fuel valve. The board operator proposes opening all burner registers fully to get the oxygen up. (a) Using the air-leak balance, estimate how much air is leaking in between the arch and the stack, as a percentage of the firebox flue gas. (b) What would you do in the next five minutes, in what order, and why not the operator's proposal? (c) Once the heater is stable, what oxygen target and measurement location would you set, and what would you fix first? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] U.S. Department of Energy, Office of Industrial Technologies. Check Burner Air to Fuel Ratios. Process Heating Tip Sheet #2, DOE/GO-102002-1552, May 2002. <a href="https://www.nrel.gov/docs/fy02osti/31757.pdf" target="_blank" rel="noopener noreferrer">https://www.nrel.gov/docs/fy02osti/31757.pdf</a></p><p id="ref-2">[2] U.S. Department of Energy, Industrial Technologies Program. Improve Your Boiler's Combustion Efficiency. Steam Tip Sheet #4, DOE/GO-102006-2251, January 2006. <a href="https://www.nrel.gov/docs/fy06osti/39308.pdf" target="_blank" rel="noopener noreferrer">https://www.nrel.gov/docs/fy06osti/39308.pdf</a></p><p id="ref-3">[3] Yokogawa. Improving Fired Heater Performance (vendor article). <a href="https://www.yokogawa.com/us/library/resources/media-publications/improving-fired-heater-performance" target="_blank" rel="noopener noreferrer">https://www.yokogawa.com/us/library/resources/media-publications/improving-fired-heater-performance</a></p><p id="ref-4">[4] Lieberman, N. P. Understanding control hazards in fired-heater operations. Oil &amp; Gas Journal, 2 July 2018. <a href="https://ogj.com/refining-processing/article/17232466/understanding-control-hazards-in-firedheater-operations" target="_blank" rel="noopener noreferrer">https://ogj.com/refining-processing/article/17232466/understanding-control-hazards-in-firedheater-operations</a></p><p id="ref-5">[5] Baukal, C., Pappe, M., Johnson, B., Weimer, B., McGuire, J., Basquez, D. The hazards of fired heater flooding. Digital Refining, November 2020. <a href="https://www.digitalrefining.com/article/1002511/185" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1002511/185</a></p><p id="ref-6">[6] Platvoet, E. When excess air becomes too much. Digital Refining, July 2020. <a href="https://digitalrefining.com/article/1002473/when-excess-air-becomes-too-much" target="_blank" rel="noopener noreferrer">https://digitalrefining.com/article/1002473/when-excess-air-becomes-too-much</a></p><p id="ref-7">[7] XRG Technologies. Ten easy hacks for heater and combustion engineers. Digital Refining. <a href="https://www.digitalrefining.com/article/1002920/ten-easy-hacks-for-heater-and-combustion-engineers" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1002920/ten-easy-hacks-for-heater-and-combustion-engineers</a></p><p id="ref-8">[8] Jimenez Mogrezutt, E. Fired Heaters Hazards of Operating with Fuel-Rich Firebox: Experience Shared and Lessons Learned. 2017 CCPS Middle East Process Safety Conference, AIChE. <a href="https://proceedings.aiche.org/ccps/conferences/ccps-middle-east-conference-on-process-safety/2017/proceeding/paper/fired-heaters-hazards-operating-fuel-rich-firebox-experience-shared-and-lessons-learned" target="_blank" rel="noopener noreferrer">https://proceedings.aiche.org/ccps/conferences/ccps-middle-east-conference-on-process-safety/2017/proceeding/paper/fired-heaters-hazards-operating-fuel-rich-firebox-experience-shared-and-lessons-learned</a></p><p id="ref-9">[9] Harrell, G. Boiler Tune-Up Guide for Natural Gas and Light Fuel Oil Operation. Energy Management Services, n.d.; hosted by the U.S. EPA. <a href="https://19january2021snapshot.epa.gov/sites/static/files/2016-09/documents/boiler_tune-up_guide-v1.pdf" target="_blank" rel="noopener noreferrer">https://19january2021snapshot.epa.gov/sites/static/files/2016-09/documents/boiler_tune-up_guide-v1.pdf</a></p><p id="ref-10">[10] Digital Refining Q&amp;A. What is the optimum level of excess air in a natural draft heater? April–May 2021. <a href="https://digitalrefining.com/qanda/16" target="_blank" rel="noopener noreferrer">https://digitalrefining.com/qanda/16</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>Marszal, E. Fuel Rich Firebox Explosions. Kenexis, 2014. A risk analyst's view of how severe fuel-rich events usually are, and why trained operator response matters more than extra trips. <a href="https://www.kenexis.com/?p=849" target="_blank" rel="noopener noreferrer">https://www.kenexis.com/?p=849</a></li><li>U.S. DOE. Improving Process Heating System Performance: A Sourcebook for Industry, Third Edition, 2015. The broad picture of furnace losses, excess air and pressure control across industries. <a href="https://www.energy.gov/sites/prod/files/2016/04/f30/Improving%20Process%20Heating%20System%20Performance%20A%20Sourcebook%20for%20Industry%20Third%20Edition_0.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/prod/files/2016/04/f30/Improving%20Process%20Heating%20System%20Performance%20A%20Sourcebook%20for%20Industry%20Third%20Edition_0.pdf</a></li><li>U.S. DOE. Upgrade Boilers with Energy-Efficient Burners (Steam Tip Sheet #24, 2004). How much burner design sets the achievable oxygen level. <a href="https://docs.nrel.gov/docs/fy04osti/33470.pdf" target="_blank" rel="noopener noreferrer">https://docs.nrel.gov/docs/fy04osti/33470.pdf</a></li><li>ChE Mētis Lesson 11: Steam Trap Losses. The same logic of a small, invisible opening that quietly costs energy every hour, applied to steam. <a href="https://almalkifh.github.io/ChemE-lessons/lessons/L11.html" target="_blank" rel="noopener noreferrer">https://almalkifh.github.io/ChemE-lessons/lessons/L11.html</a></li><li>Lieberman, N. P. (reference 4) read in full: the story form makes the fuel-rich feedback loop and the right operator response memorable. <a href="https://ogj.com/refining-processing/article/17232466/understanding-control-hazards-in-firedheater-operations" target="_blank" rel="noopener noreferrer">https://ogj.com/refining-processing/article/17232466/understanding-control-hazards-in-firedheater-operations</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 18 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/42110.pdf" target="_blank" rel="noopener">Check Burner Air to Fuel Ratios (Process Heating Tip Sheet #2, DOE, 2007)</a></li><li><a href="https://www.nrel.gov/docs/fy06osti/39308.pdf" target="_blank" rel="noopener">Improve Your Boiler&#x27;s Combustion Efficiency (Steam Tip Sheet #4, DOE, 2006)</a></li><li><a href="https://docs.nrel.gov/docs/fy04osti/33470.pdf" target="_blank" rel="noopener">Upgrade Boilers with Energy-Efficient Burners (Steam Tip Sheet #24, DOE, 2004)</a></li><li><a href="https://www.nrel.gov/docs/fy02osti/31757.pdf" target="_blank" rel="noopener">Check Burner Air to Fuel Ratios (Tip Sheet #2, DOE OIT, 2002)</a></li><li><a href="https://ogj.com/refining-processing/article/17232466/understanding-control-hazards-in-firedheater-operations" target="_blank" rel="noopener">Understanding control hazards in fired-heater operations (Lieberman, Oil &amp; Gas Journal, 2018)</a></li><li><a href="https://proceedings.aiche.org/ccps/conferences/ccps-middle-east-conference-on-process-safety/2017/proceeding/paper/fired-heaters-hazards-operating-fuel-rich-firebox-experience-shared-and-lessons-learned" target="_blank" rel="noopener">Fired Heaters Hazards of Operating with Fuel-Rich Firebox: Experience Shared and Lessons Learned (CCPS MEPSC 2017)</a></li><li><a href="https://www.yokogawa.com/us/library/resources/media-publications/improving-fired-heater-performance" target="_blank" rel="noopener">Improving Fired Heater Performance (Yokogawa)</a></li><li><a href="https://www.kenexis.com/?p=849" target="_blank" rel="noopener">Fuel Rich Firebox Explosions (Kenexis, 2014)</a></li><li><a href="https://www.digitalrefining.com/article/1002511/185" target="_blank" rel="noopener">The hazards of fired heater flooding (Baukal et al., 2020)</a></li><li><a href="https://digitalrefining.com/article/1002473/when-excess-air-becomes-too-much" target="_blank" rel="noopener">When excess air becomes too much (Platvoet, 2020)</a></li><li><a href="https://www.digitalrefining.com/article/1002920/ten-easy-hacks-for-heater-and-combustion-engineers" target="_blank" rel="noopener">Ten easy hacks for heater and combustion engineers (XRG Technologies)</a></li><li><a href="https://digitalrefining.com/qanda/16" target="_blank" rel="noopener">Q&amp;A: What is the optimum level of excess air in a natural draft heater? (Digital Refining, 2021)</a></li><li><a href="https://19january2021snapshot.epa.gov/sites/static/files/2016-09/documents/boiler_tune-up_guide-v1.pdf" target="_blank" rel="noopener">Boiler Tune-Up Guide for Natural Gas and Light Fuel Oil Operation (Harrell, EPA)</a></li><li><a href="https://energetika-new.is.cvut.cz/wp-content/uploads/2018/06/HEB-l6.pdf" target="_blank" rel="noopener">Combustion stoichiometry, excess air factor (CTU Prague lecture 6)</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/113104058/lecture25/25_2.htm" target="_blank" rel="noopener">NPTEL Lecture 25: Design of stack — What is stack effect</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/113104058/lecture25/25_5.htm" target="_blank" rel="noopener">NPTEL Lecture 25: Design of stack — Natural draft</a></li><li><a href="https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_2/backbone/guidedtour_2_4_3.html" target="_blank" rel="noopener">2.4.3 Nernst&#x27;s Equation (Kiel University, Electronic Materials)</a></li><li><a href="https://www.energy.gov/sites/prod/files/2016/04/f30/Improving%20Process%20Heating%20System%20Performance%20A%20Sourcebook%20for%20Industry%20Third%20Edition_0.pdf" target="_blank" rel="noopener">Improving Process Heating System Performance: A Sourcebook for Industry, Third Edition (DOE, 2015)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">18</span> sources read · <span class="num">10</span> cited · <span class="num">40</span> claims fact-checked (<span class="num">17</span> corrected) · <span class="num">3</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,679</span> words · <span class="num">83,340</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L15.html"><span>← Lesson XV</span>Water Hammer in Liquid Pipelines</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

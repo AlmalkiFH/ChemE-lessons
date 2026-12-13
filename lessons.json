@@ -281,5 +281,26 @@
    "seconds": 597
   },
   "teaser": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it…"
+ },
+ {
+  "number": 16,
+  "date": "2026-12-13",
+  "date_human": "13 Dec 2026",
+  "title": "Excess Air in Fired Heaters",
+  "subtitle": "Six Percent at the Stack, Starving at the Burners: Tramp Air and the Oxygen That Lies",
+  "dek": "Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners that are short of air, and how an engineer finds the right target and acts safely when a firebox runs rich.",
+  "kicker": "ENERGY · EXCESS AIR · LESSON 16",
+  "read_min": 16,
+  "tags": [
+   "Energy",
+   "Process safety",
+   "Measurement & data"
+  ],
+  "audio": {
+   "file": "audio/L16.mp3",
+   "bytes": 3480770,
+   "seconds": 580
+  },
+  "teaser": "Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners…"
  }
 ]

@@ -1,0 +1,48 @@
+HOST[1.08]: Here's a heater whose stack says six percent oxygen. Plenty of air, right? || So the operators close the air registers a little. And within an hour the burners are acting like they're suffocating.
+ENGINEER: Because the analyser was counting air that never went near a flame. That's today's whole story.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson sixteen: excess air in fired heaters. || Okay. Start me from zero. What is a fired heater?
+ENGINEER: Picture a big insulated box lined with steel tubes. Crude oil, or some other process fluid, flows through the tubes. Burners on the floor burn fuel gas, and the flames heat the tubes, mostly by radiation. A controller adjusts the fuel to hold the temperature of the fluid coming out.
+HOST: And the air? Where does that come from? Is there a big fan?
+ENGINEER: Usually not! Most heaters are natural draft. The hot gas in the stack is lighter than the outside air, so it rises, and it pulls fresh air in through the burners. Same as a fireplace chimney drawing air across a room. Each burner has an adjustable opening, the air register, that sets how much air it gets.
+HOST[1.1]: So the whole box is under a slight suction.
+ENGINEER: Exactly. We call that suction the draft. And because the box is below atmospheric pressure, air also sneaks in through any gap in the casing. Peepholes, header boxes, tube penetrations. That leaked air is called tramp air.
+HOST: Now, why do we need extra air at all? Doesn't the chemistry tell you exactly how much?
+ENGINEER: It does. That exact amount is the stoichiometric air. For methane it's nearly nine point six volumes of air for every volume of gas, about seventeen kilograms of air per kilogram of fuel. But no burner mixes perfectly. Some pockets of fuel always find too little oxygen. So we add a bit extra, the excess air, to make sure everything burns.
+HOST: And the catch?
+ENGINEER: That extra air does no useful work. It comes in cold and leaves hot, carrying heat straight up the stack.
+HOST[1.06]: Okay, so back to our puzzle heater. Thirty megawatts, stack around four hundred degrees, stack oxygen at six percent. The energy guides say two to three percent is good practice for gas. So someone says, close the registers, bring it down to three and a half.
+ENGINEER: And they do. The stack hits three and a half. But the flames get long and lazy, a second analyser up at the arch, that's the top of the firebox, starts showing carbon monoxide, and the outlet temperature sags, so the controller adds fuel.
+HOST: The opposite of what anyone wanted! So how do you even know the excess air?
+ENGINEER: From the oxygen left in the flue gas. If there's no surplus air, there's no oxygen. A simple mole balance turns the oxygen reading into excess air. Roughly, excess air equals a fuel factor, about point nine for natural gas, times the oxygen, divided by twenty point nine minus the oxygen.
+HOST: Give me some numbers.
+ENGINEER: Two percent oxygen is about nine and a half percent excess air. Three percent is fifteen. Six percent is thirty-six. Eight percent is fifty-six.
+HOST[1.1]: So six percent oxygen means more than a third extra air. What does that cost?
+ENGINEER: All that air gets heated to stack temperature and thrown away. With a four-hundred-degree stack, a methane heater turns about eighty-two point six percent of its fuel into useful heat at three percent oxygen, and about seventy-nine point eight at six. So burning the same duty at six percent takes about three and a half percent more fuel. Roughly one percent of fuel for every point of oxygen.
+HOST: So why not run at zero excess air?
+ENGINEER: Because the flame is a mixing problem. As you squeeze the air down, those poorly mixed pockets leave as carbon monoxide, hydrogen and soot. That's lost fuel, and unburned fuel in a hot box is dangerous. The right oxygen is the lowest your particular burners can handle and still burn completely.
+HOST: Okay, and now the third piece. The tramp air.
+ENGINEER: This is where the puzzle lives. Tramp air leaks in after the flames. So it carries off heat exactly like excess air, but it does nothing for combustion. And any analyser downstream of the leaks counts it. If you have oxygen at the arch and at the stack, a simple balance between the two readings tells you how much air leaked in between.
+HOST: How big can that get?
+ENGINEER: Say the stack reads four percent. If the leaked air is ten percent of the flue gas, the burners are only leaving about two point three percent oxygen. If it's twenty percent, they're down near point six. The burners are almost out of air, and the stack still looks comfortable!
+HOST[1.08]: Wow. Let's run the worked case.
+ENGINEER: Illustrative numbers. Before any change, the arch reads three and a half percent and the stack reads six. Work it through and the burners were getting eighteen percent excess air. That's already close to the fifteen percent that A-P-I five thirty-five recommends for gas. So the burners were fine!
+HOST: Then where did all that waste come from?
+ENGINEER: Tramp air. About one seventh of all the air entering that heater came in above the flames. So when the operators closed the registers, they took air from the one place that had none to spare, and left the leaks alone. Worse, a tighter register raises the draft and pulls in more leak air. If the leak stays the same, a stack reading of three and a half leaves only about point six percent oxygen at the burners.
+HOST: Which explains the lazy flames and the carbon monoxide. So what's the right fix?
+ENGINEER: Seal the leaks first, then trim the registers to about three percent at the arch. In this case the stack comes down to three point six, and you save about one megawatt of fuel, two point eight percent of firing. Over a year that's around thirty-one thousand gigajoules, roughly ninety thousand dollars at an illustrative fuel price, and about seventeen hundred tonnes of C-O-two. And you got it by stopping air that never reached a flame.
+HOST[1.1]: Tune on the arch, audit on the stack.
+ENGINEER: That's it.
+HOST: Now, measurement. What should engineers watch out for with these analysers?
+ENGINEER: Two things. Basis and location. A zirconia probe sits in the hot gas, so it reads wet, with the water vapour still in. Extractive analysers dry the sample. For natural gas, three percent dry is about two and a half percent wet. Mix them up and you're wrong by half a point or more. And location: measure in the firebox, below the convection tubes, not just at the stack. Also, oxygen alone isn't enough. You want carbon monoxide or combustibles at the arch, because that tells you whether the fuel is actually burning out.
+HOST: And the hazard side. This sounds like it can go badly wrong.
+ENGINEER: It can. A-P-I five thirty-five calls it flooding: not enough air, unburned fuel collecting in the firebox. Bapco in Bahrain calls it bogging. And it feeds itself. Less fuel burns, outlet temperature drops, the controller adds more fuel, and it gets worse.
+HOST: And the instinct is to throw in more air.
+ENGINEER: Which is the dangerous move! That unburned fuel only needs oxygen to ignite all at once. Sudden air increases have caused heater explosions with fatalities. The rule is: put the fuel controller in manual, cut the fuel first, and only then add air, in small steps.
+HOST[1.06]: Let's do in practice. What does an engineer actually look for?
+ENGINEER: On the screen: stack oxygen well above three percent with healthy-looking burners, a gap between arch and stack oxygen, and the big one, outlet temperature falling while the fuel valve opens. That's a heater short of air, not short of fuel. On a walk-down: long, lazy, yellow flames, open peephole covers, gaps around tube penetrations, and the draft gauge at the arch. Draft there is typically a small suction, around twelve to thirty-seven pascals.
+HOST: And a real scenario?
+ENGINEER: A heater on an Arabian Gulf site, fine on a cool morning at three percent arch oxygen. By afternoon it's forty-five degrees and humid. Arch oxygen falls to one point two, carbon monoxide climbs, nobody touched the registers. Hot, humid air carries about twelve percent less oxygen per cubic metre. So you cut fuel first, then add air burner by burner, then check the probe and set the registers for the hottest part of the day.
+HOST: Takeaways?
+ENGINEER: The stack analyser counts every molecule of air, but the burners use only some of them. Excess air costs fuel but buys safety margin. Tune on the arch, audit on the stack. Fix leaks before trimming registers. And when oxygen is low and carbon monoxide is high, cut fuel before adding air.
+HOST[1.08]: And here's your challenge. Arch oxygen at one and a half percent and falling, carbon monoxide at six hundred p-p-m and rising, stack at four and a half percent, and the operator wants to open every register wide. How much air is leaking in, what do you do in the next five minutes, and what target would you set afterwards?
+HOST: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.
