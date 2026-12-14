@@ -1,0 +1,119 @@
+{
+ "nom": [
+  [
+   "y_w",
+   "mole fraction of water in the saturated gas",
+   "–"
+  ],
+  [
+   "p_{\\text{sat}}(T)",
+   "vapour pressure of pure water at the gas temperature",
+   "kPa"
+  ],
+  [
+   "P",
+   "total gas pressure",
+   "kPa"
+  ],
+  [
+   "v_f",
+   "speed of the adsorption front down the bed",
+   "m/h"
+  ],
+  [
+   "\\dot m_w",
+   "water entering the bed",
+   "kg/h"
+  ],
+  [
+   "\\rho_b",
+   "bulk density of the packed sieve",
+   "kg/m³"
+  ],
+  [
+   "A",
+   "bed cross-sectional area",
+   "m²"
+  ],
+  [
+   "\\Delta X",
+   "working capacity: equilibrium loading minus the residual left by regeneration",
+   "kg water/kg sieve"
+  ],
+  [
+   "t_b",
+   "time from the start of the drying step to breakthrough",
+   "h"
+  ],
+  [
+   "L",
+   "bed length",
+   "m"
+  ],
+  [
+   "L_{\\text{MTZ}}",
+   "length of the mass transfer zone",
+   "m"
+  ]
+ ],
+ "gloss": [
+  [
+   "hydrates",
+   "Ice-like solids of water and light hydrocarbons that form at high pressure and low temperature and can block pipes and exchangers."
+  ],
+  [
+   "life factor",
+   "The fraction of a fresh adsorbent's working capacity that remains after a given number of adsorption and regeneration cycles."
+  ],
+  [
+   "length of unused bed",
+   "The part of an adsorber bed still unloaded when breakthrough occurs, used to scale breakthrough time from test columns to full-size beds."
+  ],
+  [
+   "retrograde condensation",
+   "Formation of liquid from a hydrocarbon gas near its dew point when the pressure falls, the reverse of the usual behaviour."
+  ],
+  [
+   "Hydrothermal damage",
+   "Loss of sieve strength and capacity when hot liquid water or steam attacks the binder and crystals, typically during a too-fast regeneration heat-up."
+  ],
+  [
+   "2+1 lineup",
+   "An adsorber arrangement with two beds drying in parallel while a third is regenerated, each bed taking its turn."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "the vapour pressure of water climbs steeply",
+   "topic": "Saturated gas and humidity",
+   "why": "How a gas becomes saturated with water and how saturation follows vapour pressure, worked for air.",
+   "title": "Lesson 09 — Cooling-Tower Performance",
+   "source": "ChE Mētis",
+   "url": "L09.html"
+  },
+  {
+   "anchor": "favourable isotherm",
+   "topic": "Langmuir isotherm",
+   "why": "Derives the classic favourable isotherm and how coverage varies with pressure and temperature (sections 3.2–3.4).",
+   "title": "The Langmuir Isotherm (Surface Science, R. Nix)",
+   "source": "LibreTexts / Queen Mary Univ. of London",
+   "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_(Nix)/03%3A_The_Langmuir_Isotherm"
+  },
+  {
+   "anchor": "length of unused bed",
+   "topic": "LUB scale-up method",
+   "why": "Derives breakthrough time from a self-sharpening front and the unused bed length, with teaching examples.",
+   "title": "Reformulating the Length of Unused Bed (LUB) Scale-Up Method",
+   "source": "Univ. of Mississippi (Chem. Eng. Educ.)",
+   "url": "https://journals.flvc.org/cee/article/view/132798/138259"
+  },
+  {
+   "anchor": "Ergun equation",
+   "topic": "Ergun equation",
+   "why": "Packed-bed pressure drop from viscous and inertial terms, the basis of drier velocity limits.",
+   "title": "Lecture 30: Pressure-drop, Ergun's equation",
+   "source": "NPTEL (IIT)",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/103104043/lecture30/30_2.htm"
+  }
+ ]
+}

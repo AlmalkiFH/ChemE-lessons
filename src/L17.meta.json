@@ -1,0 +1,26 @@
+{
+ "number": 17,
+ "topic": "Molecular-Sieve Gas Dehydration",
+ "date": "2026-12-14",
+ "tags": [
+  "Separations",
+  "Reliability",
+  "Measurement & data"
+ ],
+ "synopsis": "A molecular-sieve drier holds water back as a narrow front that creeps down the bed, so the gas leaving it stays bone-dry for hours, then turns wet within about an hour. This lesson shows why the arrival time balances incoming water against the capacity the sieve has left, why a warmer inlet or an older bed brings it forward, and how to judge a drier from its trends.",
+ "fact_checked": true,
+ "sources_consulted": 23,
+ "fact_check": {
+  "checked": 51,
+  "corrected": 22,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 113277
+ },
+ "audio": {
+  "file": "audio/L17.mp3",
+  "bytes": 3377234,
+  "seconds": 563
+ }
+}

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="940" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="900" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">MOLECULAR-SIEVE GAS DEHYDRATION: ONE TOWER DRYING, ONE REGENERATING</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Wet gas flows down through V-101A; a hot dry slipstream flows up through V-101B to drive its water off</text>
+<path d="M 87.0,300 L 171.0,300.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 259.0,300.0 L 375.0,300" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 420.0,245.0 L 420.0,175 L 620.0,175 L 620.0,315.0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 420.0,415.0 L 420.0,465.0" fill="none" stroke="#1d4e89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 620.0,645.0 L 620.0,830 L 1313.0,830" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1250,830 L 1250,760 L 1124.0,760" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1036.0,760 L 900.0,760 L 900.0,645.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 900.0,315.0 L 900.0,235 L 1036.0,235" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 1124.0,235 L 1185.0,235" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1225.0,225.0 L 1225.0,120 L 1313.0,120" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1225.0,375.0 L 1225.0,420.0" fill="none" stroke="#1d4e89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="hx" data-iso="HX-1">
+<path transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="vessel" data-iso="VS-1">
+<path transform="translate(420,330) rotate(0) scale(2.8333,2.8333) translate(-15.88,-30.00)" d="M0.00,9.00C0.00,4.03,7.11,0.00,15.88,0.00C24.66,0.00,31.76,4.03,31.76,9.00L31.76,51.00C31.76,55.97,24.66,60.00,15.88,60.00C7.11,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(420,330) rotate(0) scale(2.8333,2.8333) translate(-15.88,-30.00)" d="M0.00,9.00C0.00,4.03,7.11,0.00,15.88,0.00C24.66,0.00,31.76,4.03,31.76,9.00L31.76,51.00C31.76,55.97,24.66,60.00,15.88,60.00C7.11,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-width="0.565" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="packed_bed_reactor" data-iso="RX-2">
+<path transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,10.00H25.21M0.00,54.00H25.21" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,10.00L25.21,54.00M25.21,10.00L0.00,54.00" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="packed_bed_reactor" data-iso="RX-2">
+<path transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,10.00H25.21M0.00,54.00H25.21" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)" d="M0.00,10.00L25.21,54.00M25.21,10.00L0.00,54.00" fill="none" stroke="#343a46" stroke-width="0.310" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="hx" data-iso="HX-1">
+<path transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="hx" data-iso="HX-1">
+<path transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M0,14H8" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M36,14H44" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)" d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-width="0.800" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="vessel" data-iso="VS-1">
+<path transform="translate(1225,300) rotate(0) scale(2.5000,2.5000) translate(-16.00,-30.00)" d="M0.00,9.00C0.00,4.03,7.16,0.00,16.00,0.00C24.84,0.00,32.00,4.03,32.00,9.00L32.00,51.00C32.00,55.97,24.84,60.00,16.00,60.00C7.16,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1225,300) rotate(0) scale(2.5000,2.5000) translate(-16.00,-30.00)" d="M0.00,9.00C0.00,4.03,7.16,0.00,16.00,0.00C24.84,0.00,32.00,4.03,32.00,9.00L32.00,51.00C32.00,55.97,24.84,60.00,16.00,60.00C7.16,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-width="0.640" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="561.0" y="357.0" width="118.0" height="110.69999999999999" fill="#c9dcef" stroke="none"/>
+<rect x="561.0" y="467.7" width="118.0" height="24.600000000000023" fill="#f1cf9e" stroke="none"/>
+<rect x="561.0" y="492.3" width="118.0" height="110.69999999999999" fill="#f3f6f8" stroke="none"/>
+<line x1="561.0" y1="357.0" x2="679.0" y2="357.0" stroke="#343a46" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="561.0" y1="603.0" x2="679.0" y2="603.0" stroke="#343a46" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="620.0" y="416.35" font-size="9.5" font-weight="bold" fill="#5a6472" text-anchor="middle">SATURATED</text>
+<text x="620.0" y="484.0" font-size="9.5" font-weight="bold" fill="#111418" text-anchor="middle">MTZ</text>
+<text x="620.0" y="551.65" font-size="9.5" font-weight="bold" fill="#5a6472" text-anchor="middle">DRY SIEVE</text>
+<rect x="841.0" y="357.0" width="118.0" height="246.0" fill="#f6e3d6" stroke="none"/>
+<line x1="841.0" y1="357.0" x2="959.0" y2="357.0" stroke="#343a46" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="841.0" y1="603.0" x2="959.0" y2="603.0" stroke="#343a46" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="900" y="470" font-size="9.5" font-weight="bold" fill="#5a6472" text-anchor="middle">4A SIEVE</text>
+<text x="900" y="486" font-size="9.5" font-weight="bold" fill="#5a6472" text-anchor="middle">BEING HEATED</text>
+<text x="542" y="650" font-size="13" font-weight="bold" fill="#111418" text-anchor="end">V-101A</text>
+<text x="542" y="666" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">ADSORBING</text>
+<text x="542" y="680" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="end">(downflow)</text>
+<text x="978" y="650" font-size="13" font-weight="bold" fill="#111418" text-anchor="start">V-101B</text>
+<text x="978" y="666" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">REGENERATING</text>
+<text x="978" y="680" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">(upflow)</text>
+<text x="215" y="348" font-size="12" font-weight="bold" fill="#111418" text-anchor="middle">E-101</text>
+<text x="215" y="363" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">INLET COOLER</text>
+<text x="367.0" y="438" font-size="12" font-weight="bold" fill="#111418" text-anchor="end">F-101</text>
+<text x="367.0" y="453" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="end">FILTER COALESCER</text>
+<text x="428.0" y="461.0" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">LIQUIDS TO DRAIN</text>
+<text x="1080" y="808" font-size="12" font-weight="bold" fill="#111418" text-anchor="middle">H-101</text>
+<text x="1080" y="823" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">REGEN GAS HEATER</text>
+<text x="1080" y="183" font-size="12" font-weight="bold" fill="#111418" text-anchor="middle">E-102</text>
+<text x="1080" y="197" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">REGEN COOLER</text>
+<text x="1275" y="330" font-size="12" font-weight="bold" fill="#111418" text-anchor="start">V-102</text>
+<text x="1275" y="345" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">REGEN KO DRUM</text>
+<text x="1233.0" y="417.0" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">WATER</text>
+<text x="118" y="286" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">WET GAS</text>
+<text x="1120" y="852" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">DRY GAS TO COLD BOX</text>
+<text x="1105" y="104" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">REGEN GAS TO INLET</text>
+<text x="1140" y="748" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">~10 % SLIPSTREAM</text>
+<line x1="310" y1="300" x2="310" y2="352" stroke="#343a46" stroke-width="1.2"/>
+<rect x="288" y="352" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="310" cy="374" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="310" y="372" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">TI</text>
+<text x="310" y="386" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">101</text>
+<line x1="685.0" y1="385.0" x2="760" y2="385.0" stroke="#343a46" stroke-width="1.2"/>
+<line x1="760" y1="385.0" x2="760" y2="458" stroke="#343a46" stroke-width="1.2"/>
+<line x1="685.0" y1="575.0" x2="760" y2="575.0" stroke="#343a46" stroke-width="1.2"/>
+<line x1="760" y1="575.0" x2="760" y2="502" stroke="#343a46" stroke-width="1.2"/>
+<rect x="738" y="458" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="760" cy="480" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="760" y="478" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PDI</text>
+<text x="760" y="492" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">101</text>
+<line x1="760" y1="830" x2="760" y2="800" stroke="#343a46" stroke-width="1.2"/>
+<rect x="738" y="756" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="760" cy="778" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="760" y="776" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">AT</text>
+<text x="760" y="790" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">101</text>
+<text x="788" y="782" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">MOISTURE</text>
+<line x1="980" y1="235" x2="980" y2="275" stroke="#343a46" stroke-width="1.2"/>
+<rect x="958" y="275" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="980" cy="297" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="980" y="295" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">TI</text>
+<text x="980" y="309" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">102</text>
+<text x="70" y="520" font-size="11" font-weight="bold" fill="#111418" text-anchor="start" letter-spacing="0.4">BASIS (ILLUSTRATIVE)</text>
+<text x="70" y="540" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">Generic 4A molecular-sieve unit ahead of a</text>
+<text x="70" y="556" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">cryogenic plant. Wet gas flows down; regeneration</text>
+<text x="70" y="572" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">gas flows up, heated, then cooled to drop its water.</text>
+<text x="70" y="588" font-size="10" font-weight="normal" fill="#111418" text-anchor="start">Not shown: third tower of a 2+1 unit, switching</text>
+<text x="70" y="604" font-size="10" font-weight="normal" fill="#111418" text-anchor="start">valves, relief, isolation, regen compressor,</text>
+<text x="70" y="620" font-size="10" font-weight="normal" fill="#111418" text-anchor="start">cooling step, line numbers.</text>
+<line x1="60" y1="892" x2="105" y2="892" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="115" y="897" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Process gas</text>
+<line x1="290" y1="892" x2="335" y2="892" stroke="#a34a28" stroke-width="2.8"/>
+<text x="345" y="897" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Hot regeneration gas</text>
+<text x="1345" y="914" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Rev A · conceptual</text>
+</svg>

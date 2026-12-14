@@ -302,5 +302,26 @@
    "seconds": 580
   },
   "teaser": "Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners…"
+ },
+ {
+  "number": 17,
+  "date": "2026-12-14",
+  "date_human": "14 Dec 2026",
+  "title": "Molecular-Sieve Gas Dehydration",
+  "subtitle": "Dry Until It Isn't: The Hidden Water Front Inside a Sieve Bed",
+  "dek": "How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how an engineer reads aging, inlet temperature and regeneration from the plant trends.",
+  "kicker": "SEPARATIONS · ADSORPTION · LESSON 17",
+  "read_min": 17,
+  "tags": [
+   "Separations",
+   "Reliability",
+   "Measurement & data"
+  ],
+  "audio": {
+   "file": "audio/L17.mp3",
+   "bytes": 3377234,
+   "seconds": 563
+  },
+  "teaser": "How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how…"
  }
 ]

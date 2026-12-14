@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 17 — Molecular-Sieve Gas Dehydration</title>
+<meta name="description" content="How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how an engineer reads aging, inlet temperature and regeneration from the plant trends.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 17 — Molecular-Sieve Gas Dehydration"><meta property="og:description" content="How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how an engineer reads aging, inlet temperature and regeneration from the plant trends."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L17.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="17">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L17</span><span class="tb-sec" id="tb-sec">Molecular-Sieve Gas Dehydration</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XVII</p>
+<p class="area">Separations</p>
+<h1>Molecular-Sieve Gas Dehydration</h1>
+<p class="dek-sub">Dry Until It Isn&#x27;t: The Hidden Water Front Inside a Sieve Bed</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A molecular-sieve drier holds water back as a narrow front that creeps down the bed, so the gas leaving it stays bone-dry for hours, then turns wet within about an hour. This lesson shows why the arrival time balances incoming water against the capacity the sieve has left, why a warmer inlet or an older bed brings it forward, and how to judge a drier from its trends.</p>
+<p class="facts">Published 14 Dec 2026 · About 17 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 23 sources consulted</a> · <a href="#references">14 cited sources</a> · 5 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="563" aria-valuenow="0" aria-valuetext="0:00 of 9:23"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:23</span></div></div><audio id="ep" preload="none" src="../audio/L17.mp3?v=b1ecc82a"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#quick-estimates">§ 4 Quick Estimates</a></li><li><a href="#designing-it">§ 5 Designing It</a></li><li><a href="#failure-modes">§ 6 Failure Modes</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#quick-estimates">Quick Estimates</a></li><li><a href="#designing-it">Designing It</a></li><li><a href="#failure-modes">Failure Modes</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><aside class="gloss"><b>hydrates</b> Ice-like solids of water and light hydrocarbons that form at high pressure and low temperature and can block pipes and exchangers.</aside><p class="opening">Natural gas leaving a separator is saturated with water vapour. A pipeline tolerates a little water, usually removed by a glycol contactor, but a cryogenic plant, which chills the gas to very low temperatures to liquefy or recover its heavier components, takes it far below the freezing point of water, and any water that comes along freezes or forms hydrates (ice-like solids of water and light hydrocarbons) that block the cold exchangers. So the gas first passes through a drier: a tall vessel filled with beads of <strong>molecular sieve</strong>, a synthetic zeolite (a crystalline aluminosilicate) whose crystals are riddled with pores about the size of a water molecule.</p><p>Water molecules are small and strongly polar, so they slip into the pores and stick to the crystal walls; methane and the other hydrocarbons are bigger or less attracted and pass on. Wet gas enters at the top and flows down. The first layer of beads soaks up water until it is full, then the next layer takes over, and so on down the bed. The water ends up stored as a band of full sieve on top, dry sieve below, and a short transition between them. After some hours the vessel is switched out and hot, dry gas is blown back through it to drive the water off, while a freshly dried vessel takes its place.</p><p>Think of a stack of paper towels under a slow drip. The top towel saturates before any water reaches the second, and the table stays dry until the wet patch has worked its way through the whole stack. Then the table is suddenly wet.</p><p>Four terms carry the lesson. <strong>Adsorption</strong> is the sticking of a gas molecule to a solid surface. <strong>Loading</strong> is the mass of water held per mass of sieve. The <strong>mass transfer zone</strong> is the short band of the bed where the loading changes from full to empty. <strong>Breakthrough</strong> is the moment water first appears in the gas leaving the bed.</p><p>The lesson follows one chain of cause and effect: the water flowing in, divided by the capacity the sieve has left, sets how fast the front moves; the bed length sets how long it takes to reach the end. It will show why a small change in either can cost a drier a third of its cycle.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>On a hot afternoon, the moisture analyser on a year-old gas drier, flat all morning, shoots up at about hour eleven of a sixteen-hour drying step, and within an hour the gas leaving the bed is as wet as the gas entering it. Yesterday the same bed passed. The only change is that the inlet cooler has lost ground and the gas reaching the beds has risen from 35 °C to 45 °C; pressure, flow and the sieve are as they were.</p><p>The drier is a published case study: three towers, two drying while the third regenerates, each holding 24.6 tonnes of 4A molecular sieve (the common grade, with pores about 4 ångström wide) in a vessel 2.9 m in diameter, with a design water load of 163 kg/h per drying tower <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-3">3</a>.</p><p>Two things need explaining. Why should ten degrees cost five hours of a sixteen-hour cycle? And why does the bed give no gradual warning: dry, then wet, with almost nothing in between?</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L17f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L17f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L17f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L17f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L17f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">MOLECULAR-SIEVE GAS DEHYDRATION: ONE TOWER DRYING, ONE REGENERATING</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Wet gas flows down through V-101A; a hot dry slipstream flows up through V-101B to drive its water off</text>
+<path d="M 87.0,300 L 171.0,300.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 259.0,300.0 L 375.0,300" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 420.0,245.0 L 420.0,175 L 620.0,175 L 620.0,315.0" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 420.0,415.0 L 420.0,465.0" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M 620.0,645.0 L 620.0,830 L 1313.0,830" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1250,830 L 1250,760 L 1124.0,760" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1036.0,760 L 900.0,760 L 900.0,645.0" fill="none" marker-end="url(#L17f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 900.0,315.0 L 900.0,235 L 1036.0,235" fill="none" marker-end="url(#L17f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1124.0,235 L 1185.0,235" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1225.0,225.0 L 1225.0,120 L 1313.0,120" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1225.0,375.0 L 1225.0,420.0" fill="none" marker-end="url(#L17f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="1.8"></path>
+<g data-iso="PI-1" id="L17f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(70,300) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="HX-1" id="L17f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(215,300) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="VS-1" id="L17f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,7.11,0.00,15.88,0.00C24.66,0.00,31.76,4.03,31.76,9.00L31.76,51.00C31.76,55.97,24.66,60.00,15.88,60.00C7.11,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(420,330) rotate(0) scale(2.8333,2.8333) translate(-15.88,-30.00)"></path>
+<path d="M0.00,9.00C0.00,4.03,7.11,0.00,15.88,0.00C24.66,0.00,31.76,4.03,31.76,9.00L31.76,51.00C31.76,55.97,24.66,60.00,15.88,60.00C7.11,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.565" transform="translate(420,330) rotate(0) scale(2.8333,2.8333) translate(-15.88,-30.00)"></path>
+</g>
+<g data-iso="RX-2" id="L17f0-packed_bed_reactor">
+<path d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="#ffffff" stroke="none" transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,10.00H25.21M0.00,54.00H25.21" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,10.00L25.21,54.00M25.21,10.00L0.00,54.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(620,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+</g>
+<g data-iso="RX-2" id="L17f0-packed_bed_reactor">
+<path d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="#ffffff" stroke="none" transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,8.00C0.00,3.58,5.64,0.00,12.61,0.00C19.57,0.00,25.21,3.58,25.21,8.00L25.21,56.00C25.21,60.42,19.57,64.00,12.61,64.00C5.64,64.00,0.00,60.42,0.00,56.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,10.00H25.21M0.00,54.00H25.21" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+<path d="M0.00,10.00L25.21,54.00M25.21,10.00L0.00,54.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.310" transform="translate(900,480) rotate(0) scale(5.1562,5.1562) translate(-12.61,-32.00)"></path>
+</g>
+<g data-iso="HX-1" id="L17f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,760) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="HX-1" id="L17f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1080,235) rotate(0) scale(2.0000,2.0000) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="VS-1" id="L17f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,7.16,0.00,16.00,0.00C24.84,0.00,32.00,4.03,32.00,9.00L32.00,51.00C32.00,55.97,24.84,60.00,16.00,60.00C7.16,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(1225,300) rotate(0) scale(2.5000,2.5000) translate(-16.00,-30.00)"></path>
+<path d="M0.00,9.00C0.00,4.03,7.16,0.00,16.00,0.00C24.84,0.00,32.00,4.03,32.00,9.00L32.00,51.00C32.00,55.97,24.84,60.00,16.00,60.00C7.16,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.640" transform="translate(1225,300) rotate(0) scale(2.5000,2.5000) translate(-16.00,-30.00)"></path>
+</g>
+<g data-iso="PO-1" id="L17f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,830) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L17f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,120) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<rect fill="#c9dcef" height="110.69999999999999" stroke="none" width="118.0" x="561.0" y="357.0"></rect>
+<rect fill="#f1cf9e" height="24.600000000000023" stroke="none" width="118.0" x="561.0" y="467.7"></rect>
+<rect fill="#f3f6f8" height="110.69999999999999" stroke="none" width="118.0" x="561.0" y="492.3"></rect>
+<line stroke="#343a46" stroke-dasharray="5,3" stroke-width="1.2" x1="561.0" x2="679.0" y1="357.0" y2="357.0"></line>
+<line stroke="#343a46" stroke-dasharray="5,3" stroke-width="1.2" x1="561.0" x2="679.0" y1="603.0" y2="603.0"></line>
+<text fill="#5a6472" font-size="9.5" font-weight="bold" text-anchor="middle" x="620.0" y="416.35">SATURATED</text>
+<text fill="#111418" font-size="9.5" font-weight="bold" text-anchor="middle" x="620.0" y="484.0">MTZ</text>
+<text fill="#5a6472" font-size="9.5" font-weight="bold" text-anchor="middle" x="620.0" y="551.65">DRY SIEVE</text>
+<rect fill="#f6e3d6" height="246.0" stroke="none" width="118.0" x="841.0" y="357.0"></rect>
+<line stroke="#343a46" stroke-dasharray="5,3" stroke-width="1.2" x1="841.0" x2="959.0" y1="357.0" y2="357.0"></line>
+<line stroke="#343a46" stroke-dasharray="5,3" stroke-width="1.2" x1="841.0" x2="959.0" y1="603.0" y2="603.0"></line>
+<text fill="#5a6472" font-size="9.5" font-weight="bold" text-anchor="middle" x="900" y="470">4A SIEVE</text>
+<text fill="#5a6472" font-size="9.5" font-weight="bold" text-anchor="middle" x="900" y="486">BEING HEATED</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="end" x="542" y="650">V-101A</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="542" y="666">ADSORBING</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="542" y="680">(downflow)</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="start" x="978" y="650">V-101B</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="978" y="666">REGENERATING</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="978" y="680">(upflow)</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="middle" x="215" y="348">E-101</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="215" y="363">INLET COOLER</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="end" x="367.0" y="438">F-101</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="367.0" y="453">FILTER COALESCER</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="428.0" y="461.0">LIQUIDS TO DRAIN</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="middle" x="1080" y="808">H-101</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="1080" y="823">REGEN GAS HEATER</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="middle" x="1080" y="183">E-102</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="1080" y="197">REGEN COOLER</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="start" x="1275" y="330">V-102</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1275" y="345">REGEN KO DRUM</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1233.0" y="417.0">WATER</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="118" y="286">WET GAS</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="1120" y="852">DRY GAS TO COLD BOX</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="1105" y="104">REGEN GAS TO INLET</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1140" y="748">~10 % SLIPSTREAM</text>
+<line stroke="#343a46" stroke-width="1.2" x1="310" x2="310" y1="300" y2="352"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="288" y="352"></rect>
+<circle cx="310" cy="374" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="310" y="372">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="310" y="386">101</text>
+<line stroke="#343a46" stroke-width="1.2" x1="685.0" x2="760" y1="385.0" y2="385.0"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="760" x2="760" y1="385.0" y2="458"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="685.0" x2="760" y1="575.0" y2="575.0"></line>
+<line stroke="#343a46" stroke-width="1.2" x1="760" x2="760" y1="575.0" y2="502"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="738" y="458"></rect>
+<circle cx="760" cy="480" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="760" y="478">PDI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="760" y="492">101</text>
+<line stroke="#343a46" stroke-width="1.2" x1="760" x2="760" y1="830" y2="800"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="738" y="756"></rect>
+<circle cx="760" cy="778" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="760" y="776">AT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="760" y="790">101</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="788" y="782">MOISTURE</text>
+<line stroke="#343a46" stroke-width="1.2" x1="980" x2="980" y1="235" y2="275"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="958" y="275"></rect>
+<circle cx="980" cy="297" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="980" y="295">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="980" y="309">102</text>
+<text fill="#111418" font-size="11" font-weight="bold" letter-spacing="0.4" text-anchor="start" x="70" y="520">BASIS (ILLUSTRATIVE)</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="70" y="540">Generic 4A molecular-sieve unit ahead of a</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="70" y="556">cryogenic plant. Wet gas flows down; regeneration</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="70" y="572">gas flows up, heated, then cooled to drop its water.</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="start" x="70" y="588">Not shown: third tower of a 2+1 unit, switching</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="start" x="70" y="604">valves, relief, isolation, regen compressor,</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="start" x="70" y="620">cooling step, line numbers.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="892" y2="892"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="115" y="897">Process gas</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="290" x2="335" y1="892" y2="892"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="345" y="897">Hot regeneration gas</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="914">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—The drier as a process sketch. Wet gas is cooled in the inlet cooler E-101 (inlet temperature TI-101), stripped of droplets in the filter coalescer F-101, and flows down through adsorber V-101A, whose bed pressure drop is PDI-101 and whose dried gas is checked by moisture analyser AT-101. About a tenth of the dry gas is heated in H-101 and flows up through V-101B to regenerate it; its outlet temperature is TI-102, and the water it carries off is condensed in cooler E-102 and knockout drum V-102. Generic drawing; the third tower and switching valves are omitted.</figcaption></figure><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p><strong>How much water arrives.</strong> Gas leaving a separator is saturated: it carries as much water vapour as it can at that temperature and pressure. In an ideal gas, the mole fraction of water at saturation is simply the vapour pressure of water divided by the total pressure.</p><aside class="gloss eqnote">Saturated Water Content</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>w</mi></msub><mo>≈</mo><mfrac><mrow><msub><mi>p</mi><mtext>sat</mtext></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">y_w \approx \frac{p_{\text{sat}}(T)}{P}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">y_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mole fraction of water in the saturated gas</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mtext>sat</mtext></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_{\text{sat}}(T)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span> = </span><span class="w-def">vapour pressure of pure water at the gas temperature</span><span class="w-unit">, kPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">total gas pressure</span><span class="w-unit">, kPa</span>.</div></div></div><aside class="brush"><b>Sharpen</b><a href="L09.html" title="Lesson 09 — Cooling-Tower Performance. How a gas becomes saturated with water and how saturation follows vapour pressure, worked for air.">Saturated gas and humidity</a><span class="b-src">ChE Mētis</span></aside><p>The pressure is the same on a hot day and a cool one, so the whole temperature effect sits in <i>p</i><sub>sat</sub>, and the vapour pressure of water climbs steeply: 5.63 kPa at 35 °C and 9.59 kPa at 45 °C (interpolated from measured data <a class="cite" href="#ref-8">8</a>, via Cranium). Ten degrees raises the water entering the drier by a factor of 1.70. At a typical drier pressure of 60 bar <a class="cite" href="#ref-1">1</a>, Equation (1) gives about 940 ppmv at 35 °C and 1,600 ppmv at 45 °C. Real gas at that pressure holds somewhat more water than the ideal estimate, which is why designers read the absolute value from the McKetta–Wehe chart, a long-standing correlation of measured water contents of natural gas <a class="cite" href="#ref-7">7</a>; the ideal form is enough to see how strongly temperature acts. Note too what the drier is asked to do: a cryogenic plant typically wants less than 1 ppmv <a class="cite" href="#ref-4">4</a>, so the bed must remove more than 99.9 % of the water it receives.</p><aside class="gloss"><b>life factor</b> The fraction of a fresh adsorbent's working capacity that remains after a given number of adsorption and regeneration cycles.</aside><p><strong>Where the water goes.</strong> Each kilogram of sieve can hold a certain loading of water in equilibrium with the wet gas. For a fresh 4A sieve in this service the published figure is about 23 wt%, and regeneration never removes it all: about 4 wt% stays behind <a class="cite" href="#ref-3">3</a>. The difference, 19 wt%, is the working capacity the bed offers each cycle. As the sieve ages that working capacity shrinks, and the method used in the Campbell gas-conditioning course tracks it with a life factor, the fraction of fresh capacity that remains <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-3">3</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_(Nix)/03%3A_The_Langmuir_Isotherm" rel="noopener noreferrer" target="_blank" title="The Langmuir Isotherm (Surface Science, R. Nix). Derives the classic favourable isotherm and how coverage varies with pressure and temperature (sections 3.2–3.4).">Langmuir isotherm</a><span class="b-src">LibreTexts / Queen Mary Univ. of London</span></aside><p>Why does the water fill the bed as a sharp step rather than a smear? Because the sieve's equilibrium is a favourable isotherm: it takes up most of its capacity even at very low water pressure. Water molecules at the leading edge of the front, where the gas is nearly dry, are still grabbed strongly, so they cannot run ahead; molecules behind the front meet sieve that is already full and are carried forward to catch up. The front sharpens itself until the finite speed of mass transfer into the beads balances the sharpening, and from then on it travels down the bed at a constant shape <a class="cite" href="#ref-9">9</a>. That is the answer to the second half of the puzzle: the outlet stays dry while the front is inside the bed, and turns wet only when the front itself arrives.</p><p><strong>How fast the front moves.</strong> A water balance on a front that keeps its shape is simple: every kilogram of water entering is stored in the slice of sieve the front sweeps through.</p><aside class="gloss eqnote">Front Speed</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>w</mi></msub><mrow><msub><mi>ρ</mi><mi>b</mi></msub><mtext> </mtext><mi>A</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>X</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v_f = \frac{\dot m_w}{\rho_b\, A\, \Delta X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2253em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">v_f</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">speed of the adsorption front down the bed</span><span class="w-unit">, m/h</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">\dot m_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8179em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">water entering the bed</span><span class="w-unit">, kg/h</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\rho_b</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">bulk density of the packed sieve</span><span class="w-unit">, kg/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">bed cross-sectional area</span><span class="w-unit">, m²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">\Delta X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> = </span><span class="w-def">working capacity: equilibrium loading minus the residual left by regeneration</span><span class="w-unit">, kg water/kg sieve</span>.</div></div></div><aside class="gloss"><b>length of unused bed</b> The part of an adsorber bed still unloaded when breakthrough occurs, used to scale breakthrough time from test columns to full-size beds.</aside><aside class="brush"><b>Sharpen</b><a href="https://journals.flvc.org/cee/article/view/132798/138259" rel="noopener noreferrer" target="_blank" title="Reformulating the Length of Unused Bed (LUB) Scale-Up Method. Derives breakthrough time from a self-sharpening front and the unused bed length, with teaching examples.">LUB scale-up method</a><span class="b-src">Univ. of Mississippi (Chem. Eng. Educ.)</span></aside><p>The front is not a perfect step: the mass transfer zone has some length, <i>L</i><sub>MTZ</sub>, and when its leading edge reaches the outlet, part of that zone is still unused. This unused part is the length of unused bed, the basis of the standard method for scaling up adsorbers from test columns <a class="cite" href="#ref-9">9</a><span class="cite-sep">,</span><a class="cite" href="#ref-10">10</a>. For a symmetric front it is about half the zone, which is the assumption used here (the case study conservatively counts the whole zone as unused <a class="cite" href="#ref-3">3</a>); the zone's length is also taken as fixed, although in reality it grows somewhat with load. The breakthrough time follows.</p><aside class="gloss eqnote">Breakthrough Time</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>b</mi></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>L</mi><mtext>MTZ</mtext></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><msub><mi>v</mi><mi>f</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">t_b = \frac{L - L_{\text{MTZ}}/2}{v_f}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">MTZ</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">t_b</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">time from the start of the drying step to breakthrough</span><span class="w-unit">, h</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> = </span><span class="w-def">bed length</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>MTZ</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\text{MTZ}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">MTZ</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">length of the mass transfer zone</span><span class="w-unit">, m</span>.</div></div></div><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="266.060418pt" role="img" version="1.1" viewbox="0 0 511.91668 266.060418" width="511.91668pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-14T03:17:31.281770</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L17f1-figure_1">
+<g id="L17f1-patch_1">
+<path d="M 0 266.060418 
+L 511.91668 266.060418 
+L 511.91668 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L17f1-axes_1">
+<g id="L17f1-patch_2">
+<path d="M 54.519805 198.287698 
+L 503.27668 198.287698 
+L 503.27668 23.378203 
+L 54.519805 23.378203 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L17f1-matplotlib.axis_1">
+<g id="L17f1-xtick_1">
+<g id="L17f1-line2d_1">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 198.287698 
+L 54.519805 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L17f1-m12c944b37b" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 54.519805 213.265237)" x="54.519805" y="213.265237">0</text>
+</g>
+</g>
+<g id="L17f1-xtick_2">
+<g id="L17f1-line2d_3">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 137.209893 198.287698 
+L 137.209893 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="137.209893" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 137.209893 213.265237)" x="137.209893" y="213.265237">1</text>
+</g>
+</g>
+<g id="L17f1-xtick_3">
+<g id="L17f1-line2d_5">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 219.899981 198.287698 
+L 219.899981 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="219.899981" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 219.899981 213.265237)" x="219.899981" y="213.265237">2</text>
+</g>
+</g>
+<g id="L17f1-xtick_4">
+<g id="L17f1-line2d_7">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 302.590069 198.287698 
+L 302.590069 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="302.590069" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 302.590069 213.265237)" x="302.590069" y="213.265237">3</text>
+</g>
+</g>
+<g id="L17f1-xtick_5">
+<g id="L17f1-line2d_9">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 385.280157 198.287698 
+L 385.280157 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="385.280157" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 385.280157 213.265237)" x="385.280157" y="213.265237">4</text>
+</g>
+</g>
+<g id="L17f1-xtick_6">
+<g id="L17f1-line2d_11">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 467.970246 198.287698 
+L 467.970246 23.378203 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="467.970246" xlink:href="#L17f1-m12c944b37b" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 467.970246 213.265237)" x="467.970246" y="213.265237">5</text>
+</g>
+</g>
+<g id="L17f1-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 278.898242 228.525902)" x="278.898242" y="228.525902">Distance down the bed from the inlet (m)</text>
+</g>
+</g>
+<g id="L17f1-matplotlib.axis_2">
+<g id="L17f1-ytick_1">
+<g id="L17f1-line2d_13">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 198.287698 
+L 503.27668 198.287698 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L17f1-mf8ba3fca50" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="198.287698"></use>
+</g>
+</g>
+<g id="L17f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 202.276468)" x="47.519805" y="202.276468">0.0</text>
+</g>
+</g>
+<g id="L17f1-ytick_2">
+<g id="L17f1-line2d_15">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 176.124813 
+L 503.27668 176.124813 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="176.124813"></use>
+</g>
+</g>
+<g id="L17f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 180.113582)" x="47.519805" y="180.113582">2.5</text>
+</g>
+</g>
+<g id="L17f1-ytick_3">
+<g id="L17f1-line2d_17">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 153.961927 
+L 503.27668 153.961927 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="153.961927"></use>
+</g>
+</g>
+<g id="L17f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 157.950696)" x="47.519805" y="157.950696">5.0</text>
+</g>
+</g>
+<g id="L17f1-ytick_4">
+<g id="L17f1-line2d_19">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 131.799041 
+L 503.27668 131.799041 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="131.799041"></use>
+</g>
+</g>
+<g id="L17f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 135.78781)" x="47.519805" y="135.78781">7.5</text>
+</g>
+</g>
+<g id="L17f1-ytick_5">
+<g id="L17f1-line2d_21">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 109.636155 
+L 503.27668 109.636155 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="109.636155"></use>
+</g>
+</g>
+<g id="L17f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 113.624924)" x="47.519805" y="113.624924">10.0</text>
+</g>
+</g>
+<g id="L17f1-ytick_6">
+<g id="L17f1-line2d_23">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 87.473269 
+L 503.27668 87.473269 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="87.473269"></use>
+</g>
+</g>
+<g id="L17f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 91.462039)" x="47.519805" y="91.462039">12.5</text>
+</g>
+</g>
+<g id="L17f1-ytick_7">
+<g id="L17f1-line2d_25">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 65.310383 
+L 503.27668 65.310383 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="65.310383"></use>
+</g>
+</g>
+<g id="L17f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 69.299153)" x="47.519805" y="69.299153">15.0</text>
+</g>
+</g>
+<g id="L17f1-ytick_8">
+<g id="L17f1-line2d_27">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 43.147497 
+L 503.27668 43.147497 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L17f1-mf8ba3fca50" y="43.147497"></use>
+</g>
+</g>
+<g id="L17f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 47.136267)" x="47.519805" y="47.136267">17.5</text>
+</g>
+</g>
+<g id="L17f1-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 110.832951)" x="17.378203" y="110.832951">Water on sieve (wt%)</text>
+</g>
+</g>
+<g id="L17f1-line2d_29">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 49.973666 
+L 115.555686 50.069323 
+L 118.497174 50.299419 
+L 119.967918 50.57395 
+L 121.438662 51.077574 
+L 122.174035 51.468781 
+L 122.909407 51.996114 
+L 123.644779 52.704879 
+L 124.380151 53.653783 
+L 125.115523 54.917563 
+L 125.850895 56.589036 
+L 126.586267 58.779501 
+L 127.321639 61.615784 
+L 128.057011 65.231643 
+L 128.792383 69.751084 
+L 129.527755 75.26232 
+L 130.998499 89.234486 
+L 134.67536 130.344478 
+L 135.410732 136.960384 
+L 136.146104 142.56845 
+L 136.881476 147.179369 
+L 137.616848 150.876278 
+L 138.35222 153.781043 
+L 139.087592 156.027353 
+L 139.822964 157.743178 
+L 140.558336 159.041492 
+L 141.293708 160.016891 
+L 142.02908 160.745764 
+L 142.764452 161.288234 
+L 144.235196 161.988797 
+L 145.705941 162.371732 
+L 147.912057 162.645276 
+L 151.588917 162.787832 
+L 161.884126 162.826546 
+L 495.007671 162.827081 
+L 495.007671 162.827081 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_30">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 49.973666 
+L 232.479844 50.067251 
+L 235.421332 50.292377 
+L 236.892076 50.561004 
+L 238.362821 51.053872 
+L 239.098193 51.436788 
+L 239.833565 51.953038 
+L 240.568937 52.647071 
+L 241.304309 53.576548 
+L 242.039681 54.81498 
+L 242.775053 56.453855 
+L 243.510425 58.603194 
+L 244.245797 61.388921 
+L 244.981169 64.944742 
+L 245.716541 69.396115 
+L 246.451913 74.834855 
+L 247.922657 88.675229 
+L 252.33489 136.520799 
+L 253.070262 142.201572 
+L 253.805634 146.881613 
+L 254.541006 150.640051 
+L 255.276378 153.59698 
+L 256.01175 155.885941 
+L 256.747122 157.635703 
+L 257.482494 158.960478 
+L 258.217866 159.956202 
+L 258.953238 160.700511 
+L 259.68861 161.254609 
+L 261.159355 161.970362 
+L 262.630099 162.361683 
+L 264.836215 162.641254 
+L 268.513075 162.786962 
+L 278.808284 162.826534 
+L 495.007671 162.827081 
+L 495.007671 162.827081 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_31">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 49.973666 
+L 349.404002 50.065224 
+L 352.345491 50.285487 
+L 353.816235 50.548336 
+L 355.286979 51.030673 
+L 356.022351 51.405471 
+L 356.757723 51.910863 
+L 357.493095 52.590458 
+L 358.228467 53.500881 
+L 358.963839 54.714433 
+L 359.699211 56.321271 
+L 360.434583 58.430131 
+L 361.169955 61.165989 
+L 361.905327 64.662424 
+L 362.640699 69.046211 
+L 363.376071 74.412599 
+L 364.846816 88.119808 
+L 369.259048 136.076041 
+L 369.99442 141.829557 
+L 370.729792 146.579139 
+L 371.465164 150.399729 
+L 372.200536 153.409512 
+L 372.935908 155.741784 
+L 373.67128 157.526067 
+L 374.406652 158.877794 
+L 375.142024 159.894238 
+L 375.877397 160.654294 
+L 376.612769 161.220259 
+L 378.083513 161.951524 
+L 379.554257 162.351414 
+L 381.760373 162.637143 
+L 385.437233 162.786073 
+L 394.99707 162.826321 
+L 495.007671 162.827081 
+L 495.007671 162.827081 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_32">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 49.973666 
+L 466.32816 50.063241 
+L 469.269649 50.278745 
+L 470.740393 50.53594 
+L 472.211137 51.007968 
+L 472.946509 51.374816 
+L 473.681881 51.869572 
+L 474.417253 52.535015 
+L 475.152625 53.426753 
+L 475.887997 54.615884 
+L 476.623369 56.191241 
+L 477.358741 58.260262 
+L 478.094113 60.946941 
+L 478.829485 64.384646 
+L 479.564858 68.701347 
+L 480.30023 73.995557 
+L 481.770974 87.568317 
+L 483.97709 112.763174 
+L 485.447834 128.802442 
+L 486.918578 141.452386 
+L 487.65395 146.271907 
+L 488.389322 150.155264 
+L 489.124694 153.21859 
+L 489.860066 155.594838 
+L 490.595438 157.414233 
+L 491.330811 158.793407 
+L 492.066183 159.830972 
+L 492.801555 160.607093 
+L 493.536927 161.185171 
+L 495.007671 161.932276 
+L 495.007671 161.932276 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-line2d_33">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 54.519805 162.827081 
+L 503.27668 162.827081 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L17f1-line2d_34">
+<path clip-path="url(#L17f1-pb811e7056b)" d="M 495.007671 198.287698 
+L 495.007671 23.378203 
+" style="fill: none; stroke: #1f1d1a; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-patch_3">
+<path d="M 54.519805 198.287698 
+L 54.519805 23.378203 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-patch_4">
+<path d="M 54.519805 198.287698 
+L 503.27668 198.287698 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-text_17">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #6a665c" transform="rotate(-0 62.788814 159.281019)" x="62.788814" y="159.281019">left behind by regeneration (4 wt%)</text>
+</g>
+<g id="L17f1-text_18">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 490.873166 42.881543)" x="490.873166" y="42.881543">bed outlet</text>
+</g>
+<g id="L17f1-text_19">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 54.519805 17.378203)" x="54.519805" y="17.378203">One-year-old tower, inlet at 45 °C: the front keeps its shape as it moves</text>
+</g>
+<g id="L17f1-legend_1">
+<g id="L17f1-line2d_35">
+<path d="M 117.122773 247.022957 
+L 127.622773 247.022957 
+L 138.122773 247.022957 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 146.522773 250.697957)" x="146.522773" y="250.697957">hour 2</text>
+</g>
+<g id="L17f1-line2d_36">
+<path d="M 201.590352 247.022957 
+L 212.090352 247.022957 
+L 222.590352 247.022957 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 230.990352 250.697957)" x="230.990352" y="250.697957">hour 5</text>
+</g>
+<g id="L17f1-line2d_37">
+<path d="M 286.05793 247.022957 
+L 296.55793 247.022957 
+L 307.05793 247.022957 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 315.45793 250.697957)" x="315.45793" y="250.697957">hour 8</text>
+</g>
+<g id="L17f1-line2d_38">
+<path d="M 370.525508 247.022957 
+L 381.025508 247.022957 
+L 391.525508 247.022957 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f1-text_23">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 399.925508 250.697957)" x="399.925508" y="250.697957">hour 11</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L17f1-pb811e7056b">
+<rect height="174.909495" width="448.756875" x="54.519805" y="23.378203"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Water loading down the one-year-old bed with the inlet at 45 °C, at four times during the drying step. The front keeps its shape as it moves at a steady speed; the outlet stays dry until the front reaches it. Illustrative front shape, computed from Equations (2) and (3).</figcaption></figure><p><strong>How big is it?</strong> Take the published tower: 24,630 kg of sieve in a 2.9 m vessel. With an assumed bulk density of 700 kg/m3 (illustrative; a typical value for 4A beads) the bed is 5.3 m deep, and with the case study's assumption that 5 % of the bed's weight is mass transfer zone <a class="cite" href="#ref-3">3</a>, <i>L</i><sub>MTZ</sub> is about 0.27 m. Suppose the design load of 163 kg/h corresponds to gas saturated at 35 °C (an illustrative assumption: the case study does not state the inlet temperature).</p><ul><li>Fresh sieve (ΔX = 19 wt%): the front moves about 19 cm per hour and reaches the outlet after 28 hours. Plenty of margin over 16.</li><li>After one year (life factor 0.67, taken from the case study's one-year test run <a class="cite" href="#ref-3">3</a>; ΔX = 12.7 wt%): 28 cm per hour, breakthrough at 18.8 hours. Applied to that test run's own load of 141 kg/h, these equations give 21.7 hours against the 20.9 hours reported <a class="cite" href="#ref-2">2</a>; the 4 % gap comes from counting half rather than all of the zone as unused.</li><li>Same one-year bed, inlet at 45 °C: the load rises to 278 kg/h, the front moves 47 cm per hour, and breakthrough comes at 11.0 hours.</li></ul><aside class="box result"><div class="box-label">Result</div><p>The one-year-old bed made its 16-hour step with about 2.8 hours to spare. A 10 K warmer inlet raises the water load by 70 % and brings breakthrough forward to about 11 hours. Aging had left room for only about 2.9 K of extra inlet temperature; fresh sieve would have absorbed the whole 10 K.</p></aside><p>That is the first half of the puzzle. Ten degrees raised the water load by 70 %, and breakthrough time is inversely proportional to load, so it fell by about 40 %. Warmer sieve also holds a little less water at equilibrium, because adsorption releases heat, so 11 hours is if anything optimistic. A year of aging had already eaten most of the spare capacity: the one-year bed could tolerate only about 2.9 K of extra inlet temperature before breakthrough fell below 16 hours. The same 10 K on fresh sieve would have left the cycle intact (16.4 hours). The other number worth carrying away is how fast the outlet turns: at 47 cm per hour, the 0.27 m zone passes the outlet in about 34 minutes. On a fresh bed at 35 °C, where the front moves slowest, it takes about 86 minutes: the more heavily loaded the bed, the less warning it gives.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="274.320898pt" role="img" version="1.1" viewbox="0 0 511.755898 274.320898" width="511.755898pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-14T03:17:31.777250</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L17f2-figure_1">
+<g id="L17f2-patch_1">
+<path d="M 0 274.320898 
+L 511.755898 274.320898 
+L 511.755898 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L17f2-axes_1">
+<g id="L17f2-patch_2">
+<path d="M 55.815898 232.68 
+L 503.115898 232.68 
+L 503.115898 8.64 
+L 55.815898 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L17f2-matplotlib.axis_1">
+<g id="L17f2-xtick_1">
+<g id="L17f2-line2d_1">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 232.68 
+L 55.815898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L17f2-m77873f2971" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 55.815898 247.657539)" x="55.815898" y="247.657539">0</text>
+</g>
+</g>
+<g id="L17f2-xtick_2">
+<g id="L17f2-line2d_3">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 125.706523 232.68 
+L 125.706523 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="125.706523" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 125.706523 247.657539)" x="125.706523" y="247.657539">5</text>
+</g>
+</g>
+<g id="L17f2-xtick_3">
+<g id="L17f2-line2d_5">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 195.597148 232.68 
+L 195.597148 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="195.597148" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 195.597148 247.657539)" x="195.597148" y="247.657539">10</text>
+</g>
+</g>
+<g id="L17f2-xtick_4">
+<g id="L17f2-line2d_7">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 265.487773 232.68 
+L 265.487773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="265.487773" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 265.487773 247.657539)" x="265.487773" y="247.657539">15</text>
+</g>
+</g>
+<g id="L17f2-xtick_5">
+<g id="L17f2-line2d_9">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 335.378398 232.68 
+L 335.378398 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="335.378398" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 335.378398 247.657539)" x="335.378398" y="247.657539">20</text>
+</g>
+</g>
+<g id="L17f2-xtick_6">
+<g id="L17f2-line2d_11">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 405.269023 232.68 
+L 405.269023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="405.269023" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 405.269023 247.657539)" x="405.269023" y="247.657539">25</text>
+</g>
+</g>
+<g id="L17f2-xtick_7">
+<g id="L17f2-line2d_13">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 475.159648 232.68 
+L 475.159648 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="475.159648" xlink:href="#L17f2-m77873f2971" y="232.68"></use>
+</g>
+</g>
+<g id="L17f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 475.159648 247.657539)" x="475.159648" y="247.657539">30</text>
+</g>
+</g>
+<g id="L17f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 279.465898 262.918203)" x="279.465898" y="262.918203">Hours on line</text>
+</g>
+</g>
+<g id="L17f2-matplotlib.axis_2">
+<g id="L17f2-ytick_1">
+<g id="L17f2-line2d_15">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 215.513042 
+L 503.115898 215.513042 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L17f2-me2ab2d6982" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="215.513042"></use>
+</g>
+</g>
+<g id="L17f2-text_9">
+<g style="fill: #4a5561" transform="translate(24.140898 220.395542)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">−</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="19.619824" y="-4.640625">1</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_2">
+<g id="L17f2-line2d_17">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 182.681419 
+L 503.115898 182.681419 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="182.681419"></use>
+</g>
+</g>
+<g id="L17f2-text_10">
+<g style="fill: #4a5561" transform="translate(30.335898 187.616419)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">0</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_3">
+<g id="L17f2-line2d_19">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 149.849796 
+L 503.115898 149.849796 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="149.849796"></use>
+</g>
+</g>
+<g id="L17f2-text_11">
+<g style="fill: #4a5561" transform="translate(30.335898 154.732296)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">1</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_4">
+<g id="L17f2-line2d_21">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 117.018173 
+L 503.115898 117.018173 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="117.018173"></use>
+</g>
+</g>
+<g id="L17f2-text_12">
+<g style="fill: #4a5561" transform="translate(30.335898 121.953173)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">2</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_5">
+<g id="L17f2-line2d_23">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 84.18655 
+L 503.115898 84.18655 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="84.18655"></use>
+</g>
+</g>
+<g id="L17f2-text_13">
+<g style="fill: #4a5561" transform="translate(30.335898 89.12155)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.205687">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.205687">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.542187">3</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_6">
+<g id="L17f2-line2d_25">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 51.354926 
+L 503.115898 51.354926 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="51.354926"></use>
+</g>
+</g>
+<g id="L17f2-text_14">
+<g style="fill: #4a5561" transform="translate(30.335898 56.237426)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">4</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_7">
+<g id="L17f2-line2d_27">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 18.523303 
+L 503.115898 18.523303 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="55.815898" xlink:href="#L17f2-me2ab2d6982" y="18.523303"></use>
+</g>
+</g>
+<g id="L17f2-text_15">
+<g style="fill: #4a5561" transform="translate(30.335898 23.405803)">
+<text>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="0" y="-0.304125">1</tspan>
+<tspan style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="6.68042" y="-0.304125">0</tspan>
+<tspan style="font-size: 7.35px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" x="13.461328" y="-4.640625">5</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_8">
+<g id="L17f2-line2d_29">
+<defs>
+<path d="M 0 0 
+L -2 0 
+" id="L17f2-mfbd12622d3" style="stroke: #4a5561; stroke-width: 0.6"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="232.68"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_9">
+<g id="L17f2-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="228.578058"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_10">
+<g id="L17f2-line2d_31">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="225.396345"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_11">
+<g id="L17f2-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="222.796697"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_12">
+<g id="L17f2-line2d_33">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="220.598725"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_13">
+<g id="L17f2-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="218.694755"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_14">
+<g id="L17f2-line2d_35">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="217.015335"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_15">
+<g id="L17f2-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="205.629739"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_16">
+<g id="L17f2-line2d_37">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="199.848377"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_17">
+<g id="L17f2-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="195.746435"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_18">
+<g id="L17f2-line2d_39">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="192.564722"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_19">
+<g id="L17f2-line2d_40">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="189.965074"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_20">
+<g id="L17f2-line2d_41">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="187.767102"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_21">
+<g id="L17f2-line2d_42">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="185.863132"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_22">
+<g id="L17f2-line2d_43">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="184.183712"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_23">
+<g id="L17f2-line2d_44">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="172.798116"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_24">
+<g id="L17f2-line2d_45">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="167.016754"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_25">
+<g id="L17f2-line2d_46">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="162.914812"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_26">
+<g id="L17f2-line2d_47">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="159.733099"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_27">
+<g id="L17f2-line2d_48">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="157.13345"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_28">
+<g id="L17f2-line2d_49">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="154.935479"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_29">
+<g id="L17f2-line2d_50">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="153.031509"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_30">
+<g id="L17f2-line2d_51">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="151.352089"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_31">
+<g id="L17f2-line2d_52">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="139.966492"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_32">
+<g id="L17f2-line2d_53">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="134.185131"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_33">
+<g id="L17f2-line2d_54">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="130.083189"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_34">
+<g id="L17f2-line2d_55">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="126.901476"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_35">
+<g id="L17f2-line2d_56">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="124.301827"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_36">
+<g id="L17f2-line2d_57">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="122.103856"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_37">
+<g id="L17f2-line2d_58">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="120.199886"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_38">
+<g id="L17f2-line2d_59">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="118.520465"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_39">
+<g id="L17f2-line2d_60">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="107.134869"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_40">
+<g id="L17f2-line2d_61">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="101.353508"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_41">
+<g id="L17f2-line2d_62">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="97.251566"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_42">
+<g id="L17f2-line2d_63">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="94.069853"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_43">
+<g id="L17f2-line2d_64">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="91.470204"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_44">
+<g id="L17f2-line2d_65">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="89.272232"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_45">
+<g id="L17f2-line2d_66">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="87.368263"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_46">
+<g id="L17f2-line2d_67">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="85.688842"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_47">
+<g id="L17f2-line2d_68">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="74.303246"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_48">
+<g id="L17f2-line2d_69">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="68.521884"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_49">
+<g id="L17f2-line2d_70">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="64.419943"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_50">
+<g id="L17f2-line2d_71">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="61.23823"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_51">
+<g id="L17f2-line2d_72">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="58.638581"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_52">
+<g id="L17f2-line2d_73">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="56.440609"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_53">
+<g id="L17f2-line2d_74">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="54.53664"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_54">
+<g id="L17f2-line2d_75">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="52.857219"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_55">
+<g id="L17f2-line2d_76">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="41.471623"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_56">
+<g id="L17f2-line2d_77">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="35.690261"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_57">
+<g id="L17f2-line2d_78">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="31.58832"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_58">
+<g id="L17f2-line2d_79">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="28.406607"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_59">
+<g id="L17f2-line2d_80">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="25.806958"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_60">
+<g id="L17f2-line2d_81">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="23.608986"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_61">
+<g id="L17f2-line2d_82">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="21.705016"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_62">
+<g id="L17f2-line2d_83">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="20.025596"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-ytick_63">
+<g id="L17f2-line2d_84">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.6" x="55.815898" xlink:href="#L17f2-mfbd12622d3" y="8.64"></use>
+</g>
+</g>
+</g>
+<g id="L17f2-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 120.66)" x="17.378203" y="120.66">Water leaving the bed (ppmv)</text>
+</g>
+</g>
+<g id="L17f2-line2d_85">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 225.396345 
+L 435.419463 225.396345 
+L 435.699201 225.020021 
+L 450.525279 128.873283 
+L 453.042915 113.798355 
+L 454.721339 104.886238 
+L 456.120026 98.634003 
+L 457.238975 94.610572 
+L 458.357925 91.512716 
+L 459.197137 89.759835 
+L 460.036349 88.429717 
+L 460.875561 87.447406 
+L 461.714773 86.737617 
+L 462.833722 86.100963 
+L 464.232409 85.633324 
+L 465.910833 85.346378 
+L 468.428469 85.173903 
+L 473.743478 85.100694 
+L 503.115898 85.093641 
+L 503.115898 85.093641 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_86">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 225.396345 
+L 310.097137 225.396345 
+L 310.376874 224.63831 
+L 320.727155 124.668801 
+L 322.685317 107.885814 
+L 323.804266 99.957483 
+L 324.643478 95.221296 
+L 325.48269 91.642227 
+L 326.321902 89.143208 
+L 327.161114 87.514661 
+L 328.000326 86.507889 
+L 328.839538 85.907664 
+L 329.67875 85.557999 
+L 331.077437 85.273921 
+L 333.315336 85.132878 
+L 339.18982 85.094349 
+L 503.115898 85.093641 
+L 503.115898 85.093641 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_87">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 225.396345 
+L 204.636161 225.396345 
+L 204.915898 223.695341 
+L 211.909332 109.252968 
+L 213.028281 94.301283 
+L 213.867493 86.247949 
+L 214.426968 82.716577 
+L 214.986443 80.457345 
+L 215.545917 79.120126 
+L 216.105392 78.369749 
+L 216.664867 77.962252 
+L 217.504079 77.678655 
+L 218.902765 77.538963 
+L 223.098825 77.504893 
+L 503.115898 77.504633 
+L 503.115898 77.504633 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_88">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 225.396345 
+L 171.347418 225.396345 
+L 171.627155 221.731157 
+L 177.221902 104.429048 
+L 178.061114 91.090168 
+L 178.620589 84.97239 
+L 179.180064 81.21737 
+L 179.739538 79.228623 
+L 180.299013 78.275282 
+L 180.858488 77.842759 
+L 181.6977 77.601494 
+L 183.376124 77.512473 
+L 195.684566 77.504633 
+L 503.115898 77.504633 
+L 503.115898 77.504633 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2.2"></path>
+</g>
+<g id="L17f2-line2d_89">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 279.465898 232.68 
+L 279.465898 8.64 
+" style="fill: none; stroke: #1f1d1a; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-line2d_90">
+<path clip-path="url(#L17f2-p01eed42dbc)" d="M 55.815898 182.681419 
+L 503.115898 182.681419 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L17f2-patch_3">
+<path d="M 55.815898 232.68 
+L 55.815898 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-patch_4">
+<path d="M 55.815898 232.68 
+L 503.115898 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-text_17">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(283.659336 204.110444)">cycle switch</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(283.659336 215.513042)">at 16 h</text>
+</g>
+<g id="L17f2-text_18">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #6a665c" transform="rotate(-0 412.258086 179.499706)" x="412.258086" y="179.499706">1 ppmv</text>
+</g>
+<g id="L17f2-legend_1">
+<g id="L17f2-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 89.745742 24.408516)" x="89.745742" y="24.408516">Breakthrough time (outlet reaches 1 % of inlet)</text>
+</g>
+<g id="L17f2-line2d_91">
+<path d="M 64.365898 35.334258 
+L 73.865898 35.334258 
+L 83.365898 35.334258 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-text_20">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 90.965898 38.659258)" x="90.965898" y="38.659258">fresh, 35 °C: 28 h</text>
+</g>
+<g id="L17f2-line2d_92">
+<path d="M 64.365898 49.585 
+L 73.865898 49.585 
+L 83.365898 49.585 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 90.965898 52.91)" x="90.965898" y="52.91">one year, 35 °C: 19 h</text>
+</g>
+<g id="L17f2-line2d_93">
+<path d="M 211.737617 35.334258 
+L 221.237617 35.334258 
+L 230.737617 35.334258 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L17f2-text_22">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 238.337617 38.659258)" x="238.337617" y="38.659258">one year, 45 °C: 11 h</text>
+</g>
+<g id="L17f2-line2d_94">
+<path d="M 211.737617 49.585 
+L 221.237617 49.585 
+L 230.737617 49.585 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2.2"></path>
+</g>
+<g id="L17f2-text_23">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 238.337617 52.91)" x="238.337617" y="52.91">end of life, 45 °C: 9 h</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L17f2-p01eed42dbc">
+<rect height="224.04" width="447.3" x="55.815898" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Water leaving the bed against time, for the published tower fresh and after a year at a 35 °C inlet, and aged at a 45 °C inlet. Each curve is flat until the front arrives, then rises to the inlet water content within about half an hour to an hour and a half, fastest for the most heavily loaded bed. Illustrative: front shapes from Equations (2) and (3); the flat lines are drawn at an arbitrary 0.05 ppmv floor.</figcaption></figure><h2 id="quick-estimates"><span class="secno">§ 4</span><span class="sectitle">Quick Estimates</span></h2><p>These are the shortcuts an experienced gas-processing engineer carries, each with its range.</p><aside class="brush"><b>Sharpen</b><a href="https://archive.nptel.ac.in/content/storage2/courses/103104043/lecture30/30_2.htm" rel="noopener noreferrer" target="_blank" title="Lecture 30: Pressure-drop, Ergun's equation. Packed-bed pressure drop from viscous and inertial terms, the basis of drier velocity limits.">Ergun equation</a><span class="b-src">NPTEL (IIT)</span></aside><ul><li><strong>Water in saturated gas roughly doubles every 13 K</strong> near 30–45 °C, because it tracks the vapour pressure of water (Equation 1 with Cranium data). Use the ideal form for ratios; read absolute values at high pressure from the McKetta–Wehe chart, which was built from data measured above about 50 lb/MMscf (pounds of water per million standard cubic feet of gas), extrapolated downward, and is not valid below about 20 lb/MMscf <a class="cite" href="#ref-7">7</a>.</li><li><strong>Working capacity of 4A sieve: about 19 wt% fresh</strong>, from about 23 wt% at equilibrium less about 4 wt% left after regeneration <a class="cite" href="#ref-3">3</a>. Designers do not size on that. They size on the end-of-run capacity <a class="cite" href="#ref-1">1</a>: in the published case the design life factor was about 0.6 at 1,095 cycles, and end of life was projected at a life factor near 0.52 after roughly 1,400 cycles <a class="cite" href="#ref-3">3</a> (a companion analysis of the same case gives 0.54 at about 1,250 <a class="cite" href="#ref-2">2</a>).</li><li><strong>Sieve life is counted in cycles, not years</strong> <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-3">3</a>. A unit switched to shorter cycles ages faster per calendar month.</li><li><strong>The mass transfer zone is a small part of a healthy bed</strong>: about 5 % of the bed's weight in the published case <a class="cite" href="#ref-3">3</a>. It lengthens with larger beads, higher velocity and fouling <a class="cite" href="#ref-5">5</a>.</li><li><strong>Regeneration gas is about 10 % of the feed</strong> <a class="cite" href="#ref-1">1</a>, heated to around 230–290 °C (450–550 °F) <a class="cite" href="#ref-6">6</a>; the temperature limit for a 4A sieve is 320 °C <a class="cite" href="#ref-1">1</a>.</li><li><strong>Pressure drop in LNG (liquefied natural gas) and NGL (natural gas liquids recovery) plants is kept below about 60 kPa at the start of the run</strong>; at the end of the run it is typically twice that <a class="cite" href="#ref-1">1</a>.</li><li><strong>Gas velocity is usually held below about 0.2 m/s</strong>, and beds deeper than 10 m are rare; a length-to-diameter ratio above about 2 is the usual rule <a class="cite" href="#ref-1">1</a> (the published bed, at the assumed density, is about 1.8). The Ergun equation, the standard packed-bed pressure-drop relation, sets the velocity–pressure-drop trade-off in detail.</li></ul><h2 id="designing-it"><span class="secno">§ 5</span><span class="sectitle">Designing It</span></h2><p>A drier is sized for its worst day at the end of its life: the hottest inlet, the highest flow and the lowest pressure the plant will see, applied to end-of-run sieve capacity <a class="cite" href="#ref-1">1</a><span class="cite-sep">,</span><a class="cite" href="#ref-11">11</a>. Hotter, lower-pressure feed carries more water and needs more sieve <a class="cite" href="#ref-11">11</a>. That one choice of basis decides whether the unit has the margin the puzzle's drier lacked.</p><aside class="gloss"><b>2+1 lineup</b> An adsorber arrangement with two beds drying in parallel while a third is regenerated, each bed taking its turn.</aside><p><strong>Cycle and lineup.</strong> Two common lineups are one tower drying and one regenerating (1+1), or two drying and one regenerating (2+1). Typical drying steps are around 16 hours; in a 2+1 lineup each tower must be regenerated in half its drying time, here 8 hours <a class="cite" href="#ref-1">1</a>. Regeneration (heating, cooling and the pressure changes) must always fit inside the drying time, or the unit runs out of dry beds <a class="cite" href="#ref-14">14</a>. Campbell recommends 10–20 % spare regeneration capacity <a class="cite" href="#ref-2">2</a>: in the published case, a regeneration circuit able to handle 15 % more flow cut the regeneration step to 7.0 hours, which is the room the unit has to shorten cycles later.</p><p><strong>The bed.</strong> 4A sieve is the default for deep drying. 3A is chosen when the gas carries methanol, which 4A takes up and 3A excludes <a class="cite" href="#ref-1">1</a><span class="cite-sep">,</span><a class="cite" href="#ref-6">6</a>, and it also forms the least carbonyl sulfide (COS) from hydrogen sulfide and carbon dioxide during adsorption; 4A is very active for that reaction <a class="cite" href="#ref-5">5</a>. Larger beads (1/8 inch) often go on top and smaller ones (1/16 inch) at the bottom, because smaller beads, with more accessible surface, shorten the mass transfer zone <a class="cite" href="#ref-1">1</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>. Gas flows down during drying so that a flow upset cannot lift and fluidise the bed; regeneration gas flows up <a class="cite" href="#ref-1">1</a>.</p><p><strong>Protection.</strong> Most sieve dies from what reaches it or how it is regenerated, not from age. The design therefore includes an efficient filter coalescer upstream (F-101 in Figure 1); one supplier recommends a limit of 0.1 ppm by weight of liquid in the gas leaving it <a class="cite" href="#ref-4">4</a>. Where the feed is near its hydrocarbon dew point, warming it a few degrees before the beds (3–5 °C in one supplier's advice, 5–10 °F at the plants in <a class="cite" href="#ref-6">6</a>) keeps liquid from condensing in them <a class="cite" href="#ref-5">5</a><span class="cite-sep">,</span><a class="cite" href="#ref-6">6</a>. Some designers put a guard layer of silica gel on top of the sieve <a class="cite" href="#ref-4">4</a>.</p><p><strong>Regeneration.</strong> The heater H-101 and its controls matter as much as the bed. A slow ramp, with a hold at around 100–120 °C before full temperature, avoids damage that a fast heat-up causes <a class="cite" href="#ref-13">13</a>.</p><p><strong>What a reviewer asks.</strong> What inlet temperature is the design basis, and what happens when the inlet cooler E-101 fouls in summer? Which life factor and how many cycles per year? How much can the cycle be shortened before regeneration cannot keep up? Where is the moisture analyser, and will it give enough warning? And what liquid can reach the bed in an upset?</p><h2 id="failure-modes"><span class="secno">§ 6</span><span class="sectitle">Failure Modes</span></h2><p>Every failure below ends in the same symptom, earlier breakthrough. What tells them apart is how they develop.</p><aside class="gloss"><b>retrograde condensation</b> Formation of liquid from a hydrocarbon gas near its dew point when the pressure falls, the reverse of the usual behaviour.</aside><aside class="gloss"><b>Hydrothermal damage</b> Loss of sieve strength and capacity when hot liquid water or steam attacks the binder and crystals, typically during a too-fast regeneration heat-up.</aside><ul><li><strong>Normal aging.</strong> Repeated heating and cooling slowly destroy crystal structure and close pores <a class="cite" href="#ref-2">2</a>. It develops over hundreds of cycles, and a capacity test run plotted against cycle count is the main way to estimate remaining life <a class="cite" href="#ref-12">12</a>.</li><li><strong>Hydrothermal damage.</strong> If regeneration heats too fast, water driven off the lower bed condenses again on the still-cold top layers and attacks the clay binder that holds the beads together. The results are dust, agglomerates near the wall and lost capacity, and the regeneration outlet temperature shows a kink (an inflexion) early in the heating where the water re-condenses <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-13">13</a>.</li><li><strong>Liquid carryover and condensation.</strong> Free hydrocarbon liquid blocks pores and cracks to coke during regeneration; liquid can also reflux at the top of the bed or around the wall during heating and bake into a ring of caked sieve <a class="cite" href="#ref-6">6</a>. Liquid forms not only from poor separation but from cooling: retrograde condensation when the pressure falls between separator and bed, and stagnant inlet piping that cools to the dew point while a bed is offline <a class="cite" href="#ref-6">6</a>. At three plants, warming the inlet gas by a few degrees took sieve life from fewer than 500 to more than 2,000 regenerations <a class="cite" href="#ref-6">6</a>.</li><li><strong>Chemical attack.</strong> Amines carried over from an upstream treater decompose to coke and can release ammonia that collapses the crystal; salt from entrained water at below 0.5 ppm has destroyed more than half of a sieve's capacity within two years; oxygen in the feed causes problems from 15–20 ppmv <a class="cite" href="#ref-5">5</a>.</li><li><strong>Mechanical failure.</strong> Bed pressure drop roughly doubles over four to five years as dust and caking build up <a class="cite" href="#ref-5">5</a>. A failed bottom support lets the bed slump, and the depression becomes a channel that shows as early breakthrough <a class="cite" href="#ref-12">12</a>.</li><li><strong>Wet gas bypassing the bed.</strong> A leaking switching valve lets wet gas reach the outlet directly, a known cause of unexplained wet product <a class="cite" href="#ref-6">6</a>.</li></ul><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> On the control system, the outlet moisture analyser AT-101 is the main witness. Analysers usually sit at the bottom of the bed or on the common outlet, and some units add a probe partway down the bed <a class="cite" href="#ref-12">12</a>. A healthy trend is flat for the whole drying step. Each failure has a signature:</p><ul><li>a sharp rise at a definite hour, arriving earlier than usual, means the front arrived early: more water coming in or less capacity left;</li><li>a small, steady wetness from the very start of the step points to a leaking valve, a channel, or an analyser problem rather than the front;</li><li>a breakthrough time that creeps earlier cycle after cycle is capacity loss; one that jumps from one week to the next is a change in water load or a sudden event.</li></ul><p>Downstream, the cold section shows rising pressure drop as ice or hydrate builds. On the bed itself, a steadily rising PDI-101 means dust, caking or support trouble. The regeneration outlet temperature TI-102 tells whether each bed is really being cleaned: it should climb, flatten while water is being driven off, then climb again towards the heater outlet. Heating is judged complete when that final plateau holds for about 45–60 minutes with the outlet within about 15–20 °C of the inlet; a 40 °C gap means incomplete regeneration <a class="cite" href="#ref-13">13</a>. At high regeneration pressure a flat outlet temperature alone does not prove the bed is dry <a class="cite" href="#ref-14">14</a>.</p><p><strong>What to check first.</strong> Before blaming the sieve, check the water load: inlet temperature TI-101, pressure and flow. It is the cheapest explanation and the commonest. Then check the last few regeneration profiles on TI-102, then the analyser itself, and only then the sieve and the valves.</p><p><strong>Common misdiagnoses.</strong> Calling the sieve dead when the inlet simply got hotter; trusting an analyser without checking its calibration; and answering early breakthrough by raising regeneration temperature or shortening cycles hard, which operators often do and which can increase dust and agglomeration <a class="cite" href="#ref-6">6</a>.</p><p><strong>The rule that matters most.</strong> Breakthrough time is the working capacity left in the bed divided by the water load. Breakthrough time falls in direct proportion to lost capacity and in inverse proportion to added load, and because the front is sharp, the analyser gives about an hour of warning or less on a heavily loaded bed.</p><p><strong>Scenario.</strong> It is the hot week of the puzzle. AT-101 on V-101A rose sharply at hour 11 this afternoon; yesterday's cycle passed. The shift wants to know whether to run the cycle as normal tonight, and the cold box pressure drop has crept up.</p><ol><li>Look at TI-101 first. It reads 45 °C against a usual 35 °C, and E-101's cooling-side temperatures show it has lost duty. The water load is up by about 70 %. That alone explains a jump from passing to failing in one day; aging does not.</li><li>Check the last regeneration on TI-102: the final plateau held within 15 °C of the heater outlet for an hour. Regeneration is not the cause.</li><li>Check AT-101's trend shape: flat, then a sharp rise. That is a front arriving, not a leak or a drifting analyser.</li><li>Estimate the margin. A one-year-old bed holds roughly 3,060 kg of working water capacity before breakthrough; at 278 kg/h that is 11 hours, and the drying step is 16.</li><li>Can the cycle be shortened? In a 2+1 lineup the drying step must be twice the regeneration time, and this unit's regeneration cannot go much below 7 hours: the shortest drying step is about 14 hours, still too long. Shortening alone cannot save it.</li><li>Decide. Reduce feed until the water load fits: to hold 14-hour steps with about 10 % margin, the feed must drop to about 72 % of normal while the inlet stays at 45 °C. In parallel, restore E-101 (clean it, or add cooling); every degree recovered buys back roughly 5–6 % of the load. Do not raise the regeneration temperature: the regeneration is already complete and a hotter heater only ages the sieve faster.</li><li>Record it. Add the event to the capacity-versus-cycles record, and log the inlet temperature at which this bed stops making its cycle: about 38 °C at one year. That number belongs in the summer operating instructions.</li></ol><p>The trade-off is lost throughput for a few days against water reaching the cold box, which ends in a thaw-out shutdown.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Breakthrough time is capacity divided by load.</strong> The front's speed is the water entering divided by the sieve capacity it sweeps, so a 70 % rise in water load cuts the time to breakthrough by about 40 %, and so does a 40 % loss of capacity.</li><li><strong>Inlet temperature is the biggest everyday lever.</strong> Water in saturated gas roughly doubles every 13 K near 35 °C, so a fouled inlet cooler can break a bed that aging alone would not.</li><li><strong>The outlet gives almost no warning.</strong> Because the front sharpens itself, gas leaves bone-dry until the front arrives and turns wet within an hour or so, faster on a heavily loaded bed; an earlier-than-usual sharp rise on the analyser is the signal.</li><li><strong>Sieve usually dies from what reaches it or how it is regenerated, not from age.</strong> Liquids, amines, salts and fast heat-ups destroy capacity far faster than normal cycling, so separation upstream and a gentle regeneration ramp are the cheapest life extension.</li><li><strong>Read the regeneration profile before blaming the sieve.</strong> A final outlet plateau held close to the heater outlet temperature shows the bed was cleaned; check load and regeneration first, sieve last.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] R. H. M. Herold and S. Mokhatab, "Optimal design and operation of molecular sieve gas dehydration units—Part 1," Gas Processing &amp; LNG, August 2017. <a href="https://gasprocessingnews.com/articles/2017/08/optimal-design-and-operation-of-molecular-sieve-gas-dehydration-units-part-1" target="_blank" rel="noopener noreferrer">https://gasprocessingnews.com/articles/2017/08/optimal-design-and-operation-of-molecular-sieve-gas-dehydration-units-part-1</a></p><p id="ref-2">[2] M. Moshfeghian and H. M. Malino, "Projecting the Performance of Adsorption Dehydration Process," Campbell Tip of the Month, PetroSkills–John M. Campbell, June 2016. <a href="https://jmcampbell.com/tip-of-the-month/2016/06/projecting-the-performance-of-adsorption-dehydration-process" target="_blank" rel="noopener noreferrer">https://jmcampbell.com/tip-of-the-month/2016/06/projecting-the-performance-of-adsorption-dehydration-process</a></p><p id="ref-3">[3] H. M. Malino, "A Short Cut Method for Evaluating Molecular Sieve Performance," PetroSkills. <a href="https://www.petroskills.com/blog/a-short-cut-method-for-evaluating-molecular-sieve~n14019" target="_blank" rel="noopener noreferrer">https://www.petroskills.com/blog/a-short-cut-method-for-evaluating-molecular-sieve~n14019</a></p><p id="ref-4">[4] A. Terrigeol and O. Trifilieff, "Practical Considerations for the Design of Adsorbent Beds – Molecular Sieve Lifetime Optimization," CECA (Arkema) and Pall Corporation. <a href="https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/practical-considerations-for-the-design-of-adsorbent-beds.pdf" target="_blank" rel="noopener noreferrer">https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/practical-considerations-for-the-design-of-adsorbent-beds.pdf</a></p><p id="ref-5">[5] A. Terrigeol, "Molecular Sieves Contaminants: Effects, Consequences and Mitigation," GPA Europe Annual Conference, Berlin, May 2012. <a href="https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/molecular-sieves-contaminants-effects-consequences-and-mitigation.pdf" target="_blank" rel="noopener noreferrer">https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/molecular-sieves-contaminants-effects-consequences-and-mitigation.pdf</a></p><p id="ref-6">[6] R. J. Bombardieri and T. Elizondo, "Extending mole-sieve life depends on understanding how liquids form," Oil &amp; Gas Journal, 19 May 2008. <a href="https://www.ogj.com/exploration-development/discoveries/article/17217479/special-report-extending-mole-sieve-life-depends-on-understanding-how-liquids-form" target="_blank" rel="noopener noreferrer">https://www.ogj.com/exploration-development/discoveries/article/17217479/special-report-extending-mole-sieve-life-depends-on-understanding-how-liquids-form</a></p><p id="ref-7">[7] SPE PetroWiki, "Equilibrium of water and hydrocarbon systems without hydrates" (McKetta–Wehe water content chart). <a href="https://petrowiki.spe.org/Equilibrium_of_water_and_hydrocarbon_systems_without_hydrates" target="_blank" rel="noopener noreferrer">https://petrowiki.spe.org/Equilibrium_of_water_and_hydrocarbon_systems_without_hydrates</a></p><p id="ref-8">[8] E. B. Munday, J. C. Mullins and D. D. Edie, "Vapor Pressure Data for Toluene, 1-Pentanol, 1-Butanol, Water, and 1-Propanol and for the Water and 1-Propanol System from 273.15 to 323.15 K," Journal of Chemical and Engineering Data 25(3), 191–194, 1980 (via Cranium). <a href="https://doi.org/10.1021/je60086a006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je60086a006</a></p><p id="ref-9">[9] P. Scovazzo, "Reformulating the Length of Unused Bed (LUB) Scale-Up Method for Improved Application and Teaching," Chemical Engineering Education 57(3), 133, 2023. <a href="https://journals.flvc.org/cee/article/view/132798/138259" target="_blank" rel="noopener noreferrer">https://journals.flvc.org/cee/article/view/132798/138259</a></p><p id="ref-10">[10] A. Gabelman, "Adsorption Basics: Part 1," Chemical Engineering Progress, July 2017, 48–53. <a href="https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf" target="_blank" rel="noopener noreferrer">https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf</a></p><p id="ref-11">[11] M. Moshfeghian, "What is the Impact of Feed Gas Conditions on the Adsorption Dehydration System?" Campbell Tip of the Month, October 2015. <a href="https://jmcampbell.com/tip-of-the-month/2015/10/what-is-the-impact-of-feed-gas-conditions-on-the-adsorption-dehydration-system" target="_blank" rel="noopener noreferrer">https://jmcampbell.com/tip-of-the-month/2015/10/what-is-the-impact-of-feed-gas-conditions-on-the-adsorption-dehydration-system</a></p><p id="ref-12">[12] R. H. M. Herold and S. Mokhatab, "Optimal design and operation of molecular sieves for gas dehydration—Part 2," Gas Processing &amp; LNG, 2017. <a href="https://www.gasprocessingnews.com/articles/2017/10/optimal-design-and-operation-of-molecular-sieves-for-gas-dehydration-part-2" target="_blank" rel="noopener noreferrer">https://www.gasprocessingnews.com/articles/2017/10/optimal-design-and-operation-of-molecular-sieves-for-gas-dehydration-part-2</a></p><p id="ref-13">[13] S. Jain, "Proper regeneration of molecular sieves in TSA processes—Part 1," Gas Processing &amp; LNG, February 2018. <a href="https://gasprocessingnews.com/articles/2018/02/proper-regeneration-of-molecular-sieves-in-tsa-processes-part-1/" target="_blank" rel="noopener noreferrer">https://gasprocessingnews.com/articles/2018/02/proper-regeneration-of-molecular-sieves-in-tsa-processes-part-1/</a></p><p id="ref-14">[14] H. M. Malino, "How to Regenerate Adsorption Tower Effectively?" Campbell Tip of the Month, February 2006. <a href="https://jmcampbell.com/tip-of-the-month/2006/02/how-to-regenerate-adsorption-tower-effectively" target="_blank" rel="noopener noreferrer">https://jmcampbell.com/tip-of-the-month/2006/02/how-to-regenerate-adsorption-tower-effectively</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>M. Moshfeghian, "Benefits of Standby Time in Adsorption Dehydration Process," Campbell Tip of the Month, May 2015 — how leaving standby time in the cycle stretches the calendar life of a sieve whose life is counted in cycles. <a href="https://jmcampbell.com/tip-of-the-month/2015/05/benefits-of-standby-time-in-adsorption-dehydration-process" target="_blank" rel="noopener noreferrer">https://jmcampbell.com/tip-of-the-month/2015/05/benefits-of-standby-time-in-adsorption-dehydration-process</a></li><li>M. Moshfeghian, "Lean Sweet Natural Gas Water Content Correlation," PetroSkills, 2014 — how the water content of natural gas is estimated: the ideal form at low pressure and an empirical correlation at high pressure. <a href="https://www.petroskills.com/blog/lean-sweet-natural-gas-water-content-correlation~n4520" target="_blank" rel="noopener noreferrer">https://www.petroskills.com/blog/lean-sweet-natural-gas-water-content-correlation~n4520</a></li><li>A. Gabelman, "Adsorption Basics: Part 1," CEP 2017 — isotherms, the mass transfer zone and a three-step design method, with worked examples. <a href="https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf" target="_blank" rel="noopener noreferrer">https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf</a></li><li>P. Scovazzo, CEE 2023 — a clear derivation of the length-of-unused-bed method and its self-sharpening assumption, written for teaching. <a href="https://journals.flvc.org/cee/article/view/132798/138259" target="_blank" rel="noopener noreferrer">https://journals.flvc.org/cee/article/view/132798/138259</a></li><li>A. Terrigeol, GPA Europe 2012 — a supplier's catalogue of what kills molecular sieve, with field photographs and mitigation. <a href="https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/molecular-sieves-contaminants-effects-consequences-and-mitigation.pdf" target="_blank" rel="noopener noreferrer">https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/molecular-sieves-contaminants-effects-consequences-and-mitigation.pdf</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 23 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://gasprocessingnews.com/articles/2017/08/optimal-design-and-operation-of-molecular-sieve-gas-dehydration-units-part-1" target="_blank" rel="noopener">Optimal design and operation of molecular sieve gas dehydration units—Part 1 (Gas Processing &amp; LNG)</a></li><li><a href="https://www.gasprocessingnews.com/articles/2017/10/optimal-design-and-operation-of-molecular-sieves-for-gas-dehydration-part-2" target="_blank" rel="noopener">Optimal design and operation of molecular sieves for gas dehydration—Part 2 (Gas Processing &amp; LNG)</a></li><li><a href="https://jmcampbell.com/tip-of-the-month/2016/06/projecting-the-performance-of-adsorption-dehydration-process" target="_blank" rel="noopener">Projecting the Performance of Adsorption Dehydration Process (Campbell Tip of the Month)</a></li><li><a href="https://www.petroskills.com/blog/a-short-cut-method-for-evaluating-molecular-sieve~n14019" target="_blank" rel="noopener">A Short Cut Method for Evaluating Molecular Sieve Performance (PetroSkills)</a></li><li><a href="https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/practical-considerations-for-the-design-of-adsorbent-beds.pdf" target="_blank" rel="noopener">Practical Considerations for the Design of Adsorbent Beds (CECA/Arkema, Pall)</a></li><li><a href="https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/dtm/molecular-sieves-contaminants-effects-consequences-and-mitigation.pdf" target="_blank" rel="noopener">Molecular Sieves Contaminants: Effects, Consequences and Mitigation (GPA Europe 2012)</a></li><li><a href="https://ogj.com/exploration-development/discoveries/article/17217479/special-report-extending-molesieve-life-depends-on-understanding-how-liquids-form" target="_blank" rel="noopener">Extending mole-sieve life depends on understanding how liquids form (Oil &amp; Gas Journal)</a></li><li><a href="https://www.petroskills.com/blog/lean-sweet-natural-gas-water-content-correlation~n4520" target="_blank" rel="noopener">Lean Sweet Natural Gas Water Content Correlation (PetroSkills)</a></li><li><a href="https://petrowiki.spe.org/Equilibrium_of_water_and_hydrocarbon_systems_without_hydrates" target="_blank" rel="noopener">Equilibrium of water and hydrocarbon systems without hydrates (SPE PetroWiki)</a></li><li><a href="https://wwwcourses.sens.buffalo.edu/ce407/notes/ce407_notes_Lecture24.pdf" target="_blank" rel="noopener">CE407 Separations, Lecture 24 (University at Buffalo)</a></li><li><a href="https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf" target="_blank" rel="noopener">Adsorption Basics: Part 1 (AIChE CEP, 2017)</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_(Nix)/03%3A_The_Langmuir_Isotherm" target="_blank" rel="noopener">The Langmuir Isotherm — Surface Science (Nix), Chemistry LibreTexts</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103104043/lecture30/30_2.htm" target="_blank" rel="noopener">Lecture 30: Pressure-drop, Ergun&#x27;s equation (NPTEL)</a></li><li><a href="https://www.che.msstate.edu/pdfs/fuel_cell_curriculum/geankoplis/Chapter%2012%20-%20Student.pdf" target="_blank" rel="noopener">Chapter 12: Liquid-Liquid and Fluid-Solid Separation Processes — Geankoplis supplement (Mississippi State University)</a></li><li><a href="https://moodle.epfl.ch/pluginfile.php/3460660/mod_resource/content/7/Notes_Lecture_6.pdf" target="_blank" rel="noopener">Lecture Notes week 6 (EPFL Moodle)</a></li><li><a href="https://journals.flvc.org/cee/article/view/132798/138259" target="_blank" rel="noopener">Reformulating the Length of Unused Bed (LUB) Scale-Up Method (Chemical Engineering Education, 2023)</a></li><li><a href="https://ocw.ump.edu.my/mod/resource/view.php?id=1361" target="_blank" rel="noopener">Separation Process: Adsorption Part 2 (UMP OpenCourseWare)</a></li><li><a href="https://jmcampbell.com/tip-of-the-month/2006/02/how-to-regenerate-adsorption-tower-effectively" target="_blank" rel="noopener">How to Regenerate Adsorption Tower Effectively? (Campbell Tip of the Month)</a></li><li><a href="https://jmcampbell.com/tip-of-the-month/2015/10/what-is-the-impact-of-feed-gas-conditions-on-the-adsorption-dehydration-system" target="_blank" rel="noopener">What is the Impact of Feed Gas Conditions on the Adsorption Dehydration System? (Campbell Tip of the Month)</a></li><li><a href="https://gasprocessingnews.com/articles/2018/02/proper-regeneration-of-molecular-sieves-in-tsa-processes-part-1/" target="_blank" rel="noopener">Proper regeneration of molecular sieves in TSA processes—Part 1 (Gas Processing &amp; LNG)</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li><li><a href="https://jmcampbell.com/tip-of-the-month/2015/05/benefits-of-standby-time-in-adsorption-dehydration-process" target="_blank" rel="noopener">Benefits of Standby Time in Adsorption Dehydration Process (Campbell Tip of the Month)</a></li><li><a href="https://scilit.com/publications/1e96ba3e303b179dbc56e3fdecf36624" target="_blank" rel="noopener">Vapor Pressure Data for Toluene, 1-Pentanol, 1-Butanol, Water, and 1-Propanol (Scilit record)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">23</span> sources read · <span class="num">14</span> cited · <span class="num">51</span> claims fact-checked (<span class="num">22</span> corrected) · <span class="num">3</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">4,077</span> words · <span class="num">113,277</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L16.html"><span>← Lesson XVI</span>Excess Air in Fired Heaters</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>
