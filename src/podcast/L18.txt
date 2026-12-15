@@ -1,0 +1,49 @@
+HOST[1.08]: A boiler is losing ten tonnes of water an hour more than it's being given. || You look at the level gauge... and the level is going up! How is that even possible?
+ENGINEER: Because the gauge isn't measuring water. It's measuring a surface. And something else is holding that surface up.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson eighteen: boiler drum shrink and swell. || Let's start at the beginning. What is a steam drum?
+ENGINEER: Picture a long horizontal cylinder at the top of a boiler. Water runs down from it through unheated tubes, called downcomers. At the bottom it turns into tubes that line the furnace, called risers. There, part of it boils. || The mix of water and bubbles is lighter, so it rises back to the drum. The steam leaves from the top, and the water goes round again.
+HOST[1.08]: And the drum has to hold the right amount of water.
+ENGINEER: Exactly. Too little, and the furnace tubes can run short, overheat and burst. Too much, and droplets go out with the steam and damage whatever is downstream.
+HOST[1.08]: So where do the bubbles come in?
+ENGINEER: Open a warm bottle of soda. The liquid climbs the neck, and nobody added any! The pressure fell, bubbles appeared, and they pushed the surface up. || In a drum, the bubbles are the water itself turning to steam. But the surface rises for the same reason. We call that swell. The opposite, when bubbles collapse and the level drops, is shrink.
+HOST[1.1]: Okay, so here's the puzzle. The lesson follows an illustrative boiler making forty tonnes of steam an hour, at about forty bar. A process unit starts up, and demand jumps to fifty.
+ENGINEER: The feedwater valve hasn't moved. So the boiler is losing ten tonnes an hour more than it gets. And within a minute, the level stands well above normal. || Your instinct is to close the feedwater valve.
+HOST[1.1]: Which is exactly the wrong move!
+ENGINEER: Exactly the wrong move.
+HOST[1.06]: So take me through the physics. What's really under that surface?
+ENGINEER: Water, and steam on its way up. How much steam? Think of people in a shop. The number inside is how fast they walk in, times how long they stay. || Bubbles obey the same balance. Steam rate, times the few seconds each bubble takes to escape. Divide by the steam density, and you have the volume.
+HOST[1.08]: So if demand jumps, there's more steam under the surface.
+ENGINEER: And the pressure falls as well, so every bubble gets bigger. A jump in demand does both at once. || And here's the number to remember. At forty bar, a kilogram of water fills about one and a quarter litres. A kilogram of steam fills about fifty-two!
+HOST[1.1]: Forty times more. So a little extra steam can hide a lot of missing water.
+ENGINEER: That's the whole trick.
+HOST[1.06]: But why does the pressure fall in the first place?
+ENGINEER: Because the burners can't respond instantly. Until they do, the extra steam has to come out of the boiler itself. || The water is already at its boiling point. The pressure dips, the boiling point dips with it, and some of the water flashes into steam. The boiler is spending heat stored in its own hot water. That's why small, compact boilers are lively, and big old ones are forgiving.
+HOST[1.08]: Let's put numbers on it. What happens in that first minute?
+ENGINEER: The pressure drops about two bar. The extra steam held under the surface lifts the level by sixty millimetres. The existing bubbles expand, and that adds sixteen more. || Now take away the real loss. The boiler is down a hundred and sixty-seven kilograms of water. And that's worth only seventeen millimetres of level.
+HOST[1.1]: Seventeen! Against seventy-six of swell!
+ENGINEER: There's one more small piece. The remaining water cools by about three degrees and contracts, which takes off another eleven. || So the gauge shows about forty-eight millimetres above normal, while the boiler is running out of water.
+HOST[1.08]: How much should we trust that forty-eight?
+ENGINEER: Trust the direction and the order of magnitude. Centimetres, not metres. The weak number is the five seconds we assumed for each bubble. Double it, and the rise is about a hundred and thirty millimetres. For the real figure, look at a trend from your own boiler. || And one rule comes free. At lower pressure, steam is less dense. So the same load step swells a twenty-bar drum roughly twice as much as a forty-bar drum.
+HOST[1.06]: Now, control. What does a simple level controller do with all this?
+ENGINEER: It looks only at level. That's single-element control. It sees the swell, and it closes the feedwater valve, just when the boiler needs more water. || In the lesson's simple simulation, it cuts feedwater from forty to about twenty-nine tonnes an hour, while the boiler is sending out fifty!
+HOST[1.08]: Can't you just tune it better?
+ENGINEER: No! Tune it fast, and it chases the false signal harder. Tune it slow, and it's also slow when the loss is real. || The way out is to stop asking the level for information it doesn't have. Three-element control measures steam flow, feedwater flow and level. Steam flow tells you how much water is leaving, so feedwater moves the right way at once. Level only trims, slowly.
+HOST[1.1]: So that cures the swell?
+ENGINEER: It doesn't. And that surprises people! || In one published test, two identical boilers fed one turbine. One was on single-element control. The other was on partly commissioned three-element. The turbine tripped, and both drums shrank to the low-level alarm. But the three-element boiler overshot less, and settled seven minutes sooner.
+HOST[1.08]: So it fixes the reaction, not the swell.
+ENGINEER: Perfectly put. To shrink the swell itself, slow the load change, or get the burners to respond sooner.
+HOST[1.06]: There's a famous case history here. And it isn't a boiler at all.
+ENGINEER: Three Mile Island. The twenty-eighth of March, nineteen seventy-nine. A relief valve stuck open on the pressurizer, a tall vessel whose level was the operators' guide to how much water the reactor circuit held. || Water was escaping. The pressure fell, until water elsewhere in the circuit began to boil. Those pockets of steam took up space... and the pressurizer level rose.
+HOST[1.1]: The same illusion.
+ENGINEER: The same trap. They saw a high, rising level, and they cut back the emergency water. The core was later uncovered, overheated, and partially melted. || The rule transfers to any vessel that can boil. When pressure is falling, a rising level is not evidence of more water.
+HOST[1.06]: So I'm in the control room, and the level is moving. How do I know what I'm looking at?
+ENGINEER: Put level, pressure, steam flow, feedwater flow and firing rate on one trend. Then look at the order. || If steam demand just changed, and level and pressure move in opposite directions within seconds, that's bubbles. If feedwater and steam flows disagree, and stay that way, that's water.
+HOST[1.08]: And if level and pressure move together?
+ENGINEER: Then suspect the burners, or cold feedwater. More firing makes extra bubbles and raises the pressure too. A burner trip drops both.
+HOST[1.06]: Last scenario. The boiler has tripped on low level twice in a month, each time after a big steam user shut down. Operations wants to lower the trip setting, or add a sixty-second delay. Do you agree?
+ENGINEER: First, read the sequence. Steam flow drops, pressure rises, level falls within seconds. That's shrink. || Then check the size. The shrink is worth about a hundred and twenty millimetres, and the trip is at a hundred and fifty. So what used up the rest? The level was already thirty-five millimetres low, because a bad flow meter had knocked the loop back to single-element control.
+HOST[1.1]: So the trip wasn't the problem. It was the flow meter!
+ENGINEER: Right. Fix the meter, restore three-element control, hold the level at setpoint, and agree a slower shutdown with the steam user. || And leave the trip alone. At full load with no feedwater, this boiler goes from normal level to the trip in about eighty-six seconds. A sixty-second delay lets the level fall another hundred millimetres, into water that's there to protect the tubes.
+HOST[1.06]: Give me the takeaways.
+ENGINEER: Level is volume, not inventory. Swell comes from more steam below the surface, and from lower pressure. Pressure and flows tell you whether it's bubbles or water. Three-element control corrects the reaction, not the swell. || And protect the low-level trip. Fix whatever brings the level near it.
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

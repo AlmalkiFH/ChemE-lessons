@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 18 — Boiler Drum Shrink and Swell</title>
+<meta name="description" content="Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around it, and how an engineer tells a false level from a real loss of water.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 18 — Boiler Drum Shrink and Swell"><meta property="og:description" content="Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around it, and how an engineer tells a false level from a real loss of water."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L18.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="18">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L18</span><span class="tb-sec" id="tb-sec">Boiler Drum Shrink and Swell</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XVIII</p>
+<p class="area">Process Control</p>
+<h1>Boiler Drum Shrink and Swell</h1>
+<p class="dek-sub">Rising Level, Vanishing Water: Why a Boiler Drum Misleads at the Worst Moment</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—When steam demand jumps, the water level in a boiler drum rises at the very moment the boiler is losing water, because bubbles hidden below the surface multiply and grow. This lesson shows what a level reading really contains, why a simple controller makes the wrong first move, and how to judge whether to wait, act or trip.</p>
+<p class="facts">Published 15 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 32 sources consulted</a> · <a href="#references">10 cited sources</a> · 7 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="540" aria-valuenow="0" aria-valuetext="0:00 of 9:00"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:00</span></div></div><audio id="ep" preload="none" src="../audio/L18.mp3?v=88edc29e"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#control-angle">§ 5 Control Angle</a></li><li><a href="#case-history">§ 6 Case History</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#control-angle">Control Angle</a></li><li><a href="#case-history">Case History</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><aside class="gloss"><b>steam drum</b> The horizontal vessel at the top of a water-tube boiler where steam separates from the circulating water.</aside><p class="opening">A water-tube boiler makes steam in a loop of tubes joined to a long horizontal cylinder, the steam drum. Cooler, heavier water runs down unheated tubes. At the bottom it turns into tubes that line the furnace, where part of it boils. The mixture of water and bubbles is lighter, so it rises back to the drum. There the steam separates and leaves from the top, and the water goes round again. A pump replaces the steam with fresh water, called feedwater, through a control valve.</p><p>The drum must hold the right amount of water. Too little, and the furnace tubes can run short of water, overheat and burst. Too much, and droplets leave with the steam and damage whatever is downstream.</p><p>The catch is that bubbles take up room. Open a warm bottle of soda and the liquid climbs the neck, although nobody added any. The pressure fell, gas came out of solution, and the bubbles pushed the surface up. In a boiler drum the bubbles are the water itself turning to steam, but the surface rises for the same reason.</p><p>Four terms carry the lesson. The <strong>downcomer</strong> is the unheated tube that carries water down. The <strong>risers</strong> are the heated tubes that carry water and steam up. <strong>Swell</strong> is a rise in drum level caused by more or bigger bubbles, not more water. <strong>Shrink</strong> is the opposite: the level falls because bubbles collapse.</p><p>The chain to follow: steam demand changes the pressure, pressure changes the bubbles, bubbles change the level, and the level drives the feedwater valve. The lesson shows how to read through the bubbles to the water.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>Boiler B-201 is an illustrative gas-fired boiler, rated for 60 t/h and now making 40 t/h of saturated steam at about 40 bar. A process unit starts up, and steam demand steps to 50 t/h within seconds. The feedwater valve has not moved, so the boiler is now losing 10 t/h more water than it receives.</p><p>The level indicator climbs. Within a minute it stands well above normal, and the operator's instinct, like that of a simple level controller, is to close the feedwater valve.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L18f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L18f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L18f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L18f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L18f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">B-201 STEAM BOILER: DRUM, CIRCULATION LOOP AND LEVEL CONTROL</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Natural-circulation water-tube boiler  |  three-element feedwater control</text>
+<rect fill="#fbf1ea" height="180" stroke="#343a46" stroke-width="1.8" width="250" x="640" y="560"></rect>
+<path d="M 45,430 L 382.54,430" fill="none" marker-end="url(#L18f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 450,480.0 L 450,790" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M 450,560 L 450,640" fill="none" marker-end="url(#L18f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 450,790 L 775,790" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="7"></path>
+<path d="M 675,790 L 675,480.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="13"></path>
+<path d="M 675,787 L 675,480.0" stroke="#dce8f5" stroke-width="9"></path>
+<path d="M 722,790 L 722,480.0" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="13"></path>
+<path d="M 722,787 L 722,480.0" stroke="#dce8f5" stroke-width="9"></path>
+<path d="M 769,790 L 769,479.29" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="13"></path>
+<path d="M 769,787 L 769,479.29" stroke="#dce8f5" stroke-width="9"></path>
+<path d="M 640,340.0 L 640,270 L 1360,270" fill="none" marker-end="url(#L18f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1360,650 L 893,650" fill="none" marker-end="url(#L18f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="VS-2" id="L18f0-vessel_h">
+<path d="M10.00,0.00L65.43,0.00C70.95,0.00,75.43,5.37,75.43,12.00C75.43,18.63,70.95,24.00,65.43,24.00L10.00,24.00C4.48,24.00,0.00,18.63,0.00,12.00C0.00,5.37,4.48,0.00,10.00,0.00Z" fill="#ffffff" stroke="none" transform="translate(600,410) rotate(0) scale(5.8333,5.8333) translate(-37.71,-12.00)"></path>
+<path d="M10.00,0.00L65.43,0.00C70.95,0.00,75.43,5.37,75.43,12.00C75.43,18.63,70.95,24.00,65.43,24.00L10.00,24.00C4.48,24.00,0.00,18.63,0.00,12.00C0.00,5.37,4.48,0.00,10.00,0.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.274" transform="translate(600,410) rotate(0) scale(5.8333,5.8333) translate(-37.71,-12.00)"></path>
+</g>
+<path d="M 381.5,410.0 L 381.9,416.0 L 382.4,422.0 L 383.6,428.0 L 385.1,434.0 L 387.2,440.0 L 390.0,446.0 L 393.2,452.0 L 397.5,458.0 L 403.0,464.0 L 410.1,470.0 L 420.6,476.0 L 433.1,478.5 L 767.0,478.5 L 779.5,476.0 L 789.9,470.0 L 797.0,464.0 L 802.5,458.0 L 806.8,452.0 L 810.0,446.0 L 812.8,440.0 L 814.9,434.0 L 816.4,428.0 L 817.6,422.0 L 818.1,416.0 L 818.5,410.0 Z" fill="#dce8f5"></path>
+<line stroke="#1d4e89" stroke-dasharray="6,4" stroke-width="1.3" x1="382.0" x2="818.01" y1="410" y2="410"></line>
+<line stroke="#343a46" stroke-width="1.4" x1="798.48" x2="810.48" y1="372" y2="372"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="795.48" y="375">HH</text>
+<line stroke="#343a46" stroke-width="1.4" x1="805.26" x2="817.26" y1="389" y2="389"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="802.26" y="392">H</text>
+<line stroke="#343a46" stroke-width="1.4" x1="805.06" x2="817.06" y1="432" y2="432"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="802.06" y="435">L</text>
+<line stroke="#343a46" stroke-width="1.4" x1="796.29" x2="808.29" y1="452" y2="452"></line>
+<text fill="#5a6472" font-size="9" font-weight="bold" text-anchor="end" x="793.29" y="455">LL</text>
+<circle cx="673.9" cy="715.0" fill="#ffffff" r="1.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="674.6" cy="703.5" fill="#ffffff" r="1.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="673.3" cy="691.7" fill="#ffffff" r="1.9" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.7" cy="678.7" fill="#ffffff" r="2.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.1" cy="663.7" fill="#ffffff" r="2.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="675.1" cy="651.6" fill="#ffffff" r="2.4" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="673.7" cy="639.2" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="673.9" cy="627.7" fill="#ffffff" r="2.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.3" cy="612.0" fill="#ffffff" r="3.0" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.2" cy="597.0" fill="#ffffff" r="3.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="674.2" cy="585.0" fill="#ffffff" r="3.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="675.9" cy="570.9" fill="#ffffff" r="3.5" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.5" cy="555.6" fill="#ffffff" r="3.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="675.4" cy="544.2" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="675.0" cy="529.8" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="674.9" cy="517.9" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="676.7" cy="506.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="675.2" cy="491.2" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="723.6" cy="715.0" fill="#ffffff" r="1.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="723.5" cy="701.1" fill="#ffffff" r="1.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="722.0" cy="685.9" fill="#ffffff" r="1.9" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="722.4" cy="672.8" fill="#ffffff" r="2.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="720.6" cy="659.7" fill="#ffffff" r="2.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="723.3" cy="647.1" fill="#ffffff" r="2.4" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="720.2" cy="635.9" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="721.1" cy="621.8" fill="#ffffff" r="2.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="721.9" cy="608.1" fill="#ffffff" r="3.0" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="724.0" cy="595.4" fill="#ffffff" r="3.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="721.7" cy="583.4" fill="#ffffff" r="3.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="722.5" cy="571.4" fill="#ffffff" r="3.5" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="721.4" cy="559.0" fill="#ffffff" r="3.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="721.3" cy="544.3" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="723.6" cy="530.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="720.2" cy="519.0" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="723.1" cy="506.9" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="720.9" cy="492.8" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.7" cy="715.0" fill="#ffffff" r="1.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.2" cy="701.7" fill="#ffffff" r="1.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="770.6" cy="687.2" fill="#ffffff" r="1.9" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="769.9" cy="671.4" fill="#ffffff" r="2.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.1" cy="655.6" fill="#ffffff" r="2.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="770.9" cy="643.2" fill="#ffffff" r="2.4" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.6" cy="628.3" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="769.5" cy="612.6" fill="#ffffff" r="2.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.2" cy="597.5" fill="#ffffff" r="3.0" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.8" cy="585.6" fill="#ffffff" r="3.1" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.5" cy="573.9" fill="#ffffff" r="3.3" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.3" cy="558.1" fill="#ffffff" r="3.5" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.2" cy="547.0" fill="#ffffff" r="3.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="770.1" cy="535.2" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="768.2" cy="522.4" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="770.9" cy="510.9" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.8" cy="497.8" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="767.2" cy="486.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="736.2" cy="427.5" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="720.5" cy="449.1" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="774.7" cy="426.1" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="690.1" cy="469.8" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="773.5" cy="443.9" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="707.7" cy="444.6" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="705.5" cy="432.4" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="754.7" cy="444.9" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="659.4" cy="432.7" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="680.0" cy="431.6" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="672.0" cy="422.6" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="722.8" cy="469.5" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="770.5" cy="452.6" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="744.4" cy="444.7" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="706.6" cy="466.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="763.0" cy="466.2" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="690.5" cy="443.6" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="692.8" cy="441.0" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="733.6" cy="454.3" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="695.6" cy="439.6" fill="#ffffff" r="3.2" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="663.9" cy="468.6" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="735.2" cy="422.2" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="670.3" cy="468.4" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="757.8" cy="463.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="731.2" cy="448.5" fill="#ffffff" r="3.8" stroke="#a34a28" stroke-width="1.1"></circle>
+<circle cx="703.4" cy="439.5" fill="#ffffff" r="2.6" stroke="#a34a28" stroke-width="1.1"></circle>
+<line stroke="#343a46" stroke-width="1.2" x1="500" x2="500" y1="340.0" y2="307"></line>
+<path d="M 500,263 L 500,214" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 478,190 L 324,190" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 300,212 L 300,286" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="170" x2="170" y1="430" y2="330"></line>
+<path d="M 192,308 L 276,308" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 286,422 L 286,438 L 300,430 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 314,422 L 314,438 L 300,430 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="300" x2="300" y1="430" y2="417"></line>
+<path d="M 288,417 C 288,410.4 293.4,405 300,405 C 306.6,405 312,410.4 312,417 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="300" cy="430" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="300" y="470">FV-203  (FL)</text>
+<path d="M 300,330 L 300,405" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="880" x2="880" y1="270" y2="232"></line>
+<path d="M 880,188 L 880,130 L 300,130 L 300,166" fill="none" marker-end="url(#L18f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="1020" x2="1020" y1="270" y2="232"></line>
+<circle cx="500" cy="285" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="500" y="283">LT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="500" y="297">201</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="478" y="168"></rect>
+<circle cx="500" cy="190" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="500" y="188">LIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="500" y="202">201</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="278" y="168"></rect>
+<circle cx="300" cy="190" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="300" y="188">FY</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="300" y="202">201</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="278" y="286"></rect>
+<circle cx="300" cy="308" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="300" y="306">FIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="300" y="320">203</text>
+<circle cx="170" cy="308" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="170" y="306">FT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="170" y="320">203</text>
+<circle cx="880" cy="210" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="880" y="208">FT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="880" y="222">202</text>
+<circle cx="1020" cy="210" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1020" y="208">PT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1020" y="222">204</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="268" y="188">level trim</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="end" x="268" y="202">+ steam flow</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="312" y="252">feedwater setpoint</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="590" y="122">steam flow signal</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="end" x="1355" y="258">STEAM TO HEADER</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="45" y="454">BOILER FEEDWATER</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="end" x="1355" y="638">FUEL AND AIR</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="start" x="845" y="400">B-201 STEAM DRUM</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="845" y="418">steam above, water with bubbles below</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="end" x="436" y="620">DOWNCOMER</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="436" y="637">water only, flows down</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="start" x="905" y="580">RISERS IN FURNACE</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="905" y="597">water and steam, flow up</text>
+<text fill="#a34a28" font-size="12" font-weight="normal" text-anchor="middle" x="835" y="720">heat</text>
+<path d="M 865,600 L 800,600" fill="none" marker-end="url(#L18f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M 865,650 L 800,650" fill="none" marker-end="url(#L18f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M 865,700 L 800,700" fill="none" marker-end="url(#L18f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="middle" x="610" y="814">LOWER HEADER</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="middle" x="700" y="842">Conceptual sketch for the lesson: relief, blowdown, superheater, economiser, isolation, firing controls and low-water trip instruments are not shown.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="60" x2="105" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="115" y="891">Water</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="250" x2="295" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="305" y="891">Steam</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="440" x2="485" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="495" y="891">Fuel</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="630" x2="675" y1="886" y2="886"></line>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="685" y="891">Control signal</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="890">Rev A  |  conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—B-201: water falls through the downcomer, boils in the risers and returns to the drum. LT-201 measures level, FT-202 steam flow, FT-203 feedwater flow and PT-204 steam pressure.</figcaption></figure><p>How can the level of a vessel rise while its water is running out, and how would you know, from the control room, that it was happening?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p>A level transmitter finds the height of a surface. Below that surface in a boiler there are two things: liquid water and steam on its way up. The level therefore answers the question "how much space do water and bubbles fill?", not "how much water is there?".</p><aside class="brush"><b>Sharpen</b><a href="https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/2e8614e58cc569d96acff67df51d9aef_MIT22_06F10_lec13.pdf" rel="noopener noreferrer" target="_blank" title="Notes on Two-Phase Flow, Boiling Heat Transfer, and Boiling Crises (first section). Defines void fraction, quality and slip, the formal way to count steam in a boiling tube.">Void fraction and slip</a><span class="b-src">MIT OpenCourseWare</span></aside><p>How much steam sits below the surface? Think of people in a shop: the number inside is the rate at which they enter times how long each stays. Bubbles obey the same balance. The mass of steam below the surface is the steam rate times the few seconds each bubble takes to rise and escape. Divide by the steam density to get its volume. The equation treats the rise time τ as constant, which is good enough for a feel of the size:</p><aside class="gloss eqnote">Steam Below the Surface</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>s</mi></msub><mtext> </mtext><mi>τ</mi></mrow><msub><mi>ρ</mi><mi>v</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">V_s = \frac{\dot m_s\,\tau}{\rho_v}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2253em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">volume of steam below the water surface</span><span class="w-unit">, m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\dot m_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8179em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">steam rate</span><span class="w-unit">, kg/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> = </span><span class="w-def">time a bubble takes to rise and leave</span><span class="w-unit">, s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">\rho_v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">density of the steam</span><span class="w-unit">, kg/m³</span>.</div></div></div><p>Two things in this equation make swell large. Raise the steam rate and more steam is held below the surface. Lower the pressure and the density <i>ρ</i><sub>v</sub> falls, so the same steam takes more room. A jump in demand does both at once.</p><p>Now put water and steam together. For a drum whose water surface has area A, and water of steady density, the change in level is:</p><aside class="gloss eqnote">Level Change</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mi>A</mi></mfrac><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>M</mi><mi>w</mi></msub></mrow><msub><mi>ρ</mi><mi>l</mi></msub></mfrac><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>s</mi></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta h = \frac{1}{A}\left(\frac{\Delta M_w}{\rho_l} + \Delta V_s\right)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">h</span></span></span></span> = </span><span class="w-def">change in drum level</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> = </span><span class="w-def">area of the water surface in the drum</span><span class="w-unit">, m²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>M</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">\Delta M_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">change in the mass of water</span><span class="w-unit">, kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\rho_l</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">density of the water</span><span class="w-unit">, kg/m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">change in steam volume below the surface</span><span class="w-unit">, m³</span>.</div></div></div><p>The first term is the truth about the water; the second is the bubbles. Nothing in a level signal says which one moved.</p><p>The sense of scale explains why the bubbles win at first. At 40 bar, one kilogram of water fills about 1.25 litres, and one kilogram of steam fills about 52 litres, roughly 40 times more. A little extra steam below the surface hides a large loss of water.</p><aside class="brush"><b>Sharpen</b><a href="L11.html" title="Lesson 11 — Steam Trap Losses. Works out how much hot water turns to steam when its pressure falls.">Flash steam</a><span class="b-src">ChE Mētis</span></aside><p>Last, why does the pressure fall at all? The burners cannot respond at once. Until they do, the extra steam has to come from the boiler itself. The water is already at its boiling point, so when the drum pressure drops slightly, the boiling point drops too, and some of the water flashes to steam, cooling the rest as it does. The boiler is spending heat stored in its own hot water. The speed of the fall is the extra heat carried away by steam, divided by the heat capacity of the hot water, and converted from temperature to pressure with the boiling curve. Firing and feedwater are taken as unchanged, and the heat stored in the steel is left out:</p><aside class="gloss eqnote">Pressure Fall</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mtext>sat</mtext></msub><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>s</mi></msub><mtext> </mtext><msub><mi>h</mi><mrow><mi>f</mi><mi>g</mi></mrow></msub></mrow><mrow><msub><mi>M</mi><mn>0</mn></msub><mtext> </mtext><msub><mi>c</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dP}{dt} = -\left(\frac{dP}{dT}\right)_{\text{sat}} \frac{\Delta \dot m_s\, h_{fg}}{M_0\, c_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4497em;vertical-align:-0.9997em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:-0.5692em;"><span style="top:-1.7003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dP}{dt}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.2251em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> = </span><span class="w-def">rate of change of drum pressure</span><span class="w-unit">, kPa/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mtext>sat</mtext></msub></mrow><annotation encoding="application/x-tex">\left(\frac{dP}{dT}\right)_{\text{sat}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.2798em;vertical-align:-0.3997em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0308em;"><span style="top:-2.3003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3997em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">slope of the boiling curve</span><span class="w-unit">, kPa/K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\Delta \dot m_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">m</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">extra steam drawn beyond what the burners make</span><span class="w-unit">, kg/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>f</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_{fg}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">heat of vaporisation</span><span class="w-unit">, kJ/kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">M_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mass of hot water in the boiler</span><span class="w-unit">, kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">c_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">heat capacity of the water</span><span class="w-unit">, kJ/(kg·K)</span>.</div></div></div><p>The more hot water a boiler holds for its steam rate, the slower its pressure moves. That is why small, compact boilers are lively and old, large ones are forgiving.</p><aside class="gloss"><b>inverse response</b> A first movement of a measured value in the opposite direction to its final change.</aside><aside class="brush"><b>Sharpen</b><a href="https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf" rel="noopener noreferrer" target="_blank" title="Systems Engineering and Process Control, Lecture Notes. Shows the common process types by their step responses, inverse response among them (section 2.3).">Inverse response</a><span class="b-src">Lund University</span></aside><p>Everything above runs backwards when demand drops suddenly. Pressure rises, bubbles shrink and fewer are held, and the level falls although the boiler is now gaining water. Cold feedwater has a similar first effect: it quenches bubbles, so opening the feed valve can make the level dip before it rises. Control engineers call this inverse response, a first move in the wrong direction, and the boiler drum is the textbook industrial example <a class="cite" href="#ref-2">2</a>.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><p>How far does the level of B-201 move in the first minute? This is a hand estimate on an illustrative boiler, with the feedwater and the burners held where they were.</p><div class="table-wrap"><table class="data"><tr><th>Basis</th><th>Value</th></tr><tr><td>Steam demand before and after</td><td>40 and 50 t/h (11.1 and 13.9 kg/s)</td></tr><tr><td>Drum pressure and temperature</td><td>39.8 bar absolute, 250 °C</td></tr><tr><td>Water surface area in the drum, A</td><td>12 m²</td></tr><tr><td>Volume below normal level (drum, downcomers, risers)</td><td>27 m³</td></tr><tr><td>Time a bubble stays below the surface, τ</td><td>5 s (assumed)</td></tr><tr><td>Water density, <i>ρ</i><sub>l</sub></td><td>799 kg/m³, estimated (IAPWS-95)</td></tr><tr><td>Steam density, <i>ρ</i><sub>v</sub></td><td>19.3 kg/m³, estimated (Peng–Robinson)</td></tr><tr><td>Heat of vaporisation, <i>h</i><sub>fg</sub></td><td>1,711 kJ/kg, estimated (DIPPR 106)</td></tr><tr><td>Water heat capacity, <i>c</i><sub>p</sub></td><td>4.99 kJ/(kg·K), estimated (IUPAC splines)</td></tr><tr><td>Slope of the boiling curve</td><td>67.1 kPa/K, estimated (IAPWS-95)</td></tr></table></div><p>The property values are estimates from the Cranium property database, and all lie within 4 % of the steam tables of the US National Institute of Standards and Technology (NIST) <a class="cite" href="#ref-9">9</a>.</p><p><strong>Steam already below the surface.</strong> Equation (1) at 40 t/h gives 2.9 m³. The remaining 24.1 m³ is about 19.3 tonnes of water.</p><p><strong>Pressure.</strong> The extra 2.8 kg/s of steam has to come from flashing. Equation (3) gives a fall of 3.3 kPa each second, or about 2 bar in a minute, and the water cools by about 3 °C.</p><p><strong>Extra steam held.</strong> Equation (1) again, with the extra 2.8 kg/s: 0.72 m³, worth 60 mm of level.</p><p><strong>Expansion.</strong> The steam below the surface, now 3.6 m³, expands as the pressure falls by about 5 %: another 0.19 m³, or 16 mm.</p><p><strong>Water lost.</strong> An extra 2.8 kg/s for 60 s is 167 kg, which is only 17 mm of level.</p><p><strong>Water cooled.</strong> The remaining water is 3 °C cooler and slightly denser, which takes off another 11 mm.</p><aside class="box result"><div class="box-label">Result</div><p>After one minute B-201 has lost 167 kg of water, yet its level stands about 48 mm above normal: 76 mm of swell, minus 17 mm of real loss and 11 mm of contraction.</p></aside><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="245.520898pt" role="img" version="1.1" viewbox="0 0 511.904766 245.520898" width="511.904766pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-15T03:37:08.793341</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L18f1-figure_1">
+<g id="L18f1-patch_1">
+<path d="M 0 245.520898 
+L 511.904766 245.520898 
+L 511.904766 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L18f1-axes_1">
+<g id="L18f1-patch_2">
+<path d="M 109.406641 203.88 
+L 496.584141 203.88 
+L 496.584141 8.64 
+L 109.406641 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L18f1-matplotlib.axis_1">
+<g id="L18f1-xtick_1">
+<g id="L18f1-line2d_1">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 159.908054 203.88 
+L 159.908054 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L18f1-m969d1f9677" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="159.908054" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 159.908054 218.857539)" x="159.908054" y="218.857539">−20</text>
+</g>
+</g>
+<g id="L18f1-xtick_2">
+<g id="L18f1-line2d_3">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 203.88 
+L 227.243271 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="227.243271" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 227.243271 218.857539)" x="227.243271" y="218.857539">0</text>
+</g>
+</g>
+<g id="L18f1-xtick_3">
+<g id="L18f1-line2d_5">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 294.578488 203.88 
+L 294.578488 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="294.578488" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 294.578488 218.857539)" x="294.578488" y="218.857539">20</text>
+</g>
+</g>
+<g id="L18f1-xtick_4">
+<g id="L18f1-line2d_7">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 361.913706 203.88 
+L 361.913706 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="361.913706" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 361.913706 218.857539)" x="361.913706" y="218.857539">40</text>
+</g>
+</g>
+<g id="L18f1-xtick_5">
+<g id="L18f1-line2d_9">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 429.248923 203.88 
+L 429.248923 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="429.248923" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 429.248923 218.857539)" x="429.248923" y="218.857539">60</text>
+</g>
+</g>
+<g id="L18f1-xtick_6">
+<g id="L18f1-line2d_11">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 496.584141 203.88 
+L 496.584141 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.584141" xlink:href="#L18f1-m969d1f9677" y="203.88"></use>
+</g>
+</g>
+<g id="L18f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.584141 218.857539)" x="496.584141" y="218.857539">80</text>
+</g>
+</g>
+<g id="L18f1-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 302.995391 234.118203)" x="302.995391" y="234.118203">Change in drum level after one minute, mm</text>
+</g>
+</g>
+<g id="L18f1-matplotlib.axis_2">
+<g id="L18f1-ytick_1">
+<g id="L18f1-line2d_13">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L18f1-ma27e40ef3e" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.406641" xlink:href="#L18f1-ma27e40ef3e" y="183.42996"></use>
+</g>
+</g>
+<g id="L18f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(25.943672 181.643217)">What the level</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(16.062187 194.246088)">transmitter sees</text>
+</g>
+</g>
+<g id="L18f1-ytick_2">
+<g id="L18f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.406641" xlink:href="#L18f1-ma27e40ef3e" y="144.84498"></use>
+</g>
+</g>
+<g id="L18f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(49.102734 143.058237)">Water lost</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(24.365391 155.661108)">from the boiler</text>
+</g>
+</g>
+<g id="L18f1-ytick_3">
+<g id="L18f1-line2d_15">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.406641" xlink:href="#L18f1-ma27e40ef3e" y="106.26"></use>
+</g>
+</g>
+<g id="L18f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(13.397813 104.473257)">Remaining water</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(19.643672 117.076128)">cools, contracts</text>
+</g>
+</g>
+<g id="L18f1-ytick_4">
+<g id="L18f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.406641" xlink:href="#L18f1-ma27e40ef3e" y="67.67502"></use>
+</g>
+</g>
+<g id="L18f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(15.980156 65.888277)">Existing bubbles</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(63.494297 78.491148)">expand</text>
+</g>
+</g>
+<g id="L18f1-ytick_5">
+<g id="L18f1-line2d_17">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.406641" xlink:href="#L18f1-ma27e40ef3e" y="29.09004"></use>
+</g>
+</g>
+<g id="L18f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(14.295234 27.303296)">More steam held</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(8.64 39.906167)">below the surface</text>
+</g>
+</g>
+</g>
+<g id="L18f1-patch_3">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 195.005455 
+L 387.331222 195.005455 
+L 387.331222 171.854466 
+L 227.243271 171.854466 
+z
+" style="fill: #1f1d1a"></path>
+</g>
+<g id="L18f1-patch_4">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 156.420474 
+L 168.719407 156.420474 
+L 168.719407 133.269486 
+L 227.243271 133.269486 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L18f1-patch_5">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 117.835494 
+L 190.604102 117.835494 
+L 190.604102 94.684506 
+L 227.243271 94.684506 
+z
+" style="fill: #6fa3aa"></path>
+</g>
+<g id="L18f1-patch_6">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 79.250514 
+L 280.48731 79.250514 
+L 280.48731 56.099526 
+L 227.243271 56.099526 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L18f1-patch_7">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 40.665534 
+L 429.250216 40.665534 
+L 429.250216 17.514545 
+L 227.243271 17.514545 
+z
+" style="fill: #b03a2e"></path>
+</g>
+<g id="L18f1-line2d_18">
+<path clip-path="url(#L18f1-p0d1112c246)" d="M 227.243271 203.88 
+L 227.243271 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-patch_8">
+<path d="M 109.406641 203.88 
+L 109.406641 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-patch_9">
+<path d="M 109.406641 203.88 
+L 496.584141 203.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f1-text_13">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 394.064744 186.287382)" x="394.064744" y="186.287382">+48 mm</text>
+</g>
+<g id="L18f1-text_14">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 161.985885 147.702402)" x="161.985885" y="147.702402">−17 mm</text>
+</g>
+<g id="L18f1-text_15">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 183.870581 109.117422)" x="183.870581" y="109.117422">−11 mm</text>
+</g>
+<g id="L18f1-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 287.220832 70.532442)" x="287.220832" y="70.532442">+16 mm</text>
+</g>
+<g id="L18f1-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 435.983738 31.947461)" x="435.983738" y="31.947461">+60 mm</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L18f1-p0d1112c246">
+<rect height="195.24" width="387.1775" x="109.406641" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—The level change in B-201 one minute after the step, split into its four parts.</figcaption></figure><p>The weak number is τ. At 10 s instead of 5 s the net rise becomes about 130 mm. The estimate also ignores heat stored in the steel, which slows the pressure fall. So trust the direction, the sequence and the order of magnitude (centimetres, not millimetres or metres), and get the real figure from a trend of your own boiler.</p><p>Equation (1) carries one more rule. Steam density is nearly proportional to pressure, so the same load step swells a 20 bar drum roughly twice as much as a 40 bar drum of the same size. A boiler run well below its design pressure is a livelier boiler. Measurements and a model of a 160 MW power-station boiler also show that shrink and swell are larger at low load than at high load <a class="cite" href="#ref-1">1</a>.</p><h2 id="control-angle"><span class="secno">§ 5</span><span class="sectitle">Control Angle</span></h2><p>The simplest scheme, single-element control, looks only at level and moves the feedwater valve. Faced with swell, it closes the valve just when the boiler needs more water. When the bubbles settle, the missing water shows up as a low level, and the controller swings the other way.</p><p>You cannot cure this by tuning harder. A fast controller acts more strongly on the false signal. A slow one ignores the false signal, but then also responds slowly to a real loss. The way out is to stop asking the level for information it does not have.</p><aside class="gloss"><b>blowdown</b> Boiler water drained on purpose to keep dissolved salts below a safe concentration.</aside><aside class="gloss"><b>Three-element control</b> Feedwater control that combines steam flow, feedwater flow and drum level, with level used only as a slow correction.</aside><aside class="brush"><b>Sharpen</b><a href="https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/3687206ba1051533fb5d29a63df08899_8_cascade_and_ff.pdf" rel="noopener noreferrer" target="_blank" title="Lesson 8: Cascade and Feedforward Control Schemes. Builds both schemes step by step on a feed heater and compares what each can correct.">Cascade and feedforward</a><span class="b-src">MIT OpenCourseWare</span></aside><p>Three-element control does that, using the instruments in Figure 1. Steam flow (FT-202) tells the system how much water is leaving, so the feedwater setpoint moves in the right direction at once. Feedwater flow (FT-203) closes a fast inner loop, FIC-203, that makes the valve deliver that flow whatever the feedwater pressure does. The level controller, LIC-201, only trims slowly for what the two meters get wrong, such as blowdown (water drained on purpose to remove salts) and meter error.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="396.720898pt" role="img" version="1.1" viewbox="0 0 511.916445 396.720898" width="511.916445pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-15T03:37:08.698681</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L18f2-figure_1">
+<g id="L18f2-patch_1">
+<path d="M 0 396.720898 
+L 511.916445 396.720898 
+L 511.916445 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L18f2-axes_1">
+<g id="L18f2-patch_2">
+<path d="M 53.30082 176.164385 
+L 496.59582 176.164385 
+L 496.59582 12.62877 
+L 53.30082 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L18f2-matplotlib.axis_1">
+<g id="L18f2-xtick_1">
+<g id="L18f2-line2d_1">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 176.164385 
+L 53.30082 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L18f2-ma4a569b5f7" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_2">
+<g id="L18f2-line2d_3">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 116.628677 176.164385 
+L 116.628677 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="116.628677" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_3">
+<g id="L18f2-line2d_5">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 179.956535 176.164385 
+L 179.956535 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="179.956535" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_4">
+<g id="L18f2-line2d_7">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 243.284392 176.164385 
+L 243.284392 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="243.284392" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_5">
+<g id="L18f2-line2d_9">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 306.612249 176.164385 
+L 306.612249 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="306.612249" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_6">
+<g id="L18f2-line2d_11">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 369.940106 176.164385 
+L 369.940106 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="369.940106" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_7">
+<g id="L18f2-line2d_13">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 433.267963 176.164385 
+L 433.267963 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="433.267963" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+<g id="L18f2-xtick_8">
+<g id="L18f2-line2d_15">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 496.59582 176.164385 
+L 496.59582 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.59582" xlink:href="#L18f2-ma4a569b5f7" y="176.164385"></use>
+</g>
+</g>
+</g>
+</g>
+<g id="L18f2-matplotlib.axis_2">
+<g id="L18f2-ytick_1">
+<g id="L18f2-line2d_17">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 165.943409 
+L 496.59582 165.943409 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L18f2-m2d7500e6b2" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="165.943409"></use>
+</g>
+</g>
+<g id="L18f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 169.932178)" x="46.30082" y="169.932178">−50</text>
+</g>
+</g>
+<g id="L18f2-ytick_2">
+<g id="L18f2-line2d_19">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 140.390969 
+L 496.59582 140.390969 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="140.390969"></use>
+</g>
+</g>
+<g id="L18f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 144.379738)" x="46.30082" y="144.379738">−25</text>
+</g>
+</g>
+<g id="L18f2-ytick_3">
+<g id="L18f2-line2d_21">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 114.838529 
+L 496.59582 114.838529 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="114.838529"></use>
+</g>
+</g>
+<g id="L18f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 118.827299)" x="46.30082" y="118.827299">0</text>
+</g>
+</g>
+<g id="L18f2-ytick_4">
+<g id="L18f2-line2d_23">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 89.286089 
+L 496.59582 89.286089 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="89.286089"></use>
+</g>
+</g>
+<g id="L18f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 93.274859)" x="46.30082" y="93.274859">25</text>
+</g>
+</g>
+<g id="L18f2-ytick_5">
+<g id="L18f2-line2d_25">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 63.733649 
+L 496.59582 63.733649 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="63.733649"></use>
+</g>
+</g>
+<g id="L18f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 67.722419)" x="46.30082" y="67.722419">50</text>
+</g>
+</g>
+<g id="L18f2-ytick_6">
+<g id="L18f2-line2d_27">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 38.181209 
+L 496.59582 38.181209 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="38.181209"></use>
+</g>
+</g>
+<g id="L18f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 42.169979)" x="46.30082" y="42.169979">75</text>
+</g>
+</g>
+<g id="L18f2-ytick_7">
+<g id="L18f2-line2d_29">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 12.62877 
+L 496.59582 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="12.62877"></use>
+</g>
+</g>
+<g id="L18f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 16.617539)" x="46.30082" y="16.617539">100</text>
+</g>
+</g>
+<g id="L18f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 94.396577)" x="17.378203" y="94.396577">Drum level, mm from normal</text>
+</g>
+</g>
+<g id="L18f2-line2d_31">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 114.838529 
+L 84.964749 114.838529 
+L 85.756347 99.209741 
+L 86.547945 87.78043 
+L 87.339544 79.48767 
+L 88.078369 73.874346 
+L 88.817194 69.813932 
+L 89.556019 66.936002 
+L 90.24207 65.074599 
+L 90.928122 63.815045 
+L 91.561401 63.069338 
+L 92.194679 62.63799 
+L 92.827958 62.455132 
+L 93.51401 62.477216 
+L 94.305608 62.721799 
+L 95.308299 63.279542 
+L 96.574856 64.255065 
+L 98.316372 65.89606 
+L 101.060579 68.823417 
+L 109.504294 78.33245 
+L 116.681451 86.185181 
+L 123.014236 92.790682 
+L 128.924836 98.640732 
+L 134.57157 103.921388 
+L 140.059985 108.751906 
+L 145.442852 113.194827 
+L 150.772947 117.307122 
+L 156.103042 121.138634 
+L 161.433136 124.697287 
+L 166.816004 128.024213 
+L 172.251645 131.122608 
+L 177.74006 133.996236 
+L 183.281247 136.648804 
+L 188.927981 139.105388 
+L 194.627488 141.342334 
+L 200.379769 143.361801 
+L 206.184822 145.165539 
+L 212.095422 146.768512 
+L 218.058795 148.155387 
+L 224.127715 149.338255 
+L 230.302181 150.315118 
+L 236.634967 151.091011 
+L 243.126072 151.66168 
+L 249.82827 152.026991 
+L 256.794335 152.182297 
+L 264.024265 152.120401 
+L 271.623608 151.831666 
+L 279.645136 151.30231 
+L 288.194397 150.51195 
+L 297.324163 149.442251 
+L 307.298301 148.045712 
+L 318.327902 146.272361 
+L 330.993474 144.004288 
+L 346.561572 140.979198 
+L 371.048344 135.961027 
+L 401.129076 129.850277 
+L 419.177515 126.416721 
+L 435.062252 123.618763 
+L 449.891526 121.230506 
+L 464.193067 119.151184 
+L 478.230742 117.334154 
+L 492.215644 115.748138 
+L 496.648594 115.291975 
+L 496.648594 115.291975 
+" style="fill: none; stroke-dasharray: 15.4,5.5; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L18f2-line2d_32">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 114.838529 
+L 84.964749 114.838529 
+L 85.756347 99.137305 
+L 86.547945 87.504078 
+L 87.339544 78.887354 
+L 88.131142 72.508446 
+L 88.92274 67.790278 
+L 89.714338 64.304997 
+L 90.505936 61.735292 
+L 91.350308 59.739461 
+L 92.194679 58.30825 
+L 93.039051 57.288891 
+L 93.936195 56.533418 
+L 94.938886 55.974283 
+L 96.099897 55.586438 
+L 97.524774 55.359207 
+L 99.319063 55.309598 
+L 101.799404 55.479371 
+L 105.282436 55.954965 
+L 109.873706 56.812599 
+L 115.309347 58.058587 
+L 121.800452 59.784354 
+L 131.246858 62.552395 
+L 149.084204 67.79032 
+L 159.955486 70.718589 
+L 172.568285 73.873154 
+L 194.944127 79.189964 
+L 247.18961 91.408229 
+L 267.665617 95.90393 
+L 288.40549 100.228847 
+L 309.198136 104.338898 
+L 329.251958 108.078397 
+L 348.725274 111.484343 
+L 367.881951 114.609526 
+L 386.880308 117.484239 
+L 405.825892 120.126337 
+L 424.718702 122.536803 
+L 443.611513 124.723625 
+L 462.60987 126.698984 
+L 481.766547 128.467045 
+L 496.648594 129.688428 
+L 496.648594 129.688428 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_33">
+<path clip-path="url(#L18f2-p90a3d40c75)" d="M 53.30082 114.838529 
+L 496.59582 114.838529 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-patch_3">
+<path d="M 53.30082 176.164385 
+L 53.30082 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-patch_4">
+<path d="M 53.30082 176.164385 
+L 496.59582 176.164385 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-legend_1">
+<g id="L18f2-line2d_34">
+<path d="M 365.778945 26.382129 
+L 382.578945 26.382129 
+L 399.378945 26.382129 
+" style="fill: none; stroke-dasharray: 15.4,5.5; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L18f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 407.778945 30.057129)" x="407.778945" y="30.057129">Single-element</text>
+</g>
+<g id="L18f2-line2d_35">
+<path d="M 365.778945 42.132949 
+L 382.578945 42.132949 
+L 399.378945 42.132949 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 407.778945 45.807949)" x="407.778945" y="45.807949">Three-element</text>
+</g>
+</g>
+</g>
+<g id="L18f2-axes_2">
+<g id="L18f2-patch_5">
+<path d="M 53.30082 355.08 
+L 496.59582 355.08 
+L 496.59582 191.544385 
+L 53.30082 191.544385 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L18f2-matplotlib.axis_3">
+<g id="L18f2-xtick_9">
+<g id="L18f2-line2d_36">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 355.08 
+L 53.30082 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_37">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 53.30082 370.057539)" x="53.30082" y="370.057539">0</text>
+</g>
+</g>
+<g id="L18f2-xtick_10">
+<g id="L18f2-line2d_38">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 116.628677 355.08 
+L 116.628677 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_39">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="116.628677" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 116.628677 370.057539)" x="116.628677" y="370.057539">2</text>
+</g>
+</g>
+<g id="L18f2-xtick_11">
+<g id="L18f2-line2d_40">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 179.956535 355.08 
+L 179.956535 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_41">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="179.956535" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 179.956535 370.057539)" x="179.956535" y="370.057539">4</text>
+</g>
+</g>
+<g id="L18f2-xtick_12">
+<g id="L18f2-line2d_42">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 243.284392 355.08 
+L 243.284392 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_43">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="243.284392" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 243.284392 370.057539)" x="243.284392" y="370.057539">6</text>
+</g>
+</g>
+<g id="L18f2-xtick_13">
+<g id="L18f2-line2d_44">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 306.612249 355.08 
+L 306.612249 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_45">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="306.612249" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 306.612249 370.057539)" x="306.612249" y="370.057539">8</text>
+</g>
+</g>
+<g id="L18f2-xtick_14">
+<g id="L18f2-line2d_46">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 369.940106 355.08 
+L 369.940106 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_47">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="369.940106" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 369.940106 370.057539)" x="369.940106" y="370.057539">10</text>
+</g>
+</g>
+<g id="L18f2-xtick_15">
+<g id="L18f2-line2d_48">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 433.267963 355.08 
+L 433.267963 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_49">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="433.267963" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 433.267963 370.057539)" x="433.267963" y="370.057539">12</text>
+</g>
+</g>
+<g id="L18f2-xtick_16">
+<g id="L18f2-line2d_50">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 496.59582 355.08 
+L 496.59582 191.544385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_51">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.59582" xlink:href="#L18f2-ma4a569b5f7" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.59582 370.057539)" x="496.59582" y="370.057539">14</text>
+</g>
+</g>
+<g id="L18f2-text_19">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 274.94832 385.318203)" x="274.94832" y="385.318203">Time, minutes</text>
+</g>
+</g>
+<g id="L18f2-matplotlib.axis_4">
+<g id="L18f2-ytick_8">
+<g id="L18f2-line2d_52">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 355.08 
+L 496.59582 355.08 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_53">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="355.08"></use>
+</g>
+</g>
+<g id="L18f2-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 359.06877)" x="46.30082" y="359.06877">20</text>
+</g>
+</g>
+<g id="L18f2-ytick_9">
+<g id="L18f2-line2d_54">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 328.703288 
+L 496.59582 328.703288 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_55">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="328.703288"></use>
+</g>
+</g>
+<g id="L18f2-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 332.692057)" x="46.30082" y="332.692057">30</text>
+</g>
+</g>
+<g id="L18f2-ytick_10">
+<g id="L18f2-line2d_56">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 302.326576 
+L 496.59582 302.326576 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_57">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="302.326576"></use>
+</g>
+</g>
+<g id="L18f2-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 306.315345)" x="46.30082" y="306.315345">40</text>
+</g>
+</g>
+<g id="L18f2-ytick_11">
+<g id="L18f2-line2d_58">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 275.949864 
+L 496.59582 275.949864 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_59">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="275.949864"></use>
+</g>
+</g>
+<g id="L18f2-text_23">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 279.938633)" x="46.30082" y="279.938633">50</text>
+</g>
+</g>
+<g id="L18f2-ytick_12">
+<g id="L18f2-line2d_60">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 249.573151 
+L 496.59582 249.573151 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_61">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="249.573151"></use>
+</g>
+</g>
+<g id="L18f2-text_24">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 253.561921)" x="46.30082" y="253.561921">60</text>
+</g>
+</g>
+<g id="L18f2-ytick_13">
+<g id="L18f2-line2d_62">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 223.196439 
+L 496.59582 223.196439 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_63">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="223.196439"></use>
+</g>
+</g>
+<g id="L18f2-text_25">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 227.185209)" x="46.30082" y="227.185209">70</text>
+</g>
+</g>
+<g id="L18f2-ytick_14">
+<g id="L18f2-line2d_64">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 196.819727 
+L 496.59582 196.819727 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_65">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L18f2-m2d7500e6b2" y="196.819727"></use>
+</g>
+</g>
+<g id="L18f2-text_26">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 200.808497)" x="46.30082" y="200.808497">80</text>
+</g>
+</g>
+<g id="L18f2-text_27">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 26.176875 273.312192)" x="26.176875" y="273.312192">Flow, t/h</text>
+</g>
+</g>
+<g id="L18f2-line2d_66">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 302.326576 
+L 85.123069 302.404694 
+L 85.386935 302.765189 
+L 85.80912 303.81827 
+L 86.442399 306.140113 
+L 87.656183 311.661976 
+L 89.344926 319.091954 
+L 90.505936 323.209532 
+L 91.561401 326.145182 
+L 92.564092 328.278512 
+L 93.51401 329.791955 
+L 94.463927 330.894396 
+L 95.413845 331.66245 
+L 96.416536 332.18469 
+L 97.472001 332.485739 
+L 98.685785 332.595327 
+L 100.110661 332.492912 
+L 101.904951 332.128569 
+L 104.332519 331.388854 
+L 107.921097 330.039182 
+L 114.04279 327.4701 
+L 125.494577 322.392508 
+L 151.14236 310.978773 
+L 163.385745 305.814062 
+L 174.943079 301.178661 
+L 186.183774 296.907674 
+L 197.107829 292.992461 
+L 207.662472 289.444099 
+L 217.847702 286.25309 
+L 227.769067 283.377143 
+L 237.479338 280.792361 
+L 247.136836 278.450693 
+L 256.794335 276.33689 
+L 266.557379 274.427794 
+L 276.42597 272.72454 
+L 286.505654 271.211596 
+L 296.796431 269.893293 
+L 307.351074 268.766872 
+L 318.222356 267.831679 
+L 329.515824 267.085501 
+L 341.284251 266.532689 
+L 353.685956 266.174922 
+L 366.87926 266.019301 
+L 381.128027 266.077057 
+L 396.801672 266.367651 
+L 414.480699 266.923114 
+L 435.537211 267.815222 
+L 464.08752 269.265126 
+L 496.648594 271.030554 
+L 496.648594 271.030554 
+" style="fill: none; stroke-dasharray: 15.4,5.5; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L18f2-line2d_67">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 302.326576 
+L 84.911976 302.326576 
+L 85.598027 296.53507 
+L 86.284079 292.609669 
+L 86.917358 290.164111 
+L 87.550636 288.52361 
+L 88.183915 287.456852 
+L 88.817194 286.794632 
+L 89.503245 286.391846 
+L 90.294844 286.193988 
+L 91.297535 286.185445 
+L 92.933504 286.428202 
+L 97.841413 287.246714 
+L 101.482765 287.561976 
+L 106.971179 287.788619 
+L 116.364811 287.932566 
+L 130.033074 287.908373 
+L 183.808979 287.378622 
+L 217.47829 286.933222 
+L 256.319376 286.17124 
+L 306.612249 284.961894 
+L 370.942797 283.172027 
+L 496.648594 279.529384 
+L 496.648594 279.529384 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-line2d_68">
+<path clip-path="url(#L18f2-p6952a0fcfc)" d="M 53.30082 302.326576 
+L 84.911976 302.326576 
+L 85.070295 275.949864 
+L 496.648594 275.949864 
+L 496.648594 275.949864 
+" style="fill: none; stroke-dasharray: 1.8,2.97; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.8"></path>
+</g>
+<g id="L18f2-patch_6">
+<path d="M 53.30082 355.08 
+L 53.30082 191.544385 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-patch_7">
+<path d="M 53.30082 355.08 
+L 496.59582 355.08 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-legend_2">
+<g id="L18f2-line2d_69">
+<path d="M 309.243008 205.297744 
+L 326.043008 205.297744 
+L 342.843008 205.297744 
+" style="fill: none; stroke-dasharray: 15.4,5.5; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L18f2-text_28">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 351.243008 208.972744)" x="351.243008" y="208.972744">Single-element feedwater</text>
+</g>
+<g id="L18f2-line2d_70">
+<path d="M 309.243008 221.048564 
+L 326.043008 221.048564 
+L 342.843008 221.048564 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L18f2-text_29">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 351.243008 224.723564)" x="351.243008" y="224.723564">Three-element feedwater</text>
+</g>
+<g id="L18f2-line2d_71">
+<path d="M 309.243008 236.799385 
+L 326.043008 236.799385 
+L 342.843008 236.799385 
+" style="fill: none; stroke-dasharray: 1.8,2.97; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.8"></path>
+</g>
+<g id="L18f2-text_30">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 351.243008 240.474385)" x="351.243008" y="240.474385">Steam demand</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L18f2-p90a3d40c75">
+<rect height="163.535615" width="443.295" x="53.30082" y="12.62877"></rect>
+</clippath>
+<clippath id="L18f2-p6952a0fcfc">
+<rect height="163.535615" width="443.295" x="53.30082" y="191.544385"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—A simple simulation of B-201 with the demand step at one minute and the burners allowed to respond. Tuning values are illustrative.</figcaption></figure><p>In the simulation, single-element control cuts feedwater from 40 to about 29 t/h while the boiler is sending out 50, and keeps it below its starting value for more than two and a half minutes. Three-element control raises feedwater straight away. Look at the first peak, though: the two schemes swell by a similar amount, and the three-element peak is slightly higher. Three-element control does not remove swell. It removes the wrong reaction to it.</p><p>A published plant test shows the same. Two identical 55 t/h boilers fed one turbine, one boiler on single-element control and the other on partly commissioned three-element control. A turbine trip shrank both drums to the low-level alarm. The three-element boiler then overshot less and settled 7 minutes sooner <a class="cite" href="#ref-8">8</a>.</p><p>Three-element control has its own limit: flow meters read poorly at low flow. Typical settings drop back to single-element control when either flow falls below about 20 % of the boiler's maximum, and return to three-element above about 30 % <a class="cite" href="#ref-3">3</a>. Start-up, when swell can be at its worst, is therefore run on the weaker scheme. That is the time for slow load changes and a watchful operator.</p><h2 id="case-history"><span class="secno">§ 6</span><span class="sectitle">Case History</span></h2><p>One of the most famous misreadings of a water level happened in a nuclear plant, not a boiler house, but the trap is the same.</p><aside class="gloss"><b>pressurizer</b> A vessel on a pressurised-water reactor circuit that holds system pressure with a cushion of steam above water.</aside><p>At about 4 a.m. on 28 March 1979, Unit 2 at Three Mile Island in Pennsylvania lost its main feedwater and shut down. A relief valve on the pressurizer opened, as designed, and then stuck open. The pressurizer is a tall vessel connected to the reactor's water circuit; a steam cushion in its top holds the pressure, and its level was the operators' guide to how much water the circuit held. The control room signals suggested that the relief valve had closed <a class="cite" href="#ref-6">6</a>.</p><p>Water was escaping, and the pressure fell until water elsewhere in the circuit began to boil. Those pockets of steam took up space, and the pressurizer level rose. Emergency pumps had started on low pressure about two minutes in. Seeing a high and rising level, and wary of letting the pressurizer fill completely, the operators cut back the emergency water <a class="cite" href="#ref-6">6</a>: they stopped one pump about four and a half minutes into the event and a second about six minutes later <a class="cite" href="#ref-7">7</a>. The plant had no instrument that showed the level in the reactor vessel itself. The core was later uncovered, overheated and partially melted <a class="cite" href="#ref-6">6</a>.</p><p>Eight days after the accident began, the US regulator told plants of the same design that operators must not rely on pressurizer level alone, but check it against pressure and other signs of how much water the system holds <a class="cite" href="#ref-7">7</a>.</p><p>The physical layout differs from a drum, but the rule transfers to any vessel that can boil: when pressure is falling, a rising level is not evidence of more water.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> Swell and shrink caused by steam demand have a signature. The level moves within seconds of a change in steam flow, the pressure moves the opposite way to the level, and the movement slows or reverses within minutes. Burner changes look different: more firing makes extra bubbles and raises pressure too, so level and pressure rise together at first, and a burner trip drops both. A real gain or loss of water is slower and steadier, and the feedwater and steam flows disagree for as long as it lasts.</p><div class="table-wrap"><table class="data"><tr><th>What moves</th><th>Likely meaning</th><th>First response</th></tr><tr><td>Level jumps up, pressure falls; steam flow just rose</td><td>Swell</td><td>Keep feedwater on; do not cut it to chase level</td></tr><tr><td>Level drops fast, pressure rises; steam flow just fell</td><td>Shrink</td><td>Check feed matches steam; avoid a slug of cold water</td></tr><tr><td>Level and pressure move together; firing or feed just changed, steam flow steady</td><td>Swell or shrink from burners or cold feed</td><td>Check the burners first; hold feed equal to steam</td></tr><tr><td>Level falls steadily; feed below steam</td><td>Real loss of water</td><td>Restore feed; let the low-level trip act</td></tr><tr><td>Level rises steadily; feed above steam</td><td>Overfilling</td><td>Reduce feed; check for a passing valve</td></tr><tr><td>Level steady or falling; feed above steam for hours</td><td>Tube leak or open blowdown</td><td>Compare the make-up water trend; walk down</td></tr><tr><td>One level instrument moves alone; flows balanced</td><td>Instrument fault</td><td>Compare the other transmitters and the gauge glass</td></tr></table></div><aside class="gloss"><b>gauge glass</b> A transparent tube or window on a boiler drum that shows the water level directly.</aside><p><strong>What to check first.</strong> Put level, drum pressure, steam flow, feedwater flow and firing rate on one trend, on the same time axis, at one-second data. The order in which they move usually settles the question. Then compare the independent level instruments. On the walk-down, look at the gauge glass, the blowdown valves and the feedwater valve's actual position.</p><p><strong>Common misdiagnoses.</strong> Blaming the level controller's tuning when the real cause is a load step. Blaming the transmitter because the reading "cannot be right". Trusting a transmitter at the wrong pressure: level is usually inferred from the weight of the water column, and water in a drum at about 90 bar is only some 70 % as dense as lukewarm water, so a reading that is not corrected for density is wrong during start-up <a class="cite" href="#ref-9">9</a>.</p><p><strong>Rules and limits.</strong></p><ul><li>Slow the cause. A load change spread over several minutes, rather than seconds, lets the burners keep up, and the pressure-driven part of the swell largely disappears.</li><li>A high level still needs action, even when it is swell. If it nears the high-high setting, water can carry over into the steam line whatever the cause. Ease the steam demand first, and cut feedwater only as far as needed.</li><li>The margin is short. In B-201, 150 mm of level is about 1.4 tonnes of water. At the full 60 t/h with no feedwater, that is gone in about 86 seconds. One insurer's guideline warns that the drum of a large water-tube boiler can empty in less than a minute at full load without feedwater <a class="cite" href="#ref-4">4</a>.</li><li>Drum level is normally held within about 2 to 5 cm of setpoint, with some tolerance for temporary load changes <a class="cite" href="#ref-5">5</a>. A swell like B-201's uses up that whole band.</li><li>The low-level trip cuts off the fuel, not the water pump. Never bypass it, and never reset it repeatedly to keep running. At a site in Abbotsford, Canada, in 2017, an unqualified operator kept resetting the low-water cut-off of a steam boiler with a faulty feedwater supply. Tubes overheated and leaked, and cold water fed to the hot boiler added thermal shock; nobody was hurt <a class="cite" href="#ref-10">10</a>.</li><li>If the water level is truly lost, trip the fuel first. Do not rush cold water into an overheated boiler.</li></ul><p><strong>A decision with incomplete information.</strong> B-201 has tripped on low-low level twice in a month. Both times a large steam user had shut down minutes earlier, and demand fell from 50 to 30 t/h. The trip is set 150 mm below normal. Operations asks you to lower the trip setting by 50 mm, or add a 60-second delay. You know that the feedwater flow meter has been reported as erratic. You do not know how the level was controlled at the time.</p><ol><li><strong>Read the sequence.</strong> The one-second trend shows steam flow dropping, then pressure rising and level falling within seconds. A second level transmitter agrees. That is the pattern of shrink. The feed meter cannot be trusted to rule out a real loss, so check the valve position and the feedwater pump's discharge pressure too; both were normal.</li><li><strong>Check the size.</strong> Equation (1) for a drop of 20 t/h gives 120 mm. The 2 bar pressure rise changes this little, because bubbles compress while the warming water expands. Shrink alone takes most of the 150 mm.</li><li><strong>Find what used up the rest.</strong> The level was already 35 mm below setpoint before each event, and 120 + 35 = 155 mm. The loop had dropped to single-element control because of the bad flow meter, and it was hunting.</li><li><strong>Weigh the request.</strong> Moving or delaying the trip would stop these trips. But on the day the feedwater pump really fails at full load, a lower trip burns a further 29 seconds of water, and a 60-second delay lets the level fall another 100 mm. That water is there to protect the tubes, and only the manufacturer knows how much of it is spare. The consequence is burst tubes in a fired boiler.</li><li><strong>Decide.</strong> Leave the trip alone. Repair the flow meter and restore three-element control. Hold the level at setpoint. Have the burners cut back as soon as steam flow falls, so that pressure rises less. Agree a slower shutdown with the steam user. If trips continue, ask the boiler manufacturer whether a short delay is safe, and take it through a formal trip review.</li></ol><p>Two spurious trips are a nuisance with a known price. A disabled trip is a hazard you only discover once.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Level is volume, not inventory.</strong> In a boiling vessel the surface rests on water and bubbles together, and the transmitter cannot tell them apart.</li><li><strong>Swell comes from more steam below the surface and from lower pressure.</strong> A jump in demand causes both, so the level rises while water is being lost.</li><li><strong>Pressure and flows reveal which one you have.</strong> After a change in steam demand, a level that moves opposite to pressure within seconds is bubbles. A steady mismatch between feedwater and steam is water.</li><li><strong>Three-element control corrects the reaction, not the swell.</strong> To shrink the swell itself, slow the load change or let the burners respond sooner.</li><li><strong>Protect the low-level trip.</strong> Fix whatever brings the level near it. Do not move the limit to suit the disturbance.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] K. J. Åström and R. D. Bell, "Drum-boiler dynamics," Automatica 36 (2000) 363–378. <a href="https://doi.org/10.1016/S0005-1098(99)00171-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0005-1098(99)00171-5</a></p><p id="ref-2">[2] Department of Automatic Control, Lund University, Systems Engineering and Process Control, Lecture Notes, 2016, section 2.3. <a href="https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf" target="_blank" rel="noopener noreferrer">https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf</a></p><p id="ref-3">[3] C. Hardy, "Optimizing drum level measurement," Control Engineering, 22 October 2014. <a href="https://www.controleng.com/articles/optimizing-drum-level-measurement/" target="_blank" rel="noopener noreferrer">https://www.controleng.com/articles/optimizing-drum-level-measurement/</a></p><p id="ref-4">[4] AXA XL Risk Consulting, Property Risk Consulting Guideline PRC.7.1.0.6, "Low Water Protection for Boilers," 2020. <a href="https://axaxl.com/-/media/axaxl/files/pdfs/prc-guidelines/prc-7/prc7106lowwaterprotectionforboilersv1.pdf" target="_blank" rel="noopener noreferrer">https://axaxl.com/-/media/axaxl/files/pdfs/prc-guidelines/prc-7/prc7106lowwaterprotectionforboilersv1.pdf</a></p><p id="ref-5">[5] ABB Instrumentation, Application Guide: Drum Level Control Systems in the Process Industries, 1997. <a href="https://library.e.abb.com/public/b18bcd185bebfee1c125695800554ad6/DLC_1GG.pdf" target="_blank" rel="noopener noreferrer">https://library.e.abb.com/public/b18bcd185bebfee1c125695800554ad6/DLC_1GG.pdf</a></p><p id="ref-6">[6] US Nuclear Regulatory Commission, "Backgrounder on the Three Mile Island Accident." <a href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html" target="_blank" rel="noopener noreferrer">https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html</a></p><p id="ref-7">[7] US Nuclear Regulatory Commission, IE Bulletin 79-05A, "Nuclear Incident at Three Mile Island – Supplement," 5 April 1979. <a href="https://www.nrc.gov/reading-rm/doc-collections/gen-comm/bulletins/1979/bl79005a.html" target="_blank" rel="noopener noreferrer">https://www.nrc.gov/reading-rm/doc-collections/gen-comm/bulletins/1979/bl79005a.html</a></p><p id="ref-8">[8] E. Wannenberg, introduced by M. Brown, "Control loop case history 122: Boiler drum level control: Part 2 – controlling swell and shrink," SA Instrumentation &amp; Control, November 2011. <a href="https://www.instrumentation.co.za/regular.aspx?pklregularid=5274" target="_blank" rel="noopener noreferrer">https://www.instrumentation.co.za/regular.aspx?pklregularid=5274</a></p><p id="ref-9">[9] A. H. Harvey, Thermodynamic Properties of Water: Tabulation from the IAPWS Formulation 1995, NISTIR 5078, NIST, 1998; underlying formulation by W. Wagner and A. Pruß, J. Phys. Chem. Ref. Data 31 (2002) 387–535 (via Cranium). <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5078.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5078.pdf</a></p><p id="ref-10">[10] British Columbia Safety Authority (now Technical Safety BC), incident report 5618717, Abbotsford steam boiler, 11 July 2017. <a href="https://files.technicalsafetybc.ca/v3/assets/bltdec2ded849740f4d/blt3941c149b44ef0ef/63326f64df477f3b1e40f0d5/BP_5618717.pdf" target="_blank" rel="noopener noreferrer">https://files.technicalsafetybc.ca/v3/assets/bltdec2ded849740f4d/blt3941c149b44ef0ef/63326f64df477f3b1e40f0d5/BP_5618717.pdf</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>Spirax Sarco, Automatic Level Control Systems: a clear, illustrated walk through one-, two- and three-element control for smaller boilers. <a href="https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems" target="_blank" rel="noopener noreferrer">https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems</a></li><li>C. Hardy, "Density compensation for steam drum levels," Control Engineering, 2014: how large the level error becomes when the correction for pressure is missing. <a href="https://www.controleng.com/density-compensation-for-steam-drum-levels/" target="_blank" rel="noopener noreferrer">https://www.controleng.com/density-compensation-for-steam-drum-levels/</a></li><li>V. VanDoren, "Inverse response is deceptive," Control Engineering, 2007: why a patient controller beats an aggressive one when a process first moves the wrong way. <a href="https://www.controleng.com/articles/inverse-response-is-deceptive/" target="_blank" rel="noopener noreferrer">https://www.controleng.com/articles/inverse-response-is-deceptive/</a></li><li>D. P. Evely, "Concerns About Temperature-Equalizing Columns Used for Steam Drum Level Measurement," POWER, 2011: how a pressure drop can boil the water in the instrument's own reference leg and add false level to real swell. <a href="https://www.powermag.com/concerns-about-temperature-equalizing-columns-used-for-steam-drum-level-measurement" target="_blank" rel="noopener noreferrer">https://www.powermag.com/concerns-about-temperature-equalizing-columns-used-for-steam-drum-level-measurement</a></li><li>M. Brummer (Emerson), "Controlling Boiler Level When Operating Conditions Change," POWER, 2019: compares level technologies as density changes from cold to hot. <a href="https://www.powermag.com/controlling-boiler-level-when-operating-conditions-change/" target="_blank" rel="noopener noreferrer">https://www.powermag.com/controlling-boiler-level-when-operating-conditions-change/</a></li><li>J. Radle, "Effective Boiler-Level Control," HPAC Engineering, 2008: when single-element control is enough and when several boilers on one header need more. <a href="https://www.hpac.com/heating/article/20925317/effective-boiler-level-control" target="_blank" rel="noopener noreferrer">https://www.hpac.com/heating/article/20925317/effective-boiler-level-control</a></li><li>US OSHA accident summary 518134: a 1987 recovery-boiler explosion at a pulp mill that began with low drum level and a failed feedwater pump, and killed three people. <a href="https://www.osha.gov/pls/imis/accidentsearch.accident_detail?id=518134" target="_blank" rel="noopener noreferrer">https://www.osha.gov/pls/imis/accidentsearch.accident_detail?id=518134</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 32 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.control.lth.se/fileadmin/control/Education/DoctorateProgram/PhysicalModeling/Lectures/Astrom-Bell.pdf" target="_blank" rel="noopener">Åström &amp; Bell — Drum-boiler dynamics (Automatica, 2000)</a></li><li><a href="https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf" target="_blank" rel="noopener">Lund University — Systems Engineering and Process Control, Lecture Notes 2016</a></li><li><a href="https://ecampusontario.pressbooks.pub/powerplantsystemsandcontrols/chapter/part-2/" target="_blank" rel="noopener">eCampusOntario — Power Plant Systems and Controls, Part 2</a></li><li><a href="https://ask.instrumentationtools.com/t/what-you-don-t-know-about-steam-boiler-drum-level-control/20773" target="_blank" rel="noopener">Instrumentation Tools forum — Steam Boiler Drum Level Control</a></li><li><a href="https://www.yokogawa.com/id/library/resources/application-notes/ys1700-steam-drum-level-control" target="_blank" rel="noopener">Yokogawa — YS1700 Steam Drum Level Control</a></li><li><a href="https://www.technicalsafetybc.ca/regulatory-resources/incident-investigations/catastrophic-tube-failure-engulfs-boiler-building-high-temperature-steam" target="_blank" rel="noopener">Technical Safety BC — Powell River boiler tube failure (2018)</a></li><li><a href="https://files.technicalsafetybc.ca/v3/assets/bltdec2ded849740f4d/blt3941c149b44ef0ef/63326f64df477f3b1e40f0d5/BP_5618717.pdf" target="_blank" rel="noopener">British Columbia Safety Authority — Incident 5618717, Abbotsford (2017)</a></li><li><a href="https://www.osha.gov/pls/imis/accidentsearch.accident_detail?id=518134" target="_blank" rel="noopener">US OSHA — Accident summary 518134 (1987)</a></li><li><a href="https://dli.mn.gov/sites/default/files/pdf/boiler_massachusetts_explosion.pdf" target="_blank" rel="noopener">Massachusetts DPS — Salem Harbor Boiler 3 report (2008)</a></li><li><a href="https://www.hpac.com/heating/article/20925317/effective-boiler-level-control" target="_blank" rel="noopener">HPAC Engineering — Effective Boiler-Level Control</a></li><li><a href="https://www.controleng.com/density-compensation-for-steam-drum-levels/" target="_blank" rel="noopener">Control Engineering — Density compensation for steam drum levels</a></li><li><a href="https://www.instrumentation.co.za/regular.aspx?pklregularid=5274" target="_blank" rel="noopener">SA Instrumentation &amp; Control — Control loop case history 122</a></li><li><a href="https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems" target="_blank" rel="noopener">Spirax Sarco — Automatic Level Control Systems</a></li><li><a href="https://www.powermag.com/concerns-about-temperature-equalizing-columns-used-for-steam-drum-level-measurement" target="_blank" rel="noopener">POWER — Temperature-Equalizing Columns for Drum Level Measurement</a></li><li><a href="https://www.controleng.com/articles/inverse-response-is-deceptive/" target="_blank" rel="noopener">Control Engineering — Inverse response is deceptive</a></li><li><a href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html" target="_blank" rel="noopener">US NRC — Backgrounder on the Three Mile Island Accident</a></li><li><a href="https://www.nrc.gov/reading-rm/doc-collections/gen-comm/bulletins/1979/bl79005a.html" target="_blank" rel="noopener">US NRC — IE Bulletin 79-05A</a></li><li><a href="https://www.nrc.gov/docs/ML1216/ML12167A052.pdf" target="_blank" rel="noopener">President&#x27;s Commission on TMI — Technical Staff Analysis Reports Summary (1979)</a></li><li><a href="https://www.powermag.com/controlling-boiler-level-when-operating-conditions-change/" target="_blank" rel="noopener">POWER — Controlling Boiler Level When Operating Conditions Change</a></li><li><a href="https://axaxl.com/-/media/axaxl/files/pdfs/prc-guidelines/prc-7/prc7106lowwaterprotectionforboilersv1.pdf" target="_blank" rel="noopener">AXA XL — PRC.7.1.0.6 Low Water Protection for Boilers</a></li><li><a href="https://www.controleng.com/articles/optimizing-drum-level-measurement/" target="_blank" rel="noopener">Control Engineering — Optimizing drum level measurement</a></li><li><a href="https://webstore.ansi.org/preview-pages/ISA/preview_ANSI+ISA+S77.42.01-1999.pdf" target="_blank" rel="noopener">ISA — ANSI/ISA-S77.42.01-1999 (public preview)</a></li><li><a href="https://library.e.abb.com/public/b18bcd185bebfee1c125695800554ad6/DLC_1GG.pdf" target="_blank" rel="noopener">ABB — Drum Level Control Systems in the Process Industries</a></li><li><a href="https://engineeringlibrary.org/reference/two-phase-fluid-flow-doe-handbook" target="_blank" rel="noopener">DOE Fundamentals Handbook — Two-Phase Fluid Flow</a></li><li><a href="https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/2e8614e58cc569d96acff67df51d9aef_MIT22_06F10_lec13.pdf" target="_blank" rel="noopener">MIT OCW 22.06 — Notes on Two-Phase Flow and Boiling</a></li><li><a href="https://pages.mtu.edu/~fmorriso/Student%20Version%20%20Merged-%20Process%20Control%20Short%20Lecture%202013%20.pdf" target="_blank" rel="noopener">Michigan Tech — Process Control Short Lecture 2013</a></li><li><a href="https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/3687206ba1051533fb5d29a63df08899_8_cascade_and_ff.pdf" target="_blank" rel="noopener">MIT OCW 10.450 — Lesson 8: Cascade and Feedforward Control</a></li><li><a href="https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/11:_Control_Architectures/11.02:_Feed_forward_control-_What_is_it_When_useful_When_not_Common_usage." target="_blank" rel="noopener">LibreTexts — 11.2 Feed Forward Control</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5078.pdf" target="_blank" rel="noopener">NIST — NISTIR 5078 Thermodynamic Properties of Water</a></li><li><a href="https://controlguru.com/dynamic-shrinkswell-and-boiler-level-control/" target="_blank" rel="noopener">Controlguru — Dynamic Shrink/Swell and Boiler Level Control</a></li><li><a href="https://www.csb.gov/csb-issues-preliminary-findings-in-bp-texas-city-refinery-accident-investigators-present-data-in-public-meeting/" target="_blank" rel="noopener">US CSB — Preliminary findings, BP Texas City</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">32</span> sources read · <span class="num">10</span> cited · <span class="num">60</span> claims fact-checked (<span class="num">14</span> corrected) · <span class="num">3</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,230</span> words · <span class="num">135,531</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L17.html"><span>← Lesson XVII</span>Molecular-Sieve Gas Dehydration</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+[
+ {
+  "title": "Åström & Bell — Drum-boiler dynamics (Automatica, 2000)",
+  "url": "https://www.control.lth.se/fileadmin/control/Education/DoctorateProgram/PhysicalModeling/Lectures/Astrom-Bell.pdf"
+ },
+ {
+  "title": "Lund University — Systems Engineering and Process Control, Lecture Notes 2016",
+  "url": "https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf"
+ },
+ {
+  "title": "eCampusOntario — Power Plant Systems and Controls, Part 2",
+  "url": "https://ecampusontario.pressbooks.pub/powerplantsystemsandcontrols/chapter/part-2/"
+ },
+ {
+  "title": "Instrumentation Tools forum — Steam Boiler Drum Level Control",
+  "url": "https://ask.instrumentationtools.com/t/what-you-don-t-know-about-steam-boiler-drum-level-control/20773"
+ },
+ {
+  "title": "Yokogawa — YS1700 Steam Drum Level Control",
+  "url": "https://www.yokogawa.com/id/library/resources/application-notes/ys1700-steam-drum-level-control"
+ },
+ {
+  "title": "Technical Safety BC — Powell River boiler tube failure (2018)",
+  "url": "https://www.technicalsafetybc.ca/regulatory-resources/incident-investigations/catastrophic-tube-failure-engulfs-boiler-building-high-temperature-steam"
+ },
+ {
+  "title": "British Columbia Safety Authority — Incident 5618717, Abbotsford (2017)",
+  "url": "https://files.technicalsafetybc.ca/v3/assets/bltdec2ded849740f4d/blt3941c149b44ef0ef/63326f64df477f3b1e40f0d5/BP_5618717.pdf"
+ },
+ {
+  "title": "US OSHA — Accident summary 518134 (1987)",
+  "url": "https://www.osha.gov/pls/imis/accidentsearch.accident_detail?id=518134"
+ },
+ {
+  "title": "Massachusetts DPS — Salem Harbor Boiler 3 report (2008)",
+  "url": "https://dli.mn.gov/sites/default/files/pdf/boiler_massachusetts_explosion.pdf"
+ },
+ {
+  "title": "HPAC Engineering — Effective Boiler-Level Control",
+  "url": "https://www.hpac.com/heating/article/20925317/effective-boiler-level-control"
+ },
+ {
+  "title": "Control Engineering — Density compensation for steam drum levels",
+  "url": "https://www.controleng.com/density-compensation-for-steam-drum-levels/"
+ },
+ {
+  "title": "SA Instrumentation & Control — Control loop case history 122",
+  "url": "https://www.instrumentation.co.za/regular.aspx?pklregularid=5274"
+ },
+ {
+  "title": "Spirax Sarco — Automatic Level Control Systems",
+  "url": "https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems"
+ },
+ {
+  "title": "POWER — Temperature-Equalizing Columns for Drum Level Measurement",
+  "url": "https://www.powermag.com/concerns-about-temperature-equalizing-columns-used-for-steam-drum-level-measurement"
+ },
+ {
+  "title": "Control Engineering — Inverse response is deceptive",
+  "url": "https://www.controleng.com/articles/inverse-response-is-deceptive/"
+ },
+ {
+  "title": "US NRC — Backgrounder on the Three Mile Island Accident",
+  "url": "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html"
+ },
+ {
+  "title": "US NRC — IE Bulletin 79-05A",
+  "url": "https://www.nrc.gov/reading-rm/doc-collections/gen-comm/bulletins/1979/bl79005a.html"
+ },
+ {
+  "title": "President's Commission on TMI — Technical Staff Analysis Reports Summary (1979)",
+  "url": "https://www.nrc.gov/docs/ML1216/ML12167A052.pdf"
+ },
+ {
+  "title": "POWER — Controlling Boiler Level When Operating Conditions Change",
+  "url": "https://www.powermag.com/controlling-boiler-level-when-operating-conditions-change/"
+ },
+ {
+  "title": "AXA XL — PRC.7.1.0.6 Low Water Protection for Boilers",
+  "url": "https://axaxl.com/-/media/axaxl/files/pdfs/prc-guidelines/prc-7/prc7106lowwaterprotectionforboilersv1.pdf"
+ },
+ {
+  "title": "Control Engineering — Optimizing drum level measurement",
+  "url": "https://www.controleng.com/articles/optimizing-drum-level-measurement/"
+ },
+ {
+  "title": "ISA — ANSI/ISA-S77.42.01-1999 (public preview)",
+  "url": "https://webstore.ansi.org/preview-pages/ISA/preview_ANSI+ISA+S77.42.01-1999.pdf"
+ },
+ {
+  "title": "ABB — Drum Level Control Systems in the Process Industries",
+  "url": "https://library.e.abb.com/public/b18bcd185bebfee1c125695800554ad6/DLC_1GG.pdf"
+ },
+ {
+  "title": "DOE Fundamentals Handbook — Two-Phase Fluid Flow",
+  "url": "https://engineeringlibrary.org/reference/two-phase-fluid-flow-doe-handbook"
+ },
+ {
+  "title": "MIT OCW 22.06 — Notes on Two-Phase Flow and Boiling",
+  "url": "https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/2e8614e58cc569d96acff67df51d9aef_MIT22_06F10_lec13.pdf"
+ },
+ {
+  "title": "Michigan Tech — Process Control Short Lecture 2013",
+  "url": "https://pages.mtu.edu/~fmorriso/Student%20Version%20%20Merged-%20Process%20Control%20Short%20Lecture%202013%20.pdf"
+ },
+ {
+  "title": "MIT OCW 10.450 — Lesson 8: Cascade and Feedforward Control",
+  "url": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/3687206ba1051533fb5d29a63df08899_8_cascade_and_ff.pdf"
+ },
+ {
+  "title": "LibreTexts — 11.2 Feed Forward Control",
+  "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/11:_Control_Architectures/11.02:_Feed_forward_control-_What_is_it_When_useful_When_not_Common_usage."
+ },
+ {
+  "title": "NIST — NISTIR 5078 Thermodynamic Properties of Water",
+  "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5078.pdf"
+ },
+ {
+  "title": "Controlguru — Dynamic Shrink/Swell and Boiler Level Control",
+  "url": "https://controlguru.com/dynamic-shrinkswell-and-boiler-level-control/"
+ },
+ {
+  "title": "US CSB — Preliminary findings, BP Texas City",
+  "url": "https://www.csb.gov/csb-issues-preliminary-findings-in-bp-texas-city-refinery-accident-investigators-present-data-in-public-meeting/"
+ },
+ {
+  "title": "Cranium physical-property knowledge base (Molecular Knowledge Systems)",
+  "url": "https://www.molecularknowledge.com/"
+ }
+]

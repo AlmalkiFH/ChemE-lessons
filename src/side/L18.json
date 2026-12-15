@@ -1,0 +1,139 @@
+{
+ "nom": [
+  [
+   "V_s",
+   "volume of steam below the water surface",
+   "m³"
+  ],
+  [
+   "\\dot m_s",
+   "steam rate",
+   "kg/s"
+  ],
+  [
+   "\\tau",
+   "time a bubble takes to rise and leave",
+   "s"
+  ],
+  [
+   "\\rho_v",
+   "density of the steam",
+   "kg/m³"
+  ],
+  [
+   "\\Delta h",
+   "change in drum level",
+   "m"
+  ],
+  [
+   "A",
+   "area of the water surface in the drum",
+   "m²"
+  ],
+  [
+   "\\Delta M_w",
+   "change in the mass of water",
+   "kg"
+  ],
+  [
+   "\\rho_l",
+   "density of the water",
+   "kg/m³"
+  ],
+  [
+   "\\Delta V_s",
+   "change in steam volume below the surface",
+   "m³"
+  ],
+  [
+   "\\frac{dP}{dt}",
+   "rate of change of drum pressure",
+   "kPa/s"
+  ],
+  [
+   "\\left(\\frac{dP}{dT}\\right)_{\\text{sat}}",
+   "slope of the boiling curve",
+   "kPa/K"
+  ],
+  [
+   "\\Delta \\dot m_s",
+   "extra steam drawn beyond what the burners make",
+   "kg/s"
+  ],
+  [
+   "h_{fg}",
+   "heat of vaporisation",
+   "kJ/kg"
+  ],
+  [
+   "M_0",
+   "mass of hot water in the boiler",
+   "kg"
+  ],
+  [
+   "c_p",
+   "heat capacity of the water",
+   "kJ/(kg·K)"
+  ]
+ ],
+ "gloss": [
+  [
+   "steam drum",
+   "The horizontal vessel at the top of a water-tube boiler where steam separates from the circulating water."
+  ],
+  [
+   "inverse response",
+   "A first movement of a measured value in the opposite direction to its final change."
+  ],
+  [
+   "blowdown",
+   "Boiler water drained on purpose to keep dissolved salts below a safe concentration."
+  ],
+  [
+   "Three-element control",
+   "Feedwater control that combines steam flow, feedwater flow and drum level, with level used only as a slow correction."
+  ],
+  [
+   "pressurizer",
+   "A vessel on a pressurised-water reactor circuit that holds system pressure with a cushion of steam above water."
+  ],
+  [
+   "gauge glass",
+   "A transparent tube or window on a boiler drum that shows the water level directly."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "the number inside is the rate at which they enter times how long each stays",
+   "topic": "Void fraction and slip",
+   "why": "Defines void fraction, quality and slip, the formal way to count steam in a boiling tube.",
+   "title": "Notes on Two-Phase Flow, Boiling Heat Transfer, and Boiling Crises (first section)",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/2e8614e58cc569d96acff67df51d9aef_MIT22_06F10_lec13.pdf"
+  },
+  {
+   "anchor": "some of the water flashes to steam",
+   "topic": "Flash steam",
+   "why": "Works out how much hot water turns to steam when its pressure falls.",
+   "title": "Lesson 11 — Steam Trap Losses",
+   "source": "ChE Mētis",
+   "url": "L11.html"
+  },
+  {
+   "anchor": "Control engineers call this inverse response",
+   "topic": "Inverse response",
+   "why": "Shows the common process types by their step responses, inverse response among them (section 2.3).",
+   "title": "Systems Engineering and Process Control, Lecture Notes",
+   "source": "Lund University",
+   "url": "https://www.control.lth.se/fileadmin/control/Education/EngineeringProgram/FRTF10/2019/book2016.pdf"
+  },
+  {
+   "anchor": "closes a fast inner loop",
+   "topic": "Cascade and feedforward",
+   "why": "Builds both schemes step by step on a feed heater and compares what each can correct.",
+   "title": "Lesson 8: Cascade and Feedforward Control Schemes",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/3687206ba1051533fb5d29a63df08899_8_cascade_and_ff.pdf"
+  }
+ ]
+}

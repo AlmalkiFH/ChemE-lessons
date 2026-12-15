@@ -323,5 +323,26 @@
    "seconds": 563
   },
   "teaser": "How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how…"
+ },
+ {
+  "number": 18,
+  "date": "2026-12-15",
+  "date_human": "15 Dec 2026",
+  "title": "Boiler Drum Shrink and Swell",
+  "subtitle": "Rising Level, Vanishing Water: Why a Boiler Drum Misleads at the Worst Moment",
+  "dek": "Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around it, and how an engineer tells a false level from a real loss of water.",
+  "kicker": "PROCESS CONTROL · DRUM LEVEL · LESSON 18",
+  "read_min": 15,
+  "tags": [
+   "Process control",
+   "Process safety",
+   "Energy"
+  ],
+  "audio": {
+   "file": "audio/L18.mp3",
+   "bytes": 3240578,
+   "seconds": 540
+  },
+  "teaser": "Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around…"
  }
 ]

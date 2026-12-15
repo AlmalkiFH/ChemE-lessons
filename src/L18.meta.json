@@ -1,0 +1,26 @@
+{
+ "number": 18,
+ "topic": "Boiler Drum Shrink and Swell",
+ "date": "2026-12-15",
+ "tags": [
+  "Process control",
+  "Process safety",
+  "Energy"
+ ],
+ "synopsis": "When steam demand jumps, the water level in a boiler drum rises at the very moment the boiler is losing water, because bubbles hidden below the surface multiply and grow. This lesson shows what a level reading really contains, why a simple controller makes the wrong first move, and how to judge whether to wait, act or trip.",
+ "fact_checked": true,
+ "sources_consulted": 32,
+ "fact_check": {
+  "checked": 60,
+  "corrected": 14,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 135531
+ },
+ "audio": {
+  "file": "audio/L18.mp3",
+  "bytes": 3240578,
+  "seconds": 540
+ }
+}
