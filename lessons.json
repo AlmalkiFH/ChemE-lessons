@@ -344,5 +344,26 @@
    "seconds": 540
   },
   "teaser": "Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around…"
+ },
+ {
+  "number": 19,
+  "date": "2026-12-16",
+  "date_human": "16 Dec 2026",
+  "title": "Gas Crossover in Water Electrolysers",
+  "subtitle": "Calm Is Not Safe: Why Turning an Electrolyser Down Can Make Its Gas Explosive",
+  "dek": "How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer sets, reads and defends the minimum load.",
+  "kicker": "ENERGY TRANSITION · ELECTROLYSIS · LESSON 19",
+  "read_min": 15,
+  "tags": [
+   "Energy",
+   "Process safety",
+   "Electrical"
+  ],
+  "audio": {
+   "file": "audio/L19.mp3",
+   "bytes": 3388034,
+   "seconds": 565
+  },
+  "teaser": "How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer…"
  }
 ]

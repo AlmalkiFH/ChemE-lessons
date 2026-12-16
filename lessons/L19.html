@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 19 — Gas Crossover in Water Electrolysers</title>
+<meta name="description" content="How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer sets, reads and defends the minimum load.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 19 — Gas Crossover in Water Electrolysers"><meta property="og:description" content="How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer sets, reads and defends the minimum load."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L19.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="19">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L19</span><span class="tb-sec" id="tb-sec">Gas Crossover in Water Electrolysers</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XIX</p>
+<p class="area">Energy Transition</p>
+<h1>Gas Crossover in Water Electrolysers</h1>
+<p class="dek-sub">Calm Is Not Safe: Why Turning an Electrolyser Down Can Make Its Gas Explosive</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A water electrolyser makes hydrogen and oxygen on either side of one thin sheet, and its gases can be purest when it runs hardest and turn explosive when it is turned down. This lesson shows what moves hydrogen to the wrong side, why every unit has a minimum load, and how to read an analyser, judge a design and decide what to switch off when power fades.</p>
+<p class="facts">Published 16 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 33 sources consulted</a> · <a href="#references">9 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="565" aria-valuenow="0" aria-valuetext="0:00 of 9:25"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:25</span></div></div><audio id="ep" preload="none" src="../audio/L19.mp3?v=2113b027"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#operating-envelope">§ 4 Operating Envelope</a></li><li><a href="#case-history">§ 5 Case History</a></li><li><a href="#designing-it">§ 6 Designing It</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge">§ 9 Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#operating-envelope">Operating Envelope</a></li><li><a href="#case-history">Case History</a></li><li><a href="#designing-it">Designing It</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><aside class="gloss"><b>lye</b> A strong solution of potassium hydroxide in water that carries charge and gas through an alkaline electrolyser.</aside><p class="opening">A water electrolyser splits water with electricity. Many cells are stacked side by side, and each holds two metal plates, the electrodes. Hydrogen bubbles form on one, oxygen on the other. Pure water conducts poorly, so in the oldest and most common design the cell is filled with <strong>lye</strong>, a strong solution of potassium hydroxide in water.</p><aside class="gloss"><b>diaphragm</b> A thin porous sheet soaked in lye that separates the hydrogen and oxygen sides of an electrolysis cell.</aside><p>Between the plates sits the <strong>diaphragm</strong>, a thin porous sheet soaked in lye. It must let the electric charge through, carried by ions (charged particles) in the liquid, and hold the gas bubbles back. Lye carries each gas out to its own tank, where gas and liquid part. The lye is then cooled and pumped round again.</p><p>The diaphragm works like a coffee filter. The filter holds back the grounds, but whatever has dissolved in the water goes straight through. A diaphragm stops bubbles, yet a little hydrogen dissolves in the lye, and dissolved gas passes.</p><aside class="gloss"><b>crossover</b> Passage of product gas through or around the separator to the wrong side of an electrolysis cell.</aside><p>That slip is called <strong>crossover</strong>. One more term matters: the <strong>load</strong>, the electric current as a share of the full design current. Hydrogen and oxygen burn over a very wide range of mixtures. A few per cent of one in the other is enough, so the safe margin is thin.</p><p>The chain to follow: current makes the gases, a little of each slips across, and what matters is the share of the wrong gas in each outlet. The lesson shows what sets that share, and why it gives every electrolyser a lowest safe load.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>EL-301 is an illustrative alkaline electrolyser of about 5 MW, running at 16 bar absolute. At full load it makes 1,000 Nm³/h of hydrogen and 500 Nm³/h of oxygen (Nm³ is a cubic metre of gas at 0 °C and 1 atmosphere). The analyser on the oxygen line, AT-306, reads 0.6 % hydrogen, as it has for months.</p><p>Evening comes and the solar power behind it fades. The operator cuts the current to one fifth. Everything looks gentler: less gas, less heat, quieter pipework. About 25 minutes later the unit trips on high hydrogen in oxygen.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L19f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L19f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L19f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L19f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L19f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">ALKALINE WATER ELECTROLYSER WITH A SHARED LYE CIRCUIT</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Each gas leaves EL-301 with its own lye; the two lye streams join again at P-304, which is one path for crossover</text>
+<path d="M 630,390 L 630,290 L 355.0,290" fill="none" marker-end="url(#L19f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 770,390 L 770,290 L 1045.0,290" fill="none" marker-end="url(#L19f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 300.0,195.0 L 300.0,130 L 77.0,130" fill="none" marker-end="url(#L19f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1100.0,195.0 L 1100.0,130 L 1313.0,130" fill="none" marker-end="url(#L19f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 300.0,405.0 L 300.0,752.0 L 497.0,752.0" fill="none" marker-end="url(#L19f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1100.0,405.0 L 1100.0,850 L 400,850 L 400,754.0" fill="none" marker-end="url(#L19f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 558.33,729.0 L 572.57,730.0" fill="none" marker-end="url(#L19f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 657.43,730.0 L 700,730.0 L 700,668" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 630,612 L 630,668 L 770,668 L 770,612" fill="none" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 630,668 L 630,612" fill="none" marker-end="url(#L19f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 770,668 L 770,612" fill="none" marker-end="url(#L19f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="VS-1" id="L19f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,7.03,0.00,15.71,0.00C24.40,0.00,31.43,4.03,31.43,9.00L31.43,51.00C31.43,55.97,24.40,60.00,15.71,60.00C7.03,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(300,300) rotate(0) scale(3.5000,3.5000) translate(-15.71,-30.00)"></path>
+<clippath id="L19f0-isoclip1"><path d="M 245.0,226.5 L 245.72,221.39 L 247.8,216.54 L 251.13,212.02 L 255.61,207.9 L 261.1,204.23 L 267.51,201.08 L 274.71,198.52 L 282.6,196.61 L 291.06,195.41 L 299.99,195.0 L 308.92,195.41 L 317.39,196.61 L 325.28,198.52 L 332.49,201.08 L 338.9,204.23 L 344.4,207.9 L 348.87,212.02 L 352.2,216.54 L 354.29,221.39 L 355.0,226.5 L 355.0,373.5 L 354.29,378.61 L 352.2,383.46 L 348.87,387.98 L 344.4,392.1 L 338.9,395.77 L 332.49,398.92 L 325.28,401.48 L 317.39,403.39 L 308.92,404.59 L 299.99,405.0 L 291.06,404.59 L 282.6,403.39 L 274.71,401.48 L 267.51,398.92 L 261.1,395.77 L 255.61,392.1 L 251.13,387.98 L 247.8,383.46 L 245.72,378.61 L 245.0,373.5 Z"></path></clippath>
+<rect clip-path="url(#L19f0-isoclip1)" fill="#dce8f5" height="105.0" width="110.0" x="245.0" y="300.0"></rect>
+<path d="M0.00,9.00C0.00,4.03,7.03,0.00,15.71,0.00C24.40,0.00,31.43,4.03,31.43,9.00L31.43,51.00C31.43,55.97,24.40,60.00,15.71,60.00C7.03,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.457" transform="translate(300,300) rotate(0) scale(3.5000,3.5000) translate(-15.71,-30.00)"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="250.0" x2="350.0" y1="300.0" y2="300.0"></line>
+</g>
+<g data-iso="VS-1" id="L19f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,7.03,0.00,15.71,0.00C24.40,0.00,31.43,4.03,31.43,9.00L31.43,51.00C31.43,55.97,24.40,60.00,15.71,60.00C7.03,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(1100,300) rotate(0) scale(3.5000,3.5000) translate(-15.71,-30.00)"></path>
+<clippath id="L19f0-isoclip2"><path d="M 1045.0,226.5 L 1045.72,221.39 L 1047.8,216.54 L 1051.13,212.02 L 1055.61,207.9 L 1061.1,204.23 L 1067.51,201.08 L 1074.71,198.52 L 1082.6,196.61 L 1091.06,195.41 L 1099.98,195.0 L 1108.92,195.41 L 1117.39,196.61 L 1125.28,198.52 L 1132.49,201.08 L 1138.9,204.23 L 1144.4,207.9 L 1148.87,212.02 L 1152.2,216.54 L 1154.29,221.39 L 1155.01,226.5 L 1155.01,373.5 L 1154.29,378.61 L 1152.2,383.46 L 1148.87,387.98 L 1144.4,392.1 L 1138.9,395.77 L 1132.49,398.92 L 1125.28,401.48 L 1117.39,403.39 L 1108.92,404.59 L 1099.98,405.0 L 1091.06,404.59 L 1082.6,403.39 L 1074.71,401.48 L 1067.51,398.92 L 1061.1,395.77 L 1055.61,392.1 L 1051.13,387.98 L 1047.8,383.46 L 1045.72,378.61 L 1045.0,373.5 Z"></path></clippath>
+<rect clip-path="url(#L19f0-isoclip2)" fill="#dce8f5" height="105.0" width="110.0" x="1045.0" y="300.0"></rect>
+<path d="M0.00,9.00C0.00,4.03,7.03,0.00,15.71,0.00C24.40,0.00,31.43,4.03,31.43,9.00L31.43,51.00C31.43,55.97,24.40,60.00,15.71,60.00C7.03,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.457" transform="translate(1100,300) rotate(0) scale(3.5000,3.5000) translate(-15.71,-30.00)"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="1050.0" x2="1150.01" y1="300.0" y2="300.0"></line>
+</g>
+<g data-iso="PM-1" id="L19f0-pump">
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="#ffffff" stroke="none" transform="translate(520,752) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M24,12C24,18.63,18.63,24,12,24C5.37,24,0,18.63,0,12C0,5.37,5.37,0,12,0C18.63,0,24,5.37,24,12Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(520,752) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M0,12H24" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(520,752) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M12,0H32" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(520,752) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+<path d="M6,22.4L2,28H22L18,22.4" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.835" transform="translate(520,752) rotate(0) scale(1.9167,1.9167) translate(-12.00,-12.00)"></path>
+</g>
+<g data-iso="HX-1" id="L19f0-hx">
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="#ffffff" stroke="none" transform="translate(615,730) rotate(0) scale(1.9286,1.9286) translate(-22.00,-14.00)"></path>
+<path d="M36,14C36,21.73,29.73,28,22,28C14.27,28,8,21.73,8,14C8,6.27,14.27,0,22,0C29.73,0,36,6.27,36,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.830" transform="translate(615,730) rotate(0) scale(1.9286,1.9286) translate(-22.00,-14.00)"></path>
+<path d="M0,14H8" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.830" transform="translate(615,730) rotate(0) scale(1.9286,1.9286) translate(-22.00,-14.00)"></path>
+<path d="M36,14H44" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.830" transform="translate(615,730) rotate(0) scale(1.9286,1.9286) translate(-22.00,-14.00)"></path>
+<path d="M8,14C13,14,15,23,19,21C23,19,21,9,25,7C29,5,31,14,36,14" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.830" transform="translate(615,730) rotate(0) scale(1.9286,1.9286) translate(-22.00,-14.00)"></path>
+</g>
+<g data-iso="PO-1" id="L19f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(60,130) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(60,130) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(60,130) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(60,130) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L19f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1330,130) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,130) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1330,130) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1330,130) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<rect fill="#f7f8fa" height="220" stroke="#343a46" stroke-width="2.2" width="280" x="560" y="390"></rect>
+<rect fill="#dce8f5" height="192" width="220" x="590" y="404"></rect>
+<rect fill="#343a46" height="192" width="12" x="590" y="404"></rect>
+<rect fill="#343a46" height="192" width="12" x="798" y="404"></rect>
+<line stroke="#343a46" stroke-dasharray="5,4" stroke-width="5" x1="700" x2="700" y1="404" y2="596"></line>
+<circle cx="616.7" cy="414.0" fill="#fff" r="3.3" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="620.4" cy="424.5" fill="#fff" r="3.4" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="627.5" cy="435.0" fill="#fff" r="2.3" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="610.4" cy="445.5" fill="#fff" r="3.9" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="617.3" cy="456.0" fill="#fff" r="2.7" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="637.9" cy="466.5" fill="#fff" r="3.1" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="633.4" cy="477.0" fill="#fff" r="3.2" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="627.9" cy="487.5" fill="#fff" r="2.5" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="627.8" cy="498.0" fill="#fff" r="3.9" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="624.6" cy="508.5" fill="#fff" r="3.7" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="628.8" cy="519.0" fill="#fff" r="2.3" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="631.2" cy="529.5" fill="#fff" r="3.4" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="618.4" cy="540.0" fill="#fff" r="2.3" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="634.2" cy="550.5" fill="#fff" r="3.1" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="630.1" cy="561.0" fill="#fff" r="4.0" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="630.0" cy="571.5" fill="#fff" r="4.0" stroke="#3f7a4d" stroke-width="1.3"></circle>
+<circle cx="773.1" cy="416.0" fill="#fff" r="3.8" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="774.4" cy="434.5" fill="#fff" r="4.1" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="786.6" cy="453.0" fill="#fff" r="2.4" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="765.8" cy="471.5" fill="#fff" r="2.6" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="789.0" cy="490.0" fill="#fff" r="3.1" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="779.5" cy="508.5" fill="#fff" r="2.8" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="776.2" cy="527.0" fill="#fff" r="3.0" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="771.8" cy="545.5" fill="#fff" r="3.4" stroke="#a34a28" stroke-width="1.3"></circle>
+<circle cx="778.4" cy="564.0" fill="#fff" r="4.0" stroke="#a34a28" stroke-width="1.3"></circle>
+<path d="M 655,508 L 742,508" fill="none" marker-end="url(#L19f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="1.8"></path>
+<text fill="#111418" font-size="11" font-weight="bold" text-anchor="end" x="692" y="494">H₂</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="708" y="494">slips across</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="end" x="546" y="470">CATHODE (−)</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="546" y="485">makes hydrogen</text>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="start" x="854" y="470">ANODE (+)</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="854" y="485">makes oxygen</text>
+<text fill="#111418" font-size="9.5" font-weight="bold" text-anchor="middle" x="700" y="366">DIAPHRAGM</text>
+<line stroke="#343a46" stroke-width="1.2" x1="700" x2="700" y1="371" y2="403"></line>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="start" x="854" y="560">EL-301</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="854" y="577">STACK (one cell of many shown)</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="end" x="233.0" y="330">V-302</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="233.0" y="346">HYDROGEN</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="end" x="233.0" y="359">SEPARATOR</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="start" x="1167.0" y="330">V-303</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1167.0" y="346">OXYGEN</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1167.0" y="359">SEPARATOR</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="middle" x="520" y="800">P-304</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="520" y="815">LYE PUMP</text>
+<text fill="#111418" font-size="12" font-weight="bold" text-anchor="middle" x="640" y="782">E-305</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="640" y="797">LYE COOLER</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="415" y="840">lye from both sides mixes here</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="90" y="106">HYDROGEN</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="1310" y="106">OXYGEN</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="480" y="278">hydrogen + lye</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="middle" x="900" y="278">oxygen + lye</text>
+<line stroke="#343a46" stroke-width="1.2" x1="200" x2="200" y1="130" y2="166"></line>
+<circle cx="200" cy="188" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="200" y="186">AT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="200" y="200">307</text>
+<line stroke="#343a46" stroke-width="1.2" x1="1210" x2="1210" y1="130" y2="166"></line>
+<circle cx="1210" cy="188" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1210" y="186">AT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1210" y="200">306</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="172" y="228">OXYGEN IN</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="middle" x="172" y="241">HYDROGEN</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1246" y="186">HYDROGEN</text>
+<text fill="#5a6472" font-size="9.5" font-weight="normal" text-anchor="start" x="1246" y="199">IN OXYGEN</text>
+<text fill="#111418" font-size="11" font-weight="bold" text-anchor="start" x="765" y="720">BASIS (ILLUSTRATIVE)</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="start" x="765" y="737">240 cells, 10 000 A, about 5 MW, 16 bar, 80 °C.</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="start" x="765" y="754">Not shown: rectifier, water make-up, level and</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="start" x="765" y="771">pressure control, gas coolers, deoxo unit, nitrogen</text>
+<text fill="#5a6472" font-size="10.5" font-weight="normal" text-anchor="start" x="765" y="788">purge, relief, isolation, cooling water.</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="60" x2="105" y1="892" y2="892"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="115" y="897">Hydrogen</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="260" x2="305" y1="892" y2="892"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="315" y="897">Oxygen</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="460" x2="505" y1="892" y2="892"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="515" y="897">Lye (KOH in water)</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="914">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—EL-301. Hydrogen leaves through separator V-302 and oxygen through V-303. Pump P-304 returns the lye from both through cooler E-305. AT-306 measures hydrogen in oxygen and AT-307 oxygen in hydrogen.</figcaption></figure><p>Next morning, at full load, AT-306 reads 0.6 % again. No part has failed and the analyser is in calibration. Why did the calmest hour of the day come closest to an explosive gas?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis" rel="noopener noreferrer" target="_blank" title="17.7 Electrolysis (Quantitative Aspects of Electrolysis). Works through converting current and time into moles of product.">Faraday's law</a><span class="b-src">OpenStax, Chemistry 2e</span></aside><p>Start with what current does. Every molecule of oxygen needs four electrons, so the current fixes the oxygen rate almost exactly. The same current passes through every cell in turn, so each cell makes its share. The equation assumes all the current does useful work:</p><aside class="gloss eqnote">Faraday's Law</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>n</mi><mo>˙</mo></mover><msub><mtext>O</mtext><mn>2</mn></msub></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mi>c</mi></msub><mtext> </mtext><mi>I</mi></mrow><mrow><mn>4</mn><mi>F</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\dot n_{\text{O}_2} = \frac{N_c\, I}{4F}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.918em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>n</mi><mo>˙</mo></mover><msub><mtext>O</mtext><mn>2</mn></msub></msub></mrow><annotation encoding="application/x-tex">\dot n_{\text{O}_2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.918em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">oxygen made</span><span class="w-unit">, mol/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">N_c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">number of cells in series</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> = </span><span class="w-def">current through the stack</span><span class="w-unit">, A</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> = </span><span class="w-def">charge carried by one mole of electrons, 96,485</span><span class="w-unit">, C/mol</span>.</div></div></div><p>With 240 cells and 10,000 A, EL-301 makes 500 Nm³/h of oxygen. Hydrogen needs two electrons per molecule, so it comes off at twice the rate. Cut the current to a fifth and both fall to a fifth, at once. (A little current bypasses the cells through the shared lye, and its share grows at low load. The true oxygen rate is then slightly lower, which makes the results below slightly optimistic.)</p><p>Now the slip. Hydrogen reaches the oxygen side by three routes:</p><ul><li><strong>Diffusion.</strong> Dissolved hydrogen drifts through the lye in the diaphragm, from where there is much to where there is little.</li><li><strong>Pressure difference.</strong> If the hydrogen side sits at slightly higher pressure, lye loaded with hydrogen is pushed through the pores.</li><li><strong>Lye mixing.</strong> Lye leaving the hydrogen separator still holds dissolved hydrogen. When the two lye streams join at the pump, part of that hydrogen rides to the oxygen side and comes out there.</li></ul><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/11-3-solubility" rel="noopener noreferrer" target="_blank" title="11.3 Solubility (Solutions of Gases in Liquids). Shows why dissolved gas rises in proportion to its pressure, with worked examples.">Henry's law</a><span class="b-src">OpenStax, Chemistry 2e</span></aside><p>Look for the current in those three. To a good approximation, it is not there. The slip depends on how much hydrogen the lye can hold, which rises with pressure, and on lye flow, diaphragm condition and pressure balance. So when the load falls, the slip stays roughly constant while the oxygen that dilutes it shrinks. It is dye dripping into a running hose: turn the tap down and the colour deepens, although the drip has not changed.</p><aside class="gloss eqnote">Hydrogen in Oxygen</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub><mo>≈</mo><mfrac><msub><mover accent="true"><mi>n</mi><mo>˙</mo></mover><mi>x</mi></msub><msub><mover accent="true"><mi>n</mi><mo>˙</mo></mover><msub><mtext>O</mtext><mn>2</mn></msub></msub></mfrac></mrow><annotation encoding="application/x-tex">y_{\text{H}_2} \approx \frac{\dot n_x}{\dot n_{\text{O}_2}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7332em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.281em;vertical-align:-0.9361em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9361em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><msub><mtext>H</mtext><mn>2</mn></msub></msub></mrow><annotation encoding="application/x-tex">y_{\text{H}_2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">H</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">share of hydrogen in the oxygen, by volume</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>n</mi><mo>˙</mo></mover><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\dot n_x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8179em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">hydrogen that slips across</span><span class="w-unit">, mol/s</span>.</div></div></div><p>How big is it? At full load, 0.6 % of 500 Nm³/h is a slip of 3 Nm³/h, only 0.3 % of the hydrogen made. As a loss it hardly matters. At one fifth load the same 3 Nm³/h meets 100 Nm³/h of oxygen, and the mixture heads for 3 %.</p><p>Hydrogen becomes flammable at about 4 % by volume, both in air <a class="cite" href="#ref-1">1</a> and in oxygen <a class="cite" href="#ref-2">2</a>. In oxygen it stays flammable up to about 94 % <a class="cite" href="#ref-2">2</a>. Common practice is to shut the unit down at 2 %, half the lower limit <a class="cite" href="#ref-3">3</a>. Put that trip value into the balance and the lowest load that can be held in theory falls out:</p><aside class="gloss eqnote">Minimum Load</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>min</mi><mo>⁡</mo></msub><mo>≈</mo><mfrac><msub><mi>y</mi><mtext>full</mtext></msub><msub><mi>y</mi><mtext>trip</mtext></msub></mfrac></mrow><annotation encoding="application/x-tex">L_{\min} \approx \frac{y_{\text{full}}}{y_{\text{trip}}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0797em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">trip</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">full</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">L_{\min}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">lowest steady load, in theory, as a share of full current</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mtext>full</mtext></msub></mrow><annotation encoding="application/x-tex">y_{\text{full}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">full</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">hydrogen in oxygen at full load and the same pressure</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mtext>trip</mtext></msub></mrow><annotation encoding="application/x-tex">y_{\text{trip}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">trip</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">hydrogen in oxygen at which the unit shuts down</span>.</div></div></div><p>For EL-301, 0.6 divided by 2 gives 0.3. That is the theoretical floor: at 30 % load the reading would settle right on the trip. A working minimum needs a margin. Aim to settle at 1.5 %, an illustrative choice, and the same sum gives 0.6 ÷ 1.5, or 40 %.</p><aside class="box result"><div class="box-label">Result</div><p>A minimum load is a purity limit. Divide the hydrogen-in-oxygen reading at full load by the trip value. EL-301: 0.6 % ÷ 2 % = 30 % load as the theoretical floor, and about 40 % as a working minimum, at 16 bar with this lye flow and this diaphragm.</p></aside><p>Do real cells behave this way? Figure 2 shows published measurements from a laboratory cell with mixed lye <a class="cite" href="#ref-3">3</a>. The curves assume a constant slip at each pressure. At 1 bar, cutting the current fourteen-fold raised the impurity about twelve-fold.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="288.720898pt" role="img" version="1.1" viewbox="0 0 511.918555 288.720898" width="511.918555pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-16T03:21:54.660959</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L19f1-figure_1">
+<g id="L19f1-patch_1">
+<path d="M 0 288.720898 
+L 511.918555 288.720898 
+L 511.918555 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f1-axes_1">
+<g id="L19f1-patch_2">
+<path d="M 47.83918 247.08 
+L 503.278555 247.08 
+L 503.278555 12.62877 
+L 47.83918 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f1-matplotlib.axis_1">
+<g id="L19f1-xtick_1">
+<g id="L19f1-line2d_1">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 247.08 
+L 47.83918 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L19f1-m1761fa625a" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 47.83918 262.057539)" x="47.83918" y="262.057539">0.0</text>
+</g>
+</g>
+<g id="L19f1-xtick_2">
+<g id="L19f1-line2d_3">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 110.228135 247.08 
+L 110.228135 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="110.228135" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 110.228135 262.057539)" x="110.228135" y="262.057539">0.1</text>
+</g>
+</g>
+<g id="L19f1-xtick_3">
+<g id="L19f1-line2d_5">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 172.617091 247.08 
+L 172.617091 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="172.617091" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 172.617091 262.057539)" x="172.617091" y="262.057539">0.2</text>
+</g>
+</g>
+<g id="L19f1-xtick_4">
+<g id="L19f1-line2d_7">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 235.006046 247.08 
+L 235.006046 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="235.006046" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 235.006046 262.057539)" x="235.006046" y="262.057539">0.3</text>
+</g>
+</g>
+<g id="L19f1-xtick_5">
+<g id="L19f1-line2d_9">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 297.395002 247.08 
+L 297.395002 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="297.395002" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 297.395002 262.057539)" x="297.395002" y="262.057539">0.4</text>
+</g>
+</g>
+<g id="L19f1-xtick_6">
+<g id="L19f1-line2d_11">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 359.783957 247.08 
+L 359.783957 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="359.783957" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 359.783957 262.057539)" x="359.783957" y="262.057539">0.5</text>
+</g>
+</g>
+<g id="L19f1-xtick_7">
+<g id="L19f1-line2d_13">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 422.172913 247.08 
+L 422.172913 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="422.172913" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 422.172913 262.057539)" x="422.172913" y="262.057539">0.6</text>
+</g>
+</g>
+<g id="L19f1-xtick_8">
+<g id="L19f1-line2d_15">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 484.561868 247.08 
+L 484.561868 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="484.561868" xlink:href="#L19f1-m1761fa625a" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 484.561868 262.057539)" x="484.561868" y="262.057539">0.7</text>
+</g>
+</g>
+<g id="L19f1-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 275.558867 277.318203)" x="275.558867" y="277.318203">Current density, A/cm²</text>
+</g>
+</g>
+<g id="L19f1-matplotlib.axis_2">
+<g id="L19f1-ytick_1">
+<g id="L19f1-line2d_17">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 247.08 
+L 503.278555 247.08 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L19f1-mcc1edc5055" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="247.08"></use>
+</g>
+</g>
+<g id="L19f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 251.06877)" x="40.83918" y="251.06877">0.0</text>
+</g>
+</g>
+<g id="L19f1-ytick_2">
+<g id="L19f1-line2d_19">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 221.029863 
+L 503.278555 221.029863 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="221.029863"></use>
+</g>
+</g>
+<g id="L19f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 225.018633)" x="40.83918" y="225.018633">0.5</text>
+</g>
+</g>
+<g id="L19f1-ytick_3">
+<g id="L19f1-line2d_21">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 194.979727 
+L 503.278555 194.979727 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="194.979727"></use>
+</g>
+</g>
+<g id="L19f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 198.968496)" x="40.83918" y="198.968496">1.0</text>
+</g>
+</g>
+<g id="L19f1-ytick_4">
+<g id="L19f1-line2d_23">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 168.92959 
+L 503.278555 168.92959 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="168.92959"></use>
+</g>
+</g>
+<g id="L19f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 172.918359)" x="40.83918" y="172.918359">1.5</text>
+</g>
+</g>
+<g id="L19f1-ytick_5">
+<g id="L19f1-line2d_25">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 142.879453 
+L 503.278555 142.879453 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="142.879453"></use>
+</g>
+</g>
+<g id="L19f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 146.868223)" x="40.83918" y="146.868223">2.0</text>
+</g>
+</g>
+<g id="L19f1-ytick_6">
+<g id="L19f1-line2d_27">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 116.829316 
+L 503.278555 116.829316 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="116.829316"></use>
+</g>
+</g>
+<g id="L19f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 120.818086)" x="40.83918" y="120.818086">2.5</text>
+</g>
+</g>
+<g id="L19f1-ytick_7">
+<g id="L19f1-line2d_29">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 90.77918 
+L 503.278555 90.77918 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="90.77918"></use>
+</g>
+</g>
+<g id="L19f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 94.767949)" x="40.83918" y="94.767949">3.0</text>
+</g>
+</g>
+<g id="L19f1-ytick_8">
+<g id="L19f1-line2d_31">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 64.729043 
+L 503.278555 64.729043 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="64.729043"></use>
+</g>
+</g>
+<g id="L19f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 68.717813)" x="40.83918" y="68.717813">3.5</text>
+</g>
+</g>
+<g id="L19f1-ytick_9">
+<g id="L19f1-line2d_33">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 38.678906 
+L 503.278555 38.678906 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="38.678906"></use>
+</g>
+</g>
+<g id="L19f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 42.667676)" x="40.83918" y="42.667676">4.0</text>
+</g>
+</g>
+<g id="L19f1-ytick_10">
+<g id="L19f1-line2d_35">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 12.62877 
+L 503.278555 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L19f1-mcc1edc5055" y="12.62877"></use>
+</g>
+</g>
+<g id="L19f1-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 16.617539)" x="40.83918" y="16.617539">4.5</text>
+</g>
+</g>
+<g id="L19f1-text_20">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 129.854385)" x="17.378203" y="129.854385">Hydrogen in oxygen, vol %</text>
+</g>
+</g>
+<g id="L19f1-line2d_37">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 66.555866 35.495001 
+L 67.995611 50.608215 
+L 69.435357 63.706334 
+L 70.875102 75.167188 
+L 72.314847 85.279706 
+L 73.754592 94.268612 
+L 75.194337 102.311316 
+L 76.634082 109.54975 
+L 78.073827 116.09881 
+L 79.513572 122.0525 
+L 80.953318 127.488479 
+L 83.832808 137.0558 
+L 86.712298 145.205741 
+L 89.591788 152.231552 
+L 92.471279 158.350807 
+L 95.350769 163.728334 
+L 98.230259 168.491286 
+L 101.109749 172.739325 
+L 103.98924 176.551667 
+L 106.86873 179.992073 
+L 109.74822 183.112442 
+L 112.62771 185.955445 
+L 115.507201 188.55649 
+L 118.386691 190.945204 
+L 122.705926 194.18375 
+L 127.025162 197.069 
+L 131.344397 199.655776 
+L 135.663632 201.988115 
+L 139.982868 204.101797 
+L 145.741848 206.629927 
+L 151.500829 208.877153 
+L 157.259809 210.887829 
+L 164.458535 213.121914 
+L 171.657261 215.096221 
+L 178.855986 216.853572 
+L 187.494457 218.723248 
+L 196.132928 220.375097 
+L 206.211144 222.0745 
+L 217.729105 223.769788 
+L 230.686811 225.421693 
+L 245.084262 227.002591 
+L 260.921458 228.494831 
+L 278.1984 229.888719 
+L 296.915087 231.180549 
+L 318.511263 232.449122 
+L 342.986931 233.662415 
+L 371.781833 234.855089 
+L 404.895971 235.988851 
+L 442.329344 237.041296 
+L 485.521698 238.031957 
+L 497.039659 238.263958 
+L 497.039659 238.263958 
+" style="fill: none; stroke: #0b5e6b; stroke-opacity: 0.8; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_38">
+<defs>
+<path d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" id="L19f1-m0c3bb2f253" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L19f1-p53a9b30736)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="79.033657" xlink:href="#L19f1-m0c3bb2f253" y="135.064412"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="110.228135" xlink:href="#L19f1-m0c3bb2f253" y="185.601677"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="141.422613" xlink:href="#L19f1-m0c3bb2f253" y="205.399781"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="172.617091" xlink:href="#L19f1-m0c3bb2f253" y="214.77783"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="235.006046" xlink:href="#L19f1-m0c3bb2f253" y="225.197885"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="297.395002" xlink:href="#L19f1-m0c3bb2f253" y="230.928915"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="359.783957" xlink:href="#L19f1-m0c3bb2f253" y="234.054932"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="422.172913" xlink:href="#L19f1-m0c3bb2f253" y="236.138943"></use>
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="484.561868" xlink:href="#L19f1-m0c3bb2f253" y="237.701951"></use>
+</g>
+</g>
+<g id="L19f1-line2d_39">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 173.495962 -1 
+L 177.416241 6.511812 
+L 181.735476 14.272076 
+L 186.054712 21.547323 
+L 190.373947 28.381647 
+L 194.693183 34.813951 
+L 199.012418 40.878696 
+L 203.331653 46.60651 
+L 207.650889 52.024712 
+L 211.970124 57.157746 
+L 217.729105 63.595788 
+L 223.488085 69.611664 
+L 229.247066 75.24558 
+L 235.006046 80.532793 
+L 240.765027 85.504351 
+L 246.524007 90.187703 
+L 252.282988 94.607204 
+L 258.041968 98.784541 
+L 265.240694 103.694987 
+L 272.439419 108.29066 
+L 279.638145 112.600888 
+L 286.836871 116.651464 
+L 294.035596 120.465164 
+L 302.674067 124.757192 
+L 311.312538 128.767776 
+L 319.951009 132.52372 
+L 328.589479 136.048528 
+L 338.667695 139.896154 
+L 348.745911 143.486043 
+L 358.824127 146.843255 
+L 370.342088 150.423139 
+L 381.860049 153.756134 
+L 393.37801 156.866929 
+L 406.335716 160.127643 
+L 419.293422 163.160864 
+L 433.690874 166.292176 
+L 448.088325 169.198212 
+L 463.925521 172.162571 
+L 479.762718 174.909543 
+L 497.039659 177.68533 
+L 497.039659 177.68533 
+" style="fill: none; stroke: #d9822b; stroke-opacity: 0.8; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_40">
+<defs>
+<path d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" id="L19f1-m4b3f9c0fb8" style="stroke: #d9822b; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L19f1-p53a9b30736)">
+<use style="fill: #d9822b; stroke: #d9822b; stroke-linejoin: miter" x="235.006046" xlink:href="#L19f1-m4b3f9c0fb8" y="98.073218"></use>
+<use style="fill: #d9822b; stroke: #d9822b; stroke-linejoin: miter" x="359.783957" xlink:href="#L19f1-m4b3f9c0fb8" y="143.921459"></use>
+<use style="fill: #d9822b; stroke: #d9822b; stroke-linejoin: miter" x="484.561868" xlink:href="#L19f1-m4b3f9c0fb8" y="170.492598"></use>
+</g>
+</g>
+<g id="L19f1-line2d_41">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 283.555903 -1 
+L 288.276616 3.872596 
+L 294.035596 9.561658 
+L 299.794577 14.990649 
+L 306.993302 21.437575 
+L 314.192028 27.536019 
+L 321.390754 33.313492 
+L 328.589479 38.794685 
+L 335.788205 44.001818 
+L 342.986931 48.954944 
+L 350.185656 53.672207 
+L 358.824127 59.044646 
+L 367.462598 64.126682 
+L 376.101069 68.941243 
+L 384.739539 73.508904 
+L 393.37801 77.848181 
+L 403.456226 82.644225 
+L 413.534442 87.175919 
+L 423.612658 91.464534 
+L 433.690874 95.529118 
+L 445.208835 99.921897 
+L 456.726796 104.067195 
+L 468.244757 107.985354 
+L 481.202463 112.144331 
+L 494.160169 116.061818 
+L 497.039659 116.901678 
+L 497.039659 116.901678 
+" style="fill: none; stroke: #1f1d1a; stroke-opacity: 0.8; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-line2d_42">
+<defs>
+<path d="M 0 -3.5 
+L -3.5 3.5 
+L 3.5 3.5 
+z
+" id="L19f1-m64387f48c1" style="stroke: #1f1d1a; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L19f1-p53a9b30736)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a; stroke-linejoin: miter" x="484.561868" xlink:href="#L19f1-m64387f48c1" y="113.182297"></use>
+</g>
+</g>
+<g id="L19f1-line2d_43">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 142.879453 
+L 503.278555 142.879453 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.5"></path>
+</g>
+<g id="L19f1-line2d_44">
+<path clip-path="url(#L19f1-p53a9b30736)" d="M 47.83918 38.678906 
+L 503.278555 38.678906 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-patch_3">
+<path d="M 47.83918 247.08 
+L 47.83918 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-patch_4">
+<path d="M 47.83918 247.08 
+L 503.278555 247.08 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f1-text_21">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 119.586478 173.097612)" x="119.586478" y="173.097612">1 bar</text>
+</g>
+<g id="L19f1-text_22">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 291.156106 110.577284)" x="291.156106" y="110.577284">10 bar</text>
+</g>
+<g id="L19f1-text_23">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 422.172913 82.964139)" x="422.172913" y="82.964139">20 bar</text>
+</g>
+<g id="L19f1-text_24">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 493.920211 136.83009)" x="493.920211" y="136.83009">trip limit, 2 %</text>
+</g>
+<g id="L19f1-text_25">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 493.920211 32.629543)" x="493.920211" y="32.629543">flammable from about 4 %</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L19f1-p53a9b30736">
+<rect height="234.45123" width="455.439375" x="47.83918" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Hydrogen in oxygen from a laboratory alkaline cell at 60 °C with mixed lye. Points read from Figure 6 of Brauns and Turek [ 3 ], CC BY 4.0; curves are this lesson's constant-slip rule fitted to each pressure.</figcaption></figure><h2 id="operating-envelope"><span class="secno">§ 4</span><span class="sectitle">Operating Envelope</span></h2><p>The floor at low load is not a fixed property of the machine. It moves with how the unit is run.</p><p><strong>Pressure moves it most.</strong> More pressure dissolves more hydrogen in the lye, nearly in proportion. In the measurements above, going from 1 to 10 bar at the same current multiplied the impurity by seven to eight, and at 20 bar even the highest current tested could not bring it below 2 % <a class="cite" href="#ref-3">3</a>. Figure 3 applies the proportional rule to EL-301. Halving the pressure to 8 bar lowers the theoretical floor from 30 % to about 15 %. Lower it slowly: the lye gives up dissolved hydrogen as the pressure drops.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="288.720898pt" role="img" version="1.1" viewbox="0 0 511.915273 288.720898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-16T03:21:54.779621</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L19f2-figure_1">
+<g id="L19f2-patch_1">
+<path d="M 0 288.720898 
+L 511.915273 288.720898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f2-axes_1">
+<g id="L19f2-patch_2">
+<path d="M 51.182773 247.08 
+L 503.275273 247.08 
+L 503.275273 12.62877 
+L 51.182773 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f2-matplotlib.axis_1">
+<g id="L19f2-xtick_1">
+<g id="L19f2-line2d_1">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L19f2-m40685c1dce" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="109.51729" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 109.51729 262.057539)" x="109.51729" y="262.057539">5</text>
+</g>
+</g>
+<g id="L19f2-xtick_2">
+<g id="L19f2-line2d_2">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="182.435435" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 182.435435 262.057539)" x="182.435435" y="262.057539">10</text>
+</g>
+</g>
+<g id="L19f2-xtick_3">
+<g id="L19f2-line2d_3">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="255.35358" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 255.35358 262.057539)" x="255.35358" y="262.057539">15</text>
+</g>
+</g>
+<g id="L19f2-xtick_4">
+<g id="L19f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="328.271725" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 328.271725 262.057539)" x="328.271725" y="262.057539">20</text>
+</g>
+</g>
+<g id="L19f2-xtick_5">
+<g id="L19f2-line2d_5">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="401.18987" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 401.18987 262.057539)" x="401.18987" y="262.057539">25</text>
+</g>
+</g>
+<g id="L19f2-xtick_6">
+<g id="L19f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="474.108015" xlink:href="#L19f2-m40685c1dce" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 474.108015 262.057539)" x="474.108015" y="262.057539">30</text>
+</g>
+</g>
+<g id="L19f2-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.229023 277.318203)" x="277.229023" y="277.318203">Operating pressure, bar</text>
+</g>
+</g>
+<g id="L19f2-matplotlib.axis_2">
+<g id="L19f2-ytick_1">
+<g id="L19f2-line2d_7">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L19f2-m41dff327c2" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="247.08"></use>
+</g>
+</g>
+<g id="L19f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 251.06877)" x="44.182773" y="251.06877">0</text>
+</g>
+</g>
+<g id="L19f2-ytick_2">
+<g id="L19f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="200.189754"></use>
+</g>
+</g>
+<g id="L19f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 204.178523)" x="44.182773" y="204.178523">20</text>
+</g>
+</g>
+<g id="L19f2-ytick_3">
+<g id="L19f2-line2d_9">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="153.299508"></use>
+</g>
+</g>
+<g id="L19f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 157.288277)" x="44.182773" y="157.288277">40</text>
+</g>
+</g>
+<g id="L19f2-ytick_4">
+<g id="L19f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="106.409262"></use>
+</g>
+</g>
+<g id="L19f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 110.398031)" x="44.182773" y="110.398031">60</text>
+</g>
+</g>
+<g id="L19f2-ytick_5">
+<g id="L19f2-line2d_11">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="59.519016"></use>
+</g>
+</g>
+<g id="L19f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 63.507785)" x="44.182773" y="63.507785">80</text>
+</g>
+</g>
+<g id="L19f2-ytick_6">
+<g id="L19f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L19f2-m41dff327c2" y="12.62877"></use>
+</g>
+</g>
+<g id="L19f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 16.617539)" x="44.182773" y="16.617539">100</text>
+</g>
+</g>
+<g id="L19f2-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 129.854385)" x="17.378203" y="129.854385">Load, % of full current</text>
+</g>
+</g>
+<g id="L19f2-FillBetweenPolyCollection_1">
+<defs>
+<path d="M 51.182773 -43.838879 
+L 51.182773 -41.640898 
+L 53.454595 -41.640898 
+L 55.726417 -41.640898 
+L 57.998238 -41.640898 
+L 60.27006 -41.640898 
+L 62.541881 -41.640898 
+L 64.813703 -41.640898 
+L 67.085525 -41.640898 
+L 69.357346 -41.640898 
+L 71.629168 -41.640898 
+L 73.90099 -41.640898 
+L 76.172811 -41.640898 
+L 78.444633 -41.640898 
+L 80.716454 -41.640898 
+L 82.988276 -41.640898 
+L 85.260098 -41.640898 
+L 87.531919 -41.640898 
+L 89.803741 -41.640898 
+L 92.075562 -41.640898 
+L 94.347384 -41.640898 
+L 96.619206 -41.640898 
+L 98.891027 -41.640898 
+L 101.162849 -41.640898 
+L 103.43467 -41.640898 
+L 105.706492 -41.640898 
+L 107.978314 -41.640898 
+L 110.250135 -41.640898 
+L 112.521957 -41.640898 
+L 114.793778 -41.640898 
+L 117.0656 -41.640898 
+L 119.337422 -41.640898 
+L 121.609243 -41.640898 
+L 123.881065 -41.640898 
+L 126.152887 -41.640898 
+L 128.424708 -41.640898 
+L 130.69653 -41.640898 
+L 132.968351 -41.640898 
+L 135.240173 -41.640898 
+L 137.511995 -41.640898 
+L 139.783816 -41.640898 
+L 142.055638 -41.640898 
+L 144.327459 -41.640898 
+L 146.599281 -41.640898 
+L 148.871103 -41.640898 
+L 151.142924 -41.640898 
+L 153.414746 -41.640898 
+L 155.686567 -41.640898 
+L 157.958389 -41.640898 
+L 160.230211 -41.640898 
+L 162.502032 -41.640898 
+L 164.773854 -41.640898 
+L 167.045675 -41.640898 
+L 169.317497 -41.640898 
+L 171.589319 -41.640898 
+L 173.86114 -41.640898 
+L 176.132962 -41.640898 
+L 178.404783 -41.640898 
+L 180.676605 -41.640898 
+L 182.948427 -41.640898 
+L 185.220248 -41.640898 
+L 187.49207 -41.640898 
+L 189.763892 -41.640898 
+L 192.035713 -41.640898 
+L 194.307535 -41.640898 
+L 196.579356 -41.640898 
+L 198.851178 -41.640898 
+L 201.123 -41.640898 
+L 203.394821 -41.640898 
+L 205.666643 -41.640898 
+L 207.938464 -41.640898 
+L 210.210286 -41.640898 
+L 212.482108 -41.640898 
+L 214.753929 -41.640898 
+L 217.025751 -41.640898 
+L 219.297572 -41.640898 
+L 221.569394 -41.640898 
+L 223.841216 -41.640898 
+L 226.113037 -41.640898 
+L 228.384859 -41.640898 
+L 230.65668 -41.640898 
+L 232.928502 -41.640898 
+L 235.200324 -41.640898 
+L 237.472145 -41.640898 
+L 239.743967 -41.640898 
+L 242.015789 -41.640898 
+L 244.28761 -41.640898 
+L 246.559432 -41.640898 
+L 248.831253 -41.640898 
+L 251.103075 -41.640898 
+L 253.374897 -41.640898 
+L 255.646718 -41.640898 
+L 257.91854 -41.640898 
+L 260.190361 -41.640898 
+L 262.462183 -41.640898 
+L 264.734005 -41.640898 
+L 267.005826 -41.640898 
+L 269.277648 -41.640898 
+L 271.549469 -41.640898 
+L 273.821291 -41.640898 
+L 276.093113 -41.640898 
+L 278.364934 -41.640898 
+L 280.636756 -41.640898 
+L 282.908577 -41.640898 
+L 285.180399 -41.640898 
+L 287.452221 -41.640898 
+L 289.724042 -41.640898 
+L 291.995864 -41.640898 
+L 294.267685 -41.640898 
+L 296.539507 -41.640898 
+L 298.811329 -41.640898 
+L 301.08315 -41.640898 
+L 303.354972 -41.640898 
+L 305.626794 -41.640898 
+L 307.898615 -41.640898 
+L 310.170437 -41.640898 
+L 312.442258 -41.640898 
+L 314.71408 -41.640898 
+L 316.985902 -41.640898 
+L 319.257723 -41.640898 
+L 321.529545 -41.640898 
+L 323.801366 -41.640898 
+L 326.073188 -41.640898 
+L 328.34501 -41.640898 
+L 330.616831 -41.640898 
+L 332.888653 -41.640898 
+L 335.160474 -41.640898 
+L 337.432296 -41.640898 
+L 339.704118 -41.640898 
+L 341.975939 -41.640898 
+L 344.247761 -41.640898 
+L 346.519582 -41.640898 
+L 348.791404 -41.640898 
+L 351.063226 -41.640898 
+L 353.335047 -41.640898 
+L 355.606869 -41.640898 
+L 357.878691 -41.640898 
+L 360.150512 -41.640898 
+L 362.422334 -41.640898 
+L 364.694155 -41.640898 
+L 366.965977 -41.640898 
+L 369.237799 -41.640898 
+L 371.50962 -41.640898 
+L 373.781442 -41.640898 
+L 376.053263 -41.640898 
+L 378.325085 -41.640898 
+L 380.596907 -41.640898 
+L 382.868728 -41.640898 
+L 385.14055 -41.640898 
+L 387.412371 -41.640898 
+L 389.684193 -41.640898 
+L 391.956015 -41.640898 
+L 394.227836 -41.640898 
+L 396.499658 -41.640898 
+L 398.771479 -41.640898 
+L 401.043301 -41.640898 
+L 403.315123 -41.640898 
+L 405.586944 -41.640898 
+L 407.858766 -41.640898 
+L 410.130588 -41.640898 
+L 412.402409 -41.640898 
+L 414.674231 -41.640898 
+L 416.946052 -41.640898 
+L 419.217874 -41.640898 
+L 421.489696 -41.640898 
+L 423.761517 -41.640898 
+L 426.033339 -41.640898 
+L 428.30516 -41.640898 
+L 430.576982 -41.640898 
+L 432.848804 -41.640898 
+L 435.120625 -41.640898 
+L 437.392447 -41.640898 
+L 439.664268 -41.640898 
+L 441.93609 -41.640898 
+L 444.207912 -41.640898 
+L 446.479733 -41.640898 
+L 448.751555 -41.640898 
+L 451.023376 -41.640898 
+L 453.295198 -41.640898 
+L 455.56702 -41.640898 
+L 457.838841 -41.640898 
+L 460.110663 -41.640898 
+L 462.382484 -41.640898 
+L 464.654306 -41.640898 
+L 466.926128 -41.640898 
+L 469.197949 -41.640898 
+L 471.469771 -41.640898 
+L 473.741593 -41.640898 
+L 476.013414 -41.640898 
+L 478.285236 -41.640898 
+L 480.557057 -41.640898 
+L 482.828879 -41.640898 
+L 485.100701 -41.640898 
+L 487.372522 -41.640898 
+L 489.644344 -41.640898 
+L 491.916165 -41.640898 
+L 494.187987 -41.640898 
+L 496.459809 -41.640898 
+L 498.73163 -41.640898 
+L 501.003452 -41.640898 
+L 503.275273 -41.640898 
+L 503.275273 -111.976268 
+L 503.275273 -111.976268 
+L 501.003452 -111.633869 
+L 498.73163 -111.29147 
+L 496.459809 -110.949071 
+L 494.187987 -110.606672 
+L 491.916165 -110.264273 
+L 489.644344 -109.921874 
+L 487.372522 -109.579475 
+L 485.100701 -109.237076 
+L 482.828879 -108.894677 
+L 480.557057 -108.552278 
+L 478.285236 -108.209879 
+L 476.013414 -107.86748 
+L 473.741593 -107.525081 
+L 471.469771 -107.182682 
+L 469.197949 -106.840283 
+L 466.926128 -106.497885 
+L 464.654306 -106.155486 
+L 462.382484 -105.813087 
+L 460.110663 -105.470688 
+L 457.838841 -105.128289 
+L 455.56702 -104.78589 
+L 453.295198 -104.443491 
+L 451.023376 -104.101092 
+L 448.751555 -103.758693 
+L 446.479733 -103.416294 
+L 444.207912 -103.073895 
+L 441.93609 -102.731496 
+L 439.664268 -102.389097 
+L 437.392447 -102.046698 
+L 435.120625 -101.704299 
+L 432.848804 -101.3619 
+L 430.576982 -101.019502 
+L 428.30516 -100.677103 
+L 426.033339 -100.334704 
+L 423.761517 -99.992305 
+L 421.489696 -99.649906 
+L 419.217874 -99.307507 
+L 416.946052 -98.965108 
+L 414.674231 -98.622709 
+L 412.402409 -98.28031 
+L 410.130588 -97.937911 
+L 407.858766 -97.595512 
+L 405.586944 -97.253113 
+L 403.315123 -96.910714 
+L 401.043301 -96.568315 
+L 398.771479 -96.225916 
+L 396.499658 -95.883517 
+L 394.227836 -95.541119 
+L 391.956015 -95.19872 
+L 389.684193 -94.856321 
+L 387.412371 -94.513922 
+L 385.14055 -94.171523 
+L 382.868728 -93.829124 
+L 380.596907 -93.486725 
+L 378.325085 -93.144326 
+L 376.053263 -92.801927 
+L 373.781442 -92.459528 
+L 371.50962 -92.117129 
+L 369.237799 -91.77473 
+L 366.965977 -91.432331 
+L 364.694155 -91.089932 
+L 362.422334 -90.747533 
+L 360.150512 -90.405134 
+L 357.878691 -90.062735 
+L 355.606869 -89.720337 
+L 353.335047 -89.377938 
+L 351.063226 -89.035539 
+L 348.791404 -88.69314 
+L 346.519582 -88.350741 
+L 344.247761 -88.008342 
+L 341.975939 -87.665943 
+L 339.704118 -87.323544 
+L 337.432296 -86.981145 
+L 335.160474 -86.638746 
+L 332.888653 -86.296347 
+L 330.616831 -85.953948 
+L 328.34501 -85.611549 
+L 326.073188 -85.26915 
+L 323.801366 -84.926751 
+L 321.529545 -84.584352 
+L 319.257723 -84.241954 
+L 316.985902 -83.899555 
+L 314.71408 -83.557156 
+L 312.442258 -83.214757 
+L 310.170437 -82.872358 
+L 307.898615 -82.529959 
+L 305.626794 -82.18756 
+L 303.354972 -81.845161 
+L 301.08315 -81.502762 
+L 298.811329 -81.160363 
+L 296.539507 -80.817964 
+L 294.267685 -80.475565 
+L 291.995864 -80.133166 
+L 289.724042 -79.790767 
+L 287.452221 -79.448368 
+L 285.180399 -79.105969 
+L 282.908577 -78.76357 
+L 280.636756 -78.421172 
+L 278.364934 -78.078773 
+L 276.093113 -77.736374 
+L 273.821291 -77.393975 
+L 271.549469 -77.051576 
+L 269.277648 -76.709177 
+L 267.005826 -76.366778 
+L 264.734005 -76.024379 
+L 262.462183 -75.68198 
+L 260.190361 -75.339581 
+L 257.91854 -74.997182 
+L 255.646718 -74.654783 
+L 253.374897 -74.312384 
+L 251.103075 -73.969985 
+L 248.831253 -73.627586 
+L 246.559432 -73.285187 
+L 244.28761 -72.942789 
+L 242.015789 -72.60039 
+L 239.743967 -72.257991 
+L 237.472145 -71.915592 
+L 235.200324 -71.573193 
+L 232.928502 -71.230794 
+L 230.65668 -70.888395 
+L 228.384859 -70.545996 
+L 226.113037 -70.203597 
+L 223.841216 -69.861198 
+L 221.569394 -69.518799 
+L 219.297572 -69.1764 
+L 217.025751 -68.834001 
+L 214.753929 -68.491602 
+L 212.482108 -68.149203 
+L 210.210286 -67.806804 
+L 207.938464 -67.464406 
+L 205.666643 -67.122007 
+L 203.394821 -66.779608 
+L 201.123 -66.437209 
+L 198.851178 -66.09481 
+L 196.579356 -65.752411 
+L 194.307535 -65.410012 
+L 192.035713 -65.067613 
+L 189.763892 -64.725214 
+L 187.49207 -64.382815 
+L 185.220248 -64.040416 
+L 182.948427 -63.698017 
+L 180.676605 -63.355618 
+L 178.404783 -63.013219 
+L 176.132962 -62.67082 
+L 173.86114 -62.328421 
+L 171.589319 -61.986022 
+L 169.317497 -61.643624 
+L 167.045675 -61.301225 
+L 164.773854 -60.958826 
+L 162.502032 -60.616427 
+L 160.230211 -60.274028 
+L 157.958389 -59.931629 
+L 155.686567 -59.58923 
+L 153.414746 -59.246831 
+L 151.142924 -58.904432 
+L 148.871103 -58.562033 
+L 146.599281 -58.219634 
+L 144.327459 -57.877235 
+L 142.055638 -57.534836 
+L 139.783816 -57.192437 
+L 137.511995 -56.850038 
+L 135.240173 -56.507639 
+L 132.968351 -56.165241 
+L 130.69653 -55.822842 
+L 128.424708 -55.480443 
+L 126.152887 -55.138044 
+L 123.881065 -54.795645 
+L 121.609243 -54.453246 
+L 119.337422 -54.110847 
+L 117.0656 -53.768448 
+L 114.793778 -53.426049 
+L 112.521957 -53.08365 
+L 110.250135 -52.741251 
+L 107.978314 -52.398852 
+L 105.706492 -52.056453 
+L 103.43467 -51.714054 
+L 101.162849 -51.371655 
+L 98.891027 -51.029256 
+L 96.619206 -50.686858 
+L 94.347384 -50.344459 
+L 92.075562 -50.00206 
+L 89.803741 -49.659661 
+L 87.531919 -49.317262 
+L 85.260098 -48.974863 
+L 82.988276 -48.632464 
+L 80.716454 -48.290065 
+L 78.444633 -47.947666 
+L 76.172811 -47.605267 
+L 73.90099 -47.262868 
+L 71.629168 -46.920469 
+L 69.357346 -46.57807 
+L 67.085525 -46.235671 
+L 64.813703 -45.893272 
+L 62.541881 -45.550873 
+L 60.27006 -45.208474 
+L 57.998238 -44.866076 
+L 55.726417 -44.523677 
+L 53.454595 -44.181278 
+L 51.182773 -43.838879 
+z
+" id="L19f2-m6791ec0366"></path>
+</defs>
+<g clip-path="url(#L19f2-p1e7d8c2ba4)">
+<use style="fill: #b03a2e; fill-opacity: 0.3" x="0" xlink:href="#L19f2-m6791ec0366" y="288.720898"></use>
+</g>
+</g>
+<g id="L19f2-FillBetweenPolyCollection_2">
+<defs>
+<path d="M 51.182773 -46.036859 
+L 51.182773 -43.838879 
+L 53.454595 -44.181278 
+L 55.726417 -44.523677 
+L 57.998238 -44.866076 
+L 60.27006 -45.208474 
+L 62.541881 -45.550873 
+L 64.813703 -45.893272 
+L 67.085525 -46.235671 
+L 69.357346 -46.57807 
+L 71.629168 -46.920469 
+L 73.90099 -47.262868 
+L 76.172811 -47.605267 
+L 78.444633 -47.947666 
+L 80.716454 -48.290065 
+L 82.988276 -48.632464 
+L 85.260098 -48.974863 
+L 87.531919 -49.317262 
+L 89.803741 -49.659661 
+L 92.075562 -50.00206 
+L 94.347384 -50.344459 
+L 96.619206 -50.686858 
+L 98.891027 -51.029256 
+L 101.162849 -51.371655 
+L 103.43467 -51.714054 
+L 105.706492 -52.056453 
+L 107.978314 -52.398852 
+L 110.250135 -52.741251 
+L 112.521957 -53.08365 
+L 114.793778 -53.426049 
+L 117.0656 -53.768448 
+L 119.337422 -54.110847 
+L 121.609243 -54.453246 
+L 123.881065 -54.795645 
+L 126.152887 -55.138044 
+L 128.424708 -55.480443 
+L 130.69653 -55.822842 
+L 132.968351 -56.165241 
+L 135.240173 -56.507639 
+L 137.511995 -56.850038 
+L 139.783816 -57.192437 
+L 142.055638 -57.534836 
+L 144.327459 -57.877235 
+L 146.599281 -58.219634 
+L 148.871103 -58.562033 
+L 151.142924 -58.904432 
+L 153.414746 -59.246831 
+L 155.686567 -59.58923 
+L 157.958389 -59.931629 
+L 160.230211 -60.274028 
+L 162.502032 -60.616427 
+L 164.773854 -60.958826 
+L 167.045675 -61.301225 
+L 169.317497 -61.643624 
+L 171.589319 -61.986022 
+L 173.86114 -62.328421 
+L 176.132962 -62.67082 
+L 178.404783 -63.013219 
+L 180.676605 -63.355618 
+L 182.948427 -63.698017 
+L 185.220248 -64.040416 
+L 187.49207 -64.382815 
+L 189.763892 -64.725214 
+L 192.035713 -65.067613 
+L 194.307535 -65.410012 
+L 196.579356 -65.752411 
+L 198.851178 -66.09481 
+L 201.123 -66.437209 
+L 203.394821 -66.779608 
+L 205.666643 -67.122007 
+L 207.938464 -67.464406 
+L 210.210286 -67.806804 
+L 212.482108 -68.149203 
+L 214.753929 -68.491602 
+L 217.025751 -68.834001 
+L 219.297572 -69.1764 
+L 221.569394 -69.518799 
+L 223.841216 -69.861198 
+L 226.113037 -70.203597 
+L 228.384859 -70.545996 
+L 230.65668 -70.888395 
+L 232.928502 -71.230794 
+L 235.200324 -71.573193 
+L 237.472145 -71.915592 
+L 239.743967 -72.257991 
+L 242.015789 -72.60039 
+L 244.28761 -72.942789 
+L 246.559432 -73.285187 
+L 248.831253 -73.627586 
+L 251.103075 -73.969985 
+L 253.374897 -74.312384 
+L 255.646718 -74.654783 
+L 257.91854 -74.997182 
+L 260.190361 -75.339581 
+L 262.462183 -75.68198 
+L 264.734005 -76.024379 
+L 267.005826 -76.366778 
+L 269.277648 -76.709177 
+L 271.549469 -77.051576 
+L 273.821291 -77.393975 
+L 276.093113 -77.736374 
+L 278.364934 -78.078773 
+L 280.636756 -78.421172 
+L 282.908577 -78.76357 
+L 285.180399 -79.105969 
+L 287.452221 -79.448368 
+L 289.724042 -79.790767 
+L 291.995864 -80.133166 
+L 294.267685 -80.475565 
+L 296.539507 -80.817964 
+L 298.811329 -81.160363 
+L 301.08315 -81.502762 
+L 303.354972 -81.845161 
+L 305.626794 -82.18756 
+L 307.898615 -82.529959 
+L 310.170437 -82.872358 
+L 312.442258 -83.214757 
+L 314.71408 -83.557156 
+L 316.985902 -83.899555 
+L 319.257723 -84.241954 
+L 321.529545 -84.584352 
+L 323.801366 -84.926751 
+L 326.073188 -85.26915 
+L 328.34501 -85.611549 
+L 330.616831 -85.953948 
+L 332.888653 -86.296347 
+L 335.160474 -86.638746 
+L 337.432296 -86.981145 
+L 339.704118 -87.323544 
+L 341.975939 -87.665943 
+L 344.247761 -88.008342 
+L 346.519582 -88.350741 
+L 348.791404 -88.69314 
+L 351.063226 -89.035539 
+L 353.335047 -89.377938 
+L 355.606869 -89.720337 
+L 357.878691 -90.062735 
+L 360.150512 -90.405134 
+L 362.422334 -90.747533 
+L 364.694155 -91.089932 
+L 366.965977 -91.432331 
+L 369.237799 -91.77473 
+L 371.50962 -92.117129 
+L 373.781442 -92.459528 
+L 376.053263 -92.801927 
+L 378.325085 -93.144326 
+L 380.596907 -93.486725 
+L 382.868728 -93.829124 
+L 385.14055 -94.171523 
+L 387.412371 -94.513922 
+L 389.684193 -94.856321 
+L 391.956015 -95.19872 
+L 394.227836 -95.541119 
+L 396.499658 -95.883517 
+L 398.771479 -96.225916 
+L 401.043301 -96.568315 
+L 403.315123 -96.910714 
+L 405.586944 -97.253113 
+L 407.858766 -97.595512 
+L 410.130588 -97.937911 
+L 412.402409 -98.28031 
+L 414.674231 -98.622709 
+L 416.946052 -98.965108 
+L 419.217874 -99.307507 
+L 421.489696 -99.649906 
+L 423.761517 -99.992305 
+L 426.033339 -100.334704 
+L 428.30516 -100.677103 
+L 430.576982 -101.019502 
+L 432.848804 -101.3619 
+L 435.120625 -101.704299 
+L 437.392447 -102.046698 
+L 439.664268 -102.389097 
+L 441.93609 -102.731496 
+L 444.207912 -103.073895 
+L 446.479733 -103.416294 
+L 448.751555 -103.758693 
+L 451.023376 -104.101092 
+L 453.295198 -104.443491 
+L 455.56702 -104.78589 
+L 457.838841 -105.128289 
+L 460.110663 -105.470688 
+L 462.382484 -105.813087 
+L 464.654306 -106.155486 
+L 466.926128 -106.497885 
+L 469.197949 -106.840283 
+L 471.469771 -107.182682 
+L 473.741593 -107.525081 
+L 476.013414 -107.86748 
+L 478.285236 -108.209879 
+L 480.557057 -108.552278 
+L 482.828879 -108.894677 
+L 485.100701 -109.237076 
+L 487.372522 -109.579475 
+L 489.644344 -109.921874 
+L 491.916165 -110.264273 
+L 494.187987 -110.606672 
+L 496.459809 -110.949071 
+L 498.73163 -111.29147 
+L 501.003452 -111.633869 
+L 503.275273 -111.976268 
+L 503.275273 -182.311637 
+L 503.275273 -182.311637 
+L 501.003452 -181.626839 
+L 498.73163 -180.942041 
+L 496.459809 -180.257243 
+L 494.187987 -179.572445 
+L 491.916165 -178.887647 
+L 489.644344 -178.202849 
+L 487.372522 -177.518052 
+L 485.100701 -176.833254 
+L 482.828879 -176.148456 
+L 480.557057 -175.463658 
+L 478.285236 -174.77886 
+L 476.013414 -174.094062 
+L 473.741593 -173.409264 
+L 471.469771 -172.724466 
+L 469.197949 -172.039669 
+L 466.926128 -171.354871 
+L 464.654306 -170.670073 
+L 462.382484 -169.985275 
+L 460.110663 -169.300477 
+L 457.838841 -168.615679 
+L 455.56702 -167.930881 
+L 453.295198 -167.246083 
+L 451.023376 -166.561286 
+L 448.751555 -165.876488 
+L 446.479733 -165.19169 
+L 444.207912 -164.506892 
+L 441.93609 -163.822094 
+L 439.664268 -163.137296 
+L 437.392447 -162.452498 
+L 435.120625 -161.7677 
+L 432.848804 -161.082903 
+L 430.576982 -160.398105 
+L 428.30516 -159.713307 
+L 426.033339 -159.028509 
+L 423.761517 -158.343711 
+L 421.489696 -157.658913 
+L 419.217874 -156.974115 
+L 416.946052 -156.289317 
+L 414.674231 -155.604519 
+L 412.402409 -154.919722 
+L 410.130588 -154.234924 
+L 407.858766 -153.550126 
+L 405.586944 -152.865328 
+L 403.315123 -152.18053 
+L 401.043301 -151.495732 
+L 398.771479 -150.810934 
+L 396.499658 -150.126136 
+L 394.227836 -149.441339 
+L 391.956015 -148.756541 
+L 389.684193 -148.071743 
+L 387.412371 -147.386945 
+L 385.14055 -146.702147 
+L 382.868728 -146.017349 
+L 380.596907 -145.332551 
+L 378.325085 -144.647753 
+L 376.053263 -143.962956 
+L 373.781442 -143.278158 
+L 371.50962 -142.59336 
+L 369.237799 -141.908562 
+L 366.965977 -141.223764 
+L 364.694155 -140.538966 
+L 362.422334 -139.854168 
+L 360.150512 -139.16937 
+L 357.878691 -138.484573 
+L 355.606869 -137.799775 
+L 353.335047 -137.114977 
+L 351.063226 -136.430179 
+L 348.791404 -135.745381 
+L 346.519582 -135.060583 
+L 344.247761 -134.375785 
+L 341.975939 -133.690987 
+L 339.704118 -133.00619 
+L 337.432296 -132.321392 
+L 335.160474 -131.636594 
+L 332.888653 -130.951796 
+L 330.616831 -130.266998 
+L 328.34501 -129.5822 
+L 326.073188 -128.897402 
+L 323.801366 -128.212604 
+L 321.529545 -127.527806 
+L 319.257723 -126.843009 
+L 316.985902 -126.158211 
+L 314.71408 -125.473413 
+L 312.442258 -124.788615 
+L 310.170437 -124.103817 
+L 307.898615 -123.419019 
+L 305.626794 -122.734221 
+L 303.354972 -122.049423 
+L 301.08315 -121.364626 
+L 298.811329 -120.679828 
+L 296.539507 -119.99503 
+L 294.267685 -119.310232 
+L 291.995864 -118.625434 
+L 289.724042 -117.940636 
+L 287.452221 -117.255838 
+L 285.180399 -116.57104 
+L 282.908577 -115.886243 
+L 280.636756 -115.201445 
+L 278.364934 -114.516647 
+L 276.093113 -113.831849 
+L 273.821291 -113.147051 
+L 271.549469 -112.462253 
+L 269.277648 -111.777455 
+L 267.005826 -111.092657 
+L 264.734005 -110.40786 
+L 262.462183 -109.723062 
+L 260.190361 -109.038264 
+L 257.91854 -108.353466 
+L 255.646718 -107.668668 
+L 253.374897 -106.98387 
+L 251.103075 -106.299072 
+L 248.831253 -105.614274 
+L 246.559432 -104.929477 
+L 244.28761 -104.244679 
+L 242.015789 -103.559881 
+L 239.743967 -102.875083 
+L 237.472145 -102.190285 
+L 235.200324 -101.505487 
+L 232.928502 -100.820689 
+L 230.65668 -100.135891 
+L 228.384859 -99.451093 
+L 226.113037 -98.766296 
+L 223.841216 -98.081498 
+L 221.569394 -97.3967 
+L 219.297572 -96.711902 
+L 217.025751 -96.027104 
+L 214.753929 -95.342306 
+L 212.482108 -94.657508 
+L 210.210286 -93.97271 
+L 207.938464 -93.287913 
+L 205.666643 -92.603115 
+L 203.394821 -91.918317 
+L 201.123 -91.233519 
+L 198.851178 -90.548721 
+L 196.579356 -89.863923 
+L 194.307535 -89.179125 
+L 192.035713 -88.494327 
+L 189.763892 -87.80953 
+L 187.49207 -87.124732 
+L 185.220248 -86.439934 
+L 182.948427 -85.755136 
+L 180.676605 -85.070338 
+L 178.404783 -84.38554 
+L 176.132962 -83.700742 
+L 173.86114 -83.015944 
+L 171.589319 -82.331147 
+L 169.317497 -81.646349 
+L 167.045675 -80.961551 
+L 164.773854 -80.276753 
+L 162.502032 -79.591955 
+L 160.230211 -78.907157 
+L 157.958389 -78.222359 
+L 155.686567 -77.537561 
+L 153.414746 -76.852764 
+L 151.142924 -76.167966 
+L 148.871103 -75.483168 
+L 146.599281 -74.79837 
+L 144.327459 -74.113572 
+L 142.055638 -73.428774 
+L 139.783816 -72.743976 
+L 137.511995 -72.059178 
+L 135.240173 -71.37438 
+L 132.968351 -70.689583 
+L 130.69653 -70.004785 
+L 128.424708 -69.319987 
+L 126.152887 -68.635189 
+L 123.881065 -67.950391 
+L 121.609243 -67.265593 
+L 119.337422 -66.580795 
+L 117.0656 -65.895997 
+L 114.793778 -65.2112 
+L 112.521957 -64.526402 
+L 110.250135 -63.841604 
+L 107.978314 -63.156806 
+L 105.706492 -62.472008 
+L 103.43467 -61.78721 
+L 101.162849 -61.102412 
+L 98.891027 -60.417614 
+L 96.619206 -59.732817 
+L 94.347384 -59.048019 
+L 92.075562 -58.363221 
+L 89.803741 -57.678423 
+L 87.531919 -56.993625 
+L 85.260098 -56.308827 
+L 82.988276 -55.624029 
+L 80.716454 -54.939231 
+L 78.444633 -54.254434 
+L 76.172811 -53.569636 
+L 73.90099 -52.884838 
+L 71.629168 -52.20004 
+L 69.357346 -51.515242 
+L 67.085525 -50.830444 
+L 64.813703 -50.145646 
+L 62.541881 -49.460848 
+L 60.27006 -48.776051 
+L 57.998238 -48.091253 
+L 55.726417 -47.406455 
+L 53.454595 -46.721657 
+L 51.182773 -46.036859 
+z
+" id="L19f2-m744a17a3b9"></path>
+</defs>
+<g clip-path="url(#L19f2-p1e7d8c2ba4)">
+<use style="fill: #d9822b; fill-opacity: 0.28" x="0" xlink:href="#L19f2-m744a17a3b9" y="288.720898"></use>
+</g>
+</g>
+<g id="L19f2-FillBetweenPolyCollection_3">
+<defs>
+<path d="M 51.182773 -276.092129 
+L 51.182773 -46.036859 
+L 53.454595 -46.721657 
+L 55.726417 -47.406455 
+L 57.998238 -48.091253 
+L 60.27006 -48.776051 
+L 62.541881 -49.460848 
+L 64.813703 -50.145646 
+L 67.085525 -50.830444 
+L 69.357346 -51.515242 
+L 71.629168 -52.20004 
+L 73.90099 -52.884838 
+L 76.172811 -53.569636 
+L 78.444633 -54.254434 
+L 80.716454 -54.939231 
+L 82.988276 -55.624029 
+L 85.260098 -56.308827 
+L 87.531919 -56.993625 
+L 89.803741 -57.678423 
+L 92.075562 -58.363221 
+L 94.347384 -59.048019 
+L 96.619206 -59.732817 
+L 98.891027 -60.417614 
+L 101.162849 -61.102412 
+L 103.43467 -61.78721 
+L 105.706492 -62.472008 
+L 107.978314 -63.156806 
+L 110.250135 -63.841604 
+L 112.521957 -64.526402 
+L 114.793778 -65.2112 
+L 117.0656 -65.895997 
+L 119.337422 -66.580795 
+L 121.609243 -67.265593 
+L 123.881065 -67.950391 
+L 126.152887 -68.635189 
+L 128.424708 -69.319987 
+L 130.69653 -70.004785 
+L 132.968351 -70.689583 
+L 135.240173 -71.37438 
+L 137.511995 -72.059178 
+L 139.783816 -72.743976 
+L 142.055638 -73.428774 
+L 144.327459 -74.113572 
+L 146.599281 -74.79837 
+L 148.871103 -75.483168 
+L 151.142924 -76.167966 
+L 153.414746 -76.852764 
+L 155.686567 -77.537561 
+L 157.958389 -78.222359 
+L 160.230211 -78.907157 
+L 162.502032 -79.591955 
+L 164.773854 -80.276753 
+L 167.045675 -80.961551 
+L 169.317497 -81.646349 
+L 171.589319 -82.331147 
+L 173.86114 -83.015944 
+L 176.132962 -83.700742 
+L 178.404783 -84.38554 
+L 180.676605 -85.070338 
+L 182.948427 -85.755136 
+L 185.220248 -86.439934 
+L 187.49207 -87.124732 
+L 189.763892 -87.80953 
+L 192.035713 -88.494327 
+L 194.307535 -89.179125 
+L 196.579356 -89.863923 
+L 198.851178 -90.548721 
+L 201.123 -91.233519 
+L 203.394821 -91.918317 
+L 205.666643 -92.603115 
+L 207.938464 -93.287913 
+L 210.210286 -93.97271 
+L 212.482108 -94.657508 
+L 214.753929 -95.342306 
+L 217.025751 -96.027104 
+L 219.297572 -96.711902 
+L 221.569394 -97.3967 
+L 223.841216 -98.081498 
+L 226.113037 -98.766296 
+L 228.384859 -99.451093 
+L 230.65668 -100.135891 
+L 232.928502 -100.820689 
+L 235.200324 -101.505487 
+L 237.472145 -102.190285 
+L 239.743967 -102.875083 
+L 242.015789 -103.559881 
+L 244.28761 -104.244679 
+L 246.559432 -104.929477 
+L 248.831253 -105.614274 
+L 251.103075 -106.299072 
+L 253.374897 -106.98387 
+L 255.646718 -107.668668 
+L 257.91854 -108.353466 
+L 260.190361 -109.038264 
+L 262.462183 -109.723062 
+L 264.734005 -110.40786 
+L 267.005826 -111.092657 
+L 269.277648 -111.777455 
+L 271.549469 -112.462253 
+L 273.821291 -113.147051 
+L 276.093113 -113.831849 
+L 278.364934 -114.516647 
+L 280.636756 -115.201445 
+L 282.908577 -115.886243 
+L 285.180399 -116.57104 
+L 287.452221 -117.255838 
+L 289.724042 -117.940636 
+L 291.995864 -118.625434 
+L 294.267685 -119.310232 
+L 296.539507 -119.99503 
+L 298.811329 -120.679828 
+L 301.08315 -121.364626 
+L 303.354972 -122.049423 
+L 305.626794 -122.734221 
+L 307.898615 -123.419019 
+L 310.170437 -124.103817 
+L 312.442258 -124.788615 
+L 314.71408 -125.473413 
+L 316.985902 -126.158211 
+L 319.257723 -126.843009 
+L 321.529545 -127.527806 
+L 323.801366 -128.212604 
+L 326.073188 -128.897402 
+L 328.34501 -129.5822 
+L 330.616831 -130.266998 
+L 332.888653 -130.951796 
+L 335.160474 -131.636594 
+L 337.432296 -132.321392 
+L 339.704118 -133.00619 
+L 341.975939 -133.690987 
+L 344.247761 -134.375785 
+L 346.519582 -135.060583 
+L 348.791404 -135.745381 
+L 351.063226 -136.430179 
+L 353.335047 -137.114977 
+L 355.606869 -137.799775 
+L 357.878691 -138.484573 
+L 360.150512 -139.16937 
+L 362.422334 -139.854168 
+L 364.694155 -140.538966 
+L 366.965977 -141.223764 
+L 369.237799 -141.908562 
+L 371.50962 -142.59336 
+L 373.781442 -143.278158 
+L 376.053263 -143.962956 
+L 378.325085 -144.647753 
+L 380.596907 -145.332551 
+L 382.868728 -146.017349 
+L 385.14055 -146.702147 
+L 387.412371 -147.386945 
+L 389.684193 -148.071743 
+L 391.956015 -148.756541 
+L 394.227836 -149.441339 
+L 396.499658 -150.126136 
+L 398.771479 -150.810934 
+L 401.043301 -151.495732 
+L 403.315123 -152.18053 
+L 405.586944 -152.865328 
+L 407.858766 -153.550126 
+L 410.130588 -154.234924 
+L 412.402409 -154.919722 
+L 414.674231 -155.604519 
+L 416.946052 -156.289317 
+L 419.217874 -156.974115 
+L 421.489696 -157.658913 
+L 423.761517 -158.343711 
+L 426.033339 -159.028509 
+L 428.30516 -159.713307 
+L 430.576982 -160.398105 
+L 432.848804 -161.082903 
+L 435.120625 -161.7677 
+L 437.392447 -162.452498 
+L 439.664268 -163.137296 
+L 441.93609 -163.822094 
+L 444.207912 -164.506892 
+L 446.479733 -165.19169 
+L 448.751555 -165.876488 
+L 451.023376 -166.561286 
+L 453.295198 -167.246083 
+L 455.56702 -167.930881 
+L 457.838841 -168.615679 
+L 460.110663 -169.300477 
+L 462.382484 -169.985275 
+L 464.654306 -170.670073 
+L 466.926128 -171.354871 
+L 469.197949 -172.039669 
+L 471.469771 -172.724466 
+L 473.741593 -173.409264 
+L 476.013414 -174.094062 
+L 478.285236 -174.77886 
+L 480.557057 -175.463658 
+L 482.828879 -176.148456 
+L 485.100701 -176.833254 
+L 487.372522 -177.518052 
+L 489.644344 -178.202849 
+L 491.916165 -178.887647 
+L 494.187987 -179.572445 
+L 496.459809 -180.257243 
+L 498.73163 -180.942041 
+L 501.003452 -181.626839 
+L 503.275273 -182.311637 
+L 503.275273 -276.092129 
+L 503.275273 -276.092129 
+L 501.003452 -276.092129 
+L 498.73163 -276.092129 
+L 496.459809 -276.092129 
+L 494.187987 -276.092129 
+L 491.916165 -276.092129 
+L 489.644344 -276.092129 
+L 487.372522 -276.092129 
+L 485.100701 -276.092129 
+L 482.828879 -276.092129 
+L 480.557057 -276.092129 
+L 478.285236 -276.092129 
+L 476.013414 -276.092129 
+L 473.741593 -276.092129 
+L 471.469771 -276.092129 
+L 469.197949 -276.092129 
+L 466.926128 -276.092129 
+L 464.654306 -276.092129 
+L 462.382484 -276.092129 
+L 460.110663 -276.092129 
+L 457.838841 -276.092129 
+L 455.56702 -276.092129 
+L 453.295198 -276.092129 
+L 451.023376 -276.092129 
+L 448.751555 -276.092129 
+L 446.479733 -276.092129 
+L 444.207912 -276.092129 
+L 441.93609 -276.092129 
+L 439.664268 -276.092129 
+L 437.392447 -276.092129 
+L 435.120625 -276.092129 
+L 432.848804 -276.092129 
+L 430.576982 -276.092129 
+L 428.30516 -276.092129 
+L 426.033339 -276.092129 
+L 423.761517 -276.092129 
+L 421.489696 -276.092129 
+L 419.217874 -276.092129 
+L 416.946052 -276.092129 
+L 414.674231 -276.092129 
+L 412.402409 -276.092129 
+L 410.130588 -276.092129 
+L 407.858766 -276.092129 
+L 405.586944 -276.092129 
+L 403.315123 -276.092129 
+L 401.043301 -276.092129 
+L 398.771479 -276.092129 
+L 396.499658 -276.092129 
+L 394.227836 -276.092129 
+L 391.956015 -276.092129 
+L 389.684193 -276.092129 
+L 387.412371 -276.092129 
+L 385.14055 -276.092129 
+L 382.868728 -276.092129 
+L 380.596907 -276.092129 
+L 378.325085 -276.092129 
+L 376.053263 -276.092129 
+L 373.781442 -276.092129 
+L 371.50962 -276.092129 
+L 369.237799 -276.092129 
+L 366.965977 -276.092129 
+L 364.694155 -276.092129 
+L 362.422334 -276.092129 
+L 360.150512 -276.092129 
+L 357.878691 -276.092129 
+L 355.606869 -276.092129 
+L 353.335047 -276.092129 
+L 351.063226 -276.092129 
+L 348.791404 -276.092129 
+L 346.519582 -276.092129 
+L 344.247761 -276.092129 
+L 341.975939 -276.092129 
+L 339.704118 -276.092129 
+L 337.432296 -276.092129 
+L 335.160474 -276.092129 
+L 332.888653 -276.092129 
+L 330.616831 -276.092129 
+L 328.34501 -276.092129 
+L 326.073188 -276.092129 
+L 323.801366 -276.092129 
+L 321.529545 -276.092129 
+L 319.257723 -276.092129 
+L 316.985902 -276.092129 
+L 314.71408 -276.092129 
+L 312.442258 -276.092129 
+L 310.170437 -276.092129 
+L 307.898615 -276.092129 
+L 305.626794 -276.092129 
+L 303.354972 -276.092129 
+L 301.08315 -276.092129 
+L 298.811329 -276.092129 
+L 296.539507 -276.092129 
+L 294.267685 -276.092129 
+L 291.995864 -276.092129 
+L 289.724042 -276.092129 
+L 287.452221 -276.092129 
+L 285.180399 -276.092129 
+L 282.908577 -276.092129 
+L 280.636756 -276.092129 
+L 278.364934 -276.092129 
+L 276.093113 -276.092129 
+L 273.821291 -276.092129 
+L 271.549469 -276.092129 
+L 269.277648 -276.092129 
+L 267.005826 -276.092129 
+L 264.734005 -276.092129 
+L 262.462183 -276.092129 
+L 260.190361 -276.092129 
+L 257.91854 -276.092129 
+L 255.646718 -276.092129 
+L 253.374897 -276.092129 
+L 251.103075 -276.092129 
+L 248.831253 -276.092129 
+L 246.559432 -276.092129 
+L 244.28761 -276.092129 
+L 242.015789 -276.092129 
+L 239.743967 -276.092129 
+L 237.472145 -276.092129 
+L 235.200324 -276.092129 
+L 232.928502 -276.092129 
+L 230.65668 -276.092129 
+L 228.384859 -276.092129 
+L 226.113037 -276.092129 
+L 223.841216 -276.092129 
+L 221.569394 -276.092129 
+L 219.297572 -276.092129 
+L 217.025751 -276.092129 
+L 214.753929 -276.092129 
+L 212.482108 -276.092129 
+L 210.210286 -276.092129 
+L 207.938464 -276.092129 
+L 205.666643 -276.092129 
+L 203.394821 -276.092129 
+L 201.123 -276.092129 
+L 198.851178 -276.092129 
+L 196.579356 -276.092129 
+L 194.307535 -276.092129 
+L 192.035713 -276.092129 
+L 189.763892 -276.092129 
+L 187.49207 -276.092129 
+L 185.220248 -276.092129 
+L 182.948427 -276.092129 
+L 180.676605 -276.092129 
+L 178.404783 -276.092129 
+L 176.132962 -276.092129 
+L 173.86114 -276.092129 
+L 171.589319 -276.092129 
+L 169.317497 -276.092129 
+L 167.045675 -276.092129 
+L 164.773854 -276.092129 
+L 162.502032 -276.092129 
+L 160.230211 -276.092129 
+L 157.958389 -276.092129 
+L 155.686567 -276.092129 
+L 153.414746 -276.092129 
+L 151.142924 -276.092129 
+L 148.871103 -276.092129 
+L 146.599281 -276.092129 
+L 144.327459 -276.092129 
+L 142.055638 -276.092129 
+L 139.783816 -276.092129 
+L 137.511995 -276.092129 
+L 135.240173 -276.092129 
+L 132.968351 -276.092129 
+L 130.69653 -276.092129 
+L 128.424708 -276.092129 
+L 126.152887 -276.092129 
+L 123.881065 -276.092129 
+L 121.609243 -276.092129 
+L 119.337422 -276.092129 
+L 117.0656 -276.092129 
+L 114.793778 -276.092129 
+L 112.521957 -276.092129 
+L 110.250135 -276.092129 
+L 107.978314 -276.092129 
+L 105.706492 -276.092129 
+L 103.43467 -276.092129 
+L 101.162849 -276.092129 
+L 98.891027 -276.092129 
+L 96.619206 -276.092129 
+L 94.347384 -276.092129 
+L 92.075562 -276.092129 
+L 89.803741 -276.092129 
+L 87.531919 -276.092129 
+L 85.260098 -276.092129 
+L 82.988276 -276.092129 
+L 80.716454 -276.092129 
+L 78.444633 -276.092129 
+L 76.172811 -276.092129 
+L 73.90099 -276.092129 
+L 71.629168 -276.092129 
+L 69.357346 -276.092129 
+L 67.085525 -276.092129 
+L 64.813703 -276.092129 
+L 62.541881 -276.092129 
+L 60.27006 -276.092129 
+L 57.998238 -276.092129 
+L 55.726417 -276.092129 
+L 53.454595 -276.092129 
+L 51.182773 -276.092129 
+z
+" id="L19f2-m939c1906a3"></path>
+</defs>
+<g clip-path="url(#L19f2-p1e7d8c2ba4)">
+<use style="fill: #6fa3aa; fill-opacity: 0.18" x="0" xlink:href="#L19f2-m939c1906a3" y="288.720898"></use>
+</g>
+</g>
+<g id="L19f2-line2d_13">
+<path clip-path="url(#L19f2-p1e7d8c2ba4)" d="M 51.182773 242.684039 
+L 503.275273 106.409262 
+L 503.275273 106.409262 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f2-line2d_14">
+<path clip-path="url(#L19f2-p1e7d8c2ba4)" d="M 51.182773 244.88202 
+L 503.275273 176.744631 
+L 503.275273 176.744631 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f2-line2d_15">
+<path clip-path="url(#L19f2-p1e7d8c2ba4)" d="M 269.937209 247.08 
+L 269.937209 12.62877 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L19f2-line2d_16">
+<defs>
+<path d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" id="L19f2-ma6deff88b9" style="stroke: #1f1d1a"></path>
+</defs>
+<g clip-path="url(#L19f2-p1e7d8c2ba4)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="153.268177" xlink:href="#L19f2-ma6deff88b9" y="211.912315"></use>
+</g>
+</g>
+<g id="L19f2-line2d_17">
+<g clip-path="url(#L19f2-p1e7d8c2ba4)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="269.937209" xlink:href="#L19f2-ma6deff88b9" y="176.744631"></use>
+</g>
+</g>
+<g id="L19f2-patch_3">
+<path d="M 51.182773 247.08 
+L 51.182773 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f2-patch_4">
+<path d="M 51.182773 247.08 
+L 503.275273 247.08 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 153.268177 101.720237)" x="153.268177" y="101.720237">Safe to run steadily</text>
+</g>
+<g id="L19f2-text_16">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 494.525096 160.333045)" x="494.525096" y="160.333045">settles above 2 %: trip</text>
+</g>
+<g id="L19f2-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f1d1a" transform="rotate(-0 494.525096 221.290365)" x="494.525096" y="221.290365">settles above 4 %: flammable</text>
+</g>
+<g id="L19f2-patch_5">
+<path d="M 323.838206 84.400758 
+Q 297.391878 129.708943 270.94555 175.017129 
+" style="fill: none; stroke: #4a5561; stroke-linecap: round"></path>
+</g>
+<g id="L19f2-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 284.520838 78.275114)" x="284.520838" y="78.275114">16 bar: 30 % load</text>
+</g>
+<g id="L19f2-patch_6">
+<path d="M 116.497843 163.977029 
+Q 134.273687 187.150334 152.049531 210.32364 
+" style="fill: none; stroke: #4a5561; stroke-linecap: round"></path>
+</g>
+<g id="L19f2-text_19">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 68.683128 157.988532)" x="68.683128" y="157.988532">8 bar: 15 % load</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L19f2-p1e7d8c2ba4">
+<rect height="234.45123" width="452.0925" x="51.182773" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—EL-301: where a steady load settles, by the proportional rule. The upper line is the theoretical floor; a working minimum sits above it. Illustrative, from 0.6 % at full load and 16 bar.</figcaption></figure><p>Industry figures show the same pattern. A 2026 World Bank report puts the minimum load of pressurised alkaline systems at 30–40 % and of atmospheric ones as low as 10 % <a class="cite" href="#ref-4">4</a>. One modelling study lowered the pressure as the load fell, and its minimum load dropped from 27.5 % to about 10 % <a class="cite" href="#ref-5">5</a>.</p><p><strong>Lye circulation moves it next.</strong> In the same laboratory tests, keeping the two lye circuits separate held the impurity below 0.7 % everywhere, against more than 2 % with mixed lye <a class="cite" href="#ref-3">3</a>. Separate circuits cannot run for ever, though. The reactions use water on the hydrogen side and make it on the oxygen side, so one lye grows stronger and the other weaker. They must be mixed now and then. A lower lye flow at low load also helps, within the limits set by cooling and by sweeping out bubbles.</p><p><strong>Pressure balance can undo everything.</strong> By one study's estimate for a standard diaphragm material, a difference of only 0.01 bar, the weight of about 10 cm of water, pushes as much hydrogen across as diffusion does at atmospheric pressure <a class="cite" href="#ref-6">6</a>. The levels in the two separators are therefore safety variables, not housekeeping.</p><aside class="brush"><b>Sharpen</b><a href="https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/resources/3_blend_tank" rel="noopener noreferrer" target="_blank" title="Lesson 3: The Blending Tank. Derives how a well-mixed tank's composition follows a change in its inlet (section 3.1).">Mixed-tank time constant</a><span class="b-src">MIT OpenCourseWare</span></aside><p><strong>Time is on your side, briefly.</strong> The oxygen separator holds a stock of clean gas, so the reading drifts up instead of jumping. Assume V-303 has 4 m³ of well-mixed gas space. It then holds about 49 Nm³, and at one fifth load only 100 Nm³/h flows through it. The lag, stock divided by flow, is about half an hour. At lower pressure the stock is smaller and the lag shorter.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 4" height="288.720898pt" role="img" version="1.1" viewbox="0 0 512.031361 288.720898" width="512.031361pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-16T03:21:54.871230</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L19f3-figure_1">
+<g id="L19f3-patch_1">
+<path d="M 0 288.720898 
+L 512.031361 288.720898 
+L 512.031361 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f3-axes_1">
+<g id="L19f3-patch_2">
+<path d="M 37.821523 247.08 
+L 446.621773 247.08 
+L 446.621773 12.62877 
+L 37.821523 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L19f3-matplotlib.axis_1">
+<g id="L19f3-xtick_1">
+<g id="L19f3-line2d_1">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 247.08 
+L 37.821523 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L19f3-m8d5dde6719" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 37.821523 262.057539)" x="37.821523" y="262.057539">0</text>
+</g>
+</g>
+<g id="L19f3-xtick_2">
+<g id="L19f3-line2d_3">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 105.954898 247.08 
+L 105.954898 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="105.954898" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 105.954898 262.057539)" x="105.954898" y="262.057539">20</text>
+</g>
+</g>
+<g id="L19f3-xtick_3">
+<g id="L19f3-line2d_5">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 174.088273 247.08 
+L 174.088273 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="174.088273" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 174.088273 262.057539)" x="174.088273" y="262.057539">40</text>
+</g>
+</g>
+<g id="L19f3-xtick_4">
+<g id="L19f3-line2d_7">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 242.221648 247.08 
+L 242.221648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="242.221648" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 242.221648 262.057539)" x="242.221648" y="262.057539">60</text>
+</g>
+</g>
+<g id="L19f3-xtick_5">
+<g id="L19f3-line2d_9">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 310.355023 247.08 
+L 310.355023 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="310.355023" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 310.355023 262.057539)" x="310.355023" y="262.057539">80</text>
+</g>
+</g>
+<g id="L19f3-xtick_6">
+<g id="L19f3-line2d_11">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 378.488398 247.08 
+L 378.488398 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="378.488398" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 378.488398 262.057539)" x="378.488398" y="262.057539">100</text>
+</g>
+</g>
+<g id="L19f3-xtick_7">
+<g id="L19f3-line2d_13">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 446.621773 247.08 
+L 446.621773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="446.621773" xlink:href="#L19f3-m8d5dde6719" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 446.621773 262.057539)" x="446.621773" y="262.057539">120</text>
+</g>
+</g>
+<g id="L19f3-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 242.221648 277.318203)" x="242.221648" y="277.318203">Minutes after the load is cut from 100 %</text>
+</g>
+</g>
+<g id="L19f3-matplotlib.axis_2">
+<g id="L19f3-ytick_1">
+<g id="L19f3-line2d_15">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 247.08 
+L 446.621773 247.08 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L19f3-mbbff86725d" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="247.08"></use>
+</g>
+</g>
+<g id="L19f3-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 251.06877)" x="30.821523" y="251.06877">0</text>
+</g>
+</g>
+<g id="L19f3-ytick_2">
+<g id="L19f3-line2d_17">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 200.189754 
+L 446.621773 200.189754 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="200.189754"></use>
+</g>
+</g>
+<g id="L19f3-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 204.178523)" x="30.821523" y="204.178523">1</text>
+</g>
+</g>
+<g id="L19f3-ytick_3">
+<g id="L19f3-line2d_19">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 153.299508 
+L 446.621773 153.299508 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="153.299508"></use>
+</g>
+</g>
+<g id="L19f3-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 157.288277)" x="30.821523" y="157.288277">2</text>
+</g>
+</g>
+<g id="L19f3-ytick_4">
+<g id="L19f3-line2d_21">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 106.409262 
+L 446.621773 106.409262 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="106.409262"></use>
+</g>
+</g>
+<g id="L19f3-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 110.398031)" x="30.821523" y="110.398031">3</text>
+</g>
+</g>
+<g id="L19f3-ytick_5">
+<g id="L19f3-line2d_23">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 59.519016 
+L 446.621773 59.519016 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="59.519016"></use>
+</g>
+</g>
+<g id="L19f3-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 63.507785)" x="30.821523" y="63.507785">4</text>
+</g>
+</g>
+<g id="L19f3-ytick_6">
+<g id="L19f3-line2d_25">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 12.62877 
+L 446.621773 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="37.821523" xlink:href="#L19f3-mbbff86725d" y="12.62877"></use>
+</g>
+</g>
+<g id="L19f3-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 30.821523 16.617539)" x="30.821523" y="16.617539">5</text>
+</g>
+</g>
+<g id="L19f3-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 129.854385)" x="17.378203" y="129.854385">Hydrogen in oxygen at separator, vol %</text>
+</g>
+</g>
+<g id="L19f3-line2d_27">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 218.945852 
+L 41.919772 216.202406 
+L 46.01802 213.726482 
+L 50.116268 211.491992 
+L 54.214516 209.475395 
+L 59.337326 207.228889 
+L 64.460136 205.252791 
+L 69.582946 203.51455 
+L 74.705757 201.985538 
+L 80.853129 200.391662 
+L 87.000501 199.025143 
+L 94.172435 197.67522 
+L 101.344369 196.547165 
+L 109.540866 195.483138 
+L 118.761924 194.520153 
+L 129.007544 193.681128 
+L 140.277726 192.975704 
+L 153.597033 192.362092 
+L 169.990025 191.840204 
+L 190.481266 191.427461 
+L 217.119879 191.127768 
+L 256.053236 190.930956 
+L 326.748016 190.83202 
+L 446.621773 190.812715 
+L 446.621773 190.812715 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_28">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 218.945852 
+L 42.944334 214.083784 
+L 48.067144 209.581823 
+L 53.189954 205.413297 
+L 58.312764 201.553512 
+L 63.435574 197.9796 
+L 68.558384 194.670388 
+L 73.681194 191.606272 
+L 78.804005 188.769098 
+L 84.951377 185.640475 
+L 91.098749 182.787816 
+L 97.246121 180.186777 
+L 103.393493 177.815165 
+L 110.565428 175.311357 
+L 117.737362 173.063265 
+L 124.909296 171.044773 
+L 133.105792 168.989098 
+L 141.302288 167.171561 
+L 150.523347 165.377257 
+L 159.744405 163.81504 
+L 169.990025 162.315067 
+L 181.260208 160.911007 
+L 193.554952 159.62747 
+L 206.874258 158.480032 
+L 221.218127 157.475885 
+L 237.611119 156.564318 
+L 256.053236 155.774355 
+L 277.569038 155.090887 
+L 302.158527 154.537662 
+L 332.895388 154.079803 
+L 371.828745 153.734291 
+L 426.130533 153.491829 
+L 446.621773 153.440876 
+L 446.621773 153.440876 
+" style="fill: none; stroke: #6fa3aa; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_29">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 218.945852 
+L 42.944334 213.318251 
+L 48.067144 207.972067 
+L 54.214516 201.908356 
+L 60.361888 196.206672 
+L 66.50926 190.845403 
+L 72.656632 185.804222 
+L 78.804005 181.064021 
+L 84.951377 176.606829 
+L 91.098749 172.415749 
+L 97.246121 168.474894 
+L 103.393493 164.769324 
+L 110.565428 160.724839 
+L 117.737362 156.960647 
+L 124.909296 153.457321 
+L 132.08123 150.196784 
+L 139.253164 147.162209 
+L 147.449661 143.950775 
+L 155.646157 140.99241 
+L 163.842653 138.267171 
+L 172.039149 135.756688 
+L 181.260208 133.168076 
+L 190.481266 130.807794 
+L 200.726886 128.428619 
+L 210.972507 126.281445 
+L 222.242689 124.16058 
+L 233.512871 122.266065 
+L 245.807616 120.429157 
+L 259.126922 118.678511 
+L 273.47079 117.036864 
+L 288.839221 115.520905 
+L 305.232213 114.141446 
+L 322.649768 112.903852 
+L 342.116446 111.753546 
+L 363.632249 110.717657 
+L 387.197176 109.812009 
+L 413.835788 109.015272 
+L 444.572649 108.324836 
+L 446.621773 108.285928 
+L 446.621773 108.285928 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_30">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 218.945852 
+L 44.993458 210.014411 
+L 52.165392 201.39801 
+L 60.361888 191.922222 
+L 68.558384 182.827453 
+L 76.754881 174.098381 
+L 84.951377 165.720302 
+L 93.147873 157.679102 
+L 101.344369 149.961237 
+L 109.540866 142.553704 
+L 117.737362 135.444026 
+L 125.933858 128.620225 
+L 134.130354 122.070807 
+L 142.326851 115.784739 
+L 150.523347 109.751432 
+L 159.744405 103.253451 
+L 168.965463 97.048664 
+L 178.186522 91.123842 
+L 187.40758 85.466352 
+L 196.628638 80.064134 
+L 205.849696 74.905668 
+L 215.070755 69.979956 
+L 225.316375 64.767169 
+L 235.561995 59.815057 
+L 245.807616 55.110585 
+L 256.053236 50.641369 
+L 267.323418 45.982928 
+L 278.593601 41.580086 
+L 289.863783 37.418819 
+L 301.133965 33.485872 
+L 313.42871 29.441081 
+L 325.723454 25.63778 
+L 338.018198 22.061551 
+L 351.337505 18.427844 
+L 364.656811 15.028568 
+L 377.976117 11.848597 
+L 392.319986 8.653064 
+L 406.663854 5.678989 
+L 422.032285 2.720816 
+L 437.400715 -0.018262 
+L 443.210798 -1 
+L 443.210798 -1 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-line2d_31">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 153.299508 
+L 446.621773 153.299508 
+" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.3"></path>
+</g>
+<g id="L19f3-line2d_32">
+<path clip-path="url(#L19f3-pfe8a801854)" d="M 37.821523 59.519016 
+L 446.621773 59.519016 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.3; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-patch_3">
+<path d="M 37.821523 247.08 
+L 37.821523 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-patch_4">
+<path d="M 37.821523 247.08 
+L 446.621773 247.08 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L19f3-text_16">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 453.435111 193.410762)" x="453.435111" y="193.410762">50 % load</text>
+</g>
+<g id="L19f3-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 453.435111 156.038923)" x="453.435111" y="156.038923">30 % load</text>
+</g>
+<g id="L19f3-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 453.435111 110.883975)" x="453.435111" y="110.883975">20 % load</text>
+</g>
+<g id="L19f3-text_19">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 371.675061 33.04511)" x="371.675061" y="33.04511">10 % load</text>
+</g>
+<g id="L19f3-text_20">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 443.215105 147.614847)" x="443.215105" y="147.614847">trip limit, 2 %</text>
+</g>
+<g id="L19f3-text_21">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 41.228192 53.834355)" x="41.228192" y="53.834355">lower flammable limit, about 4 %</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L19f3-pfe8a801854">
+<rect height="234.45123" width="408.80025" x="37.821523" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 4.</span>—EL-301 after a sudden cut from full load at 16 bar, with 4 m³ of well-mixed gas in V-303. Illustrative.</figcaption></figure><div class="table-wrap"><table class="data"><tr><th><strong>Load</strong></th><th><strong>Oxygen made, Nm³/h</strong></th><th><strong>Settles at, % H₂</strong></th><th><strong>Reaches 2 % after</strong></th></tr><tr><td>100 %</td><td>500</td><td>0.6</td><td>never</td></tr><tr><td>50 %</td><td>250</td><td>1.2</td><td>never</td></tr><tr><td>30 %</td><td>150</td><td>2.0</td><td>at the limit</td></tr><tr><td>20 %</td><td>100</td><td>3.0</td><td>26 min</td></tr><tr><td>10 %</td><td>50</td><td>6.0</td><td>18 min</td></tr></table></div><p>So a passing cloud and a long evening are different problems at the same load. Ten minutes at 20 % is harmless here; an hour is not. Zero load is not a safe pause either. With no new oxygen, nothing dilutes the hydrogen still crossing, so a long stop means lowering the pressure and purging with nitrogen.</p><h2 id="case-history"><span class="secno">§ 5</span><span class="sectitle">Case History</span></h2><aside class="gloss"><b>buffer tank</b> A vessel that stores gas between a producer and a user so that their rates need not match.</aside><p>On 23 May 2019 a hydrogen buffer tank exploded at a renewable-hydrogen demonstration plant in Gangneung, South Korea. Two people were killed and six injured <a class="cite" href="#ref-7">7</a>.</p><p>The plant was small: a 200 kW alkaline electrolyser fed by solar panels, with 40 m³ tanks for the hydrogen. The team was trying to show 1,000 hours of operation. According to the European hydrogen incident database, the preliminary findings were these <a class="cite" href="#ref-7">7</a>:</p><aside class="brush"><b>Sharpen</b><a href="L10.html" title="Lesson 10 — Static Electricity in Liquid Handling. Explains how charge builds up, what discharges it, and why earthing is not always enough.">Static charge</a><span class="b-src">ChE Mētis</span></aside><ul><li>The electrolyser needed at least about 98 kW, half its rating, to keep its gases apart. On solar power it often ran below that.</li><li>Oxygen slipped into the hydrogen. Readings above 3 % were seen, and operation continued in order to complete the hours.</li><li>The design had no unit to remove oxygen and no means of removing static charge in the buffer tank.</li><li>Oxygen in the tank passed about 6 %, the level at which the mixture can explode. A static spark is the probable ignition source.</li></ul><p>Three things deserve attention. First, the fatal mixture was on the hydrogen side, the one people think of as the clean product. It usually carries less impurity, because less oxygen dissolves and crosses, and there is twice as much gas to dilute it. The same law still applies. Second, the gas went into storage. A vent carries a bad hour away; a tank collects it. Third, high oxygen readings were seen and the run went on. The same database reports that a court later faulted the missing oxygen monitors and oxygen removers. A reading protects nobody unless it is continuous and tied to an automatic action.</p><p>A later case shows the commercial side. At Sinopec's large Kuqa plant in China, the alkaline units were expected to work from 30 to 100 % load. Trade press reported in 2024 that the usable range proved to be 50 to 100 %, with hydrogen building up in oxygen given as the safety concern <a class="cite" href="#ref-8">8</a>. On a solar-fed plant, a floor that moves from 30 % to 50 % removes many operating hours.</p><h2 id="designing-it"><span class="secno">§ 6</span><span class="sectitle">Designing It</span></h2><p>If you specify or review an electrolyser for variable power, these choices decide how far it can turn down.</p><p><strong>State the minimum load with its conditions.</strong> "30 %" means little alone. Ask for hydrogen in oxygen and oxygen in hydrogen at full and minimum load, at operating pressure, at the end of diaphragm life. If a unit starts at 0.6 % and ages to 0.9 %, its theoretical floor climbs from 30 % to 45 %.</p><p><strong>Choose pressure with turndown in view.</strong> Making hydrogen at pressure saves the costly first stage of compression <a class="cite" href="#ref-3">3</a>. The price is a higher floor. For steady grid power the trade is easy. For solar or wind, an atmospheric design, or one allowed to lower its pressure at low load, may earn more hours.</p><p><strong>Split the plant into blocks.</strong> One large stack with a 40 % working minimum stops at 40 %. Four equal stacks can go down to 10 % of plant load by stopping three. The cost is more starts: nickel electrodes are reported to degrade significantly after 5,000 to 10,000 start–stop cycles <a class="cite" href="#ref-3">3</a>.</p><p><strong>Measure each stack, before gases merge.</strong> Three good stacks at 1 % and a bad one at 3 %, with equal flows, blend to 1.5 %, and the common header looks healthy.</p><p><strong>Make the protection act without a person.</strong> Use a low-current limit as well as an analyser trip: the current tells you at once, the analyser only after the separator has filled with poorer gas. Put a timer on the current limit, set well inside the separator lag, so a passing cloud does not stop the plant. The 2 % analyser trip acts at once. On high oxygen in hydrogen, isolate storage first. Give both analysers a defined action, not only an alarm.</p><aside class="gloss"><b>deoxo unit</b> A small catalytic reactor that removes traces of oxygen from hydrogen by burning them to water.</aside><p><strong>Do not rely on a catalyst to rescue bad gas.</strong> An oxygen-removal reactor, often called a deoxo unit, polishes traces. A US Department of Energy safety presentation warns that such units cannot handle high concentrations and may become the ignition source <a class="cite" href="#ref-9">9</a>.</p><aside class="gloss"><b>PEM</b> Proton exchange membrane, a solid polymer sheet that carries hydrogen ions and takes the place of lye.</aside><p>Would a different technology avoid this? PEM (proton exchange membrane) electrolysers, which use a solid polymer instead of lye, also have crossover. Many carry a catalyst that turns the stray gas back into water, and minimum loads of about 5 to 10 % are quoted <a class="cite" href="#ref-4">4</a>. The floor is lower, not absent.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> On the control system, hydrogen in oxygen rises as current falls, with a delay of minutes to tens of minutes. The trips cluster at dusk, in light wind, or during grid curtailment. If there is a deoxo unit, its temperature rises at low load, because the same stray oxygen is burning in less hydrogen. On a walk-down, look for separator levels that differ, a sample line that is wet or has no flow, and lye carried into the analyser.</p><p><strong>The number to trend.</strong> Do not trend the raw reading. Trend reading times load, at constant pressure. For a healthy EL-301 it stays near 0.6 %: 0.6 at full load, 1.2 × 0.5 at half load. If the reading rises and the product does not, the load did it. If the product itself climbs, more hydrogen is crossing, and the floor has risen with it. Use steady readings only, taken after the separator lag has passed.</p><p><strong>What to check first.</strong> Load and its recent history. Then operating pressure. Then the pressure difference and levels between the two separators, and lye flow and temperature. Then the analyser: sample flow, moisture, zero and span. Last, a sample from each stack.</p><p><strong>Common misdiagnoses.</strong></p><ul><li><em>"The analyser is faulty."</em> It may be, but a reading that follows load in the way shown here is telling the truth. Act on it first and test it later.</li><li><em>"The diaphragm has failed."</em> Not if the product of reading and load is unchanged.</li><li><em>"The hydrogen is on specification, so we are fine."</em> The oxygen line usually goes bad first. Check both.</li><li><em>"We are at low load, so risk is low."</em> There is less gas, but it is worse gas.</li></ul><p><strong>Rules to act on.</strong> Trip at 2 % hydrogen in oxygen, unless the manufacturer sets a lower value. Set an alarm below it; 1.5 % is a sensible start. Never hold a stack below its minimum load for longer than the manufacturer allows. Never send hydrogen to storage with a high oxygen reading. Treat start-up and the end of stack life as the likeliest times for trouble <a class="cite" href="#ref-9">9</a>. Purge with nitrogen before restarting a unit that has stood.</p><p><strong>A decision with incomplete information.</strong> A plant has four stacks like EL-301, each with its own separators. It is 17:40 and cloudy. About seven minutes ago power dropped to a quarter of plant capacity, and all four stacks share it equally, at about 25 % load (taking power and current as proportional). Three have always shown about 0.6 % at full load; EL-301 has crept up to 0.8 %. Its AT-306 now reads 1.4 % and is rising. The forecast says the cloud may pass in 20 minutes, or may not.</p><ol><li><strong>Predict where it will settle.</strong> At 25 % load the three good stacks head for 0.6 ÷ 0.25 = 2.4 %. EL-301 heads for 3.2 %. All four will trip if nothing changes.</li><li><strong>Estimate the time.</strong> At this load the separator lag is about 23 minutes. From 1.4 %, EL-301 reaches 2 % in about 10 minutes, and the others in a little under half an hour. The cloud may outlast the first of those, or both.</li><li><strong>List the moves.</strong> Share the power among fewer stacks. Lower the pressure, which takes time and must keep both sides balanced. Buy grid power, if allowed. Wait.</li><li><strong>Choose.</strong> Stop EL-301 and one other, and run two stacks at 50 %. They settle at 1.2 %, well clear. Running three at 33 % would settle at 1.8 %, too near the trip to hold on a guess about clouds.</li><li><strong>Make the stopped stacks safe.</strong> Isolate them from the hydrogen header. If the stop will be long, lower the pressure evenly and purge with nitrogen.</li><li><strong>Follow up.</strong> EL-301's theoretical floor is now 0.8 ÷ 2 = 40 %, not 30 %, and its working minimum has passed 50 %. Change its low-current limit today. Then look for the cause: pressure balance first, because it is cheap to check, then the diaphragm.</li></ol><p>Waiting will probably trip EL-301 in ten minutes, and the other three within half an hour if the cloud stays. Stopping two now costs two restarts, but it keeps the choice in your hands and the gas well away from the limit.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Low load is the dangerous end.</strong> The hydrogen slip stays nearly constant while the oxygen that dilutes it falls with the current.</li><li><strong>Minimum load is a purity limit that moves.</strong> The full-load reading divided by the trip value gives the theoretical floor. Work above it with a margin, and revise it whenever pressure, lye flow or stack condition changes.</li><li><strong>Trend reading times load.</strong> A steady product means the load explains the reading; a rising one means more gas is crossing.</li><li><strong>You have minutes, not hours.</strong> The separator's gas stock delays the rise, which makes short dips tolerable and hides trouble from a late analyser.</li><li><strong>Fewer stacks at higher load beat many at low load.</strong> Stop some, keep the rest well above their floor, and never store hydrogen whose oxygen reading is high.</li></ul><h2 id="challenge"><span class="secno">§ 9</span><span class="sectitle">Challenge</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>A supplier offers a 10 MW alkaline stack. At 10 bar and full load it shows 0.5 % hydrogen in oxygen. Your client wants it at 30 bar to avoid a compressor, on a solar plant that spends a third of its sunny hours below 50 % load. Estimate the minimum load at 30 bar. Which two questions would you put to the supplier, and what would you change in the design before saying yes?</p><p>Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Spencer, A. B., &amp; Colonna, G. R. (eds.). <em>Fire Protection Guide to Hazardous Materials</em>, 13th ed. National Fire Protection Association, 2002. Flammable limits of hydrogen in air, 4–75 vol % (via Cranium). <a href="https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/5882513" target="_blank" rel="noopener noreferrer">https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/5882513</a></p><p id="ref-2">[2] NASA. <em>Safety Standard for Hydrogen and Hydrogen Systems</em>, NSS 1740.16, 1997. Flammable limits in oxygen, 4.1–94.0 vol %. <a href="https://ntrs.nasa.gov/citations/19970033338" target="_blank" rel="noopener noreferrer">https://ntrs.nasa.gov/citations/19970033338</a></p><p id="ref-3">[3] Brauns, J., &amp; Turek, T. "Alkaline Water Electrolysis Powered by Renewable Energy: A Review." <em>Processes</em> 8, 248 (2020). <a href="https://doi.org/10.3390/pr8020248" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/pr8020248</a></p><p id="ref-4">[4] ESMAP. <em>Electrolyzers for Hydrogen Production: Technical and Economic Characteristics</em>. World Bank, 2026. <a href="https://documents1.worldbank.org/curated/en/099022326123011297/pdf/P506220-b45b0865-8706-4862-8792-d8cc71f84569.pdf" target="_blank" rel="noopener noreferrer">https://documents1.worldbank.org/curated/en/099022326123011297/pdf/P506220-b45b0865-8706-4862-8792-d8cc71f84569.pdf</a></p><p id="ref-5">[5] Qi, R., et al. "Pressure control strategy to extend the loading range of an alkaline electrolysis system." <em>International Journal of Hydrogen Energy</em> 46, 35997 (2021). <a href="https://repository.um.edu.mo/handle/10692/40659" target="_blank" rel="noopener noreferrer">https://repository.um.edu.mo/handle/10692/40659</a></p><p id="ref-6">[6] Schalenbach, M., Lueke, W., &amp; Stolten, D. "Hydrogen Diffusivity and Electrolyte Permeability of the Zirfon PERL Separator for Alkaline Water Electrolysis." <em>Journal of The Electrochemical Society</em> 163, F1480 (2016). <a href="https://doi.org/10.1149/2.1251613jes" target="_blank" rel="noopener noreferrer">https://doi.org/10.1149/2.1251613jes</a></p><p id="ref-7">[7] European Hydrogen Incidents and Accidents Database (HIAD). "Hydrogen explosion at a renewable hydrogen production facility", event 970, Gangneung, 23 May 2019. <a href="https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/hydrogen-explosion-renewable-hydrogen-production-facility" target="_blank" rel="noopener noreferrer">https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/hydrogen-explosion-renewable-hydrogen-production-facility</a></p><p id="ref-8">[8] Dokso, A. "Technical Hurdles Plague Massive Kuqa Hydrogen Project." EnergyNews, 4 October 2024. <a href="https://energynews.biz/technical-hurdles-plague-massive-kuqa-hydrogen-project/" target="_blank" rel="noopener noreferrer">https://energynews.biz/technical-hurdles-plague-massive-kuqa-hydrogen-project/</a></p><p id="ref-9">[9] Murphy, D. "Hydrogen Safety for Large-Scale Electrolyzer Installations." Hydrogen Safety Panel, US Department of Energy, 27 September 2023. <a href="https://www.energy.gov/sites/default/files/2023-11/2-02-safety-murphy.pdf" target="_blank" rel="noopener noreferrer">https://www.energy.gov/sites/default/files/2023-11/2-02-safety-murphy.pdf</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li><strong>How each type of electrolyser works.</strong> US Department of Energy, "Hydrogen Production: Electrolysis": reactions and temperatures for alkaline, PEM and solid-oxide cells on one page. <a href="https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis" target="_blank" rel="noopener noreferrer">https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis</a></li><li><strong>Short dips below the minimum load.</strong> Qiu, Y., et al. (2022), "Extended Load Flexibility of Industrial P2H Plants", model the slow build-up of hydrogen in oxygen and use it to schedule a 30 MW plant. <a href="https://arxiv.org/abs/2203.02991" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2203.02991</a></li><li><strong>Why the analyser sees trouble late.</strong> Cammann, L., &amp; Jäschke, J. (2025), "State estimation for gas purity monitoring and control in water electrolysis systems", estimate gas purity upstream of the instrument and use it for control. <a href="https://arxiv.org/abs/2504.03522" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2504.03522</a></li><li><strong>Gangneung, barrier by barrier.</strong> Issa, M. M., &amp; Hoseyni, S. M. (2026), "Root Cause Analysis of a Hydrogen Storage Explosion": a bow-tie view of which safeguards probably failed, built from public sources. <a href="https://eprints.whiterose.ac.uk/id/eprint/237217" target="_blank" rel="noopener noreferrer">https://eprints.whiterose.ac.uk/id/eprint/237217</a></li><li><strong>Crossover good practice.</strong> H2Tools, "H2-O2 Gas Cross-Over Safe Practice": a one-page checklist from the Hydrogen Safety Panel community. <a href="https://h2tools.org/node/1183" target="_blank" rel="noopener noreferrer">https://h2tools.org/node/1183</a></li><li><strong>Inside the cell.</strong> Martinho, D. L., &amp; Berning, T. (2025) on why lye near the electrode holds more hydrogen than equilibrium allows, and how small cracks in the diaphragm might reduce crossover. <a href="https://doi.org/10.3390/membranes15070206" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/membranes15070206</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 33 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://doi.org/10.3390/pr8020248" target="_blank" rel="noopener">Alkaline Water Electrolysis Powered by Renewable Energy: A Review</a></li><li><a href="https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/hydrogen-explosion-renewable-hydrogen-production-facility" target="_blank" rel="noopener">HIAD event 970: Hydrogen explosion, renewable hydrogen production facility</a></li><li><a href="https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/explosion-storage-vessel-hydrogen-production-facility" target="_blank" rel="noopener">HIAD event 1053: Explosion of a storage vessel in a hydrogen production facility</a></li><li><a href="https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/explosion-hydrogen-gas-holder" target="_blank" rel="noopener">HIAD event 1211: Explosion of a hydrogen gas holder</a></li><li><a href="https://aiche.org/chs/conferences/international-center-hydrogen-safety-conference/2019/proceeding/paper/review-hydrogen-tank-explosion-gangneung-south-korea" target="_blank" rel="noopener">Review: Hydrogen Tank Explosion in Gangneung, South Korea (abstract)</a></li><li><a href="https://eprints.whiterose.ac.uk/id/eprint/237217" target="_blank" rel="noopener">Root Cause Analysis of a Hydrogen Storage Explosion (Issa and Hoseyni)</a></li><li><a href="https://finance.yahoo.com/news/insight-hydrogen-hurdles-deadly-blast-230522489.html" target="_blank" rel="noopener">Reuters: Hydrogen hurdles, a deadly blast hampers South Korea&#x27;s big fuel cell car bet</a></li><li><a href="https://www.koreatimes.co.kr/www/nation/2024/02/113_269400.html" target="_blank" rel="noopener">Korea Times: Gangneung explosion, 23 May 2019</a></li><li><a href="https://hydrogeninsight.com/production/exclusive-worlds-largest-green-hydrogen-project-has-major-problems-due-to-its-chinese-electrolysers-bnef/2-1-1566679" target="_blank" rel="noopener">Hydrogen Insight: BNEF on the Kuqa electrolysers</a></li><li><a href="https://www.hydrogeninsight.com/production/problems-at-world-s-largest-existing-green-hydrogen-project-will-not-be-solved-until-late-2025-sinopec-admits/2-1-1577860" target="_blank" rel="noopener">Hydrogen Insight: Kuqa problems will not be solved until late 2025</a></li><li><a href="https://oenergetice.cz/en/hydrogen/worlds-largest-green-hydrogen-project-faces-complications" target="_blank" rel="noopener">oEnergetice: World&#x27;s largest green hydrogen project faces complications</a></li><li><a href="https://www.bloomberg.com/news/articles/2024-03-25/sinopec-says-massive-green-hydrogen-plant-has-boosted-run-rates" target="_blank" rel="noopener">Bloomberg: Sinopec says massive green hydrogen plant has boosted run rates</a></li><li><a href="https://energynews.biz/safety-issues-and-efficiency-struggles-hit-sinopecs-kuqa-green-hydrogen-project/" target="_blank" rel="noopener">EnergyNews: Safety Issues and Efficiency Struggles Hit Sinopec&#x27;s Kuqa Green Hydrogen Project</a></li><li><a href="https://energynews.biz/technical-hurdles-plague-massive-kuqa-hydrogen-project/" target="_blank" rel="noopener">EnergyNews: Technical Hurdles Plague Massive Kuqa Hydrogen Project</a></li><li><a href="https://energynews.biz/a-new-electrolyzer-optimization-study-confirms-why-chinas-largest-green-hydrogen-plant-still-struggles/" target="_blank" rel="noopener">EnergyNews: A New Electrolyzer Optimization Study</a></li><li><a href="https://h2tools.org/node/1183" target="_blank" rel="noopener">H2Tools: H2-O2 Gas Cross-Over Safe Practice</a></li><li><a href="https://www.energy.gov/sites/default/files/2023-11/2-02-safety-murphy.pdf" target="_blank" rel="noopener">Hydrogen Safety for Large-Scale Electrolyzer Installations</a></li><li><a href="https://doi.org/10.3390/membranes15070206" target="_blank" rel="noopener">A Conceptual Approach to Reduce the Product Gas Crossover in Alkaline Electrolyzers</a></li><li><a href="https://doi.org/10.1149/2.1251613jes" target="_blank" rel="noopener">Hydrogen Diffusivity and Electrolyte Permeability of the Zirfon PERL Separator</a></li><li><a href="https://www.osti.gov/biblio/2567564" target="_blank" rel="noopener">OSTI 2567564: Hydrogen oxidation current and crossover in PEM water electrolyzers</a></li><li><a href="https://docs.nlr.gov/docs/fy24osti/89748.pdf" target="_blank" rel="noopener">H2NEW LTE Task 9: Liquid alkaline (NREL)</a></li><li><a href="https://documents1.worldbank.org/curated/en/099022326123011297/pdf/P506220-b45b0865-8706-4862-8792-d8cc71f84569.pdf" target="_blank" rel="noopener">ESMAP: Electrolyzers for Hydrogen Production</a></li><li><a href="https://arxiv.org/abs/2203.02991" target="_blank" rel="noopener">Extended Load Flexibility of Industrial P2H Plants</a></li><li><a href="https://repository.um.edu.mo/handle/10692/40659" target="_blank" rel="noopener">Pressure control strategy to extend the loading range (abstract)</a></li><li><a href="https://arxiv.org/abs/2504.03522" target="_blank" rel="noopener">State estimation for gas purity monitoring and control in water electrolysis systems</a></li><li><a href="https://ntrs.nasa.gov/citations/19970033338" target="_blank" rel="noopener">NASA NSS 1740.16: Safety Standard for Hydrogen and Hydrogen Systems</a></li><li><a href="https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/5882513" target="_blank" rel="noopener">EPA HERO record: Fire Protection Guide to Hazardous Materials (2002)</a></li><li><a href="https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/5348326" target="_blank" rel="noopener">EPA HERO record: Fire Protection Guide to Hazardous Materials (2010)</a></li><li><a href="https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis" target="_blank" rel="noopener">DOE: Hydrogen Production: Electrolysis</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis" target="_blank" rel="noopener">OpenStax Chemistry 2e: 17.7 Electrolysis</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/11-3-solubility" target="_blank" rel="noopener">OpenStax Chemistry 2e: 11.3 Solubility</a></li><li><a href="https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/resources/3_blend_tank" target="_blank" rel="noopener">MIT OCW 10.450 Lesson 3: The Blending Tank</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">33</span> sources read · <span class="num">9</span> cited · <span class="num">72</span> claims fact-checked (<span class="num">12</span> corrected) · <span class="num">3</span> equations · <span class="num">4</span> figures · <span class="num">6</span> terms defined · <span class="num">3,275</span> words · <span class="num">135,747</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L18.html"><span>← Lesson XVIII</span>Boiler Drum Shrink and Swell</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

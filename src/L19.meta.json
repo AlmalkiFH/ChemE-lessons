@@ -1,0 +1,26 @@
+{
+ "number": 19,
+ "topic": "Gas Crossover in Water Electrolysers",
+ "date": "2026-12-16",
+ "tags": [
+  "Energy",
+  "Process safety",
+  "Electrical"
+ ],
+ "synopsis": "A water electrolyser makes hydrogen and oxygen on either side of one thin sheet, and its gases can be purest when it runs hardest and turn explosive when it is turned down. This lesson shows what moves hydrogen to the wrong side, why every unit has a minimum load, and how to read an analyser, judge a design and decide what to switch off when power fades.",
+ "fact_checked": true,
+ "sources_consulted": 33,
+ "fact_check": {
+  "checked": 72,
+  "corrected": 12,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 135747
+ },
+ "audio": {
+  "file": "audio/L19.mp3",
+  "bytes": 3388034,
+  "seconds": 565
+ }
+}

@@ -1,0 +1,54 @@
+HOST[1.08]: Here's a machine that makes hydrogen. At full power, its gas is clean. || Turn it down to a whisper, less gas, less heat, everything calm... and its gas can become explosive. Why would gentle be the dangerous setting?
+ENGINEER: Because the thing that keeps it safe is the flow itself. Take away the flow, and you take away the safety.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson nineteen: Gas Crossover in Water Electrolysers. || So let's start from zero. What's inside one of these machines?
+ENGINEER: Many cells, stacked side by side. Each has two metal plates. Run a current through, and hydrogen bubbles form on one plate, oxygen on the other. || In the most common design, the cell is filled with lye. That's a strong solution of potassium hydroxide in water.
+HOST[1.08]: And something has to keep the two gases apart.
+ENGINEER: A thin porous sheet, called the diaphragm. Think of a coffee filter. It holds back the grounds, but whatever has dissolved in the water goes straight through. || The diaphragm stops bubbles. But a little hydrogen dissolves in the lye, and dissolved gas passes. That slip is called crossover.
+HOST[1.1]: So there's always a little of the wrong gas on the wrong side?
+ENGINEER: Always! And hydrogen and oxygen burn over a very wide range. A few percent of one in the other is enough.
+HOST[1.06]: Okay, here's our puzzle. Picture a five megawatt electrolyser, running at sixteen bar. At full load, the oxygen carries zero point six percent hydrogen. Same number for months. || Evening comes, the solar power fades, and the operator cuts the current to one fifth. About twenty-five minutes later, it trips. Too much hydrogen in the oxygen. Next morning, full load, back to zero point six. Nothing is broken! So what happened?
+ENGINEER: Start with what current does. Every molecule of oxygen needs four electrons. So the current sets the oxygen rate. Cut the current to a fifth, and you get a fifth of the oxygen. Immediately.
+HOST[1.08]: And the hydrogen that slips across? Doesn't that drop too?
+ENGINEER: That's the key question, and the answer is... barely. || Hydrogen crosses three ways. It diffuses through the sheet. It gets pushed through, if one side sits at higher pressure. And it rides along with the lye, when the two lye streams are mixed at the pump. || Now look for the current in those three. It isn't there!
+HOST[1.1]: Oh! So the leak stays the same, but the oxygen that dilutes it shrinks.
+ENGINEER: Exactly. It's dye dripping into a running hose. Turn the tap down, and the colour deepens, although the drip hasn't changed.
+HOST[1.06]: Give me a feel for the size.
+ENGINEER: At full load, the slip is about three cubic metres an hour, into five hundred of oxygen. Zero point six percent. As a loss, who cares? It's zero point three percent of the hydrogen. || At one fifth load, the same three meets only a hundred. Now you're heading for three percent.
+HOST[1.08]: And where does it become flammable?
+ENGINEER: About four percent. So common practice is to shut down at two percent, half of that. || And now you can work out the lowest load in your head. Take the reading at full load, and divide by the trip value. Zero point six over two is thirty percent. That's the floor, in theory.
+HOST[1.1]: In theory?
+ENGINEER: At thirty percent you'd sit right on the trip. You want a margin. Aim to settle at one and a half percent, say, and the working minimum is about forty percent load.
+HOST[1.06]: Does a real cell behave that neatly?
+ENGINEER: Surprisingly well. In published lab tests at one bar, they cut the current fourteen-fold, and the impurity rose about twelve-fold.
+HOST[1.08]: So let's walk the operating envelope. What moves that floor?
+ENGINEER: Pressure, more than anything. More pressure dissolves more hydrogen in the lye. Same tests, from one bar to ten: seven to eight times the impurity! || So in our example, halving the pressure to eight bar brings the theoretical floor from thirty percent down to about fifteen.
+HOST[1.1]: That must matter when you choose a design.
+ENGINEER: Hugely. A World Bank report this year puts pressurised alkaline systems at thirty to forty percent minimum load, and atmospheric ones as low as ten.
+HOST[1.06]: And the balance between the two sides?
+ENGINEER: This one shocks people. By one study's estimate, a pressure difference of just one hundredth of a bar, about ten centimetres of water, pushes as much hydrogen across as diffusion does at atmospheric pressure. || So those two separator levels are safety variables. Not housekeeping!
+HOST[1.08]: But our unit took twenty-five minutes to trip. Why the delay?
+ENGINEER: The oxygen separator holds a stock of clean gas, and it takes time to replace. Stock divided by flow: about half an hour. || So a passing cloud is fine. Ten minutes at twenty percent load is harmless here. An hour is not.
+HOST[1.06]: Then let's talk about the day it went wrong for real.
+ENGINEER: Gangneung, South Korea, the twenty-third of May, twenty nineteen. A small demonstration plant, two hundred kilowatts, fed by solar panels. A hydrogen buffer tank exploded. Two people were killed, and six were injured.
+HOST[1.02]: What do we know about the cause?
+ENGINEER: The preliminary findings say the electrolyser needed about half its rated power to keep its gases apart, and on solar it often ran below that. Oxygen slipped into the hydrogen. Readings above three percent were seen... and the run went on, to complete a thousand hours. || In the tank, oxygen passed about six percent. A static spark is the probable ignition source.
+HOST[1.04]: So this time it was the hydrogen side that went bad.
+ENGINEER: Yes. The one everybody thinks of as the clean product. And it went into storage. A vent carries a bad hour away. A tank collects it. || A court later faulted the missing oxygen monitors and oxygen removers. A reading protects nobody unless it's continuous, and tied to an automatic action.
+HOST[1.08]: So if I'm designing one of these for wind or solar, what do I insist on?
+ENGINEER: First, never accept a bare minimum load. Ask at what pressure, and at what age. If the full-load reading creeps from zero point six to zero point nine, the theoretical floor climbs from thirty to forty-five percent. || Second, split the plant into blocks. One big stack with a forty percent working minimum stops at forty. Four smaller ones can go down to ten, by switching three off.
+HOST[1.1]: And the protection?
+ENGINEER: Two layers. A low-current limit with a timer, so a cloud doesn't stop the plant, and an analyser trip that acts at once. || And measure every stack before the gases merge. Three good stacks at one percent and a bad one at three blend to one and a half. The header looks healthy!
+HOST[1.06]: Can't a catalyst just clean up the bad gas?
+ENGINEER: It polishes traces. At high concentrations, it can't cope, and it may become the ignition source.
+HOST[1.08]: Okay, in practice. I'm in the control room and the hydrogen in oxygen is climbing. What do I do?
+ENGINEER: Don't trend the raw reading. Trend the reading times the load, at constant pressure, once it has settled. || If that product is steady, the load explains everything. If the product climbs, more hydrogen is really crossing, and your floor has moved up.
+HOST[1.1]: One multiplication tells you whether it's the machine or the weather. I love that.
+ENGINEER: Then check in order. Load history. Pressure. The balance between the separators. Lye flow and temperature. And then the analyser: sample flow, moisture, zero and span.
+HOST[1.06]: Give me a real decision.
+ENGINEER: Four stacks, power suddenly down to a quarter, all four running at twenty-five percent. Three are healthy. One has crept up to zero point eight at full load, and now it reads one point four and rising. The cloud might pass in twenty minutes. || The weak stack is heading for three point two, and it hits the trip in about ten minutes.
+HOST[1.1]: So do you wait for the sun?
+ENGINEER: No! Stop the weak one and one more, and run two stacks at fifty percent. They settle at one point two, well clear. It costs two restarts. But it keeps the choice in your hands.
+HOST[1.06]: So, the takeaways. Low load is the dangerous end, because the slip stays and the dilution goes. || Minimum load is a purity limit, and it moves with pressure, lye flow and age. || Trend reading times load. || And fewer stacks at higher load beat many at low load.
+ENGINEER: And never store hydrogen whose oxygen reading is high.
+HOST[1.08]: Here's today's challenge. A supplier offers a ten megawatt stack. At ten bar and full load, it shows zero point five percent hydrogen in oxygen. Your client wants to run it at thirty bar, to avoid a compressor, on a solar plant that spends a third of its sunny hours below half load. || What's the minimum load at thirty bar? Which two questions would you ask the supplier? And what would you change before saying yes?
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

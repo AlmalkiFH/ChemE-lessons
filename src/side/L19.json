@@ -1,0 +1,109 @@
+{
+ "nom": [
+  [
+   "\\dot n_{\\text{O}_2}",
+   "oxygen made",
+   "mol/s"
+  ],
+  [
+   "N_c",
+   "number of cells in series",
+   ""
+  ],
+  [
+   "I",
+   "current through the stack",
+   "A"
+  ],
+  [
+   "F",
+   "charge carried by one mole of electrons, 96,485",
+   "C/mol"
+  ],
+  [
+   "y_{\\text{H}_2}",
+   "share of hydrogen in the oxygen, by volume",
+   ""
+  ],
+  [
+   "\\dot n_x",
+   "hydrogen that slips across",
+   "mol/s"
+  ],
+  [
+   "L_{\\min}",
+   "lowest steady load, in theory, as a share of full current",
+   ""
+  ],
+  [
+   "y_{\\text{full}}",
+   "hydrogen in oxygen at full load and the same pressure",
+   ""
+  ],
+  [
+   "y_{\\text{trip}}",
+   "hydrogen in oxygen at which the unit shuts down",
+   ""
+  ]
+ ],
+ "gloss": [
+  [
+   "lye",
+   "A strong solution of potassium hydroxide in water that carries charge and gas through an alkaline electrolyser."
+  ],
+  [
+   "diaphragm",
+   "A thin porous sheet soaked in lye that separates the hydrogen and oxygen sides of an electrolysis cell."
+  ],
+  [
+   "crossover",
+   "Passage of product gas through or around the separator to the wrong side of an electrolysis cell."
+  ],
+  [
+   "deoxo unit",
+   "A small catalytic reactor that removes traces of oxygen from hydrogen by burning them to water."
+  ],
+  [
+   "PEM",
+   "Proton exchange membrane, a solid polymer sheet that carries hydrogen ions and takes the place of lye."
+  ],
+  [
+   "buffer tank",
+   "A vessel that stores gas between a producer and a user so that their rates need not match."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "so the current fixes the oxygen rate almost exactly",
+   "topic": "Faraday's law",
+   "why": "Works through converting current and time into moles of product.",
+   "title": "17.7 Electrolysis (Quantitative Aspects of Electrolysis)",
+   "source": "OpenStax, Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+  },
+  {
+   "anchor": "how much hydrogen the lye can hold, which rises with pressure",
+   "topic": "Henry's law",
+   "why": "Shows why dissolved gas rises in proportion to its pressure, with worked examples.",
+   "title": "11.3 Solubility (Solutions of Gases in Liquids)",
+   "source": "OpenStax, Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+  },
+  {
+   "anchor": "The lag, stock divided by flow",
+   "topic": "Mixed-tank time constant",
+   "why": "Derives how a well-mixed tank's composition follows a change in its inlet (section 3.1).",
+   "title": "Lesson 3: The Blending Tank",
+   "source": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/resources/3_blend_tank"
+  },
+  {
+   "anchor": "A static spark is the probable ignition source",
+   "topic": "Static charge",
+   "why": "Explains how charge builds up, what discharges it, and why earthing is not always enough.",
+   "title": "Lesson 10 — Static Electricity in Liquid Handling",
+   "source": "ChE Mētis",
+   "url": "L10.html"
+  }
+ ]
+}
