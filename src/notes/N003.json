@@ -1,0 +1,48 @@
+{
+ "number": 3,
+ "date": "2026-12-17",
+ "title": "Glycol Antifreeze: Why Adding More Can Make It Freeze Sooner",
+ "subtitle": "How glycol stops water freezing, why pure glycol protects worse than a half-and-half mix, and what to check before topping up a cooling loop.",
+ "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C.",
+ "tags": [
+  "Heat transfer",
+  "Thermodynamics",
+  "Reliability"
+ ],
+ "body": "Cooling loops that could freeze are often filled with water and **ethylene glycol**, the liquid in most car antifreeze. It is easy to think of glycol as the thing that does not freeze, lending that strength to the water. It does freeze. Pure ethylene glycol turns solid at about −12 °C [1], while a mix that is half water stays fully liquid to about −34 °C [2]. (Percentages here are glycol by weight; propylene glycol has its own numbers.)\n\nThe protection comes from the mixing. The **freezing point** of a mix is the temperature at which the first crystals appear. Glycol dilutes the water, and diluted water has less tendency to leave the liquid and lock into ice, so it must be colder before ice can form. Below that temperature the pipe does not go solid at once: the liquid left behind grows richer in glycol, giving a **slush** that can flow but takes up more room [2].\n\nThe trap is that this works in both directions: water keeps glycol from crystallising just as glycol keeps water from freezing. Figure 1 shows the result. The freezing point falls as glycol is added, turns around somewhere past 60 % [2][3], then climbs even more steeply than it fell. On the far side the first crystals are no longer ice but a solid rich in glycol [4]. A 90 % mix starts to freeze at about −30 °C, warmer than a 50 % mix [2].\n\nLong before that point, extra glycol costs performance. It makes the liquid thicker and a poorer carrier of heat, so one major maker advises no more than 60 %, and says more than 50–55 % is rarely needed [2].",
+ "field": "**Measure before you top up.** One small top-up of neat glycol rarely does harm; repeated ones, or neat glycol sitting unmixed in a dead leg, can. Test a well-circulated sample with a refractometer made for that glycol. Its reading keeps rising with glycol even after the freezing point has turned back up, so a high reading does not mean extra protection. If it shows 60 % or more, dilute the sample by a known amount and test again [2]. Too little is a fault too: below about 25–30 % the corrosion inhibitors may be too dilute, and below 25 % bacteria can grow [2]. An easy misreading is to blame poor flow on a cold morning on weak glycol and add more, when the mix is already too thick or a strainer is blocked. **Rule:** keep the mix between about 30 % and 60 %, with a freezing point at least 3 °C below the coldest temperature expected, and keep neat stock above −12 °C [2].",
+ "figure": {
+  "file": "N003-fig1.svg",
+  "alt": "Freezing point against ethylene glycol content: it falls from 0 °C for water to −48 °C at 60 % glycol, lies below −51 °C in a shaded band from 65 to 75 %, then rises from −47 °C at 80 % to −12 °C for pure glycol.",
+  "caption": "The temperature at which the first crystals form as ethylene glycol is added to water. Left of the shaded band, each addition buys protection; right of it, each addition takes protection away. In the band, 65 to 75 %, the maker's table says only \"below −51 °C\" [2]. The open circle is pure glycol [1]; the dashed line only joins it to the last mixture.",
+  "credit": "Drawn for this note from typical values in Dow's table for an inhibited ethylene glycol fluid [2] (mixtures) and the melting point measured by Parks and Kelley [1], via Cranium (pure glycol)."
+ },
+ "references": [
+  {
+   "text": "Parks, G. S. and Kelley, K. K. Thermal Data on Organic Compounds. II. The Heat Capacities of Five Organic Compounds. Journal of the American Chemical Society 47(8), 2089–2097, August 1925 (via Cranium).",
+   "url": "https://doi.org/10.1021/ja01685a003"
+  },
+  {
+   "text": "The Dow Chemical Company. Engineering and Operating Guide for DOWTHERM SR-1 and DOWTHERM 4000 Inhibited Ethylene Glycol-based Heat Transfer Fluids. Form 180-01190-0208, February 2008.",
+   "url": "https://cdn.shopify.com/s/files/1/0299/3356/8138/files/DOWTHERM_SR-1_Inhibited_Ethylene_Glycol_Heat_Transfer_Fluid_Engineering_and_Operating_Guide.pdf"
+  },
+  {
+   "text": "Gedney, L. Don't Fill Her Up with Antifreeze. Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks, 14 September 1984.",
+   "url": "https://www.gi.alaska.edu/alaska-science-forum/dont-fill-her-antifreeze"
+  },
+  {
+   "text": "Cordray, D. R., Kaplan, L. R., Woyciesjes, P. M. and Kozak, T. F. Solid-liquid phase diagram for ethylene glycol + water. Fluid Phase Equilibria 117, 146–152, 1996.",
+   "url": "https://doi.org/10.1016/0378-3812(95)02947-8"
+  }
+ ],
+ "fact_check": {
+  "checked": 31,
+  "corrected": 14,
+  "removed": 1
+ },
+ "fact_checked": true,
+ "sources_consulted": 27,
+ "tokens": {
+  "fact_check": 130531
+ }
+}

@@ -26,5 +26,20 @@
   ],
   "alert_title": "Flash Point",
   "teaser": "The high-flash tank can be the flammable one on a hot day."
+ },
+ {
+  "number": 3,
+  "date": "2026-12-17",
+  "date_human": "17 Dec 2026",
+  "title": "Glycol Antifreeze: Why Adding More Can Make It Freeze Sooner",
+  "subtitle": "How glycol stops water freezing, why pure glycol protects worse than a half-and-half mix, and what to check before topping up a cooling loop.",
+  "read_min": 2,
+  "tags": [
+   "Heat transfer",
+   "Thermodynamics",
+   "Reliability"
+  ],
+  "alert_title": "Glycol Antifreeze",
+  "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C."
  }
 ]
