@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 20 — Film Boiling in Reboilers</title>
+<meta name="description" content="Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the steam pressure limit.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 20 — Film Boiling in Reboilers"><meta property="og:description" content="Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the steam pressure limit."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L20.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="20">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L20</span><span class="tb-sec" id="tb-sec">Film Boiling in Reboilers</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XX</p>
+<p class="area">Heat Transfer</p>
+<h1>Film Boiling in Reboilers</h1>
+<p class="dek-sub">More Steam, Less Boil-Up: When a Reboiler Insulates Itself</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A reboiler can be given hotter steam and respond by boiling less, because its tubes become wrapped in a thin layer of vapour that keeps the liquid away. This lesson explains why boiling has a peak, how a routine change can push a reboiler over it, and how to recognise the condition, tell it from fouling and choose a steam pressure that stays clear.</p>
+<p class="facts">Published 18 Dec 2026 · About 16 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 31 sources consulted</a> · <a href="#references">10 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="521" aria-valuenow="0" aria-valuetext="0:00 of 8:41"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−8:41</span></div></div><audio id="ep" preload="none" src="../audio/L20.mp3?v=3f9ff190"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#quick-estimates">§ 4 Quick Estimates</a></li><li><a href="#control-angle">§ 5 Control Angle</a></li><li><a href="#common-misconceptions">§ 6 Common Misconceptions</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#quick-estimates">Quick Estimates</a></li><li><a href="#control-angle">Control Angle</a></li><li><a href="#common-misconceptions">Common Misconceptions</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">A distillation column needs vapour rising from its base, and the <strong>reboiler</strong> makes it. In the type used here, the kettle, steam condenses inside a bundle of tubes that lies in a pool of the column's liquid. Heat passes through the tube walls and the liquid boils around them.</p><p>Healthy boiling looks like a pan of water on a stove. Bubbles form at tiny pits in the metal, grow, break away and pull fresh liquid in behind them. This is <strong>nucleate boiling</strong>. The stirring makes it one of the best ways of moving heat.</p><aside class="brush"><b>Sharpen</b><a href="https://news.emory.edu/features/2021/09/new-method-reveals-minimum-heat-levitating-drops" rel="noopener noreferrer" target="_blank" title="New method reveals minimum heat for levitating drops. Shows drops riding on vapour, and why the layer survives far below the temperature that formed it.">Leidenfrost effect</a><span class="b-src">Emory University</span></aside><p>Now sprinkle water on a very hot, dry pan. The drops do not flash off. They skate about for a minute, because each one floats on its own vapour, and vapour conducts heat poorly. If a reboiler tube gets too hot, vapour forms faster than it can leave, and a blanket of it covers the metal. This is <strong>film boiling</strong>. The liquid is close by but no longer touches the tube.</p><aside class="gloss"><b>peak heat flux</b> The most heat that nucleate boiling can carry per square metre before vapour keeps the liquid off the surface.</aside><p>Two more terms. <strong>Heat flux</strong> is the heat passing through each square metre of tube. The <strong>peak heat flux</strong> is the most that nucleate boiling can carry before the vapour gets in its own way.</p><p>So the chain is: steam pressure sets the steam temperature, that sets the tube wall temperature, and the wall temperature decides whether liquid or vapour touches the tube. This lesson shows where the limit lies, and what to do when a reboiler has crossed it.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><aside class="brush"><b>Sharpen</b><a href="L06.html" title="Lesson 06 — Heat-Exchanger Fouling and Cleaning. Shows how deposits build and when cleaning pays.">Fouling</a><span class="b-src">ChE Mētis</span></aside><p>Follow one reboiler, E-201, a kettle with 100 m² of tubes that boils nearly pure butane at 80 °C. It is an illustrative case (Figure 1). For two years its steam pressure crept up as the tubes fouled. By the shutdown it needed 3.0 bar absolute inside the tubes to carry its normal load, 10 t/h of steam.</p><p>The tubes are cleaned to bare metal. At start-up the operators return to the setting they know, 3.0 bar. The reboiler takes 2.5 t/h. They raise the pressure to 4.0 bar. It takes 2.8.</p><figure><div class="plate" tabindex="0"><svg aria-label="Figure 1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L20f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L20f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L20f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L20f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L20f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">STEAM-HEATED KETTLE REBOILER E-201</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">PIC-201 sets the steam pressure inside the tubes, and so the temperature the tubes can reach</text>
+<path d="M 870.97,366.13 L 870.97,170 L 1283.0,170" fill="none" marker-end="url(#L20f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 929.68,533.87 L 929.68,690 L 1283.0,690" fill="none" marker-end="url(#L20f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1283.0,790 L 659.03,790 L 659.03,535.87" fill="none" marker-end="url(#L20f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 117.0,250 L 494.0,250 L 494.0,426.35" fill="none" marker-end="url(#L20f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 494.0,515.35 L 494.0,590 L 400.0,590 L 400.0,625.0" fill="none" marker-end="url(#L20f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 400.0,755.0 L 400.0,840 L 117.0,840" fill="none" marker-end="url(#L20f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="HX-3" id="L20f0-kettle_reboiler">
+<path d="M10,14H44L60,0H112C118,0,124,8,124,20V30C124,36,120,40,114,40H10C4,40,0,34,0,27C0,20,4,14,10,14Z" fill="#ffffff" stroke="none" transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)"></path>
+<path d="M10,14H44L60,0H112C118,0,124,8,124,20V30C124,36,120,40,114,40H10C4,40,0,34,0,27C0,20,4,14,10,14Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.382" transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)"></path>
+<path d="M10,14V40" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.382" transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)"></path>
+<path d="M10,23H96M10,26H96M10,29H96M10,32H96M10,35H96" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.242" transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)"></path>
+</g>
+<g data-iso="VS-1" id="L20f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,7.85,0.00,17.54,0.00C27.23,0.00,35.08,4.03,35.08,9.00L35.08,51.00C35.08,55.97,27.23,60.00,17.54,60.00C7.85,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(400,690) rotate(0) scale(2.1667,2.1667) translate(-17.54,-30.00)"></path>
+<clippath id="L20f0-isoclip1"><path d="M 362.0,644.5 L 362.5,641.34 L 363.94,638.34 L 366.24,635.54 L 369.33,632.98 L 373.13,630.71 L 377.56,628.76 L 382.54,627.18 L 387.99,625.99 L 393.84,625.26 L 400.0,625.0 L 406.17,625.26 L 412.02,625.99 L 417.47,627.18 L 422.45,628.76 L 426.88,630.71 L 430.68,632.98 L 433.77,635.54 L 436.07,638.34 L 437.51,641.34 L 438.01,644.5 L 438.01,735.5 L 437.51,738.66 L 436.07,741.66 L 433.77,744.46 L 430.68,747.02 L 426.88,749.29 L 422.45,751.24 L 417.47,752.82 L 412.02,754.01 L 406.17,754.74 L 400.0,755.0 L 393.84,754.74 L 387.99,754.01 L 382.54,752.82 L 377.56,751.24 L 373.13,749.29 L 369.33,747.02 L 366.24,744.46 L 363.94,741.66 L 362.5,738.66 L 362.0,735.5 Z"></path></clippath>
+<rect clip-path="url(#L20f0-isoclip1)" fill="#dce8f5" height="52.0" width="76.0" x="362.0" y="703.0"></rect>
+<path d="M0.00,9.00C0.00,4.03,7.85,0.00,17.54,0.00C27.23,0.00,35.08,4.03,35.08,9.00L35.08,51.00C35.08,55.97,27.23,60.00,17.54,60.00C7.85,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.738" transform="translate(400,690) rotate(0) scale(2.1667,2.1667) translate(-17.54,-30.00)"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="367.0" x2="433.01" y1="703.0" y2="703.0"></line>
+</g>
+<g data-iso="PO-1" id="L20f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L20f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L20f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L20f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L20f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.139" transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.659" transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)"></path>
+</g>
+<path d="M 504,532 L 902,532 L 902,418 L 663,418 L 646,425 L 504,425 Z" fill="#dce8f5"></path>
+<path d="M 908,532 L 940,532 Q 966,530 976,505 L 977,488 L 908,488 Z" fill="#dce8f5"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="650" x2="902" y1="418" y2="418"></line>
+<line stroke="#343a46" stroke-width="4" x1="905" x2="905" y1="533" y2="414"></line>
+<path d="M 502,448 L 861,448 A 33.0 33 0 0 1 861,514 L 502,514" fill="none" stroke="#a34a28" stroke-width="2.6"></path>
+<path d="M 502,459 L 850,459 A 22.0 22 0 0 1 850,503 L 502,503" fill="none" stroke="#a34a28" stroke-width="2.6"></path>
+<path d="M 502,470 L 839,470 A 11.0 11 0 0 1 839,492 L 502,492" fill="none" stroke="#a34a28" stroke-width="2.6"></path>
+<line stroke="#343a46" stroke-width="2" x1="461" x2="502" y1="481" y2="481"></line>
+<circle cx="747" cy="439" fill="#fff" r="3.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="843" cy="439" fill="#fff" r="4.0" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="569" cy="433" fill="#fff" r="4.1" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="755" cy="442" fill="#fff" r="2.2" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="701" cy="429" fill="#fff" r="3.2" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="732" cy="424" fill="#fff" r="2.5" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="644" cy="442" fill="#fff" r="3.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="608" cy="440" fill="#fff" r="2.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="745" cy="427" fill="#fff" r="2.0" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="821" cy="428" fill="#fff" r="2.5" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="855" cy="441" fill="#fff" r="2.6" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="848" cy="435" fill="#fff" r="3.5" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="621" cy="443" fill="#fff" r="3.5" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="850" cy="442" fill="#fff" r="2.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="668" cy="427" fill="#fff" r="2.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="580" cy="430" fill="#fff" r="3.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="561" cy="438" fill="#fff" r="2.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="653" cy="440" fill="#fff" r="3.1" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="655" cy="434" fill="#fff" r="3.6" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="577" cy="444" fill="#fff" r="2.1" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="785" cy="441" fill="#fff" r="2.0" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="796" cy="431" fill="#fff" r="3.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="563" cy="425" fill="#fff" r="2.4" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="847" cy="428" fill="#fff" r="3.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="839" cy="443" fill="#fff" r="2.8" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="666" cy="434" fill="#fff" r="3.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="592" cy="439" fill="#fff" r="3.8" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="818" cy="425" fill="#fff" r="4.1" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="587" cy="431" fill="#fff" r="3.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="835" cy="431" fill="#fff" r="4.0" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="724" cy="430" fill="#fff" r="2.7" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="613" cy="426" fill="#fff" r="2.3" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="767" cy="444" fill="#fff" r="2.4" stroke="#1d4e89" stroke-width="1.1"></circle>
+<circle cx="575" cy="444" fill="#fff" r="3.2" stroke="#1d4e89" stroke-width="1.1"></circle>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="start" x="1000" y="420">E-201</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1000" y="437">KETTLE REBOILER</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1000" y="452">steam in the tubes, butane outside</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="915" y="478">weir</text>
+<text fill="#111418" font-size="13" font-weight="bold" text-anchor="start" x="454" y="690">V-204</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="454" y="706">CONDENSATE DRUM</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="85" y="222">STEAM HEADER</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="85" y="284">3.5 barg</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="85" y="812">CONDENSATE HEADER</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="1330" y="142">VAPOUR TO COLUMN</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="1330" y="662">BOTTOMS PRODUCT</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="1330" y="764">LIQUID FROM COLUMN</text>
+<line stroke="#343a46" stroke-width="1.2" x1="205" x2="205" y1="250" y2="197"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="183" y="153"></rect>
+<circle cx="205" cy="175" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="205" y="173">FI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="205" y="187">202</text>
+<path d="M 316,242 L 316,258 L 330,250 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 344,242 L 344,258 L 330,250 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="330" x2="330" y1="250" y2="237"></line>
+<path d="M 318,237 C 318,230.4 323.4,225 330,225 C 336.6,225 342,230.4 342,237 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="330" cy="250" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="330" y="280">PV-201  (FC)</text>
+<line stroke="#343a46" stroke-width="1.2" x1="494.0" x2="572" y1="330" y2="330"></line>
+<circle cx="594" cy="330" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="594" y="328">PT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="594" y="342">201</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="572" y="168"></rect>
+<circle cx="594" cy="190" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="594" y="188">PIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="594" y="202">201</text>
+<path d="M 594,308 L 594,214" fill="none" marker-end="url(#L20f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 572,190 L 330,190 L 330,223" fill="none" marker-end="url(#L20f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="760" x2="760" y1="440" y2="305"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="738" y="261"></rect>
+<circle cx="760" cy="283" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="760" y="281">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="760" y="295">203</text>
+<line stroke="#343a46" stroke-width="1.2" x1="362" x2="292" y1="700" y2="700"></line>
+<circle cx="270" cy="700" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="270" y="698">LT</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="270" y="712">204</text>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="248" y="750"></rect>
+<circle cx="270" cy="772" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="270" y="770">LIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="270" y="784">204</text>
+<path d="M 270,722 L 270,748" fill="none" marker-end="url(#L20f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<path d="M 256,832 L 256,848 L 270,840 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 284,832 L 284,848 L 270,840 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="270" x2="270" y1="840" y2="827"></line>
+<path d="M 258,827 C 258,820.4 263.4,815 270,815 C 276.6,815 282,820.4 282,827 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="270" cy="840" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="270" y="870">LV-204  (FO)</text>
+<path d="M 270,794 L 270,813" fill="none" marker-end="url(#L20f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<text fill="#111418" font-size="11" font-weight="bold" text-anchor="start" x="1000" y="520">BASIS (ILLUSTRATIVE)</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1000" y="537">Butane boils at 80 °C, 10.1 bar abs. 100 m² of tubes, 6 MW.</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1000" y="554">Not shown: relief, isolation, vents, kettle level and</text>
+<text fill="#5a6472" font-size="10" font-weight="normal" text-anchor="start" x="1000" y="571">composition control, steam traps, column.</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="520" x2="565" y1="897" y2="897"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="575" y="902">Butane liquid</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="697.225" x2="742.225" y1="897" y2="897"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="752.225" y="902">Butane vapour</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="874.45" x2="919.45" y1="897" y2="897"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="929.45" y="902">Steam and condensate</text>
+<line stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.6" x1="1095.95" x2="1140.95" y1="897" y2="897"></line>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="1150.95" y="902">Control signal</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—E-201. PIC-201 holds the steam pressure in the tubes with valve PV-201. FI-202 reads steam flow and TI-203 the boiling butane. Condensate drains to V-204, where LIC-204 and valve LV-204 hold the level.</figcaption></figure><p>The tubes are the cleanest they have been in years, and the steam is hotter than before. Why does it now pass only about a quarter of the heat it carried when dirty?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="brush"><b>Sharpen</b><a href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf#page=499" rel="noopener noreferrer" target="_blank" title="A Heat Transfer Textbook, section 9.3. Derives the peak from vapour and liquid properties (section 9.3).">Peak heat flux formula</a><span class="b-src">Lienhard &amp; Lienhard, MIT</span></aside><p>Boiling is a traffic problem. Vapour must leave the surface while liquid comes the other way to replace it. At low heat flux there is room for both. As flux rises, the bubbles merge into columns of vapour. At some point the rising vapour moves so fast that its columns break down, and liquid can no longer get in. The surface starts to dry, and that is the peak.</p><aside class="gloss"><b>transition boiling</b> An unstable regime between nucleate and film boiling in which liquid touches the hot surface only now and then.</aside><p>Figure 2 shows the result. Below the peak, a slightly hotter wall boils far more: here flux rises with about the cube of the wall's excess temperature. Beyond the peak comes an unstable region, transition boiling, where liquid touches the wall only now and then, so a hotter wall passes less heat. At the minimum the blanket is complete. After that, flux climbs again, slowly, because heat must cross the vapour.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 2" height="303.120898pt" role="img" version="1.1" viewbox="0 0 511.915273 303.120898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-18T03:17:23.019654</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L20f1-figure_1">
+<g id="L20f1-patch_1">
+<path d="M 0 303.120898 
+L 511.915273 303.120898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L20f1-axes_1">
+<g id="L20f1-patch_2">
+<path d="M 51.182773 261.48 
+L 503.275273 261.48 
+L 503.275273 8.64 
+L 51.182773 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L20f1-matplotlib.axis_1">
+<g id="L20f1-xtick_1">
+<g id="L20f1-line2d_1">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 261.48 
+L 51.182773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L20f1-m8e87e5d1c5" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f1-m8e87e5d1c5" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.182773 276.457539)" x="51.182773" y="276.457539">5</text>
+</g>
+</g>
+<g id="L20f1-xtick_2">
+<g id="L20f1-line2d_3">
+<path clip-path="url(#L20f1-p8520040116)" d="M 143.316986 261.48 
+L 143.316986 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="143.316986" xlink:href="#L20f1-m8e87e5d1c5" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 143.316986 276.457539)" x="143.316986" y="276.457539">10</text>
+</g>
+</g>
+<g id="L20f1-xtick_3">
+<g id="L20f1-line2d_5">
+<path clip-path="url(#L20f1-p8520040116)" d="M 235.451198 261.48 
+L 235.451198 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="235.451198" xlink:href="#L20f1-m8e87e5d1c5" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 235.451198 276.457539)" x="235.451198" y="276.457539">20</text>
+</g>
+</g>
+<g id="L20f1-xtick_4">
+<g id="L20f1-line2d_7">
+<path clip-path="url(#L20f1-p8520040116)" d="M 357.246002 261.48 
+L 357.246002 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="357.246002" xlink:href="#L20f1-m8e87e5d1c5" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 357.246002 276.457539)" x="357.246002" y="276.457539">50</text>
+</g>
+</g>
+<g id="L20f1-xtick_5">
+<g id="L20f1-line2d_9">
+<path clip-path="url(#L20f1-p8520040116)" d="M 449.380214 261.48 
+L 449.380214 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="449.380214" xlink:href="#L20f1-m8e87e5d1c5" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 449.380214 276.457539)" x="449.380214" y="276.457539">100</text>
+</g>
+</g>
+<g id="L20f1-text_6">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.229023 291.718203)" x="277.229023" y="291.718203">Wall temperature above boiling point, K (log scale)</text>
+</g>
+</g>
+<g id="L20f1-matplotlib.axis_2">
+<g id="L20f1-ytick_1">
+<g id="L20f1-line2d_11">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 261.48 
+L 503.275273 261.48 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L20f1-ma61f925fb8" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f1-ma61f925fb8" y="261.48"></use>
+</g>
+</g>
+<g id="L20f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 265.46877)" x="44.182773" y="265.46877">3</text>
+</g>
+</g>
+<g id="L20f1-ytick_2">
+<g id="L20f1-line2d_13">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 188.995747 
+L 503.275273 188.995747 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f1-ma61f925fb8" y="188.995747"></use>
+</g>
+</g>
+<g id="L20f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 192.984517)" x="44.182773" y="192.984517">10</text>
+</g>
+</g>
+<g id="L20f1-ytick_3">
+<g id="L20f1-line2d_15">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 122.854643 
+L 503.275273 122.854643 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f1-ma61f925fb8" y="122.854643"></use>
+</g>
+</g>
+<g id="L20f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 126.843413)" x="44.182773" y="126.843413">30</text>
+</g>
+</g>
+<g id="L20f1-ytick_4">
+<g id="L20f1-line2d_17">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 50.370391 
+L 503.275273 50.370391 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f1-ma61f925fb8" y="50.370391"></use>
+</g>
+</g>
+<g id="L20f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 54.35916)" x="44.182773" y="54.35916">100</text>
+</g>
+</g>
+<g id="L20f1-text_11">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 135.06)" x="17.378203" y="135.06">Heat flux, kW/m² (log scale)</text>
+</g>
+</g>
+<g id="L20f1-line2d_19">
+<path clip-path="url(#L20f1-p8520040116)" d="M 51.182773 242.675864 
+L 187.98832 56.78567 
+L 188.894317 57.260762 
+L 188.894317 57.260762 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_20">
+<path clip-path="url(#L20f1-p8520040116)" d="M 187.082323 58.016731 
+L 187.98832 56.78567 
+L 189.800314 57.842044 
+L 356.50376 164.797884 
+L 357.409757 165.216232 
+L 358.315754 164.896017 
+L 358.315754 164.896017 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_21">
+<path clip-path="url(#L20f1-p8520040116)" d="M 356.50376 164.797884 
+L 357.409757 165.216232 
+L 406.333595 147.807701 
+L 449.821451 132.098327 
+L 488.779322 117.795013 
+L 503.275273 112.409691 
+L 503.275273 112.409691 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-line2d_22">
+<defs>
+<path d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" id="L20f1-m678c5d0069" style="stroke: #1f1d1a"></path>
+</defs>
+<g clip-path="url(#L20f1-p8520040116)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="188.041404" xlink:href="#L20f1-m678c5d0069" y="56.713539"></use>
+</g>
+</g>
+<g id="L20f1-line2d_23">
+<g clip-path="url(#L20f1-p8520040116)">
+<use style="fill: #1f1d1a; stroke: #1f1d1a" x="357.246002" xlink:href="#L20f1-m678c5d0069" y="165.274101"></use>
+</g>
+</g>
+<g id="L20f1-patch_3">
+<path d="M 51.182773 261.48 
+L 51.182773 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-patch_4">
+<path d="M 51.182773 261.48 
+L 503.275273 261.48 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L20f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 188.041404 45.737011)" x="188.041404" y="45.737011">peak heat flux</text>
+</g>
+<g id="L20f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 357.246002 194.053877)" x="357.246002" y="194.053877">minimum</text>
+</g>
+<g id="L20f1-text_14">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(61.412556 102.116285)">nucleate</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(61.412556 115.319293)">boiling</text>
+</g>
+<g id="L20f1-text_15">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9a5a16" transform="rotate(-0 275.341572 92.100781)" x="275.341572" y="92.100781">transition boiling</text>
+</g>
+<g id="L20f1-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(454.094588 98.675107)">film</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(446.025916 111.878115)">boiling</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L20f1-p8520040116">
+<rect height="252.84" width="452.0925" x="51.182773" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Boiling curve used for the E-201 bundle (illustrative). Peak of 90 kW/m² at 14 K and minimum at 50 K are assumed; film-boiling flux is calculated with Bromley's correlation, a standard formula for heat crossing a vapour film, for a 25 mm tube.</figcaption></figure><p>How big is the drop? In a classic set of measurements, pentane boiling on a clean copper plate peaked near 300 kW/m² with the plate some 13–20 K above the boiling point. At about 50 K it carried only 11–13 kW/m² [<a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-2">2</a>]. The wall was hotter and the heat flux had fallen more than twentyfold.</p><aside class="brush"><b>Sharpen</b><a href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf#page=77" rel="noopener noreferrer" target="_blank" title="A Heat Transfer Textbook, sections 2.3–2.4. Shows how film, wall and fouling resistances add up (sections 2.3 and 2.4).">Resistances in series</a><span class="b-src">Lienhard &amp; Lienhard, MIT</span></aside><p>A reboiler wall is not set directly, though. Between the steam and the boiling surface lie the condensate film, the tube metal and any fouling. Each takes a share of the temperature difference, so the total is a budget:</p><aside class="gloss eqnote">Temperature Budget</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>−</mo><msub><mi>T</mi><mi>b</mi></msub><mo>=</mo><mi>q</mi><mtext> </mtext><mi>R</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">T_s - T_b = q\,R + \Delta T_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">T_s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">steam temperature</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">T_b</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">boiling temperature of the process liquid</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> = </span><span class="w-def">heat flux</span><span class="w-unit">, kW/m²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">heat-flow resistance of the condensate film, the metal and the fouling</span><span class="w-unit">, m²·K/kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">\Delta T_w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">how far the wall is above the boiling temperature</span><span class="w-unit">, K</span>.</div></div></div><p>Put the peak values into the same sum and it gives the largest temperature difference the reboiler can use:</p><aside class="gloss eqnote">Largest Safe Difference</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><msub><mi>q</mi><mi>max</mi><mo>⁡</mo></msub><mtext> </mtext><mi>R</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mrow><mi>w</mi><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta T_{\max} = q_{\max}\,R + \Delta T_{w,\max}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mpunct mtight">,</span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\Delta T_{\max}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">largest steam-to-process difference before the peak</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">q_{\max}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">peak heat flux</span><span class="w-unit">, kW/m²</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mrow><mi>w</mi><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta T_{w,\max}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mpunct mtight">,</span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">wall excess temperature at the peak</span><span class="w-unit">, K</span>.</div></div></div><p>Resistance appears in it with a plus sign. Fouling uses up part of the temperature difference before it reaches the boiling surface, so a fouled reboiler tolerates much hotter steam. Clean the tubes and that protection goes. In the pentane tests, dirty surfaces also stayed wet longer: near 55 K they still carried about ten times as much heat as clean ones <a class="cite" href="#ref-1">1</a>.</p><p>The sum assumes one wall temperature for the whole bundle, which is a simplification. For E-201, take R as 0.7 m²K/kW fouled and 0.3 clean, with a peak of 90 kW/m² at 14 K.</p><div class="table-wrap"><table class="data"><tr><th><strong>E-201</strong></th><th><strong>Fouled</strong></th><th><strong>Clean</strong></th></tr><tr><td>Difference needed for normal load (60 kW/m²)</td><td>54 K</td><td>30 K</td></tr><tr><td>Steam for normal load</td><td>134 °C, 3.0 bar abs</td><td>110 °C, 1.4 bar abs</td></tr><tr><td>Largest difference before the peak</td><td>77 K</td><td>41 K</td></tr><tr><td>Steam at the peak</td><td>157 °C, 5.7 bar abs</td><td>121 °C, 2.05 bar abs</td></tr></table></div><aside class="box result"><div class="box-label">Result</div><p>At the old setting the steam is 54 K hotter than the butane. Fouled tubes could stand 77 K. Clean tubes can stand 41 K. The clean reboiler goes over the peak and delivers about 15 kW/m², a quarter of its normal duty.</p></aside><aside class="gloss"><b>hysteresis</b> Behaviour in which a system returns by a different path from the one it left by, so undoing the cause does not at once undo the effect.</aside><p>Figure 3 shows why the trouble persists. Once the blanket forms, the wall sits close to steam temperature, because so little heat flows. Lowering the steam back to 41 K is not enough to wet the tubes again; in this model it takes about 36 K. The way down and the way back are different, which engineers call hysteresis.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Figure 3" height="303.120898pt" role="img" version="1.1" viewbox="0 0 511.915273 303.120898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-18T03:17:23.121856</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L20f2-figure_1">
+<g id="L20f2-patch_1">
+<path d="M 0 303.120898 
+L 511.915273 303.120898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L20f2-axes_1">
+<g id="L20f2-patch_2">
+<path d="M 51.182773 261.48 
+L 503.275273 261.48 
+L 503.275273 8.64 
+L 51.182773 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L20f2-matplotlib.axis_1">
+<g id="L20f2-xtick_1">
+<g id="L20f2-line2d_1">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 261.48 
+L 51.182773 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L20f2-md5304b695c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-md5304b695c" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.182773 276.457539)" x="51.182773" y="276.457539">0</text>
+</g>
+</g>
+<g id="L20f2-xtick_2">
+<g id="L20f2-line2d_3">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 146.360142 261.48 
+L 146.360142 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="146.360142" xlink:href="#L20f2-md5304b695c" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 146.360142 276.457539)" x="146.360142" y="276.457539">20</text>
+</g>
+</g>
+<g id="L20f2-xtick_3">
+<g id="L20f2-line2d_5">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 241.53751 261.48 
+L 241.53751 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="241.53751" xlink:href="#L20f2-md5304b695c" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 241.53751 276.457539)" x="241.53751" y="276.457539">40</text>
+</g>
+</g>
+<g id="L20f2-xtick_4">
+<g id="L20f2-line2d_7">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 336.714879 261.48 
+L 336.714879 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="336.714879" xlink:href="#L20f2-md5304b695c" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 336.714879 276.457539)" x="336.714879" y="276.457539">60</text>
+</g>
+</g>
+<g id="L20f2-xtick_5">
+<g id="L20f2-line2d_9">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 431.892247 261.48 
+L 431.892247 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="431.892247" xlink:href="#L20f2-md5304b695c" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 431.892247 276.457539)" x="431.892247" y="276.457539">80</text>
+</g>
+</g>
+<g id="L20f2-text_6">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.229023 291.718203)" x="277.229023" y="291.718203">Steam temperature minus boiling temperature, K</text>
+</g>
+</g>
+<g id="L20f2-matplotlib.axis_2">
+<g id="L20f2-ytick_1">
+<g id="L20f2-line2d_11">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 261.48 
+L 503.275273 261.48 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L20f2-mad2c10d43f" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="261.48"></use>
+</g>
+</g>
+<g id="L20f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 265.46877)" x="44.182773" y="265.46877">0</text>
+</g>
+</g>
+<g id="L20f2-ytick_2">
+<g id="L20f2-line2d_13">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 214.657778 
+L 503.275273 214.657778 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="214.657778"></use>
+</g>
+</g>
+<g id="L20f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 218.646547)" x="44.182773" y="218.646547">20</text>
+</g>
+</g>
+<g id="L20f2-ytick_3">
+<g id="L20f2-line2d_15">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 167.835556 
+L 503.275273 167.835556 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="167.835556"></use>
+</g>
+</g>
+<g id="L20f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 171.824325)" x="44.182773" y="171.824325">40</text>
+</g>
+</g>
+<g id="L20f2-ytick_4">
+<g id="L20f2-line2d_17">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 121.013333 
+L 503.275273 121.013333 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="121.013333"></use>
+</g>
+</g>
+<g id="L20f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 125.002103)" x="44.182773" y="125.002103">60</text>
+</g>
+</g>
+<g id="L20f2-ytick_5">
+<g id="L20f2-line2d_19">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 74.191111 
+L 503.275273 74.191111 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="74.191111"></use>
+</g>
+</g>
+<g id="L20f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 78.179881)" x="44.182773" y="78.179881">80</text>
+</g>
+</g>
+<g id="L20f2-ytick_6">
+<g id="L20f2-line2d_21">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 27.368889 
+L 503.275273 27.368889 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L20f2-mad2c10d43f" y="27.368889"></use>
+</g>
+</g>
+<g id="L20f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 31.357658)" x="44.182773" y="31.357658">100</text>
+</g>
+</g>
+<g id="L20f2-text_13">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 135.06)" x="17.378203" y="135.06">Heat flux, kW/m²</text>
+</g>
+</g>
+<g id="L20f2-line2d_23">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.230362 261.48 
+L 56.627583 261.369223 
+L 59.722396 261.073806 
+L 62.518804 260.584929 
+L 65.24269 259.883336 
+L 68.006559 258.940603 
+L 70.878184 257.723629 
+L 73.919945 256.188644 
+L 77.168086 254.295724 
+L 80.683741 251.983636 
+L 84.495691 249.205187 
+L 88.657592 245.891896 
+L 93.231747 241.961104 
+L 98.262725 237.33973 
+L 103.828556 231.919324 
+L 109.987539 225.604288 
+L 116.802465 218.291652 
+L 124.340832 209.870735 
+L 132.717156 200.173257 
+L 141.973906 189.110072 
+L 152.244215 176.482367 
+L 163.629665 162.123571 
+L 176.239486 145.854564 
+L 190.128135 127.566538 
+L 205.47383 106.986756 
+L 222.409889 83.896597 
+L 241.078722 58.062538 
+L 246.273791 50.811581 
+L 246.273791 50.811581 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_24">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 223.453896 144.572103 
+L 223.565021 149.481539 
+L 223.890853 154.116926 
+L 224.419834 158.49722 
+L 225.144313 162.654471 
+L 226.056334 166.60173 
+L 227.152555 170.363982 
+L 228.427525 173.950167 
+L 229.88623 177.391125 
+L 231.526312 180.690723 
+L 233.351232 183.862794 
+L 235.365893 186.918807 
+L 237.576421 189.868224 
+L 239.997066 192.726693 
+L 242.636846 195.498934 
+L 245.513125 198.195493 
+L 248.636929 200.817795 
+L 252.027887 203.372669 
+L 255.715451 205.870343 
+L 259.713531 208.307517 
+L 264.053945 210.690539 
+L 268.760835 213.018836 
+L 273.877717 215.299085 
+L 279.430688 217.527507 
+L 285.465577 219.706982 
+L 292.029558 221.838188 
+L 299.170844 223.920097 
+L 306.948741 225.952998 
+L 310.564567 226.734533 
+L 368.963276 220.631035 
+L 436.691808 213.781458 
+L 503.262893 207.230209 
+L 503.262893 207.230209 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_25">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.230362 261.48 
+L 56.717655 261.369223 
+L 60.139105 261.063225 
+L 63.505525 260.53672 
+L 67.10727 259.744505 
+L 71.104932 258.632243 
+L 75.641617 257.132805 
+L 80.847564 255.171382 
+L 86.881163 252.653383 
+L 93.902615 249.474583 
+L 102.059726 245.531105 
+L 111.6048 240.662357 
+L 122.695089 234.749463 
+L 135.600077 227.611397 
+L 150.637957 219.032899 
+L 168.108933 208.802991 
+L 188.258205 196.74099 
+L 211.512247 182.55554 
+L 238.263987 165.970497 
+L 269.060909 146.609461 
+L 304.276871 124.20133 
+L 344.420847 98.388407 
+L 390.206944 68.677192 
+L 417.567375 50.811581 
+L 417.567375 50.811581 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_26">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 295.799872 190.339076 
+L 295.911129 192.852702 
+L 296.238172 195.24812 
+L 296.775146 197.546166 
+L 297.521473 199.763968 
+L 298.477991 201.909299 
+L 299.654621 204.000267 
+L 301.062695 206.04563 
+L 302.716508 208.052064 
+L 304.632947 210.024421 
+L 306.842121 211.974985 
+L 309.367622 213.903897 
+L 312.2408 215.814206 
+L 315.495734 217.707045 
+L 319.16881 219.581925 
+L 323.305742 221.440161 
+L 327.955115 223.281052 
+L 333.175945 225.104925 
+L 338.567136 226.758907 
+L 404.666436 220.395068 
+L 481.485288 213.228085 
+L 503.264983 211.231943 
+L 503.264983 211.231943 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.8; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-line2d_27">
+<path clip-path="url(#L20f2-pe8f2753d10)" d="M 51.182773 121.013333 
+L 503.275273 121.013333 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #4a5561"></path>
+</g>
+<g id="L20f2-line2d_28">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L20f2-mf48b3ee210" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L20f2-pe8f2753d10)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="194.9006" xlink:href="#L20f2-mf48b3ee210" y="121.013333"></use>
+</g>
+</g>
+<g id="L20f2-line2d_29">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L20f2-m79bab130a1" style="stroke: #d9822b"></path>
+</defs>
+<g clip-path="url(#L20f2-pe8f2753d10)">
+<use style="fill: #d9822b; stroke: #d9822b" x="309.113442" xlink:href="#L20f2-m79bab130a1" y="121.013333"></use>
+</g>
+</g>
+<g id="L20f2-line2d_30">
+<defs>
+<path d="M -4 4 
+L 4 4 
+L 4 -4 
+L -4 -4 
+z
+" id="L20f2-m7ef961d959" style="stroke: #b03a2e; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L20f2-pe8f2753d10)">
+<use style="fill: #b03a2e; stroke: #b03a2e; stroke-linejoin: miter" x="309.113442" xlink:href="#L20f2-m7ef961d959" y="226.597444"></use>
+</g>
+</g>
+<g id="L20f2-patch_3">
+<path d="M 51.182773 261.48 
+L 51.182773 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-patch_4">
+<path d="M 51.182773 261.48 
+L 503.275273 261.48 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L20f2-patch_5">
+<path d="M 246.273791 55.121021 
+Q 246.273791 124.821281 246.273791 192.956294 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 1.4; stroke-linecap: round"></path>
+<path d="M 248.473791 188.556294 
+L 246.273791 192.956294 
+L 244.073791 188.556294 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 1.4; stroke-linecap: round"></path>
+</g>
+<g id="L20f2-patch_6">
+<path d="M 223.453896 140.230298 
+Q 223.453896 113.526474 223.453896 88.611505 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path d="M 221.253896 93.011505 
+L 223.453896 88.611505 
+L 225.653896 93.011505 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L20f2-patch_7">
+<path d="M 417.567375 55.124562 
+Q 417.567375 134.98021 417.567375 213.270609 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.4; stroke-linecap: round"></path>
+<path d="M 419.767375 208.870609 
+L 417.567375 213.270609 
+L 415.367375 208.870609 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.4; stroke-linecap: round"></path>
+</g>
+<g id="L20f2-patch_8">
+<path d="M 295.799872 185.997909 
+Q 295.799872 159.9909 295.799872 135.772745 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path d="M 293.599872 140.172745 
+L 295.799872 135.772745 
+L 297.999872 140.172745 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L20f2-text_14">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 55.941642 116.331111)" x="55.941642" y="116.331111">duty needed</text>
+</g>
+<g id="L20f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b5e6b" transform="rotate(-0 212.9843 36.733333)" x="212.9843" y="36.733333">clean</text>
+</g>
+<g id="L20f2-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #9a5a16" transform="rotate(-0 403.339037 36.733333)" x="403.339037" y="36.733333">fouled</text>
+</g>
+<g id="L20f2-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 298.643931 256.329556)" x="298.643931" y="256.329556">clean tubes at the old steam setting</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L20f2-pe8f2753d10">
+<rect height="252.84" width="452.0925" x="51.182773" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Heat flux against overall temperature difference for E-201, clean and fouled. Dashed arrows: collapse at the peak. Dotted arrows: recovery when the steam is cooled. Circles mark normal load.</figcaption></figure><aside class="box note"><div class="box-label">Note</div><p>Property data, all via Cranium: butane at 80 °C has a vapour pressure of 10.1 bar <a class="cite" href="#ref-8">8</a>, liquid and vapour densities of 500 and 25 kg/m³ <a class="cite" href="#ref-9">9</a> and a latent heat of 291 kJ/kg, estimated (DIPPR Equation 106, a standard curve fit). Steam pressures come from measured vapour pressures of water <a class="cite" href="#ref-10">10</a>. Butane vapour conductivity (Smith et al., 1960) and viscosity (Titani, 1930) are measured.</p><p>The resistances, bundle peak and wall temperatures are illustrative. A real bundle crosses over in patches, tube by tube, so the change is less tidy than Figure 3.</p></aside><h2 id="quick-estimates"><span class="secno">§ 4</span><span class="sectitle">Quick Estimates</span></h2><p>Four numbers let you judge a reboiler without software.</p><aside class="gloss"><b>thermosiphon</b> A reboiler that circulates its own liquid, because the boiling mixture in its tubes is lighter than the liquid feeding it.</aside><p><strong>Allowable temperature difference.</strong> With no data for your fluid, keep the overall steam-to-process difference below about 25–30 °C. A published guide gives this as a typical conservative limit. The same guide's worked example, trichlorosilane in a vertical thermosiphon (a reboiler that circulates its liquid by the lift of its own vapour), peaked at a wall excess of 14 °C, and its overall limit was about 35 °C <a class="cite" href="#ref-4">4</a>. Many sound reboilers run above the rule, and E-201 needs 30 K even when clean. Exceeding it means calculate, not condemn. Below it, fouling or poor drainage is a likelier culprit.</p><p><strong>Allowable heat flux.</strong> Donald Kern's 1950 limits are still quoted: about 38 kW/m² for organic liquids in natural circulation, 63 in forced circulation, and 95 for water [<a class="cite" href="#ref-4">4</a>, <a class="cite" href="#ref-5">5</a>, <a class="cite" href="#ref-6">6</a>]. They are seen as conservative [<a class="cite" href="#ref-4">4</a>, <a class="cite" href="#ref-5">5</a>]. Use them on a design flux, never on the measured flux of a unit in trouble: a blanketed reboiler shows a low flux, so it would pass.</p><p><strong>One tube is not a bundle.</strong> Butane on a single surface peaks at 305 kW/m², measured at a tenth of its critical pressure (the pressure above which liquid and vapour are no longer distinct). A standard pressure correction takes that to about 370 at E-201's conditions <a class="cite" href="#ref-3">3</a>. In a bundle, vapour from the lower tubes rises through the upper ones and crowds out liquid. Tests on bundles, mostly with a refrigerant, have found local drying at anything from 14 to 80 per cent of the standard flat-plate prediction <a class="cite" href="#ref-6">6</a>. E-201's 90 is about a quarter of the single-surface figure. Bigger, tighter bundles have lower limits <a class="cite" href="#ref-6">6</a>.</p><p><strong>Pressure.</strong> The peak is highest at roughly 25–30 per cent of the critical pressure and falls away on both sides. By 80 per cent of critical it is down to about a third of its best <a class="cite" href="#ref-3">3</a>. Columns that run close to the critical pressure of their bottoms product have little room. Light hydrocarbons also boil at low temperature, so ordinary steam can be far too hot for them.</p><h2 id="control-angle"><span class="secno">§ 5</span><span class="sectitle">Control Angle</span></h2><p>In nucleate boiling, more steam pressure gives more boil-up. Past the peak, the sign flips: more steam pressure gives less, or hardly any more. An automatic controller does not know this.</p><p>Suppose the temperature partway up the column sets the target for PIC-201. Boil-up falls, that point cools, and the controller asks for more steam pressure. The tubes get hotter and boil less. The loop drives PV-201 wide open and stays there, with the column starved. Operators then see a "reboiler limit" that no amount of steam will fix.</p><p>The protection is simple. Put a high limit on the steam pressure setpoint, calculated from the clean tubes. Choose a valve that cannot easily overshoot it; an oversized valve on a high-pressure header can lead to film boiling <a class="cite" href="#ref-4">4</a>.</p><p>Where the control valve sits matters too. In E-201 the valve is on the steam inlet, so throttling lowers the condensing pressure and temperature. The other common scheme puts the valve on the condensate. Condensate backs up and covers some of the tubes, and the covered area passes little heat. But the uncovered tubes see steam at almost full header pressure. With E-201's header at 3.5 barg (4.5 bar absolute), that is 148 °C, a 68 K difference, well past E-201's clean limit. Flooding controls duty. It does not cap tube temperature.</p><aside class="gloss"><b>stall</b> The condition in which steam-side pressure falls below the condensate header pressure and condensate can no longer drain.</aside><aside class="brush"><b>Sharpen</b><a href="L11.html" title="Lesson 11 — Steam Trap Losses. Covers steam traps, stall and water hammer on steam users.">Condensate drainage</a><span class="b-src">ChE Mētis</span></aside><p>Inlet throttling has its own floor. If the pressure in the tubes falls below that of the condensate header, condensate cannot leave. Kister calls this stall <a class="cite" href="#ref-7">7</a>. A clean reboiler at low load is where it bites. So the steam pressure has a window: high enough to drain, low enough to stay under the peak.</p><p>Last, watch pressure, not the steam thermometer. Steam leaves a throttling valve superheated, but it condenses at the saturation temperature for the pressure in the tubes, and superheat is a small part of its heat, about 5 per cent in one published example <a class="cite" href="#ref-4">4</a>.</p><h2 id="common-misconceptions"><span class="secno">§ 6</span><span class="sectitle">Common Misconceptions</span></h2><p><strong>"Cleaner tubes can only help."</strong> They help only if the steam pressure comes down with the resistance. Cleaning has been reported to tip reboilers from nucleate into film boiling, in work cited by <a class="cite" href="#ref-5">5</a>.</p><aside class="gloss"><b>overall coefficient</b> Heat flux divided by the total temperature difference across an exchanger.</aside><p><strong>"The overall coefficient has dropped, so it must be fouled."</strong> E-201's coefficient, flux divided by total difference, fell from about 1,100 to 275 W/m²K on the day its tubes were cleanest. A low coefficient says heat is blocked. It does not say by what.</p><p><strong>"Film boiling will burn the tubes."</strong> It depends on the heat source. Condensing steam cannot heat a tube above the steam's own temperature, so the main loss is duty, though a fluid that cokes or polymerises may foul faster on the hotter wall. An electric heater or a furnace keeps pushing in the same heat whatever the wall does. There, crossing the peak sends the metal temperature soaring. In Nukiyama's 1934 experiment the first heating wire melted <a class="cite" href="#ref-1">1</a>. The same boiling physics is a capacity problem in one unit and a tube failure in the other.</p><p><strong>"Buy more area."</strong> Extra area lowers the flux needed, but it does nothing about the wall temperature if the steam stays too hot. In one published study, a thermosiphon reboiler with area to spare was still rated 40 per cent undersized, because the simulation had it film boiling throughout <a class="cite" href="#ref-4">4</a>.</p><p><strong>"Any new bundle that falls short is film boiling."</strong> The opposite also happens. In 2015 a 38-year-old thermosiphon reboiler boiling propane and propylene was replaced with a near-identical bundle. The new one condensed at most 11.5 t/h of steam, against about 14.5 before. Film boiling was considered. But when the steam was throttled, capacity fell, and raising it from 1.6 to 7.2 barg restored the duty. The leading theory, not proven, is that the old tubes were rougher and so had more sites for bubbles <a class="cite" href="#ref-5">5</a>. More steam was right there and wrong in E-201, and only a test could tell them apart.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> Expect this pattern on the control screen: steam pressure normal or high, and steam flow low. Raising the pressure adds little, or takes flow away. Boil-up and column pressure drop are down. The change is a jump, not a drift, and it follows an event: cleaning, a new bundle, a start-up, a rise in header pressure, or a fall in column pressure that lowers the boiling temperature. On a walk-down, the condensate drum holds its level and the condensate line is hot and flowing freely.</p><p><strong>What to check first.</strong> Subtract the boiling temperature from the steam saturation temperature. It takes a minute, and it needs only the steam pressure, a steam table and one thermometer. Compare the answer with the limit for clean tubes, or with the 25–30 °C rule. Do not be reassured by a low heat flux.</p><p><strong>The test that separates them.</strong> Lower the steam pressure in steps and watch steam flow. Under nearly every other cause, flow keeps falling. Under film boiling it may dip a little at first, but at some point less pressure gives more steam. That turn is the proof. Do not rule film boiling out until the temperature difference is below the clean-tube limit.</p><div class="table-wrap"><table class="data"><tr><th><strong>Cause</strong></th><th><strong>How it arrives</strong></th><th><strong>Lower the steam pressure in steps</strong></th><th><strong>Best other clue</strong></th></tr><tr><td>Film boiling</td><td>Suddenly, after an event</td><td>Flow may dip, then rises</td><td>Large temperature difference, recent cleaning</td></tr><tr><td>Fouling</td><td>Over weeks or months</td><td>Flow falls</td><td>Steady climb in steam pressure</td></tr><tr><td>Condensate backing up</td><td>At low load or after a trap or valve fault</td><td>Flow falls further</td><td>Drum level high, condensate cool</td></tr><tr><td>Air in the steam side</td><td>After a start-up</td><td>Flow falls</td><td>Venting brings it back</td></tr><tr><td>Low kettle level</td><td>With a level or feed upset</td><td>Flow falls</td><td>Kettle level glass</td></tr><tr><td>New, very smooth tubes</td><td>From first start-up</td><td>Flow falls</td><td>More steam restores duty</td></tr></table></div><p>The usual misdiagnosis is fouling, and it leads to the wrong action twice over: more steam now, and a cleaning later that makes matters worse.</p><p><strong>The call on E-201.</strong> It is the second night of start-up. PIC-201 is at 4.0 bar absolute, steam flow is 2.8 t/h and the column is short of vapour. The shift wants the header pressure raised. The cleaning contractor says the tubes are spotless. Nobody has logged whether the steam side was vented, and the kettle level has not been checked against its glass. What do you do?</p><ol><li><strong>Do the subtraction.</strong> Steam at 4.0 bar condenses at 144 °C and TI-203 reads 80 °C. The difference is 64 K. Clean tubes can stand about 41 K. Refuse the extra header pressure.</li><li><strong>Clear the cheap causes.</strong> Read the glass on V-204 and on the kettle, and vent the steam side. Each takes minutes. Here both levels are right and venting changes nothing.</li><li><strong>Warn the column operator.</strong> When the tubes wet again, boil-up can rise by half in moments, and more than double over the last step or two. Agree who watches column pressure.</li><li><strong>Step the steam down.</strong> Lower PIC-201 by 0.3 bar or so at a time and wait for FI-202 to settle. Flow eases from 2.8 to 2.5 t/h on the way to 3.0 bar. Do not stop there. At 2.5 bar it has turned and risen to about 3.2, and at 2.0 bar to about 4.7. Less steam pressure, more steam: the case is proven.</li><li><strong>Go through the jump.</strong> Near 1.75 bar the model has the tubes wet again and flow leaps to about 12 t/h. Keep going down to about 1.45 bar, where flow settles close to 10 t/h.</li><li><strong>Hold it there.</strong> Cap the PIC-201 setpoint at 1.6 bar absolute (0.6 barg), 33 K above the butane. That is below both the 41 K peak and the 36 K at which the tubes should wet again, so a disturbance is unlikely to leave the unit stuck. Those figures come from a model. On the plant, set the cap from the pressure at which you saw the flow jump, less a margin for gauge error.</li></ol><p><strong>The risk in the decision.</strong> At 1.45 bar absolute there is only about 0.4 bar to push condensate out. If the condensate header runs higher, V-204 fills, the tubes flood and water hammer (slugs of condensate driven by steam) becomes possible. Then the answer is a pumped condensate return, not more steam pressure. A setpoint limit costs nothing and a condensate pump is a small project; a bigger bundle is the dearest choice and would not cure hot steam. The alternative of living with the old setpoint "until the tubes foul a little" gives up three quarters of the duty for an unknown time.</p><p><strong>Afterwards.</strong> Write the clean-tube pressure into the start-up procedure. As fouling builds, the needed pressure and the limit both rise, so recalculate the cap from the measured coefficient rather than removing it. Before any change that raises steam temperature or lowers boiling temperature, redo the subtraction.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Boiling has a peak.</strong> Beyond it, a hotter wall passes less heat, because vapour has replaced liquid at the surface.</li><li><strong>The limit is a temperature difference, and it belongs to the tubes' condition.</strong> Fouled tubes tolerate hotter steam than clean ones. After cleaning, start at a lower steam pressure.</li><li><strong>Test by stepping the steam down, not up.</strong> Keep going until the temperature difference is below the clean-tube limit. If steam flow turns and rises on the way, it was film boiling.</li><li><strong>Getting out takes more than getting in.</strong> Cool the tubes well below the point where the trouble began, and expect duty to jump when they wet.</li><li><strong>Cap the steam pressure before start-up.</strong> A controller that asks for more steam past the peak makes the shortage worse.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Lienhard, J. H. V, &amp; Lienhard, J. H. IV. <em>A Heat Transfer Textbook, 6th ed.</em>, ch. 9. Phlogiston Press, 2024. Boiling regimes, Nukiyama's experiment and Berenson's pentane data (Fig. 9.14). <a href="https://ahtt.mit.edu/" target="_blank" rel="noopener noreferrer">https://ahtt.mit.edu/</a></p><p id="ref-2">[2] Berenson, P. J. <em>Transition Boiling Heat Transfer from a Horizontal Surface</em>. MIT Technical Report No. 17, 1960. <a href="https://www.osti.gov/biblio/4205359" target="_blank" rel="noopener noreferrer">https://www.osti.gov/biblio/4205359</a></p><p id="ref-3">[3] Gorenflo, D., Baumhögger, E., Windmann, T., &amp; Herres, G. "Nucleate pool boiling, film boiling and single-phase free convection at pressures up to the critical state. Part I: Integral heat transfer for horizontal copper cylinders." <em>International Journal of Refrigeration</em> 33, 1229–1250 (2010). <a href="https://doi.org/10.1016/j.ijrefrig.2010.07.015" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijrefrig.2010.07.015</a></p><p id="ref-4">[4] Hagan, M. D., &amp; Kruglov, V. N. "Understand Heat Flux Limitations on Reboiler Design." <em>Chemical Engineering Progress</em>, November 2010, p. 24. <a href="https://www.aiche.org/resources/publications/cep/2010/november/understand-heat-flux-limitations-reboiler-design" target="_blank" rel="noopener noreferrer">https://www.aiche.org/resources/publications/cep/2010/november/understand-heat-flux-limitations-reboiler-design</a></p><p id="ref-5">[5] Ouni, T., Hansson, K.-M., Welin, S., Hedvall, C., &amp; Kister, H. Z. "Troubleshooting a Thermosiphon Reboiler – Why New Is Not Always Better than Old." <em>Chemical Engineering Transactions</em> 69, 475–480 (2018). <a href="https://doi.org/10.3303/CET1869080" target="_blank" rel="noopener noreferrer">https://doi.org/10.3303/CET1869080</a></p><p id="ref-6">[6] McEligot, D. M. "Maximum allowable heat flux for a submerged horizontal tube bundle." Idaho National Engineering Laboratory, manuscript for the National Heat Transfer Conference, Portland, 1995. <a href="https://core.ac.uk/download/71145841.pdf" target="_blank" rel="noopener noreferrer">https://core.ac.uk/download/71145841.pdf</a></p><p id="ref-7">[7] Kister, H. Z. "Controlling Reboilers Heated by Condensing Steam or Vapor." Chemical Engineering, July 2020. <a href="https://www.chemengonline.com/controlling-reboilers-heated-condensing-steam-vapor/" target="_blank" rel="noopener noreferrer">https://www.chemengonline.com/controlling-reboilers-heated-condensing-steam-vapor/</a></p><p id="ref-8">[8] Holldorff, H., &amp; Knapp, H. "Vapor Pressures of n-Butane, Dimethyl Ether, Methyl Chloride, Methanol and the Vapor-Liquid Equilibrium of Dimethyl Ether-Methanol." <em>Fluid Phase Equilibria</em> 40, 113–125 (1988) (via Cranium). <a href="https://doi.org/10.1016/0378-3812(88)80024-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0378-3812(88)80024-4</a></p><p id="ref-9">[9] Warowny, W. "Phase Behavior of the Acetonitrile + Butane System at Temperatures from 311.40 K to 436.82 K." <em>Journal of Chemical and Engineering Data</em> 41, 689–697 (1996) (via Cranium). <a href="https://doi.org/10.1021/je950242s" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je950242s</a></p><p id="ref-10">[10] Yan, X.-H., Wang, Q., Chen, G.-H., &amp; Han, S.-J. "Azeotropes at Elevated Pressures for Systems Involving Cyclohexane, 2-Propanol, Ethyl Acetate, and Butanone." <em>Journal of Chemical and Engineering Data</em> 46, 1235–1238 (2001) (via Cranium). <a href="https://doi.org/10.1021/je010042i" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je010042i</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li><strong>The whole boiling curve, with photographs.</strong> Lienhard &amp; Lienhard, chapter 9 of the free <em>A Heat Transfer Textbook</em> (a 32 MB file). <a href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf" target="_blank" rel="noopener noreferrer">https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf</a></li><li><strong>How the boiling curve was found, and misread.</strong> Lienhard, J. H., "Snares of Pool Boiling Research: Putting Our History to Use". Includes why a steam-heated plate skips part of the curve. <a href="https://engines.egr.uh.edu/sites/engines/files/talks/SnaresofPoolBoilingResearch.pdf" target="_blank" rel="noopener noreferrer">https://engines.egr.uh.edu/sites/engines/files/talks/SnaresofPoolBoilingResearch.pdf</a></li><li><strong>Where the peak comes from.</strong> Zuber, N. (1959), <em>Hydrodynamic Aspects of Boiling Heat Transfer</em>, the thesis behind the standard formula. <a href="https://www.osti.gov/biblio/4175511" target="_blank" rel="noopener noreferrer">https://www.osti.gov/biblio/4175511</a></li><li><strong>Bundles at industrial scale.</strong> Palen, J. W., Taborek, J., &amp; Yarden, A. (1969), HTRI report BK1-1 on kettle bundles; the open abstract says where older methods were too cautious and where they were unsafe. <a href="https://htri.net/bk1-1" target="_blank" rel="noopener noreferrer">https://htri.net/bk1-1</a></li><li><strong>A map of boiling regions for kettles.</strong> Durand, A. A., &amp; Bonilla, M. A. O. (1995), "Fast estimation of reboiler reliability", Chemical Engineering 102(8); abstract open. <a href="https://www.osti.gov/biblio/110156" target="_blank" rel="noopener noreferrer">https://www.osti.gov/biblio/110156</a></li><li><strong>Reboilers that did not work.</strong> Kister, H. Z., <em>Distillation Troubleshooting</em> (Wiley), chapter 23; the contents list alone is a checklist. <a href="https://catdir.loc.gov/catdir/toc/ecip0420/2004016490.html" target="_blank" rel="noopener noreferrer">https://catdir.loc.gov/catdir/toc/ecip0420/2004016490.html</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 31 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf" target="_blank" rel="noopener">A Heat Transfer Textbook, 6th ed. (Lienhard &amp; Lienhard)</a></li><li><a href="https://www.osti.gov/biblio/4205359" target="_blank" rel="noopener">Transition Boiling Heat Transfer from a Horizontal Surface (Berenson, 1960), OSTI record</a></li><li><a href="https://mb.uni-paderborn.de/fileadmin-mb/tdy/Publikationen/Veroeffentlichungen/2010_IntJRefrig_33_1229.pdf" target="_blank" rel="noopener">Nucleate pool boiling, film boiling and single-phase free convection, Part I (Gorenflo et al., 2010)</a></li><li><a href="https://www.academia.edu/5407553/Understand_Heat_Flux_Limitations_on_Reboiler_Design_Avoid_the_transition_to_fi_lm_boiling_to_obtain_better_control_and_lower_capital_and_operating_costs" target="_blank" rel="noopener">Understand Heat Flux Limitations on Reboiler Design (Hagan &amp; Kruglov, 2010), full text</a></li><li><a href="https://www.aiche.org/resources/publications/cep/2010/november/understand-heat-flux-limitations-reboiler-design" target="_blank" rel="noopener">Understand Heat Flux Limitations on Reboiler Design, AIChE page</a></li><li><a href="https://www.aidic.it/cet/18/69/080.pdf" target="_blank" rel="noopener">Troubleshooting a Thermosiphon Reboiler (Ouni et al., 2018)</a></li><li><a href="https://www.aiche.org/resources/publications/cep/editorial-calendar/troubleshooting-thermosiphon-reboiler-why-new-not-always-better-old" target="_blank" rel="noopener">Troubleshooting a Thermosiphon Reboiler, CEP January 2020</a></li><li><a href="https://core.ac.uk/download/71145841.pdf" target="_blank" rel="noopener">Maximum allowable heat flux for a submerged horizontal tube bundle (McEligot, 1995)</a></li><li><a href="https://www.chemengonline.com/controlling-reboilers-heated-condensing-steam-vapor/" target="_blank" rel="noopener">Controlling Reboilers Heated by Condensing Steam or Vapor (Kister, 2020)</a></li><li><a href="https://aiche.org/resources/publications/cep/2021/july/optimize-reboiler-performance-effective-condensate-drainage" target="_blank" rel="noopener">Optimize Reboiler Performance via Effective Condensate Drainage, CEP July 2021 (introduction)</a></li><li><a href="https://ogj.com/home/article/17233630/troubleshooting-identifies-solves-operating-problems" target="_blank" rel="noopener">Troubleshooting identifies, solves operating problems (Oil &amp; Gas Journal, 2002)</a></li><li><a href="https://aiche.org/academy/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2021/proceeding/paper/99a-vertical-thermosyphon-reboiler-operation-troubleshooting" target="_blank" rel="noopener">Vertical Thermosyphon Reboiler Operation Troubleshooting (AIChE 2021, abstract)</a></li><li><a href="https://catdir.loc.gov/catdir/toc/ecip0420/2004016490.html" target="_blank" rel="noopener">Distillation Troubleshooting (Kister), table of contents</a></li><li><a href="https://htri.net/bk1-1" target="_blank" rel="noopener">HTRI BK1-1 Thermal Design of Kettle Reboiler Bundles (abstract)</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module1/lec6/5.html" target="_blank" rel="noopener">NPTEL Process Design of Heat Exchangers, lecture 6, page 5</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103103027/module1/lec6/4.html" target="_blank" rel="noopener">NPTEL Process Design of Heat Exchangers, lecture 6, page 4</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M8/M8TeacherSlides.pdf" target="_blank" rel="noopener">NPTEL Condensation and Boiling slides</a></li><li><a href="https://www.osti.gov/biblio/110156" target="_blank" rel="noopener">Fast estimation of reboiler reliability (Durand &amp; Bonilla, 1995), OSTI record</a></li><li><a href="https://link.springer.com/chapter/10.1007/978-94-009-2790-2_24" target="_blank" rel="noopener">Boiling on the Shellside of Horizontal Tube Bundles (Jensen, 1988), abstract</a></li><li><a href="https://www.cheresources.com/invision/topic/17255-condensate-stabilisation-column-reboiler/" target="_blank" rel="noopener">Condensate Stabilisation Column Reboiler, Cheresources thread</a></li><li><a href="https://eng-tips.com/threads/critical-heat-flux-kettle-reboilers.105064" target="_blank" rel="noopener">Critical Heat Flux – Kettle Reboilers, Eng-Tips thread</a></li><li><a href="https://eng-tips.com/threads/sudden-malperformance-of-kettle-type-reboiler.109615" target="_blank" rel="noopener">Sudden malperformance of kettle type reboiler, Eng-Tips thread</a></li><li><a href="https://www.chemicalprocessing.com/home/article/55250854/tackle-tricky-kettle-reboiler-issues-part-2" target="_blank" rel="noopener">Tackle Tricky Kettle Reboiler Issues, Part 2 (Sloley)</a></li><li><a href="https://engines.egr.uh.edu/sites/engines/files/talks/SnaresofPoolBoilingResearch.pdf" target="_blank" rel="noopener">Snares of Pool Boiling Research (Lienhard)</a></li><li><a href="https://www.osti.gov/biblio/4175511" target="_blank" rel="noopener">Hydrodynamic Aspects of Boiling Heat Transfer (Zuber, 1959), OSTI record</a></li><li><a href="https://physics.csuchico.edu/ayars/427/handouts/Leidenfrost_Walker.pdf" target="_blank" rel="noopener">Boiling and the Leidenfrost Effect (Walker)</a></li><li><a href="https://news.emory.edu/features/2021/09/new-method-reveals-minimum-heat-levitating-drops" target="_blank" rel="noopener">New method reveals minimum heat for levitating drops (Emory University)</a></li><li><a href="https://personalpages.manchester.ac.uk/staff/tom.rodgers/documents/HT_Notes.pdf" target="_blank" rel="noopener">Heat Transfer notes (Rodgers, University of Manchester, 2013)</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L06.html" target="_blank" rel="noopener">ChE Mētis Lesson 06 — Heat-Exchanger Fouling and Cleaning</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L11.html" target="_blank" rel="noopener">ChE Mētis Lesson 11 — Steam Trap Losses</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">31</span> sources read · <span class="num">10</span> cited · <span class="num">73</span> claims fact-checked (<span class="num">21</span> corrected) · <span class="num">2</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,095</span> words · <span class="num">174,812</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L19.html"><span>← Lesson XIX</span>Gas Crossover in Water Electrolysers</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

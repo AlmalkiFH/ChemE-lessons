@@ -1,0 +1,126 @@
+[
+ {
+  "title": "A Heat Transfer Textbook, 6th ed. (Lienhard & Lienhard)",
+  "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf"
+ },
+ {
+  "title": "Transition Boiling Heat Transfer from a Horizontal Surface (Berenson, 1960), OSTI record",
+  "url": "https://www.osti.gov/biblio/4205359"
+ },
+ {
+  "title": "Nucleate pool boiling, film boiling and single-phase free convection, Part I (Gorenflo et al., 2010)",
+  "url": "https://mb.uni-paderborn.de/fileadmin-mb/tdy/Publikationen/Veroeffentlichungen/2010_IntJRefrig_33_1229.pdf"
+ },
+ {
+  "title": "Understand Heat Flux Limitations on Reboiler Design (Hagan & Kruglov, 2010), full text",
+  "url": "https://www.academia.edu/5407553/Understand_Heat_Flux_Limitations_on_Reboiler_Design_Avoid_the_transition_to_fi_lm_boiling_to_obtain_better_control_and_lower_capital_and_operating_costs"
+ },
+ {
+  "title": "Understand Heat Flux Limitations on Reboiler Design, AIChE page",
+  "url": "https://www.aiche.org/resources/publications/cep/2010/november/understand-heat-flux-limitations-reboiler-design"
+ },
+ {
+  "title": "Troubleshooting a Thermosiphon Reboiler (Ouni et al., 2018)",
+  "url": "https://www.aidic.it/cet/18/69/080.pdf"
+ },
+ {
+  "title": "Troubleshooting a Thermosiphon Reboiler, CEP January 2020",
+  "url": "https://www.aiche.org/resources/publications/cep/editorial-calendar/troubleshooting-thermosiphon-reboiler-why-new-not-always-better-old"
+ },
+ {
+  "title": "Maximum allowable heat flux for a submerged horizontal tube bundle (McEligot, 1995)",
+  "url": "https://core.ac.uk/download/71145841.pdf"
+ },
+ {
+  "title": "Controlling Reboilers Heated by Condensing Steam or Vapor (Kister, 2020)",
+  "url": "https://www.chemengonline.com/controlling-reboilers-heated-condensing-steam-vapor/"
+ },
+ {
+  "title": "Optimize Reboiler Performance via Effective Condensate Drainage, CEP July 2021 (introduction)",
+  "url": "https://aiche.org/resources/publications/cep/2021/july/optimize-reboiler-performance-effective-condensate-drainage"
+ },
+ {
+  "title": "Troubleshooting identifies, solves operating problems (Oil & Gas Journal, 2002)",
+  "url": "https://ogj.com/home/article/17233630/troubleshooting-identifies-solves-operating-problems"
+ },
+ {
+  "title": "Vertical Thermosyphon Reboiler Operation Troubleshooting (AIChE 2021, abstract)",
+  "url": "https://aiche.org/academy/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2021/proceeding/paper/99a-vertical-thermosyphon-reboiler-operation-troubleshooting"
+ },
+ {
+  "title": "Distillation Troubleshooting (Kister), table of contents",
+  "url": "https://catdir.loc.gov/catdir/toc/ecip0420/2004016490.html"
+ },
+ {
+  "title": "HTRI BK1-1 Thermal Design of Kettle Reboiler Bundles (abstract)",
+  "url": "https://htri.net/bk1-1"
+ },
+ {
+  "title": "NPTEL Process Design of Heat Exchangers, lecture 6, page 5",
+  "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/module1/lec6/5.html"
+ },
+ {
+  "title": "NPTEL Process Design of Heat Exchangers, lecture 6, page 4",
+  "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/module1/lec6/4.html"
+ },
+ {
+  "title": "NPTEL Condensation and Boiling slides",
+  "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M8/M8TeacherSlides.pdf"
+ },
+ {
+  "title": "Fast estimation of reboiler reliability (Durand & Bonilla, 1995), OSTI record",
+  "url": "https://www.osti.gov/biblio/110156"
+ },
+ {
+  "title": "Boiling on the Shellside of Horizontal Tube Bundles (Jensen, 1988), abstract",
+  "url": "https://link.springer.com/chapter/10.1007/978-94-009-2790-2_24"
+ },
+ {
+  "title": "Condensate Stabilisation Column Reboiler, Cheresources thread",
+  "url": "https://www.cheresources.com/invision/topic/17255-condensate-stabilisation-column-reboiler/"
+ },
+ {
+  "title": "Critical Heat Flux – Kettle Reboilers, Eng-Tips thread",
+  "url": "https://eng-tips.com/threads/critical-heat-flux-kettle-reboilers.105064"
+ },
+ {
+  "title": "Sudden malperformance of kettle type reboiler, Eng-Tips thread",
+  "url": "https://eng-tips.com/threads/sudden-malperformance-of-kettle-type-reboiler.109615"
+ },
+ {
+  "title": "Tackle Tricky Kettle Reboiler Issues, Part 2 (Sloley)",
+  "url": "https://www.chemicalprocessing.com/home/article/55250854/tackle-tricky-kettle-reboiler-issues-part-2"
+ },
+ {
+  "title": "Snares of Pool Boiling Research (Lienhard)",
+  "url": "https://engines.egr.uh.edu/sites/engines/files/talks/SnaresofPoolBoilingResearch.pdf"
+ },
+ {
+  "title": "Hydrodynamic Aspects of Boiling Heat Transfer (Zuber, 1959), OSTI record",
+  "url": "https://www.osti.gov/biblio/4175511"
+ },
+ {
+  "title": "Boiling and the Leidenfrost Effect (Walker)",
+  "url": "https://physics.csuchico.edu/ayars/427/handouts/Leidenfrost_Walker.pdf"
+ },
+ {
+  "title": "New method reveals minimum heat for levitating drops (Emory University)",
+  "url": "https://news.emory.edu/features/2021/09/new-method-reveals-minimum-heat-levitating-drops"
+ },
+ {
+  "title": "Heat Transfer notes (Rodgers, University of Manchester, 2013)",
+  "url": "https://personalpages.manchester.ac.uk/staff/tom.rodgers/documents/HT_Notes.pdf"
+ },
+ {
+  "title": "ChE Mētis Lesson 06 — Heat-Exchanger Fouling and Cleaning",
+  "url": "https://almalkifh.github.io/ChemE-lessons/lessons/L06.html"
+ },
+ {
+  "title": "ChE Mētis Lesson 11 — Steam Trap Losses",
+  "url": "https://almalkifh.github.io/ChemE-lessons/lessons/L11.html"
+ },
+ {
+  "title": "Cranium physical-property knowledge base (Molecular Knowledge Systems)",
+  "url": "https://www.molecularknowledge.com/"
+ }
+]

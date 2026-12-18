@@ -365,5 +365,26 @@
    "seconds": 565
   },
   "teaser": "How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer…"
+ },
+ {
+  "number": 20,
+  "date": "2026-12-18",
+  "date_human": "18 Dec 2026",
+  "title": "Film Boiling in Reboilers",
+  "subtitle": "More Steam, Less Boil-Up: When a Reboiler Insulates Itself",
+  "dek": "Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the steam pressure limit.",
+  "kicker": "HEAT TRANSFER · BOILING · LESSON 20",
+  "read_min": 16,
+  "tags": [
+   "Heat transfer",
+   "Troubleshooting",
+   "Process control"
+  ],
+  "audio": {
+   "file": "audio/L20.mp3",
+   "bytes": 3125234,
+   "seconds": 521
+  },
+  "teaser": "Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the…"
  }
 ]

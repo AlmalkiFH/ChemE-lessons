@@ -1,0 +1,26 @@
+{
+ "number": 20,
+ "topic": "Film Boiling in Reboilers",
+ "date": "2026-12-18",
+ "tags": [
+  "Heat transfer",
+  "Troubleshooting",
+  "Process control"
+ ],
+ "synopsis": "A reboiler can be given hotter steam and respond by boiling less, because its tubes become wrapped in a thin layer of vapour that keeps the liquid away. This lesson explains why boiling has a peak, how a routine change can push a reboiler over it, and how to recognise the condition, tell it from fouling and choose a steam pressure that stays clear.",
+ "fact_checked": true,
+ "sources_consulted": 31,
+ "fact_check": {
+  "checked": 73,
+  "corrected": 21,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 174812
+ },
+ "audio": {
+  "file": "audio/L20.mp3",
+  "bytes": 3125234,
+  "seconds": 521
+ }
+}

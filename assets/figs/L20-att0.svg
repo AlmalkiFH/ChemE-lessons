@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1400" height="940" fill="#ffffff"/>
+<rect x="20" y="20" width="1360" height="900" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">STEAM-HEATED KETTLE REBOILER E-201</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">PIC-201 sets the steam pressure inside the tubes, and so the temperature the tubes can reach</text>
+<path d="M 870.97,366.13 L 870.97,170 L 1283.0,170" fill="none" stroke="#3f7a4d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aGreen)"/>
+<path d="M 929.68,533.87 L 929.68,690 L 1283.0,690" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 1283.0,790 L 659.03,790 L 659.03,535.87" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<path d="M 117.0,250 L 494.0,250 L 494.0,426.35" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 494.0,515.35 L 494.0,590 L 400.0,590 L 400.0,625.0" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<path d="M 400.0,755.0 L 400.0,840 L 117.0,840" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<g id="kettle_reboiler" data-iso="HX-3">
+<path transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)" d="M10,14H44L60,0H112C118,0,124,8,124,20V30C124,36,120,40,114,40H10C4,40,0,34,0,27C0,20,4,14,10,14Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)" d="M10,14H44L60,0H112C118,0,124,8,124,20V30C124,36,120,40,114,40H10C4,40,0,34,0,27C0,20,4,14,10,14Z" fill="none" stroke="#343a46" stroke-width="0.382" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)" d="M10,14V40" fill="none" stroke="#343a46" stroke-width="0.382" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(720,450) rotate(0) scale(4.1935,4.1935) translate(-62.00,-20.00)" d="M10,23H96M10,26H96M10,29H96M10,32H96M10,35H96" fill="none" stroke="#343a46" stroke-width="0.242" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="vessel" data-iso="VS-1">
+<path transform="translate(400,690) rotate(0) scale(2.1667,2.1667) translate(-17.54,-30.00)" d="M0.00,9.00C0.00,4.03,7.85,0.00,17.54,0.00C27.23,0.00,35.08,4.03,35.08,9.00L35.08,51.00C35.08,55.97,27.23,60.00,17.54,60.00C7.85,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none"/>
+<clipPath id="isoclip1"><path d="M 362.0,644.5 L 362.5,641.34 L 363.94,638.34 L 366.24,635.54 L 369.33,632.98 L 373.13,630.71 L 377.56,628.76 L 382.54,627.18 L 387.99,625.99 L 393.84,625.26 L 400.0,625.0 L 406.17,625.26 L 412.02,625.99 L 417.47,627.18 L 422.45,628.76 L 426.88,630.71 L 430.68,632.98 L 433.77,635.54 L 436.07,638.34 L 437.51,641.34 L 438.01,644.5 L 438.01,735.5 L 437.51,738.66 L 436.07,741.66 L 433.77,744.46 L 430.68,747.02 L 426.88,749.29 L 422.45,751.24 L 417.47,752.82 L 412.02,754.01 L 406.17,754.74 L 400.0,755.0 L 393.84,754.74 L 387.99,754.01 L 382.54,752.82 L 377.56,751.24 L 373.13,749.29 L 369.33,747.02 L 366.24,744.46 L 363.94,741.66 L 362.5,738.66 L 362.0,735.5 Z"/></clipPath>
+<rect x="362.0" y="703.0" width="76.0" height="52.0" fill="#dce8f5" clip-path="url(#isoclip1)"/>
+<path transform="translate(400,690) rotate(0) scale(2.1667,2.1667) translate(-17.54,-30.00)" d="M0.00,9.00C0.00,4.03,7.85,0.00,17.54,0.00C27.23,0.00,35.08,4.03,35.08,9.00L35.08,51.00C35.08,55.97,27.23,60.00,17.54,60.00C7.85,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-width="0.738" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="367.0" y1="703.0" x2="433.01" y2="703.0" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="7,5"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,170) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,690) rotate(0) scale(2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(1300,790) rotate(0) scale(-2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_input" data-iso="PI-1">
+<path transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(100,250) rotate(0) scale(2.4286,2.4286) translate(-7.00,-7.00)" d="M14,7H30" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="process_output" data-iso="PO-1">
+<path transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none"/>
+<path transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-width="0.139" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(100,840) rotate(0) scale(-2.4286,2.4286) translate(-23.00,-7.00)" d="M0,7H16" fill="none" stroke="#343a46" stroke-width="0.659" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M 504,532 L 902,532 L 902,418 L 663,418 L 646,425 L 504,425 Z" fill="#dce8f5"/>
+<path d="M 908,532 L 940,532 Q 966,530 976,505 L 977,488 L 908,488 Z" fill="#dce8f5"/>
+<line x1="650" y1="418" x2="902" y2="418" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="7,5"/>
+<line x1="905" y1="533" x2="905" y2="414" stroke="#343a46" stroke-width="4"/>
+<path d="M 502,448 L 861,448 A 33.0 33 0 0 1 861,514 L 502,514" fill="none" stroke="#a34a28" stroke-width="2.6"/>
+<path d="M 502,459 L 850,459 A 22.0 22 0 0 1 850,503 L 502,503" fill="none" stroke="#a34a28" stroke-width="2.6"/>
+<path d="M 502,470 L 839,470 A 11.0 11 0 0 1 839,492 L 502,492" fill="none" stroke="#a34a28" stroke-width="2.6"/>
+<line x1="461" y1="481" x2="502" y2="481" stroke="#343a46" stroke-width="2"/>
+<circle cx="747" cy="439" r="3.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="843" cy="439" r="4.0" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="569" cy="433" r="4.1" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="755" cy="442" r="2.2" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="701" cy="429" r="3.2" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="732" cy="424" r="2.5" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="644" cy="442" r="3.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="608" cy="440" r="2.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="745" cy="427" r="2.0" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="821" cy="428" r="2.5" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="855" cy="441" r="2.6" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="848" cy="435" r="3.5" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="621" cy="443" r="3.5" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="850" cy="442" r="2.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="668" cy="427" r="2.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="580" cy="430" r="3.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="561" cy="438" r="2.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="653" cy="440" r="3.1" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="655" cy="434" r="3.6" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="577" cy="444" r="2.1" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="785" cy="441" r="2.0" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="796" cy="431" r="3.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="563" cy="425" r="2.4" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="847" cy="428" r="3.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="839" cy="443" r="2.8" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="666" cy="434" r="3.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="592" cy="439" r="3.8" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="818" cy="425" r="4.1" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="587" cy="431" r="3.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="835" cy="431" r="4.0" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="724" cy="430" r="2.7" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="613" cy="426" r="2.3" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="767" cy="444" r="2.4" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<circle cx="575" cy="444" r="3.2" fill="#fff" stroke="#1d4e89" stroke-width="1.1"/>
+<text x="1000" y="420" font-size="14" font-weight="bold" fill="#111418" text-anchor="start">E-201</text>
+<text x="1000" y="437" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">KETTLE REBOILER</text>
+<text x="1000" y="452" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">steam in the tubes, butane outside</text>
+<text x="915" y="478" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">weir</text>
+<text x="454" y="690" font-size="13" font-weight="bold" fill="#111418" text-anchor="start">V-204</text>
+<text x="454" y="706" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">CONDENSATE DRUM</text>
+<text x="85" y="222" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">STEAM HEADER</text>
+<text x="85" y="284" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">3.5 barg</text>
+<text x="85" y="812" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">CONDENSATE HEADER</text>
+<text x="1330" y="142" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="end">VAPOUR TO COLUMN</text>
+<text x="1330" y="662" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="end">BOTTOMS PRODUCT</text>
+<text x="1330" y="764" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="end">LIQUID FROM COLUMN</text>
+<line x1="205" y1="250" x2="205" y2="197" stroke="#343a46" stroke-width="1.2"/>
+<rect x="183" y="153" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="205" cy="175" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="205" y="173" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">FI</text>
+<text x="205" y="187" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">202</text>
+<path d="M 316,242 L 316,258 L 330,250 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<path d="M 344,242 L 344,258 L 330,250 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<line x1="330" y1="250" x2="330" y2="237" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 318,237 C 318,230.4 323.4,225 330,225 C 336.6,225 342,230.4 342,237 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="330" cy="250" r="1.8" fill="#343a46"/>
+<text x="330" y="280" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">PV-201  (FC)</text>
+<line x1="494.0" y1="330" x2="572" y2="330" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="594" cy="330" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="594" y="328" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PT</text>
+<text x="594" y="342" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">201</text>
+<rect x="572" y="168" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="594" cy="190" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="594" y="188" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">PIC</text>
+<text x="594" y="202" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">201</text>
+<path d="M 594,308 L 594,214" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 572,190 L 330,190 L 330,223" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<line x1="760" y1="440" x2="760" y2="305" stroke="#343a46" stroke-width="1.2"/>
+<rect x="738" y="261" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="760" cy="283" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="760" y="281" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">TI</text>
+<text x="760" y="295" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">203</text>
+<line x1="362" y1="700" x2="292" y2="700" stroke="#343a46" stroke-width="1.2"/>
+<circle cx="270" cy="700" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="270" y="698" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">LT</text>
+<text x="270" y="712" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">204</text>
+<rect x="248" y="750" width="44" height="44" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<circle cx="270" cy="772" r="22" fill="#ffffff" stroke="#343a46" stroke-width="1.4"/>
+<text x="270" y="770" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle">LIC</text>
+<text x="270" y="784" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle">204</text>
+<path d="M 270,722 L 270,748" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 256,832 L 256,848 L 270,840 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<path d="M 284,832 L 284,848 L 270,840 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="miter"/>
+<line x1="270" y1="840" x2="270" y2="827" stroke="#343a46" stroke-width="1.6"/>
+<path d="M 258,827 C 258,820.4 263.4,815 270,815 C 276.6,815 282,820.4 282,827 Z" fill="#ffffff" stroke="#343a46" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="270" cy="840" r="1.8" fill="#343a46"/>
+<text x="270" y="870" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle">LV-204  (FO)</text>
+<path d="M 270,794 L 270,813" fill="none" stroke="#50565f" stroke-width="1.35" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<text x="1000" y="520" font-size="11" font-weight="bold" fill="#111418" text-anchor="start">BASIS (ILLUSTRATIVE)</text>
+<text x="1000" y="537" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">Butane boils at 80 °C, 10.1 bar abs. 100 m² of tubes, 6 MW.</text>
+<text x="1000" y="554" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">Not shown: relief, isolation, vents, kettle level and</text>
+<text x="1000" y="571" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="start">composition control, steam traps, column.</text>
+<line x1="520" y1="897" x2="565" y2="897" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="575" y="902" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Butane liquid</text>
+<line x1="697.225" y1="897" x2="742.225" y2="897" stroke="#3f7a4d" stroke-width="2.8"/>
+<text x="752.225" y="902" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Butane vapour</text>
+<line x1="874.45" y1="897" x2="919.45" y2="897" stroke="#a34a28" stroke-width="2.8"/>
+<text x="929.45" y="902" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Steam and condensate</text>
+<line x1="1095.95" y1="897" x2="1140.95" y2="897" stroke="#50565f" stroke-width="1.6" stroke-dasharray="7,5.5"/>
+<text x="1150.95" y="902" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Control signal</text>
+</svg>

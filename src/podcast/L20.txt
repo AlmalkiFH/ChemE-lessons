@@ -1,0 +1,45 @@
+HOST[1.08]: Here's a machine with one job: boil a liquid. || You give it hotter steam... and it boils less. You give it even hotter steam, and it barely moves. Why would more heat make less vapour?
+ENGINEER: Because the tubes have wrapped themselves in a blanket. And the blanket is made of the very vapour they were supposed to send up the column!
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty: Film Boiling in Reboilers. || Let's start from zero. What's a reboiler?
+ENGINEER: A distillation column needs vapour rising from its base, and the reboiler makes it. In a kettle reboiler, steam condenses inside a bundle of tubes. The tubes sit in a pool of the column's liquid, and that liquid boils around them.
+HOST[1.08]: Like a pan of water on a stove.
+ENGINEER: Exactly like that, when it's healthy. Bubbles form at tiny pits in the metal, grow, break away, and pull fresh liquid in behind them. That's nucleate boiling. All that stirring makes it one of the best ways of moving heat. || But now sprinkle water on a very hot, dry pan. What happens?
+HOST[1.1]: Oh, the drops dance around! They skate about for ages.
+ENGINEER: Because each drop is floating on its own vapour, and vapour conducts heat poorly. Make a reboiler tube too hot and you get the same thing. A layer of vapour covers the metal. The liquid is right there... but it no longer touches the tube. That's film boiling.
+HOST[1.06]: Okay. Here's today's puzzle. A kettle reboiler boils butane at eighty degrees. For two years its steam pressure creeps up as the tubes foul. By the shutdown, it needs three bar absolute to take its normal ten tonnes an hour of steam.
+ENGINEER: Then the tubes are cleaned to bare metal. The operators go back to the setting they know, three bar. And the reboiler takes two and a half tonnes an hour.
+HOST[1.1]: A quarter! With clean tubes!
+ENGINEER: So they push it to four bar. It takes two point eight.
+HOST[1.08]: So the tubes are the cleanest they've been in years, the steam is hotter, and it's worse. Where do we start?
+ENGINEER: Think of boiling as a traffic problem. Vapour has to leave the surface while liquid comes the other way. At low heat flux, there's room for both. Push harder, and the vapour moves so fast that liquid can't get in. The surface starts to dry out. That's the peak. || Past it, a hotter wall passes less heat.
+HOST[1.06]: How much less?
+ENGINEER: In a classic experiment with pentane on a clean copper plate, the heat flux peaked near three hundred kilowatts per square metre. The plate was only some thirteen to twenty degrees above the boiling point. At about fifty degrees above, it carried eleven to thirteen. || The metal was hotter, and the heat had fallen more than twentyfold!
+HOST[1.1]: That's not a slope. That's a cliff! But why would cleaning push you over it?
+ENGINEER: Because the temperature difference between the steam and the liquid is a budget. Part of it is spent crossing the condensate film, the metal, and the fouling. Only what's left reaches the boiling surface. || Fouling spends a lot of that budget. So a dirty reboiler can stand much hotter steam. Clean the tubes, and that protection goes.
+HOST[1.08]: So the dirt was protecting it?
+ENGINEER: In a way, yes. In our example, the fouled tubes could stand seventy-seven degrees of difference. The clean tubes can stand forty-one. And the old steam setting gives fifty-four. || Fine for dirty tubes. Over the peak for clean ones.
+HOST[1.06]: So just turn the steam back down to forty-one.
+ENGINEER: Not enough! Once the blanket forms, so little heat flows that the wall sits close to steam temperature. You have to cool it further, to about thirty-six degrees in this model, before the liquid touches metal again. The way back is different from the way in. Engineers call that hysteresis.
+HOST[1.08]: Give me some quick numbers I can carry in my head.
+ENGINEER: First, the temperature difference. With no data for your fluid, a published guide suggests staying below about twenty-five to thirty degrees, steam to process. Many sound reboilers run above that. So going over it means calculate, not condemn. || Second, heat flux. Donald Kern's old limit for organic liquids in natural circulation is about thirty-eight kilowatts per square metre. Use it for design.
+HOST[1.08]: Not for troubleshooting?
+ENGINEER: Never on a unit in trouble. A blanketed reboiler shows a low flux, so it would pass the test while it's failing! || Third, a bundle is not a single tube. Vapour from the lower tubes crowds out liquid higher up, so the bundle reaches its limit much earlier. || And fourth, pressure. The peak is highest at around twenty-five to thirty percent of the critical pressure. By eighty percent of critical, it's down to about a third of its best.
+HOST[1.06]: Now, what about the control system? Because I can see a controller making this worse.
+ENGINEER: It does! Boil-up falls, the column cools, and the temperature controller asks for more steam pressure. Past the peak, that doesn't help. So it asks for more. The valve ends up wide open, and the column is starving.
+HOST[1.1]: So the automation locks you in.
+ENGINEER: Unless you put a high limit on the steam pressure, calculated for clean tubes. || And watch where the valve sits. If you throttle the steam inlet, you lower the steam temperature in the tubes. If you throttle the condensate instead, you flood some of the tubes, but the rest still see steam at almost full header pressure. Flooding controls duty. It doesn't cap tube temperature.
+HOST[1.08]: Let's bust some myths. If the heat transfer coefficient drops, the exchanger is fouled. True?
+ENGINEER: Not always! In our example the coefficient fell to a quarter on the day the tubes were cleanest. A low coefficient says heat is blocked. It doesn't say by what.
+HOST[1.08]: Film boiling burns the tubes?
+ENGINEER: Depends on the heat source. Steam can't heat a tube above its own temperature, so mostly you lose duty. But an electric heater or a furnace keeps pushing in the same heat, whatever the wall does. There, the metal temperature soars. In nineteen thirty-four, Nukiyama's first heating wire melted!
+HOST[1.06]: And if a brand new bundle underperforms, is it film boiling?
+ENGINEER: Careful. In twenty fifteen, a plant replaced a thirty-eight-year-old propane and propylene reboiler with a near-identical one. The new one could condense only eleven and a half tonnes of steam an hour, against about fourteen and a half before. || They throttled the steam, and capacity fell. So it wasn't film boiling. Higher pressure steam fixed it. The leading theory, not proven, is that the old tubes were rougher, with more sites for bubbles.
+HOST[1.1]: So there, more steam was right. And in our case, more steam is wrong. How do I tell them apart?
+ENGINEER: Start with a subtraction. Steam temperature from the steam pressure, minus the boiling temperature. It takes a minute. || Then test by stepping the steam down. With fouling, or air, or backed-up condensate, the flow just keeps falling. With film boiling, it may dip a little at first. Then, at some point, less pressure gives you more steam. That turn is the proof.
+HOST[1.08]: Walk me through it. Second night of start-up, four bar, and the shift wants more.
+ENGINEER: Steam at four bar condenses at a hundred and forty-four degrees. The butane boils at eighty. That's sixty-four degrees, and clean tubes can stand about forty-one. So refuse the extra pressure! || Check the levels, vent the steam side, and warn the column operator. Then step down. At three bar, two and a half tonnes. Don't stop there. At two and a half bar, three point two. At two bar, four point seven.
+HOST[1.1]: Less pressure, more steam!
+ENGINEER: Then, near one and three-quarter bar, the tubes wet again and the flow leaps to about twelve. Keep going down to about one point four five, and it settles close to ten. Normal load, at half the old pressure. || Then cap the setpoint at one point six bar, and check that the condensate can still drain at that low pressure.
+HOST[1.06]: So what should people remember?
+ENGINEER: Boiling has a peak. The limit is a temperature difference, and it depends on how clean the tubes are. After cleaning, start with less steam. Test by stepping down, not up. And cap the steam pressure before start-up, not after.
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

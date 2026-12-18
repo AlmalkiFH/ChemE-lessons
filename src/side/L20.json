@@ -1,0 +1,112 @@
+{
+ "nom": [
+  [
+   "T_s",
+   "steam temperature",
+   "K"
+  ],
+  [
+   "T_b",
+   "boiling temperature of the process liquid",
+   "K"
+  ],
+  [
+   "q",
+   "heat flux",
+   "kW/m²"
+  ],
+  [
+   "R",
+   "heat-flow resistance of the condensate film, the metal and the fouling",
+   "m²·K/kW"
+  ],
+  [
+   "\\Delta T_w",
+   "how far the wall is above the boiling temperature",
+   "K"
+  ],
+  [
+   "\\Delta T_{\\max}",
+   "largest steam-to-process difference before the peak",
+   "K"
+  ],
+  [
+   "q_{\\max}",
+   "peak heat flux",
+   "kW/m²"
+  ],
+  [
+   "\\Delta T_{w,\\max}",
+   "wall excess temperature at the peak",
+   "K"
+  ]
+ ],
+ "gloss": [
+  [
+   "peak heat flux",
+   "The most heat that nucleate boiling can carry per square metre before vapour keeps the liquid off the surface."
+  ],
+  [
+   "transition boiling",
+   "An unstable regime between nucleate and film boiling in which liquid touches the hot surface only now and then."
+  ],
+  [
+   "hysteresis",
+   "Behaviour in which a system returns by a different path from the one it left by, so undoing the cause does not at once undo the effect."
+  ],
+  [
+   "thermosiphon",
+   "A reboiler that circulates its own liquid, because the boiling mixture in its tubes is lighter than the liquid feeding it."
+  ],
+  [
+   "stall",
+   "The condition in which steam-side pressure falls below the condensate header pressure and condensate can no longer drain."
+  ],
+  [
+   "overall coefficient",
+   "Heat flux divided by the total temperature difference across an exchanger."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "each one floats on its own vapour",
+   "topic": "Leidenfrost effect",
+   "why": "Shows drops riding on vapour, and why the layer survives far below the temperature that formed it.",
+   "title": "New method reveals minimum heat for levitating drops",
+   "source": "Emory University",
+   "url": "https://news.emory.edu/features/2021/09/new-method-reveals-minimum-heat-levitating-drops"
+  },
+  {
+   "anchor": "its columns break down, and liquid can no longer get in",
+   "topic": "Peak heat flux formula",
+   "why": "Derives the peak from vapour and liquid properties (section 9.3).",
+   "title": "A Heat Transfer Textbook, section 9.3",
+   "source": "Lienhard & Lienhard, MIT",
+   "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf#page=499"
+  },
+  {
+   "anchor": "Each takes a share of the temperature difference",
+   "topic": "Resistances in series",
+   "why": "Shows how film, wall and fouling resistances add up (sections 2.3 and 2.4).",
+   "title": "A Heat Transfer Textbook, sections 2.3–2.4",
+   "source": "Lienhard & Lienhard, MIT",
+   "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf#page=77"
+  },
+  {
+   "anchor": "crept up as the tubes fouled",
+   "topic": "Fouling",
+   "why": "Shows how deposits build and when cleaning pays.",
+   "title": "Lesson 06 — Heat-Exchanger Fouling and Cleaning",
+   "source": "ChE Mētis",
+   "url": "L06.html"
+  },
+  {
+   "anchor": "Kister calls this stall",
+   "topic": "Condensate drainage",
+   "why": "Covers steam traps, stall and water hammer on steam users.",
+   "title": "Lesson 11 — Steam Trap Losses",
+   "source": "ChE Mētis",
+   "url": "L11.html"
+  }
+ ]
+}
