@@ -1,0 +1,127 @@
+{
+ "nom": [
+  [
+   "\\sigma_p",
+   "stress from pressure (at a nozzle, raised by a local factor)",
+   "MPa"
+  ],
+  [
+   "P",
+   "pressure inside the vessel, gauge",
+   "MPa"
+  ],
+  [
+   "D",
+   "mean diameter of the shell",
+   "m"
+  ],
+  [
+   "t",
+   "wall thickness",
+   "m"
+  ],
+  [
+   "\\sigma_T",
+   "thermal stress",
+   "MPa"
+  ],
+  [
+   "E",
+   "elastic modulus of steel, about 200 000",
+   "MPa"
+  ],
+  [
+   "\\alpha",
+   "thermal expansion coefficient, about 0.000012",
+   "1/°C"
+  ],
+  [
+   "\\Delta T",
+   "temperature difference between the joined parts",
+   "°C"
+  ],
+  [
+   "\\sigma_r",
+   "residual stress left by welding",
+   "MPa"
+  ],
+  [
+   "a",
+   "depth of the crack",
+   "m"
+  ],
+  [
+   "K_c(T)",
+   "toughness of the steel at its metal temperature",
+   "MPa√m"
+  ]
+ ],
+ "gloss": [
+  [
+   "autorefrigeration",
+   "Cooling of a liquefied gas and its vessel caused by the liquid boiling as pressure falls."
+  ],
+  [
+   "residual stress",
+   "Stress locked into metal by welding or forming, present even when a vessel is empty."
+  ],
+  [
+   "minimum design metal temperature",
+   "The lowest metal temperature at which a vessel may carry its design pressure."
+  ],
+  [
+   "minimum allowable temperature",
+   "The lowest metal temperature permitted at a given pressure, from a fitness-for-service assessment."
+  ],
+  [
+   "tubesheet",
+   "The thick drilled plate that holds the ends of the tubes in a shell-and-tube exchanger."
+  ],
+  [
+   "flashing",
+   "Sudden partial boiling of a liquid when its pressure drops below its vapour pressure."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "Such a liquid sits at its boiling point",
+   "topic": "Vapour pressure and boiling",
+   "why": "Explains why lowering the pressure lowers the boiling point, with curves for common liquids.",
+   "title": "Chemistry 2e, section 10.3 Phase Transitions",
+   "source": "OpenStax",
+   "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+  },
+  {
+   "anchor": "Warm carbon steel is",
+   "topic": "Ductile–brittle transition",
+   "why": "Shows how the Charpy impact test reveals the temperature range in which steel loses its toughness.",
+   "title": "Ductile-brittle transition temperature",
+   "source": "DoITPoMS, University of Cambridge",
+   "url": "https://www.doitpoms.ac.uk/tlplib/mechanical_properties/ductile.php"
+  },
+  {
+   "anchor": "In a thin cylindrical shell",
+   "topic": "Hoop stress",
+   "why": "Derives the stress in a cylindrical shell from a simple force balance.",
+   "title": "Mechanics of Materials, section 2.2 Pressure Vessels",
+   "source": "Roylance, MIT, on LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/02%3A_Simple_Tensile_and_Shear_Structures/2.02%3A_Pressure_Vessels"
+  },
+  {
+   "anchor": "The second comes from uneven temperature",
+   "topic": "Thermal stress",
+   "why": "Works out the stress in a bar that is heated but not allowed to grow.",
+   "title": "University Physics Volume 2, section 1.3 Thermal Expansion",
+   "source": "OpenStax",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion"
+  },
+  {
+   "anchor": "The sharp tip of a crack concentrates stress",
+   "topic": "Fracture mechanics",
+   "why": "Develops the link between stress, crack size and toughness, with a pressure-vessel example.",
+   "title": "Mechanics of Materials, section 6.4 Introduction to Fracture Mechanics",
+   "source": "Roylance, MIT, on LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06%3A_Yield_and_Fracture/6.04%3A_Introduction_to_Fracture_Mechanics"
+  }
+ ]
+}

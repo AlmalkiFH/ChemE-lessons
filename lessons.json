@@ -386,5 +386,26 @@
    "seconds": 521
   },
   "teaser": "Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the…"
+ },
+ {
+  "number": 21,
+  "date": "2026-12-19",
+  "date_human": "19 Dec 2026",
+  "title": "Autorefrigeration and Brittle Fracture",
+  "subtitle": "It Survived the Cold: When a Chilled Vessel Breaks",
+  "dek": "Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a chilled vessel safely back.",
+  "kicker": "PROCESS SAFETY · MATERIALS · LESSON 21",
+  "read_min": 15,
+  "tags": [
+   "Process safety",
+   "Materials & corrosion",
+   "Thermodynamics"
+  ],
+  "audio": {
+   "file": "audio/L21.mp3",
+   "bytes": 3350738,
+   "seconds": 558
+  },
+  "teaser": "Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a…"
  }
 ]

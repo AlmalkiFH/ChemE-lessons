@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 21 — Autorefrigeration and Brittle Fracture</title>
+<meta name="description" content="Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a chilled vessel safely back.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 21 — Autorefrigeration and Brittle Fracture"><meta property="og:description" content="Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a chilled vessel safely back."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L21.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="21">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L21</span><span class="tb-sec" id="tb-sec">Autorefrigeration and Brittle Fracture</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XXI</p>
+<p class="area">Process Safety</p>
+<h1>Autorefrigeration and Brittle Fracture</h1>
+<p class="dek-sub">It Survived the Cold: When a Chilled Vessel Breaks</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A vessel holding liquefied gas can chill itself far below freezing just by losing pressure, and ordinary steel at that temperature can crack like glass. This lesson explains where the cold comes from, why a vessel can survive the chill and still break later, and how to judge when a chilled vessel may be pressurised, warmed or put back to work.</p>
+<p class="facts">Published 19 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 26 sources consulted</a> · <a href="#references">10 cited sources</a> · 5 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="558" aria-valuenow="0" aria-valuetext="0:00 of 9:18"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:18</span></div></div><audio id="ep" preload="none" src="../audio/L21.mp3?v=27cf6538"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#operating-envelope">§ 5 Operating Envelope</a></li><li><a href="#case-history">§ 6 Case History</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#operating-envelope">Operating Envelope</a></li><li><a href="#case-history">Case History</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><aside class="gloss"><b>autorefrigeration</b> Cooling of a liquefied gas and its vessel caused by the liquid boiling as pressure falls.</aside><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions" rel="noopener noreferrer" target="_blank" title="Chemistry 2e, section 10.3 Phase Transitions. Explains why lowering the pressure lowers the boiling point, with curves for common liquids.">Vapour pressure and boiling</a><span class="b-src">OpenStax</span></aside><p class="opening">Propane, ammonia and similar products are stored as liquids by keeping them under pressure. Such a liquid sits at its boiling point. Let some pressure go and it boils. Boiling needs heat, and the nearest supply is the liquid itself, so the liquid turns cold and chills the steel around it. This is <strong>autorefrigeration</strong>.</p><p>You can feel it with a can of compressed-gas duster. Spray for half a minute and the can goes cold in your hand. Nothing outside cooled it. The liquid inside paid for its own boiling.</p><aside class="brush"><b>Sharpen</b><a href="https://www.doitpoms.ac.uk/tlplib/mechanical_properties/ductile.php" rel="noopener noreferrer" target="_blank" title="Ductile-brittle transition temperature. Shows how the Charpy impact test reveals the temperature range in which steel loses its toughness.">Ductile–brittle transition</a><span class="b-src">DoITPoMS, University of Cambridge</span></aside><p>The second half of the story is in the steel. Warm carbon steel is <strong>ductile</strong>: overload it and it stretches before it tears. Cold carbon steel can be <strong>brittle</strong>: a crack runs through it in an instant, with almost no stretching and no warning. The property that changes is <strong>toughness</strong>, the steel's resistance to a crack running. It falls gradually over a range of temperature, not at a single point.</p><p>Every welded vessel has some small flaws, and most do no harm for decades. Three things must meet before one becomes a <strong>brittle fracture</strong>: a crack-like flaw, steel cold enough to have lost its toughness, and enough stress to drive the crack.</p><p>So the chain to follow is: pressure falls, liquid boils, steel chills, toughness drops, and then stress decides. This lesson shows how to see where a vessel stands on that chain, and what to do next.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>On 25 September 1998, at the Longford gas plant in Victoria, Australia, pumps that supplied hot oil to a steel heat exchanger called GP905 stopped at 08:19. GP905 normally ran near 100 °C. Cold process liquid kept flowing through it, and by 09:30, later simulation showed, it had fallen to about −48 °C. Ice formed on its outside [<a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-2">2</a>].</p><p>It stayed at that temperature, and under pressure, for almost three hours. It did not break.</p><p>Shortly after 12:15 the crew got a pump running and warm oil began to reach the exchanger. This was the cure: heat, at last. At about 12:25 GP905 broke open [<a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-2">2</a>].</p><p>Why would a vessel survive three hours of deep cold, and fail within minutes of being warmed?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p>Start with the temperature. While a pure liquid and its vapour share a vessel, with no other gas present, pressure and temperature are tied together. Propane at 40 °C sits at 12.7 barg. Vent it to atmospheric pressure and it ends at −42 °C [<a class="cite" href="#ref-6">6</a>, <a class="cite" href="#ref-9">9</a>]. Neither the size of the vessel nor the speed of venting changes that end point, as long as some liquid is left. Each liquefied gas has its own (values via Cranium, a physical-property database) [<a class="cite" href="#ref-8">8</a>, <a class="cite" href="#ref-9">9</a>]:</p><div class="table-wrap"><table class="data"><tr><th><strong>Liquid</strong></th><th><strong>Temperature when boiling at atmospheric pressure</strong></th></tr><tr><td>Butane</td><td>−0.5 °C</td></tr><tr><td>Ammonia</td><td>−33 °C</td></tr><tr><td>Propane</td><td>−42 °C</td></tr><tr><td>Propylene</td><td>−48 °C</td></tr><tr><td>Ethane</td><td>−89 °C</td></tr><tr><td>Ethylene</td><td>−104 °C</td></tr></table></div><p>It takes less boiling than you might expect. Boiling off 1 % of a propane pool cools the rest by about 1 °C when warm and nearly 2 °C when cold [<a class="cite" href="#ref-7">7</a>, <a class="cite" href="#ref-8">8</a>].</p><aside class="brush"><b>Sharpen</b><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/02%3A_Simple_Tensile_and_Shear_Structures/2.02%3A_Pressure_Vessels" rel="noopener noreferrer" target="_blank" title="Mechanics of Materials, section 2.2 Pressure Vessels. Derives the stress in a cylindrical shell from a simple force balance.">Hoop stress</a><span class="b-src">Roylance, MIT, on LibreTexts</span></aside><p>Now the stress. Three kinds add together. The first comes from pressure. In a thin cylindrical shell it is:</p><aside class="gloss eqnote">Pressure Stress</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>P</mi><mtext> </mtext><mi>D</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma_p = \frac{P\,D}{2\,t}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">stress from pressure (at a nozzle, raised by a local factor)</span><span class="w-unit">, MPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">pressure inside the vessel, gauge</span><span class="w-unit">, MPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> = </span><span class="w-def">mean diameter of the shell</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> = </span><span class="w-def">wall thickness</span><span class="w-unit">, m</span>.</div></div></div><p>When a vessel chills itself, its pressure is falling, so this stress falls too. That is a built-in mercy, and it explains why many vessels get through the cold unharmed.</p><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion" rel="noopener noreferrer" target="_blank" title="University Physics Volume 2, section 1.3 Thermal Expansion. Works out the stress in a bar that is heated but not allowed to grow.">Thermal stress</a><span class="b-src">OpenStax</span></aside><p>The second comes from uneven temperature. Warm steel wants to grow. If colder steel beside it holds it back, both are stressed:</p><aside class="gloss eqnote">Thermal Stress</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>≈</mo><mi>E</mi><mtext> </mtext><mi>α</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\sigma_T \approx E\,\alpha\,\Delta T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6331em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">thermal stress</span><span class="w-unit">, MPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> = </span><span class="w-def">elastic modulus of steel, about 200 000</span><span class="w-unit">, MPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> = </span><span class="w-def">thermal expansion coefficient, about 0.000012</span><span class="w-unit">, 1/°C</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = </span><span class="w-def">temperature difference between the joined parts</span><span class="w-unit">, °C</span>.</div></div></div><p>For steel that is about 2.4 MPa for every degree of difference, when the metal is fully held. A 50 °C difference gives about 120 MPa, as much as many vessels carry from pressure. Pressure gauges do not show it.</p><aside class="gloss"><b>residual stress</b> Stress locked into metal by welding or forming, present even when a vessel is empty.</aside><p>The third is <strong>residual stress</strong>, locked in by welding as the hot metal shrank. It can approach the strength of the steel itself. Heating the whole vessel after fabrication, called post-weld heat treatment, removes most of it.</p><aside class="brush"><b>Sharpen</b><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06%3A_Yield_and_Fracture/6.04%3A_Introduction_to_Fracture_Mechanics" rel="noopener noreferrer" target="_blank" title="Mechanics of Materials, section 6.4 Introduction to Fracture Mechanics. Develops the link between stress, crack size and toughness, with a pressure-vessel example.">Fracture mechanics</a><span class="b-src">Roylance, MIT, on LibreTexts</span></aside><p>Finally the crack. The sharp tip of a crack concentrates stress, so what matters is the stress and the crack size together. For a shallow surface crack, in steel that is not yielding, the crack runs when this combination reaches the toughness of the steel at its temperature:</p><aside class="gloss eqnote">Crack Condition</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.12</mn><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>σ</mi><mi>p</mi></msub><mo>+</mo><msub><mi>σ</mi><mi>T</mi></msub><mo>+</mo><msub><mi>σ</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msqrt><mrow><mi>π</mi><mi>a</mi></mrow></msqrt><mtext>  </mtext><mo>≥</mo><mtext>  </mtext><msub><mi>K</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.12\,(\sigma_p + \sigma_T + \sigma_r)\,\sqrt{\pi a} \;\ge\; K_c(T)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord">1.12</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0992em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal">a</span></span></span><span style="top:-2.8092em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg height="1.08em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 1080" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1908em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_r</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">residual stress left by welding</span><span class="w-unit">, MPa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> = </span><span class="w-def">depth of the crack</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K_c(T)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span> = </span><span class="w-def">toughness of the steel at its metal temperature</span><span class="w-unit">, MPa√m</span>.</div></div></div><p>The left side is the push on the crack. The right side is the resistance, and it depends on temperature. Figure 1 draws both for a 10 mm deep crack at a nozzle weld.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Chart: steel toughness falls with temperature and meets the push on a crack near −19 °C" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.915703 281.520898" width="511.915703pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-19T03:08:00.011669</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L21f0-figure_1">
+<g id="L21f0-patch_1">
+<path d="M 0 281.520898 
+L 511.915703 281.520898 
+L 511.915703 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f0-axes_1">
+<g id="L21f0-patch_2">
+<path d="M 51.772148 239.88 
+L 503.275703 239.88 
+L 503.275703 8.64 
+L 51.772148 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f0-matplotlib.axis_1">
+<g id="L21f0-xtick_1">
+<g id="L21f0-line2d_1">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 239.88 
+L 51.772148 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L21f0-md29b89e108" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.772148 254.857539)" x="51.772148" y="254.857539">−60</text>
+</g>
+</g>
+<g id="L21f0-xtick_2">
+<g id="L21f0-line2d_3">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 137.772826 239.88 
+L 137.772826 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="137.772826" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 137.772826 254.857539)" x="137.772826" y="254.857539">−40</text>
+</g>
+</g>
+<g id="L21f0-xtick_3">
+<g id="L21f0-line2d_5">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 223.773503 239.88 
+L 223.773503 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="223.773503" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 223.773503 254.857539)" x="223.773503" y="254.857539">−20</text>
+</g>
+</g>
+<g id="L21f0-xtick_4">
+<g id="L21f0-line2d_7">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 309.77418 239.88 
+L 309.77418 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="309.77418" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 309.77418 254.857539)" x="309.77418" y="254.857539">0</text>
+</g>
+</g>
+<g id="L21f0-xtick_5">
+<g id="L21f0-line2d_9">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 395.774857 239.88 
+L 395.774857 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="395.774857" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 395.774857 254.857539)" x="395.774857" y="254.857539">20</text>
+</g>
+</g>
+<g id="L21f0-xtick_6">
+<g id="L21f0-line2d_11">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 481.775534 239.88 
+L 481.775534 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="481.775534" xlink:href="#L21f0-md29b89e108" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 481.775534 254.857539)" x="481.775534" y="254.857539">40</text>
+</g>
+</g>
+<g id="L21f0-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.523926 270.118203)" x="277.523926" y="270.118203">Metal temperature, °C</text>
+</g>
+</g>
+<g id="L21f0-matplotlib.axis_2">
+<g id="L21f0-ytick_1">
+<g id="L21f0-line2d_13">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 239.88 
+L 503.275703 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L21f0-m1c3cfd1c8c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="239.88"></use>
+</g>
+</g>
+<g id="L21f0-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 243.86877)" x="44.772148" y="243.86877">0</text>
+</g>
+</g>
+<g id="L21f0-ytick_2">
+<g id="L21f0-line2d_15">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 198.587143 
+L 503.275703 198.587143 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="198.587143"></use>
+</g>
+</g>
+<g id="L21f0-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 202.575912)" x="44.772148" y="202.575912">20</text>
+</g>
+</g>
+<g id="L21f0-ytick_3">
+<g id="L21f0-line2d_17">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 157.294286 
+L 503.275703 157.294286 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="157.294286"></use>
+</g>
+</g>
+<g id="L21f0-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 161.283055)" x="44.772148" y="161.283055">40</text>
+</g>
+</g>
+<g id="L21f0-ytick_4">
+<g id="L21f0-line2d_19">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 116.001429 
+L 503.275703 116.001429 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="116.001429"></use>
+</g>
+</g>
+<g id="L21f0-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 119.990198)" x="44.772148" y="119.990198">60</text>
+</g>
+</g>
+<g id="L21f0-ytick_5">
+<g id="L21f0-line2d_21">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 74.708571 
+L 503.275703 74.708571 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="74.708571"></use>
+</g>
+</g>
+<g id="L21f0-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 78.697341)" x="44.772148" y="78.697341">80</text>
+</g>
+</g>
+<g id="L21f0-ytick_6">
+<g id="L21f0-line2d_23">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 33.415714 
+L 503.275703 33.415714 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.772148" xlink:href="#L21f0-m1c3cfd1c8c" y="33.415714"></use>
+</g>
+</g>
+<g id="L21f0-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.772148 37.404484)" x="44.772148" y="37.404484">100</text>
+</g>
+</g>
+<g id="L21f0-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.967578 124.26)" x="17.967578" y="124.26">MPa√m</text>
+</g>
+</g>
+<g id="L21f0-patch_3">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 239.88 
+L 226.92246 239.88 
+L 226.92246 8.64 
+L 51.772148 8.64 
+z
+" style="fill: #b03a2e; opacity: 0.07"></path>
+</g>
+<g id="L21f0-line2d_25">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 164.584711 
+L 72.912783 162.306632 
+L 94.053418 159.805499 
+L 113.684007 157.264236 
+L 133.314596 154.492704 
+L 151.43514 151.711972 
+L 169.555684 148.699439 
+L 186.166183 145.717846 
+L 202.776682 142.509189 
+L 217.877135 139.380664 
+L 232.977588 136.036274 
+L 248.078042 132.461126 
+L 263.178495 128.639297 
+L 276.768903 124.974695 
+L 290.359311 121.083292 
+L 303.949719 116.951051 
+L 317.540127 112.563066 
+L 329.62049 108.435163 
+L 341.700852 104.080934 
+L 353.781215 99.487971 
+L 365.861578 94.643183 
+L 377.94194 89.532765 
+L 388.512258 84.831818 
+L 399.082575 79.906103 
+L 409.652892 74.744871 
+L 420.22321 69.336863 
+L 430.793527 63.670278 
+L 441.363844 57.732753 
+L 451.934162 51.511334 
+L 462.504479 44.992447 
+L 471.564751 39.157306 
+L 480.625023 33.083825 
+L 489.685295 26.76227 
+L 498.745567 20.182506 
+L 503.275703 16.792517 
+L 503.275703 16.792517 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-line2d_26">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 137.404196 
+L 503.275703 137.404196 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L21f0-line2d_27">
+<path clip-path="url(#L21f0-p1d42db3fd8)" d="M 51.772148 219.386889 
+L 503.275703 219.386889 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2.2"></path>
+</g>
+<g id="L21f0-patch_4">
+<path d="M 51.772148 239.88 
+L 51.772148 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-patch_5">
+<path d="M 51.772148 239.88 
+L 503.275703 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f0-text_15">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(246.489341 26.406635)">Toughness of the steel</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(266.877154 39.609643)">(what it can resist)</text>
+</g>
+<g id="L21f0-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 503.275703 150.824375)" x="503.275703" y="150.824375">Crack at normal pressure</text>
+</g>
+<g id="L21f0-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #d9822b" transform="rotate(-0 503.275703 214.225281)" x="503.275703" y="214.225281">Same crack, pressure off</text>
+</g>
+<g id="L21f0-text_18">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(60.372216 26.357927)">Fracture possible</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(60.372216 39.560935)">at normal pressure</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L21f0-p1d42db3fd8">
+<rect height="231.24" width="451.503555" x="51.772148" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—Push on a 10 mm deep crack at a nozzle weld (dashed) against the toughness of the steel (solid). Stress at the weld is 250 MPa under pressure and 50 MPa without it. Illustrative: the toughness is the 5 % lower bound of a published curve [ 5 ], for an older carbon steel with an assumed reference temperature of +2 °C. Real steels scatter widely.</figcaption></figure><p>How big is the effect? Between 40 °C and −42 °C the toughness in this example falls by a factor of 2.5. The crack a steel can tolerate goes with the square of toughness, so it shrinks about sixfold. Cold alone moves the vessel to the left of the figure. It takes stress to finish the job.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><p>Take a propane drum, V-301. It is illustrative, with round numbers.</p><div class="table-wrap"><table class="data"><tr><th><strong>Basis &amp; Assumptions</strong></th><th><strong>Value</strong></th></tr><tr><td>Size</td><td>2.5 m diameter, 8 m long, 20 mm wall, about 12 t of steel</td></tr><tr><td>Design pressure</td><td>17.5 barg</td></tr><tr><td>Normal condition</td><td>40 °C, 12.7 barg, 10 t of liquid propane</td></tr><tr><td>Fabrication</td><td>Welds heat-treated; residual stress taken as 50 MPa</td></tr><tr><td>Stress at the nozzle weld</td><td>2.5 times the shell stress, plus residual</td></tr><tr><td>Thermal stress</td><td>None: the leak is slow</td></tr><tr><td>Event</td><td>A valve to flare leaks overnight until the drum is at atmospheric pressure</td></tr></table></div><p><strong>How cold, and how much boils?</strong> Figure 2 follows the liquid, assuming all the steel cools with it and no heat comes in from outside. Nearly half the pressure, down to 7 barg, is lost while the drum is still near 18 °C and looks harmless. The cold arrives late. By 1 barg the liquid is at −25 °C, and at atmospheric pressure it is at −42 °C. By then about 52 % of the propane has gone.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Chart: propane temperature falls from 40 to −42 °C as 52 % boils off" height="259.920898pt" role="img" version="1.1" viewbox="0 0 511.916445 259.920898" width="511.916445pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-19T03:08:00.129833</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L21f1-figure_1">
+<g id="L21f1-patch_1">
+<path d="M 0 259.920898 
+L 511.916445 259.920898 
+L 511.916445 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f1-axes_1">
+<g id="L21f1-patch_2">
+<path d="M 53.30082 218.28 
+L 496.59582 218.28 
+L 496.59582 8.64 
+L 53.30082 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f1-matplotlib.axis_1">
+<g id="L21f1-xtick_1">
+<g id="L21f1-line2d_1">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 59.544412 218.28 
+L 59.544412 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L21f1-m9cbf3bec4f" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="59.544412" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 59.544412 233.257539)" x="59.544412" y="233.257539">0</text>
+</g>
+</g>
+<g id="L21f1-xtick_2">
+<g id="L21f1-line2d_3">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 121.980327 218.28 
+L 121.980327 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="121.980327" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 121.980327 233.257539)" x="121.980327" y="233.257539">10</text>
+</g>
+</g>
+<g id="L21f1-xtick_3">
+<g id="L21f1-line2d_5">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 184.416243 218.28 
+L 184.416243 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="184.416243" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 184.416243 233.257539)" x="184.416243" y="233.257539">20</text>
+</g>
+</g>
+<g id="L21f1-xtick_4">
+<g id="L21f1-line2d_7">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 246.852158 218.28 
+L 246.852158 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="246.852158" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 246.852158 233.257539)" x="246.852158" y="233.257539">30</text>
+</g>
+</g>
+<g id="L21f1-xtick_5">
+<g id="L21f1-line2d_9">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 309.288074 218.28 
+L 309.288074 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="309.288074" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 309.288074 233.257539)" x="309.288074" y="233.257539">40</text>
+</g>
+</g>
+<g id="L21f1-xtick_6">
+<g id="L21f1-line2d_11">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 371.723989 218.28 
+L 371.723989 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="371.723989" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 371.723989 233.257539)" x="371.723989" y="233.257539">50</text>
+</g>
+</g>
+<g id="L21f1-xtick_7">
+<g id="L21f1-line2d_13">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 434.159905 218.28 
+L 434.159905 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="434.159905" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 434.159905 233.257539)" x="434.159905" y="233.257539">60</text>
+</g>
+</g>
+<g id="L21f1-xtick_8">
+<g id="L21f1-line2d_15">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 496.59582 218.28 
+L 496.59582 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.59582" xlink:href="#L21f1-m9cbf3bec4f" y="218.28"></use>
+</g>
+</g>
+<g id="L21f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.59582 233.257539)" x="496.59582" y="233.257539">70</text>
+</g>
+</g>
+<g id="L21f1-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 274.94832 248.518203)" x="274.94832" y="248.518203">Propane boiled off, % of the starting liquid</text>
+</g>
+</g>
+<g id="L21f1-matplotlib.axis_2">
+<g id="L21f1-ytick_1">
+<g id="L21f1-line2d_17">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 53.30082 196.888163 
+L 496.59582 196.888163 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L21f1-md3f7975d33" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L21f1-md3f7975d33" y="196.888163"></use>
+</g>
+</g>
+<g id="L21f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 200.876933)" x="46.30082" y="200.876933">−40</text>
+</g>
+</g>
+<g id="L21f1-ytick_2">
+<g id="L21f1-line2d_19">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 53.30082 154.10449 
+L 496.59582 154.10449 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L21f1-md3f7975d33" y="154.10449"></use>
+</g>
+</g>
+<g id="L21f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 158.093259)" x="46.30082" y="158.093259">−20</text>
+</g>
+</g>
+<g id="L21f1-ytick_3">
+<g id="L21f1-line2d_21">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 53.30082 111.320816 
+L 496.59582 111.320816 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L21f1-md3f7975d33" y="111.320816"></use>
+</g>
+</g>
+<g id="L21f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 115.309586)" x="46.30082" y="115.309586">0</text>
+</g>
+</g>
+<g id="L21f1-ytick_4">
+<g id="L21f1-line2d_23">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 53.30082 68.537143 
+L 496.59582 68.537143 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L21f1-md3f7975d33" y="68.537143"></use>
+</g>
+</g>
+<g id="L21f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 72.525912)" x="46.30082" y="72.525912">20</text>
+</g>
+</g>
+<g id="L21f1-ytick_5">
+<g id="L21f1-line2d_25">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 53.30082 25.753469 
+L 496.59582 25.753469 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="53.30082" xlink:href="#L21f1-md3f7975d33" y="25.753469"></use>
+</g>
+</g>
+<g id="L21f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 46.30082 29.742239)" x="46.30082" y="29.742239">40</text>
+</g>
+</g>
+<g id="L21f1-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 113.46)" x="17.378203" y="113.46">Liquid temperature, °C</text>
+</g>
+</g>
+<g id="L21f1-line2d_27">
+<path clip-path="url(#L21f1-pd505caf02d)" d="M 59.544412 25.753469 
+L 75.758034 30.84355 
+L 91.502402 36.021391 
+L 106.79756 41.286991 
+L 121.41392 46.552592 
+L 135.619767 51.905952 
+L 149.430399 57.347073 
+L 163.091486 62.963714 
+L 176.386501 68.668114 
+L 189.332048 74.460275 
+L 202.511986 80.603476 
+L 215.545231 86.922197 
+L 228.248273 93.328677 
+L 240.633899 99.822918 
+L 252.539056 106.317159 
+L 264.310747 112.98692 
+L 275.7921 119.74444 
+L 287.13462 126.677481 
+L 298.194346 133.698282 
+L 308.977263 140.806843 
+L 319.619942 148.090924 
+L 329.995335 155.462764 
+L 340.10975 162.922365 
+L 350.086131 170.557486 
+L 359.811108 178.280367 
+L 369.291419 186.091008 
+L 378.637691 194.077169 
+L 386.773934 201.27349 
+L 386.773934 201.27349 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-line2d_28">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L21f1-m62ac1a842a" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L21f1-pd505caf02d)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="184.101371" xlink:href="#L21f1-m62ac1a842a" y="72.090755"></use>
+</g>
+</g>
+<g id="L21f1-line2d_29">
+<g clip-path="url(#L21f1-pd505caf02d)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="281.157892" xlink:href="#L21f1-m62ac1a842a" y="122.991561"></use>
+</g>
+</g>
+<g id="L21f1-line2d_30">
+<g clip-path="url(#L21f1-pd505caf02d)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="343.822238" xlink:href="#L21f1-m62ac1a842a" y="165.730686"></use>
+</g>
+</g>
+<g id="L21f1-line2d_31">
+<g clip-path="url(#L21f1-pd505caf02d)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="386.773934" xlink:href="#L21f1-m62ac1a842a" y="201.27349"></use>
+</g>
+</g>
+<g id="L21f1-line2d_32">
+<g clip-path="url(#L21f1-pd505caf02d)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="59.544412" xlink:href="#L21f1-m62ac1a842a" y="25.753469"></use>
+</g>
+</g>
+<g id="L21f1-patch_3">
+<path d="M 53.30082 218.28 
+L 53.30082 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-patch_4">
+<path d="M 53.30082 218.28 
+L 496.59582 218.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f1-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 192.101371 67.090755)" x="192.101371" y="67.090755">7 barg</text>
+</g>
+<g id="L21f1-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 289.157892 117.991561)" x="289.157892" y="117.991561">3 barg</text>
+</g>
+<g id="L21f1-text_18">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 351.822238 160.730686)" x="351.822238" y="160.730686">1 barg</text>
+</g>
+<g id="L21f1-text_19">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 394.773934 196.27349)" x="394.773934" y="196.27349">0 barg</text>
+</g>
+<g id="L21f1-text_20">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 68.544412 25.753469)" x="68.544412" y="25.753469">12.7 barg</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L21f1-pd505caf02d">
+<rect height="209.64" width="443.295" x="53.30082" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Temperature of the liquid in V-301 as propane boils off. Labels show the pressure at each point. Calculated from propane properties [ 6 , 7 , 8 ]; the heat capacity above −43 °C is estimated.</figcaption></figure><p><strong>How big a crack can it stand?</strong> At 12.7 barg the shell stress is 80 MPa, so the nozzle weld sees about 250 MPa in all.</p><div class="table-wrap"><table class="data"><tr><th><strong>Condition</strong></th><th><strong>Stress at weld</strong></th><th><strong>Crack depth that would run</strong></th></tr><tr><td>Warm, normal pressure (40 °C)</td><td>250 MPa</td><td>Deeper than the wall</td></tr><tr><td>Cold, no pressure (−42 °C)</td><td>50 MPa</td><td>Deeper than the wall</td></tr><tr><td>Cold, normal pressure (−42 °C)</td><td>250 MPa</td><td>7 mm, a third of the wall</td></tr><tr><td>Cold, no pressure, welds never heat-treated</td><td>about 250 MPa</td><td>7 mm</td></tr></table></div><aside class="box result"><div class="box-label">Result</div><p>With heat-treated welds, V-301 tolerates being warm and loaded, and it tolerates being cold and unloaded. Cold and loaded, a 7 mm crack could run. The danger is in the overlap.</p></aside><p>The depths come from a simplified formula, so read them as a sense of scale and not as an inspection limit.</p><p>The last row matters. Design codes generally let carbon steel this thin go without heat treatment <a class="cite" href="#ref-10">10</a>, so many drums never had it. Residual stress can then do the work of pressure. The figure of 250 MPa is a cautious upper value, but it shows why an untreated vessel deserves more care even when empty. Find out which kind you have.</p><h2 id="operating-envelope"><span class="secno">§ 5</span><span class="sectitle">Operating Envelope</span></h2><aside class="gloss"><b>minimum design metal temperature</b> The lowest metal temperature at which a vessel may carry its design pressure.</aside><aside class="gloss"><b>minimum allowable temperature</b> The lowest metal temperature permitted at a given pressure, from a fitness-for-service assessment.</aside><p>A vessel therefore has no single safe pressure. It has a highest safe pressure for each metal temperature. Design codes give the nameplate version as the <strong>minimum design metal temperature</strong> (MDMT), the lowest metal temperature allowed at the design pressure. For vessels in service, the fitness-for-service standard API 579 works out a <strong>minimum allowable temperature</strong> (MAT) at each pressure, which gives a curve <a class="cite" href="#ref-3">3</a>.</p><p>One of its methods starts from the pressure test. A vessel that held a high test pressure at a known temperature has shown it can hold a lower pressure when colder, provided it has not been cracked or repaired since. Suppose V-301 was tested at 26.3 barg and 20 °C. The method, as published in guidance from the UK safety regulator (HSE) <a class="cite" href="#ref-3">3</a>, gives the table below. HSE warns that this method is impractical for most vessels, and that simple methods can be unsafe where cracks are known, so treat it as an illustration of the shape.</p><div class="table-wrap"><table class="data"><tr><th><strong>Pressure in V-301</strong></th><th><strong>Lowest metal temperature</strong></th></tr><tr><td>17.5 barg (design)</td><td>+1 °C</td></tr><tr><td>12.7 barg (normal)</td><td>−12 °C</td></tr><tr><td>10 barg</td><td>−21 °C</td></tr><tr><td>8 barg</td><td>−30 °C</td></tr><tr><td>6.6 barg or less (a quarter of test pressure)</td><td>−90 °C</td></tr></table></div><figure><div class="plate" tabindex="0">
+<svg aria-label="Chart: allowed pressure against metal temperature, with the propane curve below it" height="317.520898pt" role="img" version="1.1" viewbox="0 0 511.91668 317.520898" width="511.91668pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-19T03:08:00.220931</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L21f2-figure_1">
+<g id="L21f2-patch_1">
+<path d="M 0 317.520898 
+L 511.91668 317.520898 
+L 511.91668 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f2-axes_1">
+<g id="L21f2-patch_2">
+<path d="M 54.519805 275.88 
+L 503.27668 275.88 
+L 503.27668 12.62877 
+L 54.519805 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L21f2-matplotlib.axis_1">
+<g id="L21f2-xtick_1">
+<g id="L21f2-line2d_1">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 118.62793 275.88 
+L 118.62793 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L21f2-mfabfa63ec4" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="118.62793" xlink:href="#L21f2-mfabfa63ec4" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 118.62793 290.857539)" x="118.62793" y="290.857539">−40</text>
+</g>
+</g>
+<g id="L21f2-xtick_2">
+<g id="L21f2-line2d_3">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 204.10543 275.88 
+L 204.10543 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="204.10543" xlink:href="#L21f2-mfabfa63ec4" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 204.10543 290.857539)" x="204.10543" y="290.857539">−20</text>
+</g>
+</g>
+<g id="L21f2-xtick_3">
+<g id="L21f2-line2d_5">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 289.58293 275.88 
+L 289.58293 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="289.58293" xlink:href="#L21f2-mfabfa63ec4" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 289.58293 290.857539)" x="289.58293" y="290.857539">0</text>
+</g>
+</g>
+<g id="L21f2-xtick_4">
+<g id="L21f2-line2d_7">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 375.06043 275.88 
+L 375.06043 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="375.06043" xlink:href="#L21f2-mfabfa63ec4" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 375.06043 290.857539)" x="375.06043" y="290.857539">20</text>
+</g>
+</g>
+<g id="L21f2-xtick_5">
+<g id="L21f2-line2d_9">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 460.53793 275.88 
+L 460.53793 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="460.53793" xlink:href="#L21f2-mfabfa63ec4" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 460.53793 290.857539)" x="460.53793" y="290.857539">40</text>
+</g>
+</g>
+<g id="L21f2-text_6">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 278.898242 306.118203)" x="278.898242" y="306.118203">Metal temperature, °C</text>
+</g>
+</g>
+<g id="L21f2-matplotlib.axis_2">
+<g id="L21f2-ytick_1">
+<g id="L21f2-line2d_11">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 275.88 
+L 503.27668 275.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L21f2-m613848fdf9" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="275.88"></use>
+</g>
+</g>
+<g id="L21f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 279.86877)" x="47.519805" y="279.86877">0.0</text>
+</g>
+</g>
+<g id="L21f2-ytick_2">
+<g id="L21f2-line2d_13">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 242.973596 
+L 503.27668 242.973596 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="242.973596"></use>
+</g>
+</g>
+<g id="L21f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 246.962366)" x="47.519805" y="246.962366">2.5</text>
+</g>
+</g>
+<g id="L21f2-ytick_3">
+<g id="L21f2-line2d_15">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 210.067192 
+L 503.27668 210.067192 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="210.067192"></use>
+</g>
+</g>
+<g id="L21f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 214.055962)" x="47.519805" y="214.055962">5.0</text>
+</g>
+</g>
+<g id="L21f2-ytick_4">
+<g id="L21f2-line2d_17">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 177.160789 
+L 503.27668 177.160789 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="177.160789"></use>
+</g>
+</g>
+<g id="L21f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 181.149558)" x="47.519805" y="181.149558">7.5</text>
+</g>
+</g>
+<g id="L21f2-ytick_5">
+<g id="L21f2-line2d_19">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 144.254385 
+L 503.27668 144.254385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="144.254385"></use>
+</g>
+</g>
+<g id="L21f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 148.243154)" x="47.519805" y="148.243154">10.0</text>
+</g>
+</g>
+<g id="L21f2-ytick_6">
+<g id="L21f2-line2d_21">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 111.347981 
+L 503.27668 111.347981 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="111.347981"></use>
+</g>
+</g>
+<g id="L21f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 115.33675)" x="47.519805" y="115.33675">12.5</text>
+</g>
+</g>
+<g id="L21f2-ytick_7">
+<g id="L21f2-line2d_23">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 78.441577 
+L 503.27668 78.441577 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="78.441577"></use>
+</g>
+</g>
+<g id="L21f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 82.430347)" x="47.519805" y="82.430347">15.0</text>
+</g>
+</g>
+<g id="L21f2-ytick_8">
+<g id="L21f2-line2d_25">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 45.535173 
+L 503.27668 45.535173 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="45.535173"></use>
+</g>
+</g>
+<g id="L21f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 49.523943)" x="47.519805" y="49.523943">17.5</text>
+</g>
+</g>
+<g id="L21f2-ytick_9">
+<g id="L21f2-line2d_27">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 54.519805 12.62877 
+L 503.27668 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="54.519805" xlink:href="#L21f2-m613848fdf9" y="12.62877"></use>
+</g>
+</g>
+<g id="L21f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 47.519805 16.617539)" x="47.519805" y="16.617539">20.0</text>
+</g>
+</g>
+<g id="L21f2-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 144.254385)" x="17.378203" y="144.254385">Pressure, barg</text>
+</g>
+</g>
+<g id="L21f2-FillBetweenPolyCollection_1">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 33.15043 -0.533792 
+L 33.15043 189.336158 
+L 125.969675 189.336158 
+L 125.969675 189.336158 
+L 127.590644 188.61354 
+L 129.190294 187.890922 
+L 130.769155 187.168304 
+L 132.327738 186.445686 
+L 133.866539 185.723068 
+L 135.386038 185.00045 
+L 136.886699 184.277832 
+L 138.368972 183.555214 
+L 139.833292 182.832596 
+L 141.280083 182.109978 
+L 142.709755 181.38736 
+L 144.122703 180.664742 
+L 145.519315 179.942124 
+L 146.899962 179.219506 
+L 148.265008 178.496888 
+L 149.614805 177.77427 
+L 150.949694 177.051652 
+L 152.270007 176.329034 
+L 153.576067 175.606416 
+L 154.868186 174.883798 
+L 156.146667 174.16118 
+L 157.411808 173.438562 
+L 158.663894 172.715944 
+L 159.903206 171.993326 
+L 161.130013 171.270708 
+L 162.344582 170.54809 
+L 163.547167 169.825472 
+L 164.73802 169.102854 
+L 165.917383 168.380236 
+L 167.085493 167.657618 
+L 168.242581 166.935 
+L 169.38887 166.212382 
+L 170.52458 165.489764 
+L 171.649922 164.767146 
+L 172.765105 164.044528 
+L 173.87033 163.32191 
+L 174.965793 162.599291 
+L 176.051688 161.876673 
+L 177.128199 161.154055 
+L 178.195511 160.431437 
+L 179.253801 159.708819 
+L 180.303241 158.986201 
+L 181.344002 158.263583 
+L 182.376248 157.540965 
+L 183.400139 156.818347 
+L 184.415834 156.095729 
+L 185.423485 155.373111 
+L 186.423243 154.650493 
+L 187.415252 153.927875 
+L 188.399656 153.205257 
+L 189.376595 152.482639 
+L 190.346203 151.760021 
+L 191.308615 151.037403 
+L 192.263959 150.314785 
+L 193.212364 149.592167 
+L 194.153952 148.869549 
+L 195.088846 148.146931 
+L 196.017163 147.424313 
+L 196.939019 146.701695 
+L 197.854528 145.979077 
+L 198.7638 145.256459 
+L 199.666944 144.533841 
+L 200.564065 143.811223 
+L 201.455268 143.088605 
+L 202.340653 142.365987 
+L 203.22032 141.643369 
+L 204.094365 140.920751 
+L 204.962885 140.198133 
+L 205.825971 139.475515 
+L 206.683715 138.752897 
+L 207.536206 138.030279 
+L 208.383532 137.307661 
+L 209.225777 136.585043 
+L 210.063025 135.862425 
+L 210.895359 135.139807 
+L 211.722858 134.417189 
+L 212.545602 133.694571 
+L 213.363667 132.971953 
+L 214.177129 132.249335 
+L 214.986062 131.526717 
+L 215.790538 130.804099 
+L 216.590629 130.081481 
+L 217.386404 129.358863 
+L 218.177932 128.636245 
+L 218.965279 127.913627 
+L 219.748511 127.191009 
+L 220.527693 126.468391 
+L 221.302888 125.745773 
+L 222.074157 125.023155 
+L 222.841562 124.300537 
+L 223.605162 123.577919 
+L 224.365016 122.855301 
+L 225.121181 122.132683 
+L 225.873714 121.410065 
+L 226.622669 120.687447 
+L 227.368101 119.964829 
+L 228.110064 119.242211 
+L 228.848608 118.519593 
+L 229.583787 117.796975 
+L 230.31565 117.074357 
+L 231.044247 116.351739 
+L 231.769626 115.629121 
+L 232.491834 114.906503 
+L 233.21092 114.183885 
+L 233.926929 113.461267 
+L 234.639905 112.738649 
+L 235.349894 112.016031 
+L 236.056939 111.293413 
+L 236.761083 110.570795 
+L 237.462369 109.848177 
+L 238.160836 109.125559 
+L 238.856527 108.40294 
+L 239.549481 107.680322 
+L 240.239738 106.957704 
+L 240.927335 106.235086 
+L 241.612312 105.512468 
+L 242.294704 104.78985 
+L 242.97455 104.067232 
+L 243.651885 103.344614 
+L 244.326745 102.621996 
+L 244.999164 101.899378 
+L 245.669177 101.17676 
+L 246.336817 100.454142 
+L 247.002119 99.731524 
+L 247.665113 99.008906 
+L 248.325833 98.286288 
+L 248.984311 97.56367 
+L 249.640576 96.841052 
+L 250.294661 96.118434 
+L 250.946594 95.395816 
+L 251.596406 94.673198 
+L 252.244126 93.95058 
+L 252.889782 93.227962 
+L 253.533402 92.505344 
+L 254.175015 91.782726 
+L 254.814648 91.060108 
+L 255.452328 90.33749 
+L 256.08808 89.614872 
+L 256.721932 88.892254 
+L 257.353909 88.169636 
+L 257.984037 87.447018 
+L 258.61234 86.7244 
+L 259.238842 86.001782 
+L 259.863569 85.279164 
+L 260.486543 84.556546 
+L 261.107788 83.833928 
+L 261.727328 83.11131 
+L 262.345185 82.388692 
+L 262.961382 81.666074 
+L 263.575939 80.943456 
+L 264.188881 80.220838 
+L 264.800227 79.49822 
+L 265.409999 78.775602 
+L 266.018217 78.052984 
+L 266.624903 77.330366 
+L 267.230076 76.607748 
+L 267.833757 75.88513 
+L 268.435964 75.162512 
+L 269.036718 74.439894 
+L 269.636037 73.717276 
+L 270.23394 72.994658 
+L 270.830446 72.27204 
+L 271.425573 71.549422 
+L 272.019339 70.826804 
+L 272.611762 70.104186 
+L 273.202859 69.381568 
+L 273.792648 68.65895 
+L 274.381145 67.936332 
+L 274.968367 67.213714 
+L 275.554332 66.491096 
+L 276.139054 65.768478 
+L 276.722551 65.04586 
+L 277.304838 64.323242 
+L 277.885932 63.600624 
+L 278.465846 62.878006 
+L 279.044597 62.155388 
+L 279.6222 61.43277 
+L 280.198669 60.710152 
+L 280.77402 59.987534 
+L 281.348266 59.264916 
+L 281.921422 58.542298 
+L 282.493502 57.81968 
+L 283.06452 57.097062 
+L 283.634489 56.374444 
+L 284.203423 55.651826 
+L 284.771336 54.929208 
+L 285.33824 54.206589 
+L 285.904149 53.483971 
+L 286.469075 52.761353 
+L 287.033031 52.038735 
+L 287.59603 51.316117 
+L 288.158084 50.593499 
+L 288.719204 49.870881 
+L 289.279404 49.148263 
+L 289.838695 48.425645 
+L 290.397088 47.703027 
+L 290.954596 46.980409 
+L 291.511229 46.257791 
+L 292.066999 45.535173 
+L 546.01543 45.535173 
+L 546.01543 -0.533792 
+L 546.01543 -0.533792 
+L 292.066999 -0.533792 
+L 291.511229 -0.533792 
+L 290.954596 -0.533792 
+L 290.397088 -0.533792 
+L 289.838695 -0.533792 
+L 289.279404 -0.533792 
+L 288.719204 -0.533792 
+L 288.158084 -0.533792 
+L 287.59603 -0.533792 
+L 287.033031 -0.533792 
+L 286.469075 -0.533792 
+L 285.904149 -0.533792 
+L 285.33824 -0.533792 
+L 284.771336 -0.533792 
+L 284.203423 -0.533792 
+L 283.634489 -0.533792 
+L 283.06452 -0.533792 
+L 282.493502 -0.533792 
+L 281.921422 -0.533792 
+L 281.348266 -0.533792 
+L 280.77402 -0.533792 
+L 280.198669 -0.533792 
+L 279.6222 -0.533792 
+L 279.044597 -0.533792 
+L 278.465846 -0.533792 
+L 277.885932 -0.533792 
+L 277.304838 -0.533792 
+L 276.722551 -0.533792 
+L 276.139054 -0.533792 
+L 275.554332 -0.533792 
+L 274.968367 -0.533792 
+L 274.381145 -0.533792 
+L 273.792648 -0.533792 
+L 273.202859 -0.533792 
+L 272.611762 -0.533792 
+L 272.019339 -0.533792 
+L 271.425573 -0.533792 
+L 270.830446 -0.533792 
+L 270.23394 -0.533792 
+L 269.636037 -0.533792 
+L 269.036718 -0.533792 
+L 268.435964 -0.533792 
+L 267.833757 -0.533792 
+L 267.230076 -0.533792 
+L 266.624903 -0.533792 
+L 266.018217 -0.533792 
+L 265.409999 -0.533792 
+L 264.800227 -0.533792 
+L 264.188881 -0.533792 
+L 263.575939 -0.533792 
+L 262.961382 -0.533792 
+L 262.345185 -0.533792 
+L 261.727328 -0.533792 
+L 261.107788 -0.533792 
+L 260.486543 -0.533792 
+L 259.863569 -0.533792 
+L 259.238842 -0.533792 
+L 258.61234 -0.533792 
+L 257.984037 -0.533792 
+L 257.353909 -0.533792 
+L 256.721932 -0.533792 
+L 256.08808 -0.533792 
+L 255.452328 -0.533792 
+L 254.814648 -0.533792 
+L 254.175015 -0.533792 
+L 253.533402 -0.533792 
+L 252.889782 -0.533792 
+L 252.244126 -0.533792 
+L 251.596406 -0.533792 
+L 250.946594 -0.533792 
+L 250.294661 -0.533792 
+L 249.640576 -0.533792 
+L 248.984311 -0.533792 
+L 248.325833 -0.533792 
+L 247.665113 -0.533792 
+L 247.002119 -0.533792 
+L 246.336817 -0.533792 
+L 245.669177 -0.533792 
+L 244.999164 -0.533792 
+L 244.326745 -0.533792 
+L 243.651885 -0.533792 
+L 242.97455 -0.533792 
+L 242.294704 -0.533792 
+L 241.612312 -0.533792 
+L 240.927335 -0.533792 
+L 240.239738 -0.533792 
+L 239.549481 -0.533792 
+L 238.856527 -0.533792 
+L 238.160836 -0.533792 
+L 237.462369 -0.533792 
+L 236.761083 -0.533792 
+L 236.056939 -0.533792 
+L 235.349894 -0.533792 
+L 234.639905 -0.533792 
+L 233.926929 -0.533792 
+L 233.21092 -0.533792 
+L 232.491834 -0.533792 
+L 231.769626 -0.533792 
+L 231.044247 -0.533792 
+L 230.31565 -0.533792 
+L 229.583787 -0.533792 
+L 228.848608 -0.533792 
+L 228.110064 -0.533792 
+L 227.368101 -0.533792 
+L 226.622669 -0.533792 
+L 225.873714 -0.533792 
+L 225.121181 -0.533792 
+L 224.365016 -0.533792 
+L 223.605162 -0.533792 
+L 222.841562 -0.533792 
+L 222.074157 -0.533792 
+L 221.302888 -0.533792 
+L 220.527693 -0.533792 
+L 219.748511 -0.533792 
+L 218.965279 -0.533792 
+L 218.177932 -0.533792 
+L 217.386404 -0.533792 
+L 216.590629 -0.533792 
+L 215.790538 -0.533792 
+L 214.986062 -0.533792 
+L 214.177129 -0.533792 
+L 213.363667 -0.533792 
+L 212.545602 -0.533792 
+L 211.722858 -0.533792 
+L 210.895359 -0.533792 
+L 210.063025 -0.533792 
+L 209.225777 -0.533792 
+L 208.383532 -0.533792 
+L 207.536206 -0.533792 
+L 206.683715 -0.533792 
+L 205.825971 -0.533792 
+L 204.962885 -0.533792 
+L 204.094365 -0.533792 
+L 203.22032 -0.533792 
+L 202.340653 -0.533792 
+L 201.455268 -0.533792 
+L 200.564065 -0.533792 
+L 199.666944 -0.533792 
+L 198.7638 -0.533792 
+L 197.854528 -0.533792 
+L 196.939019 -0.533792 
+L 196.017163 -0.533792 
+L 195.088846 -0.533792 
+L 194.153952 -0.533792 
+L 193.212364 -0.533792 
+L 192.263959 -0.533792 
+L 191.308615 -0.533792 
+L 190.346203 -0.533792 
+L 189.376595 -0.533792 
+L 188.399656 -0.533792 
+L 187.415252 -0.533792 
+L 186.423243 -0.533792 
+L 185.423485 -0.533792 
+L 184.415834 -0.533792 
+L 183.400139 -0.533792 
+L 182.376248 -0.533792 
+L 181.344002 -0.533792 
+L 180.303241 -0.533792 
+L 179.253801 -0.533792 
+L 178.195511 -0.533792 
+L 177.128199 -0.533792 
+L 176.051688 -0.533792 
+L 174.965793 -0.533792 
+L 173.87033 -0.533792 
+L 172.765105 -0.533792 
+L 171.649922 -0.533792 
+L 170.52458 -0.533792 
+L 169.38887 -0.533792 
+L 168.242581 -0.533792 
+L 167.085493 -0.533792 
+L 165.917383 -0.533792 
+L 164.73802 -0.533792 
+L 163.547167 -0.533792 
+L 162.344582 -0.533792 
+L 161.130013 -0.533792 
+L 159.903206 -0.533792 
+L 158.663894 -0.533792 
+L 157.411808 -0.533792 
+L 156.146667 -0.533792 
+L 154.868186 -0.533792 
+L 153.576067 -0.533792 
+L 152.270007 -0.533792 
+L 150.949694 -0.533792 
+L 149.614805 -0.533792 
+L 148.265008 -0.533792 
+L 146.899962 -0.533792 
+L 145.519315 -0.533792 
+L 144.122703 -0.533792 
+L 142.709755 -0.533792 
+L 141.280083 -0.533792 
+L 139.833292 -0.533792 
+L 138.368972 -0.533792 
+L 136.886699 -0.533792 
+L 135.386038 -0.533792 
+L 133.866539 -0.533792 
+L 132.327738 -0.533792 
+L 130.769155 -0.533792 
+L 129.190294 -0.533792 
+L 127.590644 -0.533792 
+L 125.969675 -0.533792 
+L 125.969675 -0.533792 
+L 33.15043 -0.533792 
+z
+" style="fill: #b03a2e; fill-opacity: 0.07"></path>
+</g>
+<g id="L21f2-line2d_29">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 33.15043 189.336158 
+L 125.969675 189.336158 
+L 125.969675 189.336158 
+L 133.866539 185.723068 
+L 141.280083 182.109978 
+L 149.614805 177.77427 
+L 157.411808 173.438562 
+L 164.73802 169.102854 
+L 171.649922 164.767146 
+L 179.253801 159.708819 
+L 186.423243 154.650493 
+L 193.212364 149.592167 
+L 200.564065 143.811223 
+L 207.536206 138.030279 
+L 214.177129 132.249335 
+L 221.302888 125.745773 
+L 228.110064 119.242211 
+L 235.349894 112.016031 
+L 242.97455 104.067232 
+L 250.294661 96.118434 
+L 257.984037 87.447018 
+L 266.018217 78.052984 
+L 274.381145 67.936332 
+L 283.634489 56.374444 
+L 292.066999 45.535173 
+L 512.91668 45.535173 
+L 512.91668 45.535173 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_30">
+<path clip-path="url(#L21f2-pf3ae19c9cd)" d="M 109.866486 275.842178 
+L 123.96383 273.789766 
+L 138.061175 271.492695 
+L 152.158519 268.938541 
+L 164.493696 266.488934 
+L 176.828872 263.811235 
+L 189.164049 260.891057 
+L 201.499225 257.737427 
+L 212.072233 254.824749 
+L 222.645242 251.706383 
+L 233.21825 248.372772 
+L 243.791258 244.838682 
+L 254.364267 241.073867 
+L 264.937275 237.068276 
+L 275.510283 232.812103 
+L 286.083292 228.318122 
+L 296.6563 223.55824 
+L 307.229309 218.521303 
+L 317.802317 213.197385 
+L 328.375325 207.595839 
+L 337.186166 202.69754 
+L 345.997006 197.5822 
+L 354.807846 192.244077 
+L 363.618686 186.680266 
+L 372.429527 180.892474 
+L 381.240367 174.865889 
+L 390.051207 168.59481 
+L 398.862048 162.07354 
+L 407.672888 155.29773 
+L 416.483728 148.26278 
+L 425.294569 140.960945 
+L 434.105409 133.386594 
+L 442.916249 125.534118 
+L 451.727089 117.391725 
+L 460.53793 108.953756 
+L 460.53793 108.953756 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-line2d_31">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L21f2-m9d12d928d4" style="stroke: #d9822b"></path>
+</defs>
+<g clip-path="url(#L21f2-pf3ae19c9cd)">
+<use style="fill: #d9822b; stroke: #d9822b" x="110.08018" xlink:href="#L21f2-m9d12d928d4" y="144.254385"></use>
+</g>
+</g>
+<g id="L21f2-line2d_32">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L21f2-m9d17176096" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L21f2-pf3ae19c9cd)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="460.53793" xlink:href="#L21f2-m9d17176096" y="108.715469"></use>
+</g>
+</g>
+<g id="L21f2-patch_3">
+<path d="M 54.519805 275.88 
+L 54.519805 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-patch_4">
+<path d="M 54.519805 275.88 
+L 503.27668 275.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L21f2-patch_5">
+<path d="M 110.08018 269.932384 
+Q 110.08018 208.092503 110.08018 148.935904 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.4; stroke-linecap: round"></path>
+<path d="M 107.88018 153.335904 
+L 110.08018 148.935904 
+L 112.28018 153.335904 
+z
+" style="fill: #d9822b; stroke: #d9822b; stroke-width: 2.4; stroke-linecap: round"></path>
+</g>
+<g id="L21f2-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(116.490992 124.675212)">Pressure restored</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #d9822b" transform="translate(116.490992 137.87822)">over cold steel</text>
+</g>
+<g id="L21f2-text_18">
+<text style="font-weight: 700; font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 75.88918 85.022858)" x="75.88918" y="85.022858">Not allowed</text>
+</g>
+<g id="L21f2-text_19">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(336.595555 62.606916)">Highest allowed</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(336.595555 75.809065)">pressure</text>
+</g>
+<g id="L21f2-text_20">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(340.86943 220.556795)">Propane on its own:</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(340.86943 233.759803)">cooling or warming</text>
+</g>
+<g id="L21f2-text_21">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b5e6b" transform="rotate(-0 454.127117 106.082956)" x="454.127117" y="106.082956">Normal</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L21f2-pf3ae19c9cd">
+<rect height="263.25123" width="448.756875" x="54.519805" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Envelope for V-301 from the pressure-test method in [ 3 ]. The lower curve is the pressure of propane by itself at each temperature [ 6 ]. Thermal stress is not included.</figcaption></figure><p>Figure 3 holds the most useful idea in this lesson. In this drum, propane alone moves along the lower curve, and that curve stays well inside the limit. As it chills, its pressure falls. If it is closed in and warms slowly, its pressure climbs back along the same curve. Left to itself, the drum stays inside its envelope.</p><p>That comfort belongs to propane and heavier liquids. Check lighter ones separately: at the same −42 °C, ethylene still has a pressure of about 12.6 barg and ethane about 6 barg <a class="cite" href="#ref-8">8</a>. They can be very cold and highly pressurised at once, with no outside help.</p><p>For the propane drum to leave its envelope, something from outside must raise the pressure while the steel is still cold: nitrogen, hot vapour from another vessel, a liquid pump, or an opened connection to a live system. Pressure can come back in minutes. Twelve tonnes of steel in contact with several tonnes of cold liquid takes hours.</p><p>The relief valve does not help. It is set at 17.5 barg, and at −42 °C the limit is 6.6 barg. It protects the warm vessel only. Nor does this envelope cover thermal stress, so a vessel inside it can still be broken by rapid heating.</p><h2 id="case-history"><span class="secno">§ 6</span><span class="sectitle">Case History</span></h2><aside class="gloss"><b>flashing</b> Sudden partial boiling of a liquid when its pressure drops below its vapour pressure.</aside><p>Back to Longford. GP905 was a reboiler, a shell-and-tube exchanger that heated the bottom of a distillation column with hot oil. When the oil pumps tripped and could not be restarted, the cold liquid from upstream kept coming. The cold was partly the plant's own making: hydrocarbon liquid was flashing as its pressure dropped, the same effect as in the drum.</p><p>The signs were visible. Ice formed on the equipment. Flanges on a neighbouring exchanger, GP922, distorted in the cold and leaked. The crew treated the leak as the problem, and warm oil as the remedy for it [<a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-2">2</a>].</p><aside class="gloss"><b>tubesheet</b> The thick drilled plate that holds the ends of the tubes in a shell-and-tube exchanger.</aside><p>The Royal Commission found that internal pressure alone was not enough to break GP905. The extra stress most likely came from temperature differences: hot oil warmed the shell while the attached end section, the channel, stayed cold. The weld between the channel and the tubesheet, the thick plate that holds the tubes, cracked, and the exchanger failed catastrophically <a class="cite" href="#ref-1">1</a>. The vapour cloud ignited. Peter Wilson and John Lowery were killed and eight others were injured. Gas supplies across the state of Victoria stopped for some weeks <a class="cite" href="#ref-1">1</a>.</p><p>So the answer to the puzzle is equation (3). The cold lowered the resistance and pressure supplied part of the push. The crack waited for the rest, and the restart supplied it.</p><p>Two findings deserve a place in any engineer's memory. The people on shift had not been trained in the danger of losing the hot oil, and no current procedure covered it. And a similar loss of oil flow four weeks earlier had ended safely, because the vessels did not get cold enough. It was never reported as an incident <a class="cite" href="#ref-1">1</a>. Shutting off the cold liquid would have prevented the accident. An earlier version of the operating instructions said to do so, without giving the reason, and the step was later removed <a class="cite" href="#ref-2">2</a>.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> Frost or ice on a vessel that normally runs warm, often with a sharp line at the liquid level. A pressure far below normal with liquid still inside. Temperature and pressure falling together. Flanges that start to weep as they cool. Upstream, look for a relief or flare valve passing, a level valve that has let liquid flash into low pressure, a lost heating stream, or liquefied gas being loaded into an empty vessel at low pressure.</p><p><strong>What to check first.</strong> Four questions, in this order. Is liquid still present? What is the coldest metal temperature, at the bottom and at the nozzles? What could raise the pressure or send in heat, and is it isolated? What pressure does the vessel's MDMT or MAT curve allow at that temperature?</p><p><strong>Common misdiagnoses.</strong></p><ul><li>"The pressure is low, so it is safe." It is safe for now. Low pressure is why it is cold.</li><li>"The thermometer says −15 °C." A probe in the vapour space can read far warmer than the liquid. If only propane is present, trust the pressure: 0.2 barg means liquid near −38 °C. Once warming starts, the surface warms first, so use a contact probe at the bottom.</li><li>"It cannot go below −42 °C." It can, if nitrogen is swept over the liquid or lighter components are present.</li><li>"It held, so it is fine." Surviving a low load in the cold says nothing about a higher one.</li></ul><p><strong>Rules to act on.</strong></p><ul><li>If heating is lost and cold liquid is still flowing, stop the cold flow first. Do not chase the heat.</li><li>Do not raise pressure until the coldest metal is above the limit for that pressure.</li><li>Warm slowly. The US National Board of Boiler and Pressure Vessel Inspectors advises very slow warming with the vessel not pressurised <a class="cite" href="#ref-4">4</a>. If liquid must stay in, its own vapour pressure is acceptable only when the envelope shows it stays inside.</li><li>Never send hot fluid into a chilled exchanger to thaw it.</li><li>In a fire or a major leak, still depressurise. Lower stress is worth the cold, and the flare line should be rated for it. Deal with the cold steel afterwards, before any restart.</li></ul><p><strong>The decision.</strong> At 06:00, V-301 is found with frost on its lower half. The pressure is 0.2 barg. The only thermometer, at the top, reads −15 °C. The flare valve was leaking and is now shut. The shift wants to pressurise with nitrogen to 10 barg and restart by 08:00. Nobody on site can find a pressure–temperature curve for the drum.</p><ol><li><strong>Hold.</strong> Isolate and tag the nitrogen, the pump and the hot-vapour line. This costs nothing and removes the only ways to load the steel.</li><li><strong>Find the real temperature.</strong> The pressure says the liquid is near −38 °C. Confirm with a contact probe on bare steel at the bottom and the lower nozzles.</li><li><strong>Find the limit.</strong> The nameplate gives an MDMT of 0 °C at design pressure. Without a curve, use that single number before adding any pressure: it is cautious and defensible. Older vessels may show no MDMT at all; then the pressure-equipment engineer sets the limit.</li><li><strong>Choose how to warm.</strong> The liquid holds most of the cold. In still air at 20 °C, V-301 needs roughly half a day to a day to reach 0 °C with its remaining liquid, and 2 to 3 hours if drained (bare steel, rough estimate). Measure it; do not rely on the estimate. Drain only to a system rated for −42 °C. If it cannot be drained, ask the pressure-equipment engineer to confirm that propane's own pressure, about 3.7 barg at 0 °C, is acceptable, and wait.</li><li><strong>Inspect before loading.</strong> The National Board advises a thorough check of nozzles and main welds for cracks, by magnetic particle, dye penetrant or ultrasonic testing, because a visual look can miss small ones <a class="cite" href="#ref-4">4</a>. Call the pressure-equipment engineer. The case for inspection is strongest if the welds were not heat-treated or the history is unclear.</li><li><strong>Fix the cause.</strong> Repair the leaking valve, add a low-temperature alarm on the liquid, and write the cold-restart limit into the procedure, with the reason.</li></ol><p>The decision is to miss 08:00. Waiting may cost a day of production. Going ahead risks the vessel and the people near it, and the first sign of being wrong may be the fracture.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Pressure sets the temperature.</strong> A liquefied gas vented to atmospheric pressure ends at its boiling point, −42 °C for propane, whatever the size of the vessel.</li><li><strong>It takes three things to break a vessel.</strong> A flaw, cold steel and stress. Cold often does no visible harm by itself, which is why it misleads people. Welds that were never heat-treated bring stress of their own.</li><li><strong>The return is a hazard of its own.</strong> Pressure can be restored in minutes and steel warms in hours. Rapid heating adds stress that no gauge shows.</li><li><strong>A relief valve protects warm steel.</strong> When the metal is cold the safe pressure can be far below the set point, so people and procedures must hold the limit.</li><li><strong>Frost is a question.</strong> Ask how cold the steel is, what could load it, and what its limit is, before asking how soon it can restart.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Johnstone, G., State Coroner, Victoria. "Longford": findings of the inquest into the deaths of Peter Brubeck Wilson and John Francis Lowery and the fire at Longford Gas Plant Number 1 (2002). Archived copy; quotes the Longford Royal Commission report (1999). <a href="https://pub-5798f27b849f42c3add9cc1e88d7a2a6.r2.dev/pdfs/vic/vic-legacy-longford.pdf" target="_blank" rel="noopener noreferrer">https://pub-5798f27b849f42c3add9cc1e88d7a2a6.r2.dev/pdfs/vic/vic-legacy-longford.pdf</a></p><p id="ref-2">[2] Weiss, B. "Lessons from Longford – 20 years on." <em>Loss Prevention Bulletin</em> 262, 4–8. IChemE (2018). <a href="https://www.icheme.org/media/1973/lpb262_pg04.pdf" target="_blank" rel="noopener noreferrer">https://www.icheme.org/media/1973/lpb262_pg04.pdf</a></p><p id="ref-3">[3] Health and Safety Executive. <em>The assessment of pressure vessels operating at low temperature</em>, HSG93, 2nd edition (2020). <a href="https://www.hse.gov.uk/pubns/priced/hsg93.pdf" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/pubns/priced/hsg93.pdf</a></p><p id="ref-4">[4] Brown, F. "Auto-Refrigeration." National Board of Boiler and Pressure Vessel Inspectors, <em>Bulletin</em>, Fall 2002. <a href="https://www.nationalboard.org/PrintPage.aspx?pageID=249" target="_blank" rel="noopener noreferrer">https://www.nationalboard.org/PrintPage.aspx?pageID=249</a></p><p id="ref-5">[5] International Atomic Energy Agency. <em>Guidelines for Application of the Master Curve Approach to Reactor Pressure Vessel Integrity in Nuclear Power Plants</em>, Technical Reports Series 429 (2005). <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TRS429_web.pdf" target="_blank" rel="noopener noreferrer">https://www-pub.iaea.org/MTCD/Publications/PDF/TRS429_web.pdf</a></p><p id="ref-6">[6] Glos, S., Kleinrahm, R., &amp; Wagner, W. "Measurement of the (p, ρ, T) relation of propane, propylene, n-butane, and isobutane in the temperature range from (95 to 340) K at pressures up to 12 MPa using an accurate two-sinker densimeter." <em>The Journal of Chemical Thermodynamics</em> 36, 1037–1059 (2004) (via Cranium). <a href="https://doi.org/10.1016/j.jct.2004.07.017" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jct.2004.07.017</a></p><p id="ref-7">[7] Kemp, J. D., &amp; Egan, C. J. "Hindered Rotation of the Methyl Groups in Propane. The Heat Capacity, Vapor Pressure, Heats of Fusion and Vaporization of Propane. Entropy and Density of the Gas." <em>Journal of the American Chemical Society</em> 60, 1521–1525 (1938) (via Cranium). <a href="https://doi.org/10.1021/ja01274a001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/ja01274a001</a></p><p id="ref-8">[8] <em>NIST Chemistry WebBook</em>, Standard Reference Database 69: propane entry, listing the heats of vaporisation compiled by Majer, V., &amp; Svoboda, V. (1985) (via Cranium), and saturation data for the other liquids. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&amp;Mask=4" target="_blank" rel="noopener noreferrer">https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&amp;Mask=4</a></p><p id="ref-9">[9] Streng, A. G. "Miscibility and Compatibility of Some Liquefied and Solidified Gases at Low Temperatures." <em>Journal of Chemical and Engineering Data</em> 16, 357–359 (1971) (via Cranium). <a href="https://doi.org/10.1021/je60050a024" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je60050a024</a></p><p id="ref-10">[10] EPRI. <em>Evaluation of Post Weld Heat Treatment (PWHT) Exemption Thickness Limitations</em>, Technical Update 1019171 (2009). <a href="https://restservice.epri.com/publicdownload/000000000001019171/0/Product" target="_blank" rel="noopener noreferrer">https://restservice.epri.com/publicdownload/000000000001019171/0/Product</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li><strong>Longford on one page.</strong> Incident summary with causes and lessons, by P. Marsh, hosted by IChemE. <a href="https://www.icheme.org/media/14214/longford-incident-summary-25-sep-98.pdf" target="_blank" rel="noopener noreferrer">https://www.icheme.org/media/14214/longford-incident-summary-25-sep-98.pdf</a></li><li><strong>Finding these scenarios before they happen.</strong> King, R. E. (2013), "Auto-Refrigeration / Brittle Fracture Prevention and Process Safety Mitigation", on joining hazard studies to the allowable-temperature curve. <a href="https://inspectioneering.com/journal/2013-12-16/3700/auto-refrigeration-brittle-fra" target="_blank" rel="noopener noreferrer">https://inspectioneering.com/journal/2013-12-16/3700/auto-refrigeration-brittle-fra</a></li><li><strong>Worked assessments.</strong> The appendices of HSG93, including a chloromethane tank with its own pressure–temperature envelope. <a href="https://www.hse.gov.uk/pubns/priced/hsg93.pdf" target="_blank" rel="noopener noreferrer">https://www.hse.gov.uk/pubns/priced/hsg93.pdf</a></li><li><strong>A vessel that failed well below its maximum operating pressure.</strong> Puryear, J., and others (2017), "Fracture Toughness and Brittle Failure: A Pressure Vessel Case Study", on poor heat treatment and hidden cracks in sour service; cold was not the cause. <a href="https://www.abs-group.com/content/documents/gated-resources/Fracture_Toughness_and_Brittle_Failure_in_Critical_Pressure_Equipment.pdf" target="_blank" rel="noopener noreferrer">https://www.abs-group.com/content/documents/gated-resources/Fracture_Toughness_and_Brittle_Failure_in_Critical_Pressure_Equipment.pdf</a></li><li><strong>What a hazard study might have caught.</strong> "Exxon: study might have identified Longford hazard", <em>Oil &amp; Gas Journal</em> (1999), on the company's own interim report. <a href="https://www.ogj.com/home/article/17230171/exxon-study-might-have-identified-longford-hazard" target="_blank" rel="noopener noreferrer">https://www.ogj.com/home/article/17230171/exxon-study-might-have-identified-longford-hazard</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 26 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://pub-5798f27b849f42c3add9cc1e88d7a2a6.r2.dev/pdfs/vic/vic-legacy-longford.pdf" target="_blank" rel="noopener">&quot;Longford&quot;: coroner&#x27;s findings, Victoria, 2002</a></li><li><a href="https://www.icheme.org/media/1973/lpb262_pg04.pdf" target="_blank" rel="noopener">Lessons from Longford – 20 years on (Loss Prevention Bulletin 262)</a></li><li><a href="https://www.hse.gov.uk/pubns/priced/hsg93.pdf" target="_blank" rel="noopener">HSG93: The assessment of pressure vessels operating at low temperature</a></li><li><a href="https://www.nationalboard.org/PrintPage.aspx?pageID=249" target="_blank" rel="noopener">Auto-Refrigeration (National Board)</a></li><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TRS429_web.pdf" target="_blank" rel="noopener">Master Curve guidelines, IAEA TRS 429</a></li><li><a href="https://www.icheme.org/media/14214/longford-incident-summary-25-sep-98.pdf" target="_blank" rel="noopener">Longford incident summary (P. Marsh)</a></li><li><a href="https://lmalloyds.com/wp-content/uploads/2025/06/LON_005_Longford_Gas_Plant_Rev1-1.pdf" target="_blank" rel="noopener">JNRC Learning Opportunity Notification 005: Longford</a></li><li><a href="https://inspectioneering.com/journal/2013-12-16/3700/auto-refrigeration-brittle-fra" target="_blank" rel="noopener">Auto-Refrigeration / Brittle Fracture Prevention (Inspectioneering, 2013)</a></li><li><a href="https://www.abs-group.com/content/documents/gated-resources/Fracture_Toughness_and_Brittle_Failure_in_Critical_Pressure_Equipment.pdf" target="_blank" rel="noopener">Fracture Toughness and Brittle Failure: A Pressure Vessel Case Study</a></li><li><a href="https://www.ogj.com/home/article/17230171/exxon-study-might-have-identified-longford-hazard" target="_blank" rel="noopener">Exxon: study might have identified Longford hazard</a></li><li><a href="https://restservice.epri.com/publicdownload/000000000001019171/0/Product" target="_blank" rel="noopener">EPRI 1019171: PWHT exemption thickness limitations</a></li><li><a href="https://restservice.epri.com/publicdownload/000000000001008277/0/Product" target="_blank" rel="noopener">EPRI 1008277: PWHT exemptions for low hardenability materials (abstract)</a></li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&amp;Mask=4" target="_blank" rel="noopener">NIST Chemistry WebBook: propane phase-change data</a></li><li><a href="https://webbook.nist.gov/cgi/fluid.cgi" target="_blank" rel="noopener">NIST Chemistry WebBook: fluid saturation data</a></li><li><a href="https://physicalproperties.ai/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li><li><a href="https://www.stralsakerhetsmyndigheten.se/contentassets/24fd7d07911f418db20b710be9e240b8/200555-application-of-master-curve-methodology-for-structural-integrity-assessments-of-nuclear-components" target="_blank" rel="noopener">Application of Master Curve methodology, SSM 2005:55</a></li><li><a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-fracture-toughness-master-curve" target="_blank" rel="noopener">TWI FAQ: What is the fracture toughness master curve?</a></li><li><a href="https://www.twi-global.com/technical-knowledge/faqs/faq-how-do-i-use-the-fracture-toughness-master-curve-to-estimate-the-fracture-toughness-of-ferritic-steels" target="_blank" rel="noopener">TWI FAQ: Using the master curve to estimate toughness</a></li><li><a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-fracture-toughness-can-i-assume-for-a-ferritic-steel-if-i-know-that-it-meets-a-certain-charpy-energy-requirement" target="_blank" rel="noopener">TWI FAQ: Toughness from Charpy energy</a></li><li><a href="https://knowledge.clean-hydrogen.europa.eu/hiad/incidents/release-hydrocarbons-mixture-pressure-vessel" target="_blank" rel="noopener">Release of hydrocarbons mixture from a pressure vessel (HIAD)</a></li><li><a href="https://materials-welding.blogspot.com/2017/05/fig-ucs-66-ucs-66b-mdmt-impact-testing.html" target="_blank" rel="noopener">Fig UCS-66 and MDMT, question and answer</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions" target="_blank" rel="noopener">Chemistry 2e, section 10.3 (OpenStax)</a></li><li><a href="https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion" target="_blank" rel="noopener">University Physics Volume 2, section 1.3 (OpenStax)</a></li><li><a href="https://www.doitpoms.ac.uk/tlplib/mechanical_properties/ductile.php" target="_blank" rel="noopener">Ductile-brittle transition temperature (DoITPoMS, Cambridge)</a></li><li><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/02%3A_Simple_Tensile_and_Shear_Structures/2.02%3A_Pressure_Vessels" target="_blank" rel="noopener">Mechanics of Materials, section 2.2 (LibreTexts)</a></li><li><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06%3A_Yield_and_Fracture/6.04%3A_Introduction_to_Fracture_Mechanics" target="_blank" rel="noopener">Mechanics of Materials, section 6.4 (LibreTexts)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">26</span> sources read · <span class="num">10</span> cited · <span class="num">75</span> claims fact-checked (<span class="num">20</span> corrected, <span class="num">2</span> removed) · <span class="num">3</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">2,978</span> words · <span class="num">181,796</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L20.html"><span>← Lesson XX</span>Film Boiling in Reboilers</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "number": 21,
+ "topic": "Autorefrigeration and Brittle Fracture",
+ "date": "2026-12-19",
+ "tags": [
+  "Process safety",
+  "Materials & corrosion",
+  "Thermodynamics"
+ ],
+ "synopsis": "A vessel holding liquefied gas can chill itself far below freezing just by losing pressure, and ordinary steel at that temperature can crack like glass. This lesson explains where the cold comes from, why a vessel can survive the chill and still break later, and how to judge when a chilled vessel may be pressurised, warmed or put back to work.",
+ "fact_checked": true,
+ "sources_consulted": 26,
+ "fact_check": {
+  "checked": 75,
+  "corrected": 20,
+  "removed": 2
+ },
+ "tokens": {
+  "fact_check": 181796
+ },
+ "audio": {
+  "file": "audio/L21.mp3",
+  "bytes": 3350738,
+  "seconds": 558
+ }
+}

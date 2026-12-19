@@ -1,0 +1,54 @@
+HOST[1.08]: A steel vessel sits at nearly fifty degrees below zero for almost three hours. It holds! || Then the crew starts to warm it up. And within minutes, it breaks open. Why?
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty-one: autorefrigeration and brittle fracture. || Okay, that first word is a mouthful. What is autorefrigeration?
+ENGINEER: It's a liquid freezing its own container. || Propane and ammonia are kept liquid by pressure. They sit right at their boiling point. Let some pressure go, and they boil. Boiling needs heat, and the nearest heat is in the liquid itself. So the liquid goes cold, and it chills the steel around it.
+HOST[1.1]: Like a can of compressed-gas duster! Spray it for half a minute and it's freezing in your hand.
+ENGINEER: Exactly that. Nothing outside cooled it. The liquid inside paid for its own boiling.
+HOST[1.06]: And why does the steel care?
+ENGINEER: Because carbon steel changes character. Warm, it's ductile. Overload it, and it stretches before it tears. Cold, it can be brittle. A crack runs through in an instant, with almost no warning. || What's been lost is toughness: the steel's resistance to a crack running.
+HOST[1.08]: So cold steel just breaks?
+ENGINEER: No! And that's the trap. You need three things together. A crack-like flaw. Steel cold enough to have lost its toughness. And enough stress to drive the crack. Take away any one, and it holds.
+HOST[1.06]: All right, take me to the real event.
+ENGINEER: The Longford gas plant, in Victoria, Australia. The twenty-fifth of September, nineteen ninety-eight. || Pumps that fed hot oil to a heat exchanger stopped at about twenty past eight in the morning. That exchanger normally ran near a hundred degrees. But cold process liquid kept flowing through it. By half past nine, later simulation showed, it was at about minus forty-eight.
+HOST[1.08]: And it was still under pressure?
+ENGINEER: Still under pressure. For almost three hours. It did not break. || Then, shortly after a quarter past twelve, they got a pump running. Warm oil began to arrive. And at about twelve twenty-five, the exchanger broke open.
+HOST[1.1]: So the cure broke it! Let's work out why. Where do we start?
+ENGINEER: With temperature. If a pure liquid and its own vapour share a vessel, pressure and temperature are tied together. Propane at forty degrees sits at about twelve point seven bar gauge. Vent it to atmospheric pressure, and it ends at minus forty-two. || A big vessel or a small one, fast or slow. Same end point, as long as some liquid is left.
+HOST[1.06]: And other liquids have their own number?
+ENGINEER: They do. Butane, about minus a half. Ammonia, minus thirty-three. Ethylene, minus a hundred and four.
+HOST[1.08]: Okay. Now the stress.
+ENGINEER: Three kinds, and they add up. || First, pressure. When a vessel chills itself, its pressure is falling, so this stress falls too. That's a built-in mercy. || Second, uneven temperature. Warm steel wants to grow. If cold steel beside it holds it back, both are stressed. Roughly two point four megapascals for every degree of difference, if it's fully held. So fifty degrees gives you about a hundred and twenty megapascals.
+HOST[1.1]: And no pressure gauge shows you that!
+ENGINEER: None. || Third, residual stress. It's locked in by welding. Heat treatment after fabrication removes most of it. But many vessels never had that treatment.
+HOST[1.06]: So stress and crack size push, and toughness resists.
+ENGINEER: That's the whole equation, in words. A crack runs when the push reaches the resistance. And cold lowers the resistance. In the lesson's example, going from forty degrees to minus forty-two cuts the toughness by a factor of two and a half. The crack the steel can tolerate shrinks about sixfold.
+HOST[1.08]: Give me a vessel to picture.
+ENGINEER: An illustrative propane drum. Two and a half metres across, eight metres long, ten tonnes of propane. A valve to the flare leaks overnight. || Here's what fools people. Nearly half the pressure disappears while the drum is still around eighteen degrees. It looks harmless. The real cold arrives late. And by the end, it's at minus forty-two, with about half the propane gone.
+HOST[1.06]: And is it in danger at that point?
+ENGINEER: If its welds were heat-treated, not much. Warm and loaded, it copes. Cold and unloaded, it copes. But cold and loaded, a crack of about seven millimetres could run. That's a third of the way through the wall. || The danger is in the overlap.
+HOST[1.1]: And if the welds were never heat-treated?
+ENGINEER: Then residual stress can do the work of pressure. Even the empty, cold drum deserves care. So find out which kind you have.
+HOST[1.08]: Now, the lesson talks about an operating envelope. What's that?
+ENGINEER: A vessel doesn't have one safe pressure. It has a highest safe pressure for each metal temperature. || In our drum, the design pressure is seventeen and a half bar. But at minus forty-two, the illustrative limit is only about six point six.
+HOST[1.1]: Wait. So what about the relief valve?
+ENGINEER: It's set at seventeen and a half. It protects the warm vessel. It has no idea the steel is cold!
+HOST[1.1]: Oh, that's nasty.
+ENGINEER: Now the useful part. Propane alone slides down its own pressure curve as it cools, and climbs back up the same curve as it warms. In this drum, that curve stays inside the envelope. || To get outside it, something else has to raise the pressure while the steel is cold. Nitrogen. Hot vapour from another vessel. A pump. Pressure comes back in minutes. The steel takes hours.
+HOST[1.06]: Is that true for every liquefied gas?
+ENGINEER: No, be careful. Ethylene at that same minus forty-two still has about twelve and a half bar of its own. Very cold and highly pressurised, at once, with no outside help.
+HOST[1.08]: So let's go back to Longford. What broke it?
+ENGINEER: The Royal Commission found that internal pressure alone wasn't enough. The extra stress most likely came from temperature differences. Hot oil warmed the shell, while the attached end section stayed cold. The weld between them cracked. || Two men were killed, Peter Wilson and John Lowery. Eight others were injured. And gas supplies across Victoria stopped for some weeks.
+HOST[1.02]: And the people there didn't know?
+ENGINEER: They hadn't been trained in the danger, and no current procedure covered it. They saw ice. They saw flanges leaking. They treated the leak as the problem, and warm oil as the remedy. || And there's more. A similar loss of oil four weeks earlier had ended safely. It was never reported as an incident. And an older version of the instructions had said to shut off the cold liquid. But it didn't say why. And that step was later removed.
+HOST[1.06]: So always write down the reason. || Okay, let's get practical. What would I see on the plant?
+ENGINEER: Frost on a vessel that normally runs warm, often with a sharp line at the liquid level. Pressure far below normal, with liquid still inside. Flanges starting to weep. || Then ask four questions. Is liquid still there? How cold is the coldest metal? What could raise the pressure or send in heat, and is it isolated? And what pressure does the vessel allow at that temperature?
+HOST[1.08]: And the first action?
+ENGINEER: If heating is lost and cold liquid is still flowing, stop the cold flow. Don't chase the heat. And never send hot fluid into a chilled exchanger to thaw it.
+HOST[1.06]: Let's do the decision. It's six in the morning. The drum is frosted over. Pressure is point two bar. The one thermometer, at the top, says minus fifteen. The shift wants nitrogen to ten bar, and a restart by eight.
+ENGINEER: Hold. Isolate the nitrogen, the pump and the hot vapour. || And don't believe that thermometer. It's up in the vapour. At point two bar, propane liquid is near minus thirty-eight. Check the steel itself, at the bottom. || The nameplate says zero degrees at design pressure. So nobody adds pressure until the coldest steel is above zero.
+HOST[1.1]: How long is that?
+ENGINEER: Roughly two to three hours if it's drained, to a system that can take the cold. Half a day to a day if the liquid stays in. Then inspect the nozzles and main welds for cracks before loading it. A visual look can miss small ones.
+HOST[1.08]: So we miss eight o'clock.
+ENGINEER: We miss eight o'clock. Waiting may cost a day. Going ahead risks the vessel, and the people near it.
+HOST[1.06]: Give me the takeaways.
+ENGINEER: Pressure sets the temperature. It takes a flaw, cold steel and stress to break a vessel. The return is a hazard of its own. A relief valve protects warm steel. || And frost is a question. Ask how cold the steel is, and what could load it, before you ask how soon it can restart.
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.
