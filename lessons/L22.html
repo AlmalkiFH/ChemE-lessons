@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 22 — Steam Ejector Vacuum Systems</title>
+<meta name="description" content="How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds which part let go.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 22 — Steam Ejector Vacuum Systems"><meta property="og:description" content="How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds which part let go."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L22.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="22">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L22</span><span class="tb-sec" id="tb-sec">Steam Ejector Vacuum Systems</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XXII</p>
+<p class="area">Fluid Mechanics</p>
+<h1>Steam Ejector Vacuum Systems</h1>
+<p class="dek-sub">Fine at Noon, Gone by Three: Why a Good Vacuum Suddenly Collapses</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A steam ejector pulls a vacuum with nothing but a fast jet of steam, and it can hold that vacuum perfectly until one small change makes it collapse. This lesson explains what the jet does, why the condenser behind it decides whether it works, and how to use a handful of pressure readings to find the real fault.</p>
+<p class="facts">Published 20 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 30 sources consulted</a> · <a href="#references">10 cited sources</a></p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">9 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="563" aria-valuenow="0" aria-valuetext="0:00 of 9:23"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:23</span></div></div><audio id="ep" preload="none" src="../audio/L22.mp3?v=d54e932f"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#quick-estimates">§ 4 Quick Estimates</a></li><li><a href="#troubleshooting-walk-through">§ 5 Troubleshooting Walk-Through</a></li><li><a href="#choosing-between-options">§ 6 Choosing Between Options</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge">§ 9 Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#quick-estimates">Quick Estimates</a></li><li><a href="#troubleshooting-walk-through">Troubleshooting Walk-Through</a></li><li><a href="#choosing-between-options">Choosing Between Options</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">Many plants need to run equipment below atmospheric pressure. A vacuum column boils heavy oil at a temperature low enough not to crack it. Edible-oil and glycerine plants do the same to protect their products. Something must keep pulling gas out, because air leaks in and hot oil breaks down into a little light gas, called cracked gas.</p><aside class="brush"><b>Sharpen</b><a href="https://www.grc.nasa.gov/www/k-12/airplane/nozzled.html" rel="noopener noreferrer" target="_blank" title="Nozzle Design: Converging/Diverging (CD) Nozzle. Shows why a nozzle must narrow and then widen to push a gas past the speed of sound.">Supersonic nozzles</a><span class="b-src">NASA Glenn Research Center</span></aside><p>A <strong>steam ejector</strong> does this with no moving parts. Steam passes through a narrow nozzle and comes out as a very fast jet, at a pressure slightly lower than the gas around it. The gas flows in, and the jet drags it along, as a truck passing at speed drags air and leaves down the road. The mixture then enters a widening tube, the <strong>diffuser</strong>, where it slows down and its pressure rises. Speed has been traded for pressure.</p><aside class="gloss"><b>intercondenser</b> A water-cooled condenser between two ejector stages that removes the steam before the next stage.</aside><aside class="gloss"><b>non-condensable gas</b> Gas such as air, methane or hydrogen that cooling water cannot turn into liquid.</aside><p>One ejector can lift the pressure only several times over, so several work in a row. Each is a <strong>stage</strong>. The steam that did the work would overload the next stage, so a water-cooled <strong>intercondenser</strong> between stages turns it back to water. Only the gas that will not condense, the <strong>non-condensable gas</strong>, and a little steam go on.</p><p>So the chain to follow is: the jet pulls, the diffuser pushes, and the condenser clears the way for the next stage. This lesson shows how each link leans on the one after it, and what happens when one is asked for too much.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>A refinery vacuum column normally runs at about 20 mbar absolute, one fiftieth of atmospheric pressure. On summer days the pressure can jump to 40 mbar or more in the hottest hours. In the evening it may return to normal by itself <a class="cite" href="#ref-2">2</a>.</p><p>Nothing has broken. Nobody has touched a valve. The steam is the same, and so is the feed. The only difference is cooling water a degree or two warmer than usual.</p><p>On a cooler day, the same rise in water temperature makes no visible difference. Why would a system ignore the water temperature for months, and then lose its vacuum over one or two degrees?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="gloss"><b>hotwell</b> A tank that collects condensate from vacuum condensers and keeps their drain pipes sealed under liquid.</aside><p>Follow the gas through Figure 1, a system designed to hold 27 mbar. Ejector J-1 draws gas from column C-1 and pushes it into intercondenser E-1. Ejectors J-2 and J-3 repeat the step until the gas is just above atmospheric pressure. The condensed water drains down tall seal legs into a tank, the hotwell T-1.</p><figure><div class="plate" tabindex="0"><svg aria-label="Three-stage steam-ejector system: column, three ejectors, two intercondensers, aftercondenser and hotwell" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L22f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L22f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L22f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L22f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L22f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">THREE-STAGE STEAM-EJECTOR VACUUM SYSTEM ON COLUMN C-1</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Each ejector (J) lifts the gas one step in pressure; each condenser (E) removes the steam before the next step</text>
+<path d="M 1315.0,148 L 58,148 L 58,262 L 82,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 394,148 L 394,262 L 418,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 764,148 L 764,262 L 788,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#a34a28" font-size="13" font-weight="bold" text-anchor="end" x="1346" y="122">MOTIVE STEAM</text>
+<path d="M 140,522.0 L 140,288" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 310,262 L 355,262 L 355,421" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 646,262 L 725,262 L 725,421" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1016,262 L 1095,262 L 1095,421" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 476,414 L 476,288" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 846,414 L 846,288" fill="none" marker-end="url(#L22f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1216,414 L 1216,262 L 1315.0,262" fill="none" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#3f7a4d" font-size="13" font-weight="bold" text-anchor="end" x="1346" y="214">OFF-GAS</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="end" x="1346" y="230">to treatment</text>
+<path d="M 247.0,452 L 322.5,452" fill="none" marker-end="url(#L22f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 537.5,452 L 692.5,452" fill="none" marker-end="url(#L22f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 907.5,452 L 1062.5,452" fill="none" marker-end="url(#L22f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1277.5,452 L 1315.0,452" fill="none" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#2a7f8f" font-size="13" font-weight="bold" text-anchor="start" x="216" y="490">COOLING</text>
+<text fill="#2a7f8f" font-size="13" font-weight="bold" text-anchor="start" x="216" y="506">WATER</text>
+<rect fill="#dce8f5" height="60" width="900" x="370" y="730"></rect>
+<path d="M 370,700 L 370,790 L 1270,790 L 1270,700" fill="none" stroke="#343a46" stroke-width="2"></path>
+<line stroke="#1d4e89" stroke-dasharray="7,5" stroke-width="1.2" x1="375" x2="1265" y1="730" y2="730"></line>
+<path d="M 430,483 L 430,764" fill="none" marker-end="url(#L22f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 800,483 L 800,764" fill="none" marker-end="url(#L22f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1170,483 L 1170,764" fill="none" marker-end="url(#L22f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="1000" y="776">T-1</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="1034" y="776">HOTWELL</text>
+<text fill="#1d4e89" font-size="12" font-weight="bold" text-anchor="start" x="444" y="600">SEAL LEG</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="444" y="616">drains by gravity</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="444" y="632">about 10 m high</text>
+<path d="M 65.0,730 L 107,730" fill="none" marker-end="url(#L22f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 140,780.0 L 140,812 L 250,812" fill="none" marker-end="url(#L22f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="40" y="706">FEED</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="258" y="816">BOTTOMS</text>
+<g data-iso="HX-2" id="L22f0-shell_tube">
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="#ffffff" stroke="none" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M104.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,13.38H104.00M18.00,17.49H104.00M18.00,21.59H104.00M18.00,25.70H104.00M18.00,29.80H104.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.719" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M84.00,4.00V0.00M90.00,4.00V0.00M82.00,0.00H92.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(430,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+</g>
+<g data-iso="HX-2" id="L22f0-shell_tube">
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="#ffffff" stroke="none" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M104.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,13.38H104.00M18.00,17.49H104.00M18.00,21.59H104.00M18.00,25.70H104.00M18.00,29.80H104.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.719" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M84.00,4.00V0.00M90.00,4.00V0.00M82.00,0.00H92.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(800,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+</g>
+<g data-iso="HX-2" id="L22f0-shell_tube">
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="#ffffff" stroke="none" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M11.00,4.00L111.00,4.00C117.08,4.00,122.00,11.88,122.00,21.59C122.00,31.30,117.08,39.18,111.00,39.18L11.00,39.18C4.92,39.18,0.00,31.30,0.00,21.59C0.00,11.88,4.92,4.00,11.00,4.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M104.00,4.00V39.18" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M18.00,13.38H104.00M18.00,17.49H104.00M18.00,21.59H104.00M18.00,25.70H104.00M18.00,29.80H104.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.719" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+<path d="M84.00,4.00V0.00M90.00,4.00V0.00M82.00,0.00H92.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.135" transform="translate(1170,452) rotate(0) scale(1.7623,1.7623) translate(-61.00,-21.59)"></path>
+</g>
+<g data-iso="TW-1" id="L22f0-tower">
+<path d="M3.00,8.00C3.00,3.58,9.81,0.00,18.23,0.00C26.65,0.00,33.46,3.58,33.46,8.00L33.46,112.00C33.46,116.42,26.65,120.00,18.23,120.00C9.81,120.00,3.00,116.42,3.00,112.00Z" fill="#ffffff" stroke="none" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M3.00,8.00C3.00,3.58,9.81,0.00,18.23,0.00C26.65,0.00,33.46,3.58,33.46,8.00L33.46,112.00C33.46,116.42,26.65,120.00,18.23,120.00C9.81,120.00,3.00,116.42,3.00,112.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.923" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M0.00,8.00H36.46" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.923" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M0.00,112.00H36.46" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.923" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,14.00C11.17,14.50,10.62,14.90,9.92,14.90C9.23,14.90,8.68,14.50,8.68,14.00C8.68,13.50,9.23,13.10,9.92,13.10C10.62,13.10,11.17,13.50,11.17,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,14.00C19.48,14.50,18.92,14.90,18.23,14.90C17.54,14.90,16.98,14.50,16.98,14.00C16.98,13.50,17.54,13.10,18.23,13.10C18.92,13.10,19.48,13.50,19.48,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,14.00C27.78,14.50,27.23,14.90,26.54,14.90C25.85,14.90,25.29,14.50,25.29,14.00C25.29,13.50,25.85,13.10,26.54,13.10C27.23,13.10,27.78,13.50,27.78,14.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,20.00C15.32,20.50,14.77,20.90,14.08,20.90C13.38,20.90,12.83,20.50,12.83,20.00C12.83,19.50,13.38,19.10,14.08,19.10C14.77,19.10,15.32,19.50,15.32,20.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,20.00C23.63,20.50,23.08,20.90,22.38,20.90C21.69,20.90,21.14,20.50,21.14,20.00C21.14,19.50,21.69,19.10,22.38,19.10C23.08,19.10,23.63,19.50,23.63,20.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,26.00C11.17,26.50,10.62,26.90,9.92,26.90C9.23,26.90,8.68,26.50,8.68,26.00C8.68,25.50,9.23,25.10,9.92,25.10C10.62,25.10,11.17,25.50,11.17,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,26.00C19.48,26.50,18.92,26.90,18.23,26.90C17.54,26.90,16.98,26.50,16.98,26.00C16.98,25.50,17.54,25.10,18.23,25.10C18.92,25.10,19.48,25.50,19.48,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,26.00C27.78,26.50,27.23,26.90,26.54,26.90C25.85,26.90,25.29,26.50,25.29,26.00C25.29,25.50,25.85,25.10,26.54,25.10C27.23,25.10,27.78,25.50,27.78,26.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,32.00C15.32,32.50,14.77,32.90,14.08,32.90C13.38,32.90,12.83,32.50,12.83,32.00C12.83,31.50,13.38,31.10,14.08,31.10C14.77,31.10,15.32,31.50,15.32,32.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,32.00C23.63,32.50,23.08,32.90,22.38,32.90C21.69,32.90,21.14,32.50,21.14,32.00C21.14,31.50,21.69,31.10,22.38,31.10C23.08,31.10,23.63,31.50,23.63,32.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,38.00C11.17,38.50,10.62,38.90,9.92,38.90C9.23,38.90,8.68,38.50,8.68,38.00C8.68,37.50,9.23,37.10,9.92,37.10C10.62,37.10,11.17,37.50,11.17,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,38.00C19.48,38.50,18.92,38.90,18.23,38.90C17.54,38.90,16.98,38.50,16.98,38.00C16.98,37.50,17.54,37.10,18.23,37.10C18.92,37.10,19.48,37.50,19.48,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,38.00C27.78,38.50,27.23,38.90,26.54,38.90C25.85,38.90,25.29,38.50,25.29,38.00C25.29,37.50,25.85,37.10,26.54,37.10C27.23,37.10,27.78,37.50,27.78,38.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,44.00C15.32,44.50,14.77,44.90,14.08,44.90C13.38,44.90,12.83,44.50,12.83,44.00C12.83,43.50,13.38,43.10,14.08,43.10C14.77,43.10,15.32,43.50,15.32,44.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,44.00C23.63,44.50,23.08,44.90,22.38,44.90C21.69,44.90,21.14,44.50,21.14,44.00C21.14,43.50,21.69,43.10,22.38,43.10C23.08,43.10,23.63,43.50,23.63,44.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,50.00C11.17,50.50,10.62,50.90,9.92,50.90C9.23,50.90,8.68,50.50,8.68,50.00C8.68,49.50,9.23,49.10,9.92,49.10C10.62,49.10,11.17,49.50,11.17,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,50.00C19.48,50.50,18.92,50.90,18.23,50.90C17.54,50.90,16.98,50.50,16.98,50.00C16.98,49.50,17.54,49.10,18.23,49.10C18.92,49.10,19.48,49.50,19.48,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,50.00C27.78,50.50,27.23,50.90,26.54,50.90C25.85,50.90,25.29,50.50,25.29,50.00C25.29,49.50,25.85,49.10,26.54,49.10C27.23,49.10,27.78,49.50,27.78,50.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,56.00C15.32,56.50,14.77,56.90,14.08,56.90C13.38,56.90,12.83,56.50,12.83,56.00C12.83,55.50,13.38,55.10,14.08,55.10C14.77,55.10,15.32,55.50,15.32,56.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,56.00C23.63,56.50,23.08,56.90,22.38,56.90C21.69,56.90,21.14,56.50,21.14,56.00C21.14,55.50,21.69,55.10,22.38,55.10C23.08,55.10,23.63,55.50,23.63,56.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,62.00C11.17,62.50,10.62,62.90,9.92,62.90C9.23,62.90,8.68,62.50,8.68,62.00C8.68,61.50,9.23,61.10,9.92,61.10C10.62,61.10,11.17,61.50,11.17,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,62.00C19.48,62.50,18.92,62.90,18.23,62.90C17.54,62.90,16.98,62.50,16.98,62.00C16.98,61.50,17.54,61.10,18.23,61.10C18.92,61.10,19.48,61.50,19.48,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,62.00C27.78,62.50,27.23,62.90,26.54,62.90C25.85,62.90,25.29,62.50,25.29,62.00C25.29,61.50,25.85,61.10,26.54,61.10C27.23,61.10,27.78,61.50,27.78,62.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,68.00C15.32,68.50,14.77,68.90,14.08,68.90C13.38,68.90,12.83,68.50,12.83,68.00C12.83,67.50,13.38,67.10,14.08,67.10C14.77,67.10,15.32,67.50,15.32,68.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,68.00C23.63,68.50,23.08,68.90,22.38,68.90C21.69,68.90,21.14,68.50,21.14,68.00C21.14,67.50,21.69,67.10,22.38,67.10C23.08,67.10,23.63,67.50,23.63,68.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,74.00C11.17,74.50,10.62,74.90,9.92,74.90C9.23,74.90,8.68,74.50,8.68,74.00C8.68,73.50,9.23,73.10,9.92,73.10C10.62,73.10,11.17,73.50,11.17,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,74.00C19.48,74.50,18.92,74.90,18.23,74.90C17.54,74.90,16.98,74.50,16.98,74.00C16.98,73.50,17.54,73.10,18.23,73.10C18.92,73.10,19.48,73.50,19.48,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,74.00C27.78,74.50,27.23,74.90,26.54,74.90C25.85,74.90,25.29,74.50,25.29,74.00C25.29,73.50,25.85,73.10,26.54,73.10C27.23,73.10,27.78,73.50,27.78,74.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,80.00C15.32,80.50,14.77,80.90,14.08,80.90C13.38,80.90,12.83,80.50,12.83,80.00C12.83,79.50,13.38,79.10,14.08,79.10C14.77,79.10,15.32,79.50,15.32,80.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,80.00C23.63,80.50,23.08,80.90,22.38,80.90C21.69,80.90,21.14,80.50,21.14,80.00C21.14,79.50,21.69,79.10,22.38,79.10C23.08,79.10,23.63,79.50,23.63,80.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,86.00C11.17,86.50,10.62,86.90,9.92,86.90C9.23,86.90,8.68,86.50,8.68,86.00C8.68,85.50,9.23,85.10,9.92,85.10C10.62,85.10,11.17,85.50,11.17,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,86.00C19.48,86.50,18.92,86.90,18.23,86.90C17.54,86.90,16.98,86.50,16.98,86.00C16.98,85.50,17.54,85.10,18.23,85.10C18.92,85.10,19.48,85.50,19.48,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,86.00C27.78,86.50,27.23,86.90,26.54,86.90C25.85,86.90,25.29,86.50,25.29,86.00C25.29,85.50,25.85,85.10,26.54,85.10C27.23,85.10,27.78,85.50,27.78,86.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,92.00C15.32,92.50,14.77,92.90,14.08,92.90C13.38,92.90,12.83,92.50,12.83,92.00C12.83,91.50,13.38,91.10,14.08,91.10C14.77,91.10,15.32,91.50,15.32,92.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,92.00C23.63,92.50,23.08,92.90,22.38,92.90C21.69,92.90,21.14,92.50,21.14,92.00C21.14,91.50,21.69,91.10,22.38,91.10C23.08,91.10,23.63,91.50,23.63,92.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M11.17,98.00C11.17,98.50,10.62,98.90,9.92,98.90C9.23,98.90,8.68,98.50,8.68,98.00C8.68,97.50,9.23,97.10,9.92,97.10C10.62,97.10,11.17,97.50,11.17,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M19.48,98.00C19.48,98.50,18.92,98.90,18.23,98.90C17.54,98.90,16.98,98.50,16.98,98.00C16.98,97.50,17.54,97.10,18.23,97.10C18.92,97.10,19.48,97.50,19.48,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M27.78,98.00C27.78,98.50,27.23,98.90,26.54,98.90C25.85,98.90,25.29,98.50,25.29,98.00C25.29,97.50,25.85,97.10,26.54,97.10C27.23,97.10,27.78,97.50,27.78,98.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M15.32,104.00C15.32,104.50,14.77,104.90,14.08,104.90C13.38,104.90,12.83,104.50,12.83,104.00C12.83,103.50,13.38,103.10,14.08,103.10C14.77,103.10,15.32,103.50,15.32,104.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+<path d="M23.63,104.00C23.63,104.50,23.08,104.90,22.38,104.90C21.69,104.90,21.14,104.50,21.14,104.00C21.14,103.50,21.69,103.10,22.38,103.10C23.08,103.10,23.63,103.50,23.63,104.00Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.195" transform="translate(140,650) rotate(0) scale(2.1667,2.1667) translate(-18.23,-60.00)"></path>
+</g>
+<g data-iso="PI-1" id="L22f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(1330,148) rotate(0) scale(-2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,148) rotate(0) scale(-2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(1330,148) rotate(0) scale(-2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,148) rotate(0) scale(-2.1429,2.1429) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L22f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1330,262) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,262) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(1330,262) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,262) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L22f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(232,452) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(232,452) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(232,452) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(232,452) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L22f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1330,452) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,452) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(1330,452) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1330,452) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L22f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(52,730) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.862" transform="translate(52,730) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.182" transform="translate(52,730) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.862" transform="translate(52,730) rotate(0) scale(1.8571,1.8571) translate(-7.00,-7.00)"></path>
+</g>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="186" y="640">C-1</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="186" y="657">VACUUM</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="186" y="672">COLUMN</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="444" y="507">E-1</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="444" y="523">INTERCONDENSER</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="814" y="507">E-2</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="814" y="523">INTERCONDENSER</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="1184" y="507">E-3</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="1184" y="523">AFTERCONDENSER</text>
+<path d="M 94,236 L 170,236 L 222,252 L 248,252 L 312,242 L 312,282 L 248,272 L 222,272 L 170,288 L 94,288 Z" fill="#f7f8fa" stroke="#343a46" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M 82,253 L 108,253 L 120,258.5 L 148,254 L 148,270 L 120,265.5 L 108,271 L 82,271 Z" fill="#f3d9cc" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M 152,262 L 236,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-width="2"></path>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="224" y="238">J-1</text>
+<path d="M 430,236 L 506,236 L 558,252 L 584,252 L 648,242 L 648,282 L 584,272 L 558,272 L 506,288 L 430,288 Z" fill="#f7f8fa" stroke="#343a46" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M 418,253 L 444,253 L 456,258.5 L 484,254 L 484,270 L 456,265.5 L 444,271 L 418,271 Z" fill="#f3d9cc" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M 488,262 L 572,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-width="2"></path>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="560" y="238">J-2</text>
+<path d="M 800,236 L 876,236 L 928,252 L 954,252 L 1018,242 L 1018,282 L 954,272 L 928,272 L 876,288 L 800,288 Z" fill="#f7f8fa" stroke="#343a46" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M 788,253 L 814,253 L 826,258.5 L 854,254 L 854,270 L 826,265.5 L 814,271 L 788,271 Z" fill="#f3d9cc" stroke="#a34a28" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M 858,262 L 942,262" fill="none" marker-end="url(#L22f0-aRust)" stroke="#a34a28" stroke-width="2"></path>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="930" y="238">J-3</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="200" y="302">nozzle, then diffuser</text>
+<line stroke="#343a46" stroke-width="1.2" x1="140" x2="188" y1="352" y2="352"></line>
+<circle cx="188" cy="352" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="188" y="350">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="188" y="364">1</text>
+<line stroke="#343a46" stroke-width="1.2" x1="355" x2="309" y1="340" y2="340"></line>
+<circle cx="309" cy="340" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="309" y="338">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="309" y="352">2</text>
+<line stroke="#343a46" stroke-width="1.2" x1="476" x2="524" y1="352" y2="352"></line>
+<circle cx="524" cy="352" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="524" y="350">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="524" y="364">3</text>
+<line stroke="#343a46" stroke-width="1.2" x1="725" x2="679" y1="340" y2="340"></line>
+<circle cx="679" cy="340" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="679" y="338">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="679" y="352">4</text>
+<line stroke="#343a46" stroke-width="1.2" x1="846" x2="894" y1="352" y2="352"></line>
+<circle cx="894" cy="352" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="894" y="350">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="894" y="364">5</text>
+<line stroke="#343a46" stroke-width="1.2" x1="1095" x2="1049" y1="340" y2="340"></line>
+<circle cx="1049" cy="340" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="1049" y="338">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="1049" y="352">6</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="60" y="866">Illustrative and generic. PI-1 to PI-6: pressure points for a survey, one before and one after each ejector. Not shown: controls, isolation, spare ejectors, relief, pumps.</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="60" x2="105" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="115" y="900">Process gas and vapour</text>
+<line stroke="#a34a28" stroke-width="2.8" x1="306.25" x2="351.25" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="361.25" y="900">Motive steam</text>
+<line stroke="#2a7f8f" stroke-width="2.8" x1="536.25" x2="581.25" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="591.25" y="900">Cooling water</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="766.25" x2="811.25" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="821.25" y="900">Liquid</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="912">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—Three-stage steam-ejector system. PI-1 to PI-6 are the pressure points before and after each ejector. Generic and illustrative.</figcaption></figure><p><strong>The jet.</strong> The steam falls from high pressure to almost none, and the energy released becomes speed:</p><aside class="gloss eqnote">Jet Velocity</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">v = \sqrt{2\,\Delta h}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0589em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9811em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal">h</span></span></span><span style="top:-2.9411em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg height="1.08em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 1080" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0589em;"><span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> = </span><span class="w-def">speed of the steam leaving an ideal nozzle</span><span class="w-unit">, m/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">h</span></span></span></span> = </span><span class="w-def">drop in steam enthalpy through the nozzle</span><span class="w-unit">, J/kg</span>.</div></div></div><p>Here Δh is the drop in the steam's enthalpy, its heat content, through the nozzle. Take dry steam at 10 bar above atmospheric pressure (10 barg) expanding to 27 mbar. The drop is about 850,000 J/kg, so the ideal speed is about 1,300 m/s <a class="cite" href="#ref-6">6</a>. Real nozzles give roughly 900 to 1,200 m/s, three to four times the local speed of sound <a class="cite" href="#ref-1">1</a>.</p><aside class="gloss"><b>maximum discharge pressure</b> The highest outlet pressure an ejector can push against, at its design steam supply, before it loses its vacuum.</aside><p><strong>The push.</strong> The jet shares its momentum with the gas it picks up. If 1 kg of steam at 1,200 m/s picks up half a kilogram of slow gas, the mixture moves at about 800 m/s. The more gas it carries, the slower it goes, and the less pressure the diffuser can recover. So an ejector has a highest outlet pressure it can push against. Its maker states it as the <strong>maximum discharge pressure</strong>. The figure holds only at design steam pressure. Weak or wet steam lowers it, because the jet has less energy <a class="cite" href="#ref-1">1</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://www.grc.nasa.gov/www/k-12/airplane/normal.html" rel="noopener noreferrer" target="_blank" title="Normal Shock Wave Equations. Gives the jump in pressure and the loss of speed across a shock wave.">Normal shocks</a><span class="b-src">NASA Glenn Research Center</span></aside><p><strong>The cliff.</strong> Below that limit, the mixture is still faster than sound when it reaches the narrow throat of the diffuser. There it slows abruptly in a <strong>shock</strong>, a thin zone where the flow drops below the speed of sound and the pressure jumps. A pressure change travels through gas at the speed of sound, so news from downstream cannot pass the shock and reach the inlet. The ejector does not know that its outlet pressure has changed <a class="cite" href="#ref-4">4</a>. This holds for ejectors that at least double the pressure, as all of these do <a class="cite" href="#ref-1">1</a>.</p><p>You can see the same thing in a kitchen sink. Water from the tap spreads in a thin, fast disc and then jumps to a thicker, slower ring. Raise the water level around it a little and the disc near the tap stays as it was. Raise it enough and the jump is pushed in until it drowns the jet.</p><p>An ejector drowns in the same way. Raise the outlet pressure past the limit and the shock is pushed out of the throat. The mixture there drops below the speed of sound and the inlet pressure leaps (Figure 2). Steam can even surge back towards the column.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Pressure along an ejector in healthy and broken operation" height="367.920898pt" role="img" version="1.1" viewbox="0 0 511.915273 367.920898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-20T03:10:08.568706</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L22f1-figure_1">
+<g id="L22f1-patch_1">
+<path d="M 0 367.920898 
+L 511.915273 367.920898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f1-axes_1">
+<g id="L22f1-FillBetweenPolyCollection_1">
+<defs>
+<path d="M 51.182773 -279.282212 
+L 51.182773 -341.32201 
+L 195.852373 -341.32201 
+L 286.270873 -322.71007 
+L 349.563823 -322.71007 
+L 503.275273 -338.056757 
+L 503.275273 -282.547464 
+L 503.275273 -282.547464 
+L 349.563823 -297.894151 
+L 286.270873 -297.894151 
+L 195.852373 -279.282212 
+L 51.182773 -279.282212 
+z
+" id="L22f1-md2c508039b" style="stroke: #eef3f4"></path>
+</defs>
+<g clip-path="url(#L22f1-p214f197cf3)">
+<use style="fill: #eef3f4; stroke: #eef3f4" x="0" xlink:href="#L22f1-md2c508039b" y="367.920898"></use>
+</g>
+</g>
+<g id="L22f1-FillBetweenPolyCollection_2">
+<defs>
+<path d="M 51.182773 -299.200252 
+L 51.182773 -321.403969 
+L 78.308323 -321.403969 
+L 100.912948 -314.220414 
+L 146.122198 -320.097868 
+L 146.122198 -300.506353 
+L 146.122198 -300.506353 
+L 100.912948 -306.383808 
+L 78.308323 -299.200252 
+L 51.182773 -299.200252 
+z
+" id="L22f1-m7e6cb59b26" style="stroke: #e9b89f"></path>
+</defs>
+<g clip-path="url(#L22f1-p214f197cf3)">
+<use style="fill: #e9b89f; stroke: #e9b89f" x="0" xlink:href="#L22f1-m7e6cb59b26" y="367.920898"></use>
+</g>
+</g>
+<g id="L22f1-line2d_1">
+<path clip-path="url(#L22f1-p214f197cf3)" d="M 51.182773 26.598889 
+L 195.852373 26.598889 
+L 286.270873 45.210828 
+L 349.563823 45.210828 
+L 503.275273 29.864141 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_2">
+<path clip-path="url(#L22f1-p214f197cf3)" d="M 51.182773 88.638687 
+L 195.852373 88.638687 
+L 286.270873 70.026747 
+L 349.563823 70.026747 
+L 503.275273 85.373434 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 1.8; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_3">
+<path clip-path="url(#L22f1-p214f197cf3)" d="M 51.182773 46.516929 
+L 78.308323 46.516929 
+L 100.912948 53.700485 
+L 146.122198 47.82303 
+" style="fill: none; stroke: #a34a28; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_4">
+<path clip-path="url(#L22f1-p214f197cf3)" d="M 51.182773 68.720646 
+L 78.308323 68.720646 
+L 100.912948 61.537091 
+L 146.122198 67.414545 
+" style="fill: none; stroke: #a34a28; stroke-width: 1.4; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-patch_2">
+<path d="M 152.646414 57.618788 
+Q 204.896467 57.618788 254.910451 57.618788 
+" style="fill: none; stroke: #a34a28; stroke-width: 2; stroke-linecap: round"></path>
+<path d="M 250.510451 55.418788 
+L 254.910451 57.618788 
+L 250.510451 59.818788 
+z
+" style="fill: #a34a28; stroke: #a34a28; stroke-width: 2; stroke-linecap: round"></path>
+</g>
+<g id="L22f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 98.652486 21.04796)" x="98.652486" y="21.04796">steam nozzle</text>
+</g>
+<g id="L22f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 234.280236 21.04796)" x="234.280236" y="21.04796">mixing</text>
+</g>
+<g id="L22f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 317.917348 21.04796)" x="317.917348" y="21.04796">throat</text>
+</g>
+<g id="L22f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 430.940473 21.04796)" x="430.940473" y="21.04796">diffuser</text>
+</g>
+</g>
+<g id="L22f1-axes_2">
+<g id="L22f1-patch_3">
+<path d="M 51.182773 343.78 
+L 503.275273 343.78 
+L 503.275273 110.314444 
+L 51.182773 110.314444 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f1-matplotlib.axis_1">
+<g id="L22f1-text_5">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 277.229023 356.518203)" x="277.229023" y="356.518203">Distance along the ejector</text>
+</g>
+</g>
+<g id="L22f1-matplotlib.axis_2">
+<g id="L22f1-ytick_1">
+<g id="L22f1-line2d_5">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 343.78 
+L 503.275273 343.78 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_6">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L22f1-me98a84f72c" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="343.78"></use>
+</g>
+</g>
+<g id="L22f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 347.76877)" x="44.182773" y="347.76877">0</text>
+</g>
+</g>
+<g id="L22f1-ytick_2">
+<g id="L22f1-line2d_7">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 311.577854 
+L 503.275273 311.577854 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="311.577854"></use>
+</g>
+</g>
+<g id="L22f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 315.566624)" x="44.182773" y="315.566624">20</text>
+</g>
+</g>
+<g id="L22f1-ytick_3">
+<g id="L22f1-line2d_9">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 279.375709 
+L 503.275273 279.375709 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="279.375709"></use>
+</g>
+</g>
+<g id="L22f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 283.364478)" x="44.182773" y="283.364478">40</text>
+</g>
+</g>
+<g id="L22f1-ytick_4">
+<g id="L22f1-line2d_11">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 247.173563 
+L 503.275273 247.173563 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="247.173563"></use>
+</g>
+</g>
+<g id="L22f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 251.162333)" x="44.182773" y="251.162333">60</text>
+</g>
+</g>
+<g id="L22f1-ytick_5">
+<g id="L22f1-line2d_13">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 214.971418 
+L 503.275273 214.971418 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="214.971418"></use>
+</g>
+</g>
+<g id="L22f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 218.960187)" x="44.182773" y="218.960187">80</text>
+</g>
+</g>
+<g id="L22f1-ytick_6">
+<g id="L22f1-line2d_15">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 182.769272 
+L 503.275273 182.769272 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="182.769272"></use>
+</g>
+</g>
+<g id="L22f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 186.758042)" x="44.182773" y="186.758042">100</text>
+</g>
+</g>
+<g id="L22f1-ytick_7">
+<g id="L22f1-line2d_17">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 150.567126 
+L 503.275273 150.567126 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="150.567126"></use>
+</g>
+</g>
+<g id="L22f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 154.555896)" x="44.182773" y="154.555896">120</text>
+</g>
+</g>
+<g id="L22f1-ytick_8">
+<g id="L22f1-line2d_19">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 51.182773 118.364981 
+L 503.275273 118.364981 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f1-me98a84f72c" y="118.364981"></use>
+</g>
+</g>
+<g id="L22f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 122.35375)" x="44.182773" y="122.35375">140</text>
+</g>
+</g>
+<g id="L22f1-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 227.047222)" x="17.378203" y="227.047222">Pressure, mbar absolute</text>
+</g>
+</g>
+<g id="L22f1-line2d_21">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 146.122198 308.35764 
+L 160.432171 305.651743 
+L 172.953398 303.505833 
+L 184.282126 301.791298 
+L 194.418357 300.47494 
+L 204.554588 299.385651 
+L 217.672063 298.225738 
+L 249.869502 295.500537 
+L 257.024489 294.880612 
+L 268.353217 294.166477 
+L 279.085697 293.417173 
+L 285.644435 292.748239 
+L 291.010675 292.003156 
+L 296.376914 291.026022 
+L 301.146905 289.921967 
+L 304.12815 289.102927 
+L 304.724399 288.71569 
+L 305.320648 287.358848 
+L 305.916896 285.06611 
+L 306.513145 281.952885 
+L 307.705643 273.726613 
+L 308.898141 263.603306 
+L 312.475634 231.083918 
+L 313.668132 222.605215 
+L 314.264381 219.32791 
+L 314.86063 216.845849 
+L 315.456878 215.274442 
+L 316.649376 213.794066 
+L 319.034372 211.220423 
+L 321.419367 208.979819 
+L 323.804363 207.037593 
+L 326.189358 205.359083 
+L 328.574354 203.909629 
+L 331.555598 202.367115 
+L 334.536842 201.060644 
+L 338.710584 199.49924 
+L 350.039313 195.455462 
+L 358.983046 191.912006 
+L 367.926779 188.606846 
+L 376.274263 185.754968 
+L 384.621748 183.144924 
+L 392.372983 180.952304 
+L 400.124218 178.9957 
+L 407.279205 177.410535 
+L 415.03044 175.934764 
+L 435.899151 172.264278 
+L 449.612875 170.068943 
+L 461.537852 168.385562 
+L 471.674083 167.168026 
+L 481.214065 166.237027 
+L 490.157798 165.582073 
+L 498.505282 165.184396 
+L 503.275273 165.058092 
+L 503.275273 165.058092 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-line2d_22">
+<path clip-path="url(#L22f1-p0996e77fda)" d="M 146.122198 235.902812 
+L 154.469683 235.710043 
+L 164.009665 235.263858 
+L 174.742144 234.535885 
+L 188.455868 233.370851 
+L 201.573344 232.075469 
+L 209.324579 231.052683 
+L 217.672063 229.724836 
+L 227.212045 227.966448 
+L 237.944525 225.747538 
+L 251.062 222.798593 
+L 257.620738 221.144013 
+L 264.775724 219.112662 
+L 273.123208 216.493513 
+L 282.66319 213.245312 
+L 294.588168 208.934469 
+L 310.686887 202.884181 
+L 319.630621 199.239669 
+L 330.3631 194.613783 
+L 346.46182 187.392765 
+L 354.809304 183.513273 
+L 361.368042 180.174515 
+L 370.311775 175.35142 
+L 387.006743 166.300765 
+L 393.565481 163.008539 
+L 399.52797 160.269056 
+L 404.29796 158.301796 
+L 409.067951 156.574209 
+L 413.241694 155.287419 
+L 432.321658 149.949657 
+L 444.246635 146.84154 
+L 454.382866 144.426513 
+L 463.326599 142.519911 
+L 471.674083 140.968431 
+L 479.425319 139.755123 
+L 486.580305 138.853452 
+L 493.735291 138.183203 
+L 500.294029 137.790261 
+L 503.275273 137.686268 
+L 503.275273 137.686268 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L22f1-patch_4">
+<path d="M 51.182773 343.78 
+L 51.182773 110.314444 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-patch_5">
+<path d="M 51.182773 343.78 
+L 503.275273 343.78 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f1-text_15">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b5e6b" transform="rotate(-0 236.540698 324.458713)" x="236.540698" y="324.458713">healthy: gas enters at 27</text>
+</g>
+<g id="L22f1-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b03a2e" transform="rotate(-0 191.331448 198.870345)" x="191.331448" y="198.870345">broken: gas enters at 67</text>
+</g>
+<g id="L22f1-patch_6">
+<path d="M 363.716097 264.072863 
+Q 339.071806 257.491723 315.507696 251.199041 
+" style="fill: none; stroke: #4a5561; stroke-linecap: round"></path>
+<path d="M 319.023692 254.31156 
+L 315.507696 251.199041 
+L 320.107309 250.253756 
+" style="fill: none; stroke: #4a5561; stroke-linecap: round"></path>
+</g>
+<g id="L22f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(367.647523 272.582008)">shock: pressure</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(367.647523 285.184879)">jumps here</text>
+</g>
+<g id="L22f1-text_18">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b5e6b" transform="rotate(-0 498.754348 205.310774)" x="498.754348" y="205.310774">leaves at 111</text>
+</g>
+<g id="L22f1-text_19">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 458.066023 131.245839)" x="458.066023" y="131.245839">leaves at 128</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L22f1-p214f197cf3">
+<rect height="89.794444" width="452.0925" x="51.182773" y="8.64"></rect>
+</clippath>
+<clippath id="L22f1-p0996e77fda">
+<rect height="233.465556" width="452.0925" x="51.182773" y="110.314444"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Pressure along a first-stage ejector, healthy (solid) and broken (dashed). The end values come from published surveys [ 1 ]; the shape between them is illustrative.</figcaption></figure><p>Figure 3 shows the result. Up to 111 mbar at the outlet, the inlet holds 27 mbar. Lowering the outlet pressure gains nothing. Past 111 mbar, the inlet was found at 67 to 83 mbar in three surveys.</p><p>Load acts differently. If the column sends J-1 more vapour, its inlet pressure climbs smoothly along its performance curve, with no jump. The diamond shows this.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Inlet pressure against outlet pressure of the first ejector: flat up to 111 mbar, then far higher" height="295.920898pt" role="img" version="1.1" viewbox="0 0 511.912461 295.920898" width="511.912461pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-20T03:10:08.663745</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L22f2-figure_1">
+<g id="L22f2-patch_1">
+<path d="M 0 295.920898 
+L 511.912461 295.920898 
+L 511.912461 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f2-axes_1">
+<g id="L22f2-patch_2">
+<path d="M 51.182773 254.28 
+L 493.251523 254.28 
+L 493.251523 12.62877 
+L 51.182773 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f2-matplotlib.axis_1">
+<g id="L22f2-xtick_1">
+<g id="L22f2-line2d_1">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 85.188062 254.28 
+L 85.188062 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L22f2-m4d6bb334d5" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="85.188062" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 85.188062 269.257539)" x="85.188062" y="269.257539">90</text>
+</g>
+</g>
+<g id="L22f2-xtick_2">
+<g id="L22f2-line2d_3">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 153.198639 254.28 
+L 153.198639 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="153.198639" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 153.198639 269.257539)" x="153.198639" y="269.257539">100</text>
+</g>
+</g>
+<g id="L22f2-xtick_3">
+<g id="L22f2-line2d_5">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 221.209216 254.28 
+L 221.209216 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="221.209216" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 221.209216 269.257539)" x="221.209216" y="269.257539">110</text>
+</g>
+</g>
+<g id="L22f2-xtick_4">
+<g id="L22f2-line2d_7">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 289.219793 254.28 
+L 289.219793 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="289.219793" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 289.219793 269.257539)" x="289.219793" y="269.257539">120</text>
+</g>
+</g>
+<g id="L22f2-xtick_5">
+<g id="L22f2-line2d_9">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 357.23037 254.28 
+L 357.23037 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="357.23037" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 357.23037 269.257539)" x="357.23037" y="269.257539">130</text>
+</g>
+</g>
+<g id="L22f2-xtick_6">
+<g id="L22f2-line2d_11">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 425.240947 254.28 
+L 425.240947 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="425.240947" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 425.240947 269.257539)" x="425.240947" y="269.257539">140</text>
+</g>
+</g>
+<g id="L22f2-xtick_7">
+<g id="L22f2-line2d_13">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 493.251523 254.28 
+L 493.251523 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="493.251523" xlink:href="#L22f2-m4d6bb334d5" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 493.251523 269.257539)" x="493.251523" y="269.257539">150</text>
+</g>
+</g>
+<g id="L22f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 272.217148 284.518203)" x="272.217148" y="284.518203">Pressure at the first ejector’s outlet, mbar absolute</text>
+</g>
+</g>
+<g id="L22f2-matplotlib.axis_2">
+<g id="L22f2-ytick_1">
+<g id="L22f2-line2d_15">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 254.28 
+L 493.251523 254.28 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L22f2-m412310c308" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="254.28"></use>
+</g>
+</g>
+<g id="L22f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 258.26877)" x="44.182773" y="258.26877">0</text>
+</g>
+</g>
+<g id="L22f2-ytick_2">
+<g id="L22f2-line2d_17">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 205.949754 
+L 493.251523 205.949754 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="205.949754"></use>
+</g>
+</g>
+<g id="L22f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 209.938523)" x="44.182773" y="209.938523">20</text>
+</g>
+</g>
+<g id="L22f2-ytick_3">
+<g id="L22f2-line2d_19">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 157.619508 
+L 493.251523 157.619508 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="157.619508"></use>
+</g>
+</g>
+<g id="L22f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 161.608277)" x="44.182773" y="161.608277">40</text>
+</g>
+</g>
+<g id="L22f2-ytick_4">
+<g id="L22f2-line2d_21">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 109.289262 
+L 493.251523 109.289262 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="109.289262"></use>
+</g>
+</g>
+<g id="L22f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 113.278031)" x="44.182773" y="113.278031">60</text>
+</g>
+</g>
+<g id="L22f2-ytick_5">
+<g id="L22f2-line2d_23">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 60.959016 
+L 493.251523 60.959016 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="60.959016"></use>
+</g>
+</g>
+<g id="L22f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 64.947785)" x="44.182773" y="64.947785">80</text>
+</g>
+</g>
+<g id="L22f2-ytick_6">
+<g id="L22f2-line2d_25">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 12.62877 
+L 493.251523 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.182773" xlink:href="#L22f2-m412310c308" y="12.62877"></use>
+</g>
+</g>
+<g id="L22f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.182773 16.617539)" x="44.182773" y="16.617539">100</text>
+</g>
+</g>
+<g id="L22f2-text_15">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 133.454385)" x="17.378203" y="133.454385">Pressure at its inlet, mbar absolute</text>
+</g>
+</g>
+<g id="L22f2-patch_3">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 228.010273 254.28 
+L 493.251523 254.28 
+L 493.251523 12.62877 
+L 228.010273 12.62877 
+z
+" style="fill: #f6e3df"></path>
+</g>
+<g id="L22f2-line2d_27">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 228.010273 254.28 
+L 228.010273 12.62877 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L22f2-line2d_28">
+<path clip-path="url(#L22f2-p11793ec630)" d="M 51.182773 189.034168 
+L 228.010273 189.034168 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 3; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-line2d_29">
+<defs>
+<path d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" id="L22f2-m05a40aa809" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L22f2-p11793ec630)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="228.010273" xlink:href="#L22f2-m05a40aa809" y="189.034168"></use>
+</g>
+</g>
+<g id="L22f2-line2d_30">
+<defs>
+<path d="M -4.5 4.5 
+L 4.5 4.5 
+L 4.5 -4.5 
+L -4.5 -4.5 
+z
+" id="L22f2-mb30ae6a37f" style="stroke: #b03a2e; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L22f2-p11793ec630)">
+<use style="fill: #b03a2e; stroke: #b03a2e; stroke-linejoin: miter" x="343.628254" xlink:href="#L22f2-mb30ae6a37f" y="92.373676"></use>
+<use style="fill: #b03a2e; stroke: #b03a2e; stroke-linejoin: miter" x="398.036716" xlink:href="#L22f2-mb30ae6a37f" y="53.709479"></use>
+<use style="fill: #b03a2e; stroke: #b03a2e; stroke-linejoin: miter" x="452.445177" xlink:href="#L22f2-mb30ae6a37f" y="73.041577"></use>
+</g>
+</g>
+<g id="L22f2-line2d_31">
+<defs>
+<path d="M -0 6.363961 
+L 6.363961 0 
+L 0 -6.363961 
+L -6.363961 -0 
+z
+" id="L22f2-mfcc5a1dfba" style="stroke: #d9822b; stroke-linejoin: miter"></path>
+</defs>
+<g clip-path="url(#L22f2-p11793ec630)">
+<use style="fill: #d9822b; stroke: #d9822b; stroke-linejoin: miter" x="200.806043" xlink:href="#L22f2-mfcc5a1dfba" y="157.619508"></use>
+</g>
+</g>
+<g id="L22f2-patch_4">
+<path d="M 51.182773 254.28 
+L 51.182773 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-patch_5">
+<path d="M 51.182773 254.28 
+L 493.251523 254.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f2-text_16">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 64.784889 213.199291)" x="64.784889" y="213.199291">design: inlet holds at 27</text>
+</g>
+<g id="L22f2-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #9a5a16" transform="rotate(-0 194.004985 140.703922)" x="194.004985" y="140.703922">too much load</text>
+</g>
+<g id="L22f2-text_18">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b03a2e" transform="rotate(-0 360.630898 128.62136)" x="360.630898" y="128.62136">three broken systems</text>
+</g>
+<g id="L22f2-text_19">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 238.21186 239.780926)" x="238.21186" y="239.780926">above its limit</text>
+</g>
+<g id="L22f2-text_20">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 217.808687 31.960868)" x="217.808687" y="31.960868">limit 111</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L22f2-p11793ec630">
+<rect height="241.65123" width="442.06875" x="51.182773" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Inlet pressure against outlet pressure for a first-stage ejector designed for 27 mbar. Points are from four published surveys of one design [ 1 ]. Diamond: not broken, but overloaded.</figcaption></figure><p><strong>The condenser sets the outlet pressure.</strong> The pressure behind J-1 is the pressure in E-1. Two things can raise it.</p><aside class="brush"><b>Sharpen</b><a href="L09.html" title="Lesson 9: Cooling-Tower Performance. Explains why cooling water can never be colder than the wet bulb of the air.">Cooling-tower limits</a><span class="b-src">ChE Mētis</span></aside><p>First, steam condenses only if it is hotter than the cooling water. Warmer water means the steam must condense at a higher temperature, and so at a higher pressure. Near 46 °C, each extra degree costs about 5 mbar [<a class="cite" href="#ref-2">2</a>, <a class="cite" href="#ref-5">5</a>].</p><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions" rel="noopener noreferrer" target="_blank" title="Chemistry 2e, section 9.3. Works through partial pressures and a gas collected over water.">Dalton's law</a><span class="b-src">OpenStax</span></aside><p>Second, the condenser must be emptied. The gas leaving it is saturated: it carries as much steam as its temperature allows. With P the condenser pressure, and only water condensing:</p><aside class="gloss eqnote">Steam Carried By the Gas</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mn>18</mn><mi>M</mi></mfrac><mo>⋅</mo><mfrac><msub><mi>P</mi><mi>v</mi></msub><mrow><mi>P</mi><mo>−</mo><msub><mi>P</mi><mi>v</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">w = \frac{18}{M}\cdot\frac{P_v}{P - P_v}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">18</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> = </span><span class="w-def">steam carried by each kilogram of gas</span><span class="w-unit">, kg/kg</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> = </span><span class="w-def">molar mass of the gas, 29 for air (0.029 kg/mol in equation 3)</span><span class="w-unit">, g/mol</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">P_v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">vapour pressure of water at the gas outlet temperature</span><span class="w-unit">, mbar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">absolute pressure in the condenser</span><span class="w-unit">, mbar</span>.</div></div></div><p>This is the amplifier. At 105 mbar, each kilogram of air leaving at 35 °C carries 0.7 kg of steam. At 38 °C it carries 1.1 kg, and at 41 °C, 1.8 kg (Figure 4). All of it lands on J-2. If J-2 cannot swallow it, the pressure in E-1 rises until it can. More gas does the same thing, because each extra kilogram brings its own steam.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Steam carried per kilogram of air rises ever faster with temperature" height="281.520898pt" role="img" version="1.1" viewbox="0 0 511.918555 281.520898" width="511.918555pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-20T03:10:08.752774</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L22f3-figure_1">
+<g id="L22f3-patch_1">
+<path d="M 0 281.520898 
+L 511.918555 281.520898 
+L 511.918555 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f3-axes_1">
+<g id="L22f3-patch_2">
+<path d="M 47.83918 239.88 
+L 503.278555 239.88 
+L 503.278555 12.62877 
+L 47.83918 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L22f3-matplotlib.axis_1">
+<g id="L22f3-xtick_1">
+<g id="L22f3-line2d_1">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 80.370564 239.88 
+L 80.370564 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L22f3-ma905496e8e" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="80.370564" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 80.370564 254.857539)" x="80.370564" y="254.857539">30</text>
+</g>
+</g>
+<g id="L22f3-xtick_2">
+<g id="L22f3-line2d_3">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 145.433331 239.88 
+L 145.433331 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="145.433331" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 145.433331 254.857539)" x="145.433331" y="254.857539">32</text>
+</g>
+</g>
+<g id="L22f3-xtick_3">
+<g id="L22f3-line2d_5">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 210.496099 239.88 
+L 210.496099 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="210.496099" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 210.496099 254.857539)" x="210.496099" y="254.857539">34</text>
+</g>
+</g>
+<g id="L22f3-xtick_4">
+<g id="L22f3-line2d_7">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 275.558867 239.88 
+L 275.558867 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="275.558867" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 275.558867 254.857539)" x="275.558867" y="254.857539">36</text>
+</g>
+</g>
+<g id="L22f3-xtick_5">
+<g id="L22f3-line2d_9">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 340.621635 239.88 
+L 340.621635 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="340.621635" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 340.621635 254.857539)" x="340.621635" y="254.857539">38</text>
+</g>
+</g>
+<g id="L22f3-xtick_6">
+<g id="L22f3-line2d_11">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 405.684403 239.88 
+L 405.684403 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="405.684403" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 405.684403 254.857539)" x="405.684403" y="254.857539">40</text>
+</g>
+</g>
+<g id="L22f3-xtick_7">
+<g id="L22f3-line2d_13">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 470.747171 239.88 
+L 470.747171 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="470.747171" xlink:href="#L22f3-ma905496e8e" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 470.747171 254.857539)" x="470.747171" y="254.857539">42</text>
+</g>
+</g>
+<g id="L22f3-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 275.558867 270.118203)" x="275.558867" y="270.118203">Temperature of the gas leaving the condenser, °C</text>
+</g>
+</g>
+<g id="L22f3-matplotlib.axis_2">
+<g id="L22f3-ytick_1">
+<g id="L22f3-line2d_15">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 239.88 
+L 503.278555 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L22f3-mc2b95404ad" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="239.88"></use>
+</g>
+</g>
+<g id="L22f3-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 243.86877)" x="40.83918" y="243.86877">0.0</text>
+</g>
+</g>
+<g id="L22f3-ytick_2">
+<g id="L22f3-line2d_17">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 202.004795 
+L 503.278555 202.004795 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="202.004795"></use>
+</g>
+</g>
+<g id="L22f3-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 205.993564)" x="40.83918" y="205.993564">0.5</text>
+</g>
+</g>
+<g id="L22f3-ytick_3">
+<g id="L22f3-line2d_19">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 164.12959 
+L 503.278555 164.12959 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="164.12959"></use>
+</g>
+</g>
+<g id="L22f3-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 168.118359)" x="40.83918" y="168.118359">1.0</text>
+</g>
+</g>
+<g id="L22f3-ytick_4">
+<g id="L22f3-line2d_21">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 126.254385 
+L 503.278555 126.254385 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="126.254385"></use>
+</g>
+</g>
+<g id="L22f3-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 130.243154)" x="40.83918" y="130.243154">1.5</text>
+</g>
+</g>
+<g id="L22f3-ytick_5">
+<g id="L22f3-line2d_23">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 88.37918 
+L 503.278555 88.37918 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="88.37918"></use>
+</g>
+</g>
+<g id="L22f3-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 92.367949)" x="40.83918" y="92.367949">2.0</text>
+</g>
+</g>
+<g id="L22f3-ytick_6">
+<g id="L22f3-line2d_25">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 50.503975 
+L 503.278555 50.503975 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="50.503975"></use>
+</g>
+</g>
+<g id="L22f3-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 54.492744)" x="40.83918" y="54.492744">2.5</text>
+</g>
+</g>
+<g id="L22f3-ytick_7">
+<g id="L22f3-line2d_27">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 12.62877 
+L 503.278555 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L22f3-mc2b95404ad" y="12.62877"></use>
+</g>
+</g>
+<g id="L22f3-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 16.617539)" x="40.83918" y="16.617539">3.0</text>
+</g>
+</g>
+<g id="L22f3-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 126.254385)" x="17.378203" y="126.254385">Steam carried, kg per kg of air</text>
+</g>
+</g>
+<g id="L22f3-line2d_29">
+<path clip-path="url(#L22f3-pfc68f79b1a)" d="M 47.83918 210.842914 
+L 73.014221 208.642484 
+L 98.189261 206.214663 
+L 121.075662 203.781431 
+L 141.673423 201.381127 
+L 162.271183 198.753779 
+L 180.580304 196.20212 
+L 198.889425 193.41949 
+L 214.909905 190.770786 
+L 230.930386 187.896806 
+L 244.662226 185.232403 
+L 258.394067 182.360348 
+L 272.125907 179.256264 
+L 285.857748 175.891802 
+L 297.300948 172.865427 
+L 308.744148 169.613053 
+L 320.187349 166.10906 
+L 329.341909 163.104933 
+L 338.496469 159.903522 
+L 347.65103 156.485149 
+L 356.80559 152.827428 
+L 365.96015 148.904785 
+L 375.11471 144.687865 
+L 384.269271 140.210377 
+L 391.135191 136.627102 
+L 398.001111 132.826332 
+L 404.867031 128.787904 
+L 411.732952 124.489086 
+L 418.598872 119.904148 
+L 425.464792 115.003857 
+L 432.330712 109.754855 
+L 439.196633 104.118909 
+L 443.773913 100.125166 
+L 448.351193 95.92531 
+L 452.928473 91.503085 
+L 457.505753 86.840481 
+L 462.083033 81.917489 
+L 466.660313 76.711813 
+L 471.237594 71.198541 
+L 475.814874 65.349742 
+L 480.392154 59.133997 
+L 484.969434 52.515841 
+L 489.546714 45.455082 
+L 494.123994 37.905995 
+L 498.701275 29.816329 
+L 503.278555 21.126105 
+L 503.278555 21.126105 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-line2d_30">
+<defs>
+<path d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" id="L22f3-m61c17e6382" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L22f3-pfc68f79b1a)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="243.027483" xlink:href="#L22f3-m61c17e6382" y="185.560043"></use>
+</g>
+</g>
+<g id="L22f3-line2d_31">
+<g clip-path="url(#L22f3-pfc68f79b1a)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="340.621635" xlink:href="#L22f3-m61c17e6382" y="159.130081"></use>
+</g>
+</g>
+<g id="L22f3-line2d_32">
+<g clip-path="url(#L22f3-pfc68f79b1a)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="438.215787" xlink:href="#L22f3-m61c17e6382" y="104.949334"></use>
+</g>
+</g>
+<g id="L22f3-patch_3">
+<path d="M 47.83918 239.88 
+L 47.83918 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-patch_4">
+<path d="M 47.83918 239.88 
+L 503.278555 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L22f3-text_17">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 233.268068 176.469993)" x="233.268068" y="176.469993">0.7</text>
+</g>
+<g id="L22f3-text_18">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 330.86222 150.040031)" x="330.86222" y="150.040031">1.1</text>
+</g>
+<g id="L22f3-text_19">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 428.456372 95.859285)" x="428.456372" y="95.859285">1.8</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L22f3-pfc68f79b1a">
+<rect height="227.25123" width="455.439375" x="47.83918" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 4.</span>—Steam carried by each kilogram of air leaving a condenser at 105 mbar. Calculated from measured vapour pressures of water [ 5 ].</figcaption></figure><p>That answers the puzzle. All year the pressure in E-1 rises and falls with the water temperature. J-1 hides this from the column, because it is below its limit. On the hottest afternoon E-1 crosses the limit, the shock is lost, and the column feels it at once. The margin shrank as the season warmed, and the column pressure was the last place to show it.</p><h2 id="quick-estimates"><span class="secno">§ 4</span><span class="sectitle">Quick Estimates</span></h2><p>These rules let you judge an ejector system before opening a model.</p><div class="table-wrap"><table class="data"><tr><th><strong>Question</strong></th><th><strong>Rule</strong></th><th><strong>Where it stops</strong></th></tr><tr><td>How many stages?</td><td>Roughly three to eight times the absolute pressure per stage. The system in Figure 1 uses about four, so 27 mbar to atmospheric takes three <a class="cite" href="#ref-1">1</a></td><td>First count only</td></tr><tr><td>What does warmer water cost?</td><td>About 5 mbar more in the first intercondenser per °C <a class="cite" href="#ref-2">2</a></td><td>Condensers at about 85 to 125 mbar</td></tr><tr><td>Is gas struggling through the condenser?</td><td>Pressure drop on the gas side should stay under 5 % of its pressure <a class="cite" href="#ref-1">1</a></td><td>Misleads when gas load is low (see below)</td></tr><tr><td>Is the steam pressure right?</td><td>At design or slightly above. More than about 20 % above, the extra steam chokes the diffuser <a class="cite" href="#ref-1">1</a></td><td>Use the maker's figure if you have it</td></tr><tr><td>Is the steam dry?</td><td>The ejector outlet should usually be hotter than about 93 °C <a class="cite" href="#ref-7">7</a></td><td>Cooler suggests wet steam</td></tr><tr><td>Is the ejector worn?</td><td>Consider new parts when nozzle or throat diameter has grown more than 4 % <a class="cite" href="#ref-1">1</a></td><td>Needs a shutdown to measure</td></tr></table></div><p>The 5 % rule can mislead. When there is less gas than design, J-2 pulls harder than E-1 needs and draws its outlet pressure down. The drop across E-1 then looks large although nothing is wrong. If the column pressure is good, leave it alone <a class="cite" href="#ref-7">7</a>.</p><p><strong>How much air is leaking in?</strong> With the unit down, empty and evacuated, shut the valve to the ejectors and time the pressure rise:</p><aside class="gloss eqnote">Air Leak Rate</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mi>V</mi><mtext> </mtext><mi>M</mi></mrow><mrow><mi>R</mi><mtext> </mtext><mi>T</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">L = \frac{V\,M}{R\,T}\cdot\frac{\Delta P}{\Delta t}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> = </span><span class="w-def">rate of air leaking in</span><span class="w-unit">, kg/s</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> = </span><span class="w-def">volume of the closed-off system</span><span class="w-unit">, m³</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">gas constant, 8.314</span><span class="w-unit">, J/(mol·K)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = </span><span class="w-def">absolute temperature of the gas</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\Delta P</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">pressure rise during the test</span><span class="w-unit">, Pa</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span> = </span><span class="w-def">duration of the test</span><span class="w-unit">, s</span>.</div></div></div><aside class="brush"><b>Sharpen</b><a href="L11.html" title="Lesson 11: Steam Trap Losses. Shows why flow through a small hole stops depending on the downstream pressure.">Choked flow</a><span class="b-src">ChE Mētis</span></aside><p>A 300 m³ system at 40 °C that gains 10 mbar in 10 minutes is taking in about 20 kg/h of air. The rise should be a straight line. If it flattens out, vapour from liquid or dirt inside is part of the cause <a class="cite" href="#ref-8">8</a>. Keep the test below about half of atmospheric pressure. There, air rushes through each hole at the speed of sound, and the leak does not depend on how deep the vacuum is.</p><p>Is 20 kg/h a lot? Compare it with the same test on a good day, and remember the amplifier. Leaving E-1 at 38 °C, those 20 kg bring another 21 kg of steam to J-2.</p><h2 id="troubleshooting-walk-through"><span class="secno">§ 5</span><span class="sectitle">Troubleshooting Walk-Through</span></h2><p>This is a published survey of a three-stage system like Figure 1, on a crude-oil vacuum column <a class="cite" href="#ref-1">1</a>. The column is at 67 mbar instead of 27. The readings are converted to mbar absolute.</p><div class="table-wrap"><table class="data"><tr><th><strong>Pressure point</strong></th><th><strong>Design</strong></th><th><strong>Found</strong></th></tr><tr><td>PI-1, J-1 inlet</td><td>27</td><td>67</td></tr><tr><td>PI-2, J-1 outlet</td><td>111</td><td>128</td></tr><tr><td>PI-3, J-2 inlet</td><td>105</td><td>123</td></tr><tr><td>PI-4, J-2 outlet</td><td>389</td><td>380</td></tr><tr><td>PI-5, J-3 inlet</td><td>369</td><td>367</td></tr><tr><td>PI-6, J-3 outlet</td><td>1,344</td><td>1,317</td></tr></table></div><p><strong>Steam first.</strong> It is the most common fault. All three ejectors receive 10 barg against a design of 9.7. Steam is fine.</p><p><strong>Then start from the last stage.</strong> If J-3 fails, everything before it fails too. Its inlet is at design and its outlet is below its design value, so J-3 is healthy and E-2 is passing on a normal load.</p><p><strong>Next, J-2.</strong> Its outlet is below design, so it is not pushing against too much. But its inlet is 18 mbar high. J-2 is being given more than it should get, and it comes from E-1.</p><p><strong>Last, J-1.</strong> It must push to 128 mbar and its limit is 111. It has broken. It is also innocent.</p><p><strong>Why is E-1 passing too much?</strong> The cooling water is 28 °C, which is 5 °C colder than design, so the weather is not to blame. Its pressure drop through the tubes is normal, so the flow is normal. But it warms by only 9 °C in E-1 instead of 12 °C, while in E-2 it warms more than design. E-1 is not taking up its heat, and E-2 is receiving what E-1 missed.</p><aside class="box result"><div class="box-label">Result</div><p>E-1 is fouled. The fault is in the first intercondenser, the symptom is at the column, and the ejector between them is working as built.</p></aside><p>The order is the lesson: steam, then last stage to first, then the cooling water. Reading from the column downwards leads straight to J-1, and to the wrong repair.</p><h2 id="choosing-between-options"><span class="secno">§ 6</span><span class="sectitle">Choosing Between Options</span></h2><p>If the system breaks every summer, is it time to replace the ejectors? Start with what limits each choice.</p><div class="table-wrap"><table class="data"><tr><th><strong>Option</strong></th><th><strong>Strong when</strong></th><th><strong>Limited by</strong></th></tr><tr><td>Steam ejectors</td><td>Deep vacuum, large flow, dirty or corrosive gas. No moving parts <a class="cite" href="#ref-10">10</a></td><td>Cooling-water temperature. Heavy use of steam and water</td></tr><tr><td>Liquid-ring pump: a rotor in a ring of water that traps and squeezes the gas</td><td>Moderate vacuum, wet gas, where steam is costly</td><td>About 33 mbar at best <a class="cite" href="#ref-10">10</a>, and the temperature of its own water</td></tr><tr><td>Ejectors first, liquid-ring pump last</td><td>Deep vacuum with less steam</td><td>Both kinds of upkeep</td></tr><tr><td>Dry screw pump</td><td>Clean gas, or a product that water would spoil</td><td>Dust, sticky vapour and purchase cost <a class="cite" href="#ref-10">10</a></td></tr></table></div><aside class="gloss"><b>Liquid-ring pump</b> A rotary vacuum pump that squeezes gas between an off-centre rotor and a spinning ring of liquid.</aside><p>Changing to a liquid-ring pump does not escape the weather. Its sealing water boils if the pressure falls to the water's vapour pressure, which is 74 mbar at 40 °C <a class="cite" href="#ref-5">5</a>. In a hot climate, a water-sealed pump cannot replace J-1, and at J-2 it would lose much of its capacity to its own water vapour. It fits well in place of J-3.</p><p>Nor is the energy saving certain. One consultant places ejectors ahead below about 60 mbar. He reviewed a petrochemical plant's proposal to swap many small ejectors for liquid-ring pumps. The energy cost came out roughly even, because steam there cost about as much as the electricity. The plant's existing pumps ranged from very reliable to a constant problem. His view was that the capital would do more good elsewhere <a class="cite" href="#ref-9">9</a>.</p><p>The cheapest option is often to buy back margin. One refinery had 46 days in a summer with water warmer than design. A new steam nozzle for J-1 raised its maximum discharge pressure by about 7 mbar and cut the breaks by 30 days. The refinery also reduced liquid carry-over at the column top <a class="cite" href="#ref-2">2</a>. Cleaning a condenser, or restoring lost water flow, buys the same margin.</p><aside class="box note"><div class="box-label">Note</div><p>Ask for the margin before the machine. The number to find is the gap between the pressure behind J-1 on the hottest day and its maximum discharge pressure.</p></aside><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>What you see.</strong> Column pressure jumps within minutes, often to two or three times normal, and then wanders. It is worst in the afternoon and better at night. The ejectors may start to make a surging or hunting sound <a class="cite" href="#ref-3">3</a>. A slow drift upward is a different problem: a growing load, or a worn ejector.</p><p><strong>Why a sudden loss matters.</strong> Besides spoiling the product, a break can send steam back into the column. Where the contents react with water, that is a safety question to settle at the design stage.</p><p><strong>What to check first.</strong> First, the steam pressure at each ejector. Then one reading splits the problem in two: is the pressure behind J-1 above its maximum discharge pressure?</p><ul><li><strong>Above the limit: look downstream.</strong> Suspect the condenser, the water, the next ejector, or too much gas.</li><li><strong>Below the limit: look at J-1 and what feeds it.</strong> Suspect too much vapour from the column, weak or wet steam, or a worn or loose nozzle.</li></ul><p><strong>Use one good gauge.</strong> The whole working range of J-1 is about a tenth of an atmosphere, and an ordinary plant gauge cannot resolve it. Take one calibrated absolute-pressure gauge and move it from point to point, so that differences between gauges disappear <a class="cite" href="#ref-1">1</a>. Calibrate it first, because the limit is an absolute number. Keep a set of readings from a good day. It is worth more than the datasheet.</p><p><strong>Common misdiagnoses.</strong></p><aside class="gloss"><b>seal leg</b> A tall drain pipe whose column of liquid balances atmospheric pressure, so a condenser under vacuum can drain.</aside><ul><li><strong>"Give it more steam."</strong> In an edible-oil plant designed for 8 mbar, the vacuum was found at 33 mbar. The main cause was cooling water 3 °C too warm. High steam pressure, 11.4 barg instead of 8.6, made it worse: about a quarter more steam was flowing, and all of it had to be condensed <a class="cite" href="#ref-7">7</a>.</li><li><strong>"The ejector has failed."</strong> It has no moving parts. Check what it is pushing against before opening it.</li><li><strong>"The condenser is fouled."</strong> A flooded one looks the same. Check that the seal leg drains. It must be at least about 10 m tall, because the atmosphere pushes water that far up into a vacuum.</li></ul><p><strong>The decision.</strong> This case is illustrative, modelled on a published survey <a class="cite" href="#ref-1">1</a>. It is 15:00 in August. C-1 has jumped from 27 to 70 mbar. Cooling water is at 33 °C, exactly design. The same thing happened twice last week, a little earlier each day, and cleared after sunset. The shift wants to raise the steam pressure. The laboratory cannot analyse the off-gas, the gas leaving E-3, until morning.</p><ol><li><strong>Leave the steam at design.</strong> Check that each ejector is receiving it. More would add to the condensers' load.</li><li><strong>Make room.</strong> Reduce feed a little and lower the outlet temperature of the fired heater that feeds C-1. Both cut the load, and a cooler heater makes less cracked gas. Add cooling-water flow if there is any to spare.</li><li><strong>Survey.</strong> J-1 is pushing against 136 mbar, above its limit of 111, so the cause is downstream. J-3's outlet is normal, but its inlet is at 400 mbar against 369. J-2's outlet is at 420 against a limit of 389. The steam is right. Water temperatures and pressure drops in all the condensers are near design.</li><li><strong>Read the pattern.</strong> The condensers are taking up their heat, so they are not fouled. J-3 is the first to struggle. Either it receives too much gas, or its own nozzle is leaking steam.</li><li><strong>Separate the two.</strong> Look at the flow of off-gas. Normal flow would point at J-3's nozzle. Here it is well above its good-day value, so the gas has grown. Warm afternoons only expose it, which is why the breaks come earlier each day.</li><li><strong>Ask which gas, tonight.</strong> Hydrogen, methane and hydrogen sulphide mean cracking in the heater. Nitrogen is the surest sign of an air leak. Oxygen alone can mislead: if air enters the hot line between heater and column, the oxygen is used up and leaves as carbon dioxide <a class="cite" href="#ref-3">3</a>. Test for oxygen now with a portable analyser, because air and hydrocarbon vapour can form an explosive mixture. But a low reading does not clear the system.</li><li><strong>Act.</strong> Oxygen is low. Run at reduced feed tonight and hunt for leaks, starting with the hot line. Air leaking in there becomes hot oil leaking out if the vacuum is lost, and fires have started that way <a class="cite" href="#ref-3">3</a>. If a leak is found on that line, or oxygen nears the site's limit, shut down by the procedure. Send the first sample in the morning for nitrogen and carbon dioxide.</li></ol><p>The decision is not to stop and clean the condensers. That would cost days and leave the cause in place. One reading would change it: a low water temperature rise in E-2, the condenser that feeds J-3.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Trust the cliff.</strong> An ejector holds its inlet pressure until its outlet passes the maximum discharge pressure, and then loses it at once. A steady vacuum does not prove there is margin.</li><li><strong>The condenser is in charge.</strong> Water temperature, fouling, flooding and extra gas all act by raising the pressure the ejector must push against.</li><li><strong>Gas brings steam with it.</strong> A small air leak or a few degrees at the condenser outlet can overload the next stage.</li><li><strong>Survey from the last stage to the first.</strong> Check the steam, use one absolute gauge, and if the outlet of J-1 is above its limit, expect the fault further downstream.</li><li><strong>More steam is not more vacuum.</strong> Too little lowers what the ejector can push against. Too much chokes it and loads the condenser.</li></ul><h2 id="challenge"><span class="secno">§ 9</span><span class="sectitle">Challenge</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>The same three-stage design is surveyed on another day. Readings in mbar absolute, design in brackets: PI-1 75 (27), PI-2 144 (111), PI-3 139 (105), PI-4 373 (389), PI-5 363 (369). Steam at J-1, J-2 and J-3 is 9.7, 9.1 and 9.7 barg against a design of 9.7. Cooling water is slightly cooler than design and its temperature rises are normal. Which item let go first, and how did the trouble reach the column? Would cleaning E-1 help? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] Lines, J. R., &amp; Smith, R. T. "Ejector system troubleshooting." <em>The International Journal of Hydrocarbon Engineering</em> (1997). <a href="https://graham-mfg.com/wp-content/uploads/2023/02/Ejector-System-Troubleshooting.pdf" target="_blank" rel="noopener noreferrer">https://graham-mfg.com/wp-content/uploads/2023/02/Ejector-System-Troubleshooting.pdf</a></p><p id="ref-2">[2] Lines, J. R. "First-stage ejector nozzle retrofit achieves meaningful performance improvement." <em>Hydrocarbon Processing</em>, digital feature (February 2026). <a href="https://graham-mfg.com/wp-content/uploads/2026/03/HP0225-Lines-Graham-Corporation.pdf" target="_blank" rel="noopener noreferrer">https://graham-mfg.com/wp-content/uploads/2026/03/HP0225-Lines-Graham-Corporation.pdf</a></p><p id="ref-3">[3] Lieberman, N. "Troubleshooting steam ejectors." <em>PTQ</em> (October 2014). <a href="https://www.digitalrefining.com/article/1001028/troubleshooting-steam-ejectors" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1001028/troubleshooting-steam-ejectors</a></p><p id="ref-4">[4] Hart, J. H. <em>Supersonic ejector simulation and optimisation</em>, PhD thesis, University of Sheffield (2002). <a href="https://etheses.whiterose.ac.uk/id/eprint/6004/" target="_blank" rel="noopener noreferrer">https://etheses.whiterose.ac.uk/id/eprint/6004/</a></p><p id="ref-5">[5] Munday, E. B., Mullins, J. C., &amp; Edie, D. D. "Vapor pressure data for toluene, 1-pentanol, 1-butanol, water, and 1-propanol and for the water and 1-propanol system from 273.15 to 323.15 K." <em>Journal of Chemical and Engineering Data</em> 25, 191–194 (1980) (via Cranium). <a href="https://doi.org/10.1021/je60086a006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je60086a006</a></p><p id="ref-6">[6] International Association for the Properties of Water and Steam. <em>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</em>, R7-97(2012). <a href="https://iapws.org/technical-guidance/release/IF97-Rev" target="_blank" rel="noopener noreferrer">https://iapws.org/technical-guidance/release/IF97-Rev</a></p><p id="ref-7">[7] Lines, J. "How to improve ejector system performance." <em>INFORM</em> 34 (1), 16–20. American Oil Chemists' Society (January 2023). <a href="https://graham-mfg.com/wp-content/uploads/2023/04/How-to-Improve-Ejector-System-Performance.pdf" target="_blank" rel="noopener noreferrer">https://graham-mfg.com/wp-content/uploads/2023/04/How-to-Improve-Ejector-System-Performance.pdf</a></p><p id="ref-8">[8] Leybold. <em>Fundamentals of Vacuum Technology</em>, section on the pressure rise test. <a href="https://www.leybold.com/content/dam/brands/leybold/downloads/brochures/general-brochures/Fundamentals_of_Vacuum_Technology_EN.pdf" target="_blank" rel="noopener noreferrer">https://www.leybold.com/content/dam/brands/leybold/downloads/brochures/general-brochures/Fundamentals_of_Vacuum_Technology_EN.pdf</a></p><p id="ref-9">[9] Sloley, A. "Vacuum innovations in chemical plants: ejectors vs. liquid-ring pumps." <em>Chemical Processing</em> (August 2023). <a href="https://www.chemicalprocessing.com/voices/plant-insites/article/33009423/vacuum-innovations-in-chemical-plants-ejectors-vs-liquid-ring-pumps" target="_blank" rel="noopener noreferrer">https://www.chemicalprocessing.com/voices/plant-insites/article/33009423/vacuum-innovations-in-chemical-plants-ejectors-vs-liquid-ring-pumps</a></p><p id="ref-10">[10] Janody, S., &amp; Strasheim, M. "Vacuum technology for chemical and pharmaceutical processes." <em>Chemical Engineering Progress</em>, 44–49 (August 2025). <a href="https://www.aiche.org/sites/default/files/cep/20250844.pdf" target="_blank" rel="noopener noreferrer">https://www.aiche.org/sites/default/files/cep/20250844.pdf</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><p><strong>Two more field cases.</strong> Lines, J. R., "Understanding ejector systems necessary to troubleshoot vacuum distillation", <em>Oil &amp; Gas Journal</em> (February 1999), on a badly replaced intercondenser and an underestimated gas load. <a href="https://www.ogj.com/home/article/17230161/understanding-ejector-systems-necessary-to-troubleshoot-vacuum-distillation" target="_blank" rel="noopener noreferrer">https://www.ogj.com/home/article/17230161/understanding-ejector-systems-necessary-to-troubleshoot-vacuum-distillation</a></p><p><strong>What fouling does, stage by stage.</strong> Lines, J., "Fouling in VDU ejector systems", <em>PTQ</em> (Q1 2023). <a href="https://graham-mfg.com/wp-content/uploads/2023/02/fouling_in_vdu_ejector_systems.pdf" target="_blank" rel="noopener noreferrer">https://graham-mfg.com/wp-content/uploads/2023/02/fouling_in_vdu_ejector_systems.pdf</a></p><p><strong>Safety of vacuum equipment.</strong> Grossel, S. S., "Vacuum systems: recommendations for safe operation", <em>Chemical Engineering</em> (September 2012), first of two parts, with a table of the range each machine can reach. <a href="https://www.chemengonline.com/vacuum-systems-recommendations-for-safe-operation/" target="_blank" rel="noopener noreferrer">https://www.chemengonline.com/vacuum-systems-recommendations-for-safe-operation/</a></p><p><strong>Cutting the energy bill.</strong> Reddy, C. C. S., Naidu, S. V., &amp; Rangaiah, G. P., "Energy-efficient vacuum systems", <em>PTQ</em> (April 2013), three refinery case studies. <a href="https://www.digitalrefining.com/article/1000789/energy-efficient-vacuum-systems" target="_blank" rel="noopener noreferrer">https://www.digitalrefining.com/article/1000789/energy-efficient-vacuum-systems</a></p><p><strong>When a condenser looks guilty and is not.</strong> Lines, J. R., "Vacuum distillation unit ejector-condenser interplay", <em>Hydrocarbon Processing</em> (September 2025). <a href="https://graham-mfg.com/wp-content/uploads/2025/11/HP0925-Vacuum-distillation-unit-ejector-condenser-interplay-_-Sept-2025.pdf" target="_blank" rel="noopener noreferrer">https://graham-mfg.com/wp-content/uploads/2025/11/HP0925-Vacuum-distillation-unit-ejector-condenser-interplay-_-Sept-2025.pdf</a></p><p><strong>A checklist for the control room.</strong> Heat Exchange Institute, Tech Sheet 102, "Steam Jet Vacuum Systems Troubleshooting Guide". <a href="https://assets.noviams.com/novi-file-uploads/hei/TDS/Vacuum/FINAL_Tech_Sheet_102_-_SJVS_Troubleshooting_Guide-c15023dd.pdf" target="_blank" rel="noopener noreferrer">https://assets.noviams.com/novi-file-uploads/hei/TDS/Vacuum/FINAL_Tech_Sheet_102_-_SJVS_Troubleshooting_Guide-c15023dd.pdf</a></p>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 30 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://graham-mfg.com/wp-content/uploads/2023/02/Ejector-System-Troubleshooting.pdf" target="_blank" rel="noopener">Ejector system troubleshooting (Lines &amp; Smith, 1997)</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2026/03/HP0225-Lines-Graham-Corporation.pdf" target="_blank" rel="noopener">First-stage ejector nozzle retrofit achieves meaningful performance improvement</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2025/11/HP0925-Vacuum-distillation-unit-ejector-condenser-interplay-_-Sept-2025.pdf" target="_blank" rel="noopener">Vacuum distillation unit ejector-condenser interplay</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2023/04/How-to-Improve-Ejector-System-Performance.pdf" target="_blank" rel="noopener">How to improve ejector system performance (INFORM)</a></li><li><a href="https://www.ogj.com/home/article/17230161/understanding-ejector-systems-necessary-to-troubleshoot-vacuum-distillation" target="_blank" rel="noopener">Understanding ejector systems necessary to troubleshoot vacuum distillation (Oil &amp; Gas Journal)</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2023/02/fouling_in_vdu_ejector_systems.pdf" target="_blank" rel="noopener">Fouling in VDU ejector systems (PTQ)</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2025/11/HYDROCARBON-Keeping-Things-Condensed_-November_2025.pdf" target="_blank" rel="noopener">Keeping things condensed (Hydrocarbon Engineering)</a></li><li><a href="https://graham-mfg.com/wp-content/uploads/2023/02/steam_jet_ejector-functionality_performance_considerations.pdf" target="_blank" rel="noopener">A mystery solved: steam jet ejector functionality</a></li><li><a href="https://graham-mfg.com/resources/troubleshooting/ejector-troubleshooting/" target="_blank" rel="noopener">Graham ejector troubleshooting page</a></li><li><a href="https://www.digitalrefining.com/article/1001028/troubleshooting-steam-ejectors" target="_blank" rel="noopener">Troubleshooting steam ejectors (Lieberman, PTQ)</a></li><li><a href="https://www.digitalrefining.com/article/1000789/energy-efficient-vacuum-systems" target="_blank" rel="noopener">Energy-efficient vacuum systems (PTQ)</a></li><li><a href="https://www.digitalrefining.com/article/1001330/operating-vacuum-distillation-ejector-systems" target="_blank" rel="noopener">Operating vacuum distillation ejector systems (PTQ)</a></li><li><a href="https://www.osti.gov/biblio/6471892" target="_blank" rel="noopener">Troubleshooting crude vacuum tower overhead ejector systems (OSTI record)</a></li><li><a href="https://etheses.whiterose.ac.uk/id/eprint/6004/" target="_blank" rel="noopener">Supersonic ejector simulation and optimisation, PhD thesis (Hart)</a></li><li><a href="https://www.osti.gov/pages/servlets/purl/1976860" target="_blank" rel="noopener">Modeling of Vapor-Liquid Interactions in Condensing Ejectors</a></li><li><a href="https://re.public.polimi.it/bitstream/11311/1225317/1/UIT_2022_Besagni_et_al_final.pdf" target="_blank" rel="noopener">Experimental study of a R290 variable geometry ejector</a></li><li><a href="https://assets.noviams.com/novi-file-uploads/hei/TDS/Vacuum/FINAL_Tech_Sheet_102_-_SJVS_Troubleshooting_Guide-c15023dd.pdf" target="_blank" rel="noopener">Steam Jet Vacuum Systems Troubleshooting Guide, HEI Tech Sheet 102</a></li><li><a href="https://www.chemengonline.com/vacuum-systems-recommendations-for-safe-operation/" target="_blank" rel="noopener">Vacuum systems: recommendations for safe operation (Grossel)</a></li><li><a href="https://www.chemicalprocessing.com/voices/plant-insites/article/33009423/vacuum-innovations-in-chemical-plants-ejectors-vs-liquid-ring-pumps" target="_blank" rel="noopener">Vacuum innovations in chemical plants (Sloley)</a></li><li><a href="https://www.aiche.org/sites/default/files/cep/20250844.pdf" target="_blank" rel="noopener">Vacuum technology for chemical and pharmaceutical processes (CEP)</a></li><li><a href="https://www.leybold.com/content/dam/brands/leybold/downloads/brochures/general-brochures/Fundamentals_of_Vacuum_Technology_EN.pdf" target="_blank" rel="noopener">Fundamentals of Vacuum Technology (Leybold)</a></li><li><a href="https://www.energy.gov/sites/prod/files/2014/05/f16/steam29_use_steam.pdf" target="_blank" rel="noopener">Steam Tip Sheet 29 (US DOE)</a></li><li><a href="https://iapws.org/technical-guidance/release/IF97-Rev" target="_blank" rel="noopener">IAPWS R7-97(2012) release</a></li><li><a href="https://api.crossref.org/works/10.1021/je60086a006" target="_blank" rel="noopener">Munday et al. 1980, Crossref record</a></li><li><a href="https://www.grc.nasa.gov/www/k-12/airplane/nozzled.html" target="_blank" rel="noopener">Nozzle Design: Converging/Diverging (CD) Nozzle (NASA)</a></li><li><a href="https://www.grc.nasa.gov/www/k-12/airplane/normal.html" target="_blank" rel="noopener">Normal Shock Wave Equations (NASA)</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions" target="_blank" rel="noopener">Chemistry 2e, section 9.3 (OpenStax)</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L09.html" target="_blank" rel="noopener">Lesson 9: Cooling-Tower Performance</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L11.html" target="_blank" rel="noopener">Lesson 11: Steam Trap Losses</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">30</span> sources read · <span class="num">10</span> cited · <span class="num">72</span> claims fact-checked (<span class="num">15</span> corrected) · <span class="num">3</span> equations · <span class="num">4</span> figures · <span class="num">6</span> terms defined · <span class="num">3,037</span> words · <span class="num">200,797</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L21.html"><span>← Lesson XXI</span>Autorefrigeration and Brittle Fracture</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

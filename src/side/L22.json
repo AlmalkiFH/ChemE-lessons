@@ -1,0 +1,132 @@
+{
+ "nom": [
+  [
+   "v",
+   "speed of the steam leaving an ideal nozzle",
+   "m/s"
+  ],
+  [
+   "\\Delta h",
+   "drop in steam enthalpy through the nozzle",
+   "J/kg"
+  ],
+  [
+   "w",
+   "steam carried by each kilogram of gas",
+   "kg/kg"
+  ],
+  [
+   "M",
+   "molar mass of the gas, 29 for air (0.029 kg/mol in equation 3)",
+   "g/mol"
+  ],
+  [
+   "P_v",
+   "vapour pressure of water at the gas outlet temperature",
+   "mbar"
+  ],
+  [
+   "P",
+   "absolute pressure in the condenser",
+   "mbar"
+  ],
+  [
+   "L",
+   "rate of air leaking in",
+   "kg/s"
+  ],
+  [
+   "V",
+   "volume of the closed-off system",
+   "m³"
+  ],
+  [
+   "R",
+   "gas constant, 8.314",
+   "J/(mol·K)"
+  ],
+  [
+   "T",
+   "absolute temperature of the gas",
+   "K"
+  ],
+  [
+   "\\Delta P",
+   "pressure rise during the test",
+   "Pa"
+  ],
+  [
+   "\\Delta t",
+   "duration of the test",
+   "s"
+  ]
+ ],
+ "gloss": [
+  [
+   "intercondenser",
+   "A water-cooled condenser between two ejector stages that removes the steam before the next stage."
+  ],
+  [
+   "non-condensable gas",
+   "Gas such as air, methane or hydrogen that cooling water cannot turn into liquid."
+  ],
+  [
+   "maximum discharge pressure",
+   "The highest outlet pressure an ejector can push against, at its design steam supply, before it loses its vacuum."
+  ],
+  [
+   "hotwell",
+   "A tank that collects condensate from vacuum condensers and keeps their drain pipes sealed under liquid."
+  ],
+  [
+   "Liquid-ring pump",
+   "A rotary vacuum pump that squeezes gas between an off-centre rotor and a spinning ring of liquid."
+  ],
+  [
+   "seal leg",
+   "A tall drain pipe whose column of liquid balances atmospheric pressure, so a condenser under vacuum can drain."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "comes out as a very fast jet",
+   "topic": "Supersonic nozzles",
+   "why": "Shows why a nozzle must narrow and then widen to push a gas past the speed of sound.",
+   "title": "Nozzle Design: Converging/Diverging (CD) Nozzle",
+   "source": "NASA Glenn Research Center",
+   "url": "https://www.grc.nasa.gov/www/k-12/airplane/nozzled.html"
+  },
+  {
+   "anchor": "There it slows abruptly",
+   "topic": "Normal shocks",
+   "why": "Gives the jump in pressure and the loss of speed across a shock wave.",
+   "title": "Normal Shock Wave Equations",
+   "source": "NASA Glenn Research Center",
+   "url": "https://www.grc.nasa.gov/www/k-12/airplane/normal.html"
+  },
+  {
+   "anchor": "First, steam condenses only if",
+   "topic": "Cooling-tower limits",
+   "why": "Explains why cooling water can never be colder than the wet bulb of the air.",
+   "title": "Lesson 9: Cooling-Tower Performance",
+   "source": "ChE Mētis",
+   "url": "L09.html"
+  },
+  {
+   "anchor": "The gas leaving it is saturated",
+   "topic": "Dalton's law",
+   "why": "Works through partial pressures and a gas collected over water.",
+   "title": "Chemistry 2e, section 9.3",
+   "source": "OpenStax",
+   "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"
+  },
+  {
+   "anchor": "There, air rushes through each hole",
+   "topic": "Choked flow",
+   "why": "Shows why flow through a small hole stops depending on the downstream pressure.",
+   "title": "Lesson 11: Steam Trap Losses",
+   "source": "ChE Mētis",
+   "url": "L11.html"
+  }
+ ]
+}

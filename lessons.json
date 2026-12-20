@@ -407,5 +407,26 @@
    "seconds": 558
   },
   "teaser": "Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a…"
+ },
+ {
+  "number": 22,
+  "date": "2026-12-20",
+  "date_human": "20 Dec 2026",
+  "title": "Steam Ejector Vacuum Systems",
+  "subtitle": "Fine at Noon, Gone by Three: Why a Good Vacuum Suddenly Collapses",
+  "dek": "How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds which part let go.",
+  "kicker": "FLUID MECHANICS · TROUBLESHOOTING · LESSON 22",
+  "read_min": 15,
+  "tags": [
+   "Fluid mechanics",
+   "Troubleshooting",
+   "Energy"
+  ],
+  "audio": {
+   "file": "audio/L22.mp3",
+   "bytes": 3376658,
+   "seconds": 563
+  },
+  "teaser": "How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds…"
  }
 ]

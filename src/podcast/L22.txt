@@ -1,0 +1,53 @@
+HOST[1.08]: A vacuum column runs perfectly all morning. Then, in the heat of the afternoon, the vacuum collapses. || Nothing has broken. Nobody touched a valve. And by evening, it may fix itself! How?
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty-two: steam ejector vacuum systems. || Let's start at the beginning. What is a steam ejector?
+ENGINEER: It's a vacuum pump with no moving parts. || Steam goes through a narrow nozzle and comes out as a very fast jet. The gas around it flows in, and the jet drags it along, the way a speeding truck drags air and leaves down the road. Then the mixture enters a widening tube, called the diffuser. It slows down, and its pressure rises. Speed has been traded for pressure.
+HOST[1.1]: So it's just steam, dragging gas. And one of those is enough?
+ENGINEER: Usually not. One ejector can only lift the pressure several times over. So you put several in a row, and each one is a stage. || Between them sits a water-cooled condenser. It turns the used steam back into water, so the next stage doesn't have to carry it. Only the gas that won't condense goes on, with a little steam.
+HOST[1.06]: Okay. So the jet pulls, the diffuser pushes, and the condenser clears the way. Now, back to our puzzle.
+ENGINEER: Refinery vacuum columns often run near twenty millibar. That's one fiftieth of atmospheric pressure. On hot summer days, some of them jump to forty or more. The only thing that changed is the cooling water, a degree or two warmer than usual.
+HOST[1.08]: But on a cooler day, the same rise does nothing at all?
+ENGINEER: Nothing you can see! That's the strange part. And the answer is in the jet. || The steam leaves the nozzle at around a thousand metres per second. Three to four times the local speed of sound.
+HOST[1.1]: Whoa. Faster than sound, inside a pipe?
+ENGINEER: Well inside. And it shares that momentum with the gas it picks up. The more it carries, the slower it goes, and the less pressure it can make. So every ejector has a highest outlet pressure it can push against. Its maker calls that the maximum discharge pressure.
+HOST[1.06]: And what happens below that number?
+ENGINEER: In the narrow throat of the ejector, the flow drops below the speed of sound, all at once, in a thin zone called a shock. The pressure jumps there. || Now, a pressure change travels at the speed of sound. So news from downstream can't get past the shock. The ejector simply doesn't know its outlet pressure has changed.
+HOST[1.08]: It's deaf to what's happening behind it!
+ENGINEER: Completely. You can see the same thing in your kitchen sink. Water from the tap spreads out in a thin, fast disc, then jumps to a thicker ring. Raise the water around it a little, and the disc near the tap doesn't notice. Raise it enough, and the jump gets pushed in until it drowns the jet.
+HOST[1.1]: And an ejector drowns the same way.
+ENGINEER: Exactly. Push the outlet pressure past the limit, and the shock is lost. The inlet pressure leaps. Steam can even surge back towards the column. || It's a cliff. Not a slope.
+HOST[1.06]: So who sets the outlet pressure?
+ENGINEER: The condenser behind it. And there are two ways its pressure goes up. || First, warmer water. Steam can only condense if it's hotter than the cooling water. Warmer water means a higher condensing temperature, and a higher pressure. About five millibar for every degree.
+HOST[1.08]: And the second?
+ENGINEER: The condenser has to be emptied. The gas leaving it is soaked with steam. At thirty-five degrees, each kilogram of air carries about point seven kilograms of steam. At thirty-eight, one point one. At forty-one, one point eight!
+HOST[1.1]: Six degrees, and it more than doubles?
+ENGINEER: That's the amplifier. And all of it lands on the next ejector. If that one can't swallow it, the pressure in the condenser climbs until it can. Extra gas does the same, because every kilogram of gas brings its own steam.
+HOST[1.06]: So let me put it together. All year, the condenser pressure drifts up and down, and the first ejector hides it.
+ENGINEER: Because it's below its limit. Then, one hot afternoon, it crosses the line, and the column feels it at once. || The margin shrank as the season warmed. The column pressure was the last place to show it.
+HOST[1.08]: Give me some quick rules.
+ENGINEER: Steam pressure at design, or slightly above. Beyond about twenty percent over, it chokes the ejector. || Pressure drop through a condenser, under five percent of its pressure. And the ejector outlet should be hot, usually above ninety-three degrees. If it's cooler, suspect wet steam.
+HOST[1.06]: What about air leaks?
+ENGINEER: With the unit down and empty, pull a vacuum, shut the valve, and time the rise. A straight line is a leak. If it flattens out, some of it is vapour from liquid or dirt inside. || Take three hundred cubic metres, gaining ten millibar in ten minutes. That's about twenty kilograms of air an hour. And it brings about twenty-one kilograms of steam with it, to the second ejector.
+HOST[1.1]: The amplifier again! Okay, walk me through a real one.
+ENGINEER: This is a published survey. A three-stage system on a crude oil column. The column should be at twenty-seven millibar. It's at sixty-seven. || Step one, always: steam. All three ejectors have good steam pressure.
+HOST[1.06]: Then the first ejector, I guess?
+ENGINEER: No! Start from the last one. If the last stage fails, everything before it fails too. || Here, the last stage is healthy. The second stage is pushing against a normal pressure, but its inlet is too high. It's being given more than it should get.
+HOST[1.08]: And that comes from the first condenser.
+ENGINEER: Right. And the first ejector? Its limit is one hundred eleven millibar. It's being asked to push against one hundred twenty-eight. So it has broken. But it's innocent.
+HOST[1.1]: So what's wrong with the condenser? Warm water?
+ENGINEER: No, the water was five degrees colder than design! The flow was normal too. But the water was only warming by nine degrees, instead of twelve. The heat isn't getting through. || That condenser is fouled. The symptom was at the column, the fault was in the condenser, and the ejector between them was working as built.
+HOST[1.06]: So should people just swap ejectors for mechanical pumps?
+ENGINEER: Start with what limits each one. A liquid-ring pump squeezes gas with a spinning ring of water. And at forty degrees, that water boils at seventy-four millibar. So in a hot climate, it can't replace the first stage. It fits well as the last one.
+HOST[1.08]: You can't escape the weather!
+ENGINEER: Not that way. Often, the cheapest thing is to buy back margin. One refinery had forty-six days in a summer with water warmer than design. A new steam nozzle raised that outlet limit by about seven millibar, and cut the breaks by thirty days. Cleaning a condenser buys the same thing.
+HOST[1.06]: Okay, I'm on shift. The vacuum just broke. What do I look at first?
+ENGINEER: Steam pressure, at each ejector. Then one reading: is the pressure behind the first ejector above its limit? || Above it, look downstream. The condenser, the water, the next ejector, or too much gas. Below it, look at that ejector, and what feeds it.
+HOST[1.1]: And I'm tempted to open up the steam. More steam, more vacuum, right?
+ENGINEER: That's the classic mistake. In one edible-oil plant, the water was too warm, and the steam pressure was far too high as well. About a quarter more steam was flowing, and every bit of it had to be condensed. It made things worse.
+HOST[1.08]: What if the breaks come a little earlier each day?
+ENGINEER: Then the weather is only exposing something that's growing. Say the condensers are fine, but the last stage is overloaded, and the off-gas flow is up. You're making more gas, or you're leaking air. || Nitrogen is the surest sign of a leak. And be careful with oxygen. If air gets into the hot line between the heater and the column, the oxygen is used up. A low reading does not clear you.
+HOST[1.06]: And that's a dangerous place for a leak.
+ENGINEER: Very. Air leaking in becomes hot oil leaking out, if the vacuum is lost. Fires have started that way. So you run at reduced feed, hunt for the leak, and start with that line. If you find it there, you shut down by the procedure.
+HOST[1.08]: Give me the takeaways.
+ENGINEER: Trust the cliff. A steady vacuum does not prove there's margin. || The condenser is in charge. Gas brings steam with it. Survey from the last stage to the first. || And more steam is not more vacuum.
+HOST[1.06]: And here's your challenge. Same design, another day. The column is at seventy-five millibar. The last stage looks fine. The cooling water looks fine. But the second ejector is getting steam at nine point one bar, instead of nine point seven. || What let go first, and how did the trouble reach the column? The full readings are on the lesson page.
+HOST[1.06]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

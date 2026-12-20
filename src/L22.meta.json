@@ -1,0 +1,26 @@
+{
+ "number": 22,
+ "topic": "Steam Ejector Vacuum Systems",
+ "date": "2026-12-20",
+ "tags": [
+  "Fluid mechanics",
+  "Troubleshooting",
+  "Energy"
+ ],
+ "synopsis": "A steam ejector pulls a vacuum with nothing but a fast jet of steam, and it can hold that vacuum perfectly until one small change makes it collapse. This lesson explains what the jet does, why the condenser behind it decides whether it works, and how to use a handful of pressure readings to find the real fault.",
+ "fact_checked": true,
+ "sources_consulted": 30,
+ "fact_check": {
+  "checked": 72,
+  "corrected": 15,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 200797
+ },
+ "audio": {
+  "file": "audio/L22.mp3",
+  "bytes": 3376658,
+  "seconds": 563
+ }
+}
