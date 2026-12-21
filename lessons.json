@@ -428,5 +428,26 @@
    "seconds": 563
   },
   "teaser": "How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds…"
+ },
+ {
+  "number": 23,
+  "date": "2026-12-21",
+  "date_human": "21 Dec 2026",
+  "title": "Reversible Exothermic Reactors",
+  "subtitle": "Hotter Is Faster, Until It Isn't: Why Converters Cool Their Gas Between Beds",
+  "dek": "Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed converter, and how an engineer reads bed temperatures to find the best inlet.",
+  "kicker": "REACTION ENGINEERING · THERMODYNAMICS · LESSON 23",
+  "read_min": 15,
+  "tags": [
+   "Reaction engineering",
+   "Thermodynamics",
+   "Troubleshooting"
+  ],
+  "audio": {
+   "file": "audio/L23.mp3",
+   "bytes": 3529298,
+   "seconds": 588
+  },
+  "teaser": "Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed…"
  }
 ]

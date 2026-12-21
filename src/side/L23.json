@@ -1,0 +1,137 @@
+{
+ "nom": [
+  [
+   "K",
+   "equilibrium constant of the reaction",
+   "bar^-1/2"
+  ],
+  [
+   "p_{\\text{SO}_2},\\ p_{\\text{O}_2},\\ p_{\\text{SO}_3}",
+   "partial pressure of each gas",
+   "bar"
+  ],
+  [
+   "\\Delta H",
+   "heat of reaction, negative when heat is released (about -99 kJ per mole of SO2)",
+   "J/mol"
+  ],
+  [
+   "R",
+   "gas constant, 8.314",
+   "J/(mol·K)"
+  ],
+  [
+   "T",
+   "absolute temperature of the gas",
+   "K"
+  ],
+  [
+   "T_{\\text{in}}",
+   "bed inlet temperature",
+   "K"
+  ],
+  [
+   "\\Delta T_{\\text{ad}}",
+   "temperature rise if all the entering SO2 converted",
+   "K"
+  ],
+  [
+   "X",
+   "fraction of the entering SO2 converted",
+   "-"
+  ],
+  [
+   "y_{\\text{SO}_2}",
+   "mole fraction of SO2 in the feed",
+   "-"
+  ],
+  [
+   "\\bar c_p",
+   "mean heat capacity per mole of feed gas",
+   "J/(mol·K)"
+  ],
+  [
+   "r",
+   "net rate of reaction",
+   "mol/(kg·s)"
+  ],
+  [
+   "k_0",
+   "rate constant of the catalyst",
+   "mol/(kg·s·bar^1.5)"
+  ],
+  [
+   "E",
+   "activation energy",
+   "J/mol"
+  ]
+ ],
+ "gloss": [
+  [
+   "waste-heat boiler",
+   "A boiler that raises steam from the heat of a hot process gas, here the gas leaving the sulfur burner."
+  ],
+  [
+   "equilibrium constant",
+   "The fixed ratio of product to reactant partial pressures that a reacting mixture settles at, for a given temperature."
+  ],
+  [
+   "activation energy",
+   "The energy barrier a reaction must cross; the larger it is, the faster the rate rises with temperature."
+  ],
+  [
+   "double absorption",
+   "A sulfuric acid flowsheet that absorbs the sulfur trioxide part-way through the converter and again at the end, so the last beds can convert almost all the remaining sulfur dioxide."
+  ],
+  [
+   "ignition temperature",
+   "The lowest temperature at which a catalyst becomes noticeably active and the reaction starts to heat the bed."
+  ],
+  [
+   "gas strength",
+   "The concentration of sulfur dioxide in the gas entering the converter, usually in volume per cent."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "This is Le Chatelier's principle with numbers",
+   "topic": "Le Chatelier's principle",
+   "why": "Shows how heat shifts an equilibrium, treating heat as a reactant or a product.",
+   "title": "Chemistry 2e, 13.3 Shifting Equilibria (Effect of a Change in Temperature)",
+   "source": "OpenStax",
+   "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+  },
+  {
+   "anchor": "the van 't Hoff relation",
+   "topic": "Van 't Hoff equation",
+   "why": "Derives how the equilibrium constant changes with temperature from the heat of reaction.",
+   "title": "Physical Chemistry, 26.7 The van 't Hoff Equation",
+   "source": "LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_(LibreTexts)/26:_Chemical_Equilibrium/26.07:_The_van_'t_Hoff_Equation"
+  },
+  {
+   "anchor": "Inside an adiabatic bed, all the heat released stays in the gas",
+   "topic": "Adiabatic energy balance",
+   "why": "Derives the straight line between conversion and temperature and the adiabatic equilibrium conversion.",
+   "title": "Chapter 11 summary: Adiabatic Reactions; Interstage Cooling/Heating",
+   "source": "University of Michigan",
+   "url": "https://websites.umich.edu/~elements/7e/11chap/summary.html"
+  },
+  {
+   "anchor": "the energy barrier that makes the reaction so sensitive to temperature",
+   "topic": "Arrhenius equation",
+   "why": "Refreshes how activation energy sets the rise of rate with temperature.",
+   "title": "Chemistry 2e, 12.5 Collision Theory (Activation Energy and the Arrhenius Equation)",
+   "source": "OpenStax",
+   "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+  },
+  {
+   "anchor": "The heat is not small",
+   "topic": "Heat release and runaway",
+   "why": "A reactor where heat release outruns cooling, and how temperature feeds back on rate.",
+   "title": "Lesson 4: Thermal Runaway in Semi-Batch Reactors",
+   "source": "ChE Mētis",
+   "url": "L04.html"
+  }
+ ]
+}

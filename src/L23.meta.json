@@ -1,0 +1,26 @@
+{
+ "number": 23,
+ "topic": "Reversible Exothermic Reactors",
+ "date": "2026-12-21",
+ "tags": [
+  "Reaction engineering",
+  "Thermodynamics",
+  "Troubleshooting"
+ ],
+ "synopsis": "A reversible reaction that gives off heat fights itself: the heat it releases makes the catalyst work faster but pushes the balance back toward the starting materials, so a hotter reactor can make less product. This lesson builds that trade-off from first principles on a sulfuric acid converter and shows how to read bed temperature rises to judge whether a bed is short of catalyst activity or short of equilibrium.",
+ "fact_checked": true,
+ "sources_consulted": 25,
+ "fact_check": {
+  "checked": 46,
+  "corrected": 20,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 119515
+ },
+ "audio": {
+  "file": "audio/L23.mp3",
+  "bytes": 3529298,
+  "seconds": 588
+ }
+}

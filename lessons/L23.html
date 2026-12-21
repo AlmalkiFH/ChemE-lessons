@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 23 — Reversible Exothermic Reactors</title>
+<meta name="description" content="Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed converter, and how an engineer reads bed temperatures to find the best inlet.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 23 — Reversible Exothermic Reactors"><meta property="og:description" content="Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed converter, and how an engineer reads bed temperatures to find the best inlet."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L23.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="23">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L23</span><span class="tb-sec" id="tb-sec">Reversible Exothermic Reactors</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XXIII</p>
+<p class="area">Reaction Engineering</p>
+<h1>Reversible Exothermic Reactors</h1>
+<p class="dek-sub">Hotter Is Faster, Until It Isn&#x27;t: Why Converters Cool Their Gas Between Beds</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A reversible reaction that gives off heat fights itself: the heat it releases makes the catalyst work faster but pushes the balance back toward the starting materials, so a hotter reactor can make less product. This lesson builds that trade-off from first principles on a sulfuric acid converter and shows how to read bed temperature rises to judge whether a bed is short of catalyst activity or short of equilibrium.</p>
+<p class="facts">Published 21 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 25 sources consulted</a> · <a href="#references">10 cited sources</a></p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">10 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="588" aria-valuenow="0" aria-valuetext="0:00 of 9:48"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:48</span></div></div><audio id="ep" preload="none" src="../audio/L23.mp3?v=cbd41b1e"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#operating-envelope">§ 5 Operating Envelope</a></li><li><a href="#then-and-now">§ 6 Then and Now</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#operating-envelope">Operating Envelope</a></li><li><a href="#then-and-now">Then and Now</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">Some reactions run both ways at once. Sulfur dioxide and oxygen combine into sulfur trioxide, the step at the heart of every sulfuric acid plant, while sulfur trioxide breaks back down into the other two. Ammonia and methanol synthesis behave the same way. The vessel that does this job is a <strong>converter</strong>: a tall drum holding several layers of solid <strong>catalyst</strong>, a material that speeds the reaction without being used up.</p><p>Two things decide how much product leaves. The first is speed: how fast the forward reaction runs, which rises steeply with temperature. The second is the balance point, called <strong>equilibrium</strong>: the mix at which forward and backward reactions cancel, so nothing more changes however long you wait. For a reaction that releases heat, the balance point moves back toward the starting materials as the gas gets hotter.</p><p>Think of filling a bucket that has a hole in the bottom. Turning the tap up fills it faster, but if turning it up also enlarged the hole even faster, there would be a level the bucket could never pass. Heat does both jobs here: it opens the tap and it enlarges the hole.</p><p>Each layer of catalyst is a <strong>bed</strong>. Nothing cools the gas inside a bed, so the gas heats itself as it reacts; such a bed is called <strong>adiabatic</strong>. The chain this lesson follows is: reaction releases heat, heat raises the speed but lowers the ceiling, so each bed stops where its own heat has lowered the ceiling to meet it. The lesson shows why the cure is to cool the gas between beds, and how to tell on a running plant which of the two limits a bed is hitting.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>The first catalyst bed of a sulfuric acid converter takes gas with 10 % sulfur dioxide at 425 °C. Its temperature climbs about 199 °C on the way through, to about 624 °C at the outlet.</p><p>An operator wants more sulfur trioxide from the first bed, and the catalyst works faster when it is hotter, so they raise the inlet to 445 °C. Every thermocouple in the bed reads hotter than before. The outlet now reads about 635 °C.</p><p>But the climb across the bed has shrunk, from about 199 °C to about 190 °C. The temperature rise is the bed's own record of how much reaction it did. A hotter, faster catalyst has apparently done less work. Why?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><aside class="gloss"><b>waste-heat boiler</b> A boiler that raises steam from the heat of a hot process gas, here the gas leaving the sulfur burner.</aside><p>Follow the gas through Figure 1. Gas from the sulfur burner enters the top of converter R-1 at a temperature set by controller TIC-1, which opens valve TV-1 to let hot gas bypass the waste-heat boiler. It reacts in bed 1, and TI-2 reads the bed outlet temperature. Coolers E-1 and E-2 take heat out before beds 2 and 3. After bed 3, cooler E-3 sends the gas to absorber T-1, which removes the sulfur trioxide into strong acid; the gas then returns, reheated, to bed 4. Analyser AI-1 reads the sulfur dioxide left at the stack.</p><figure><div class="plate" tabindex="0"><svg aria-label="Four-bed SO2 converter with interbed coolers E-1 to E-3 and interpass absorber T-1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L23f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L23f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L23f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L23f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L23f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">FOUR-BED SO₂ CONVERTER WITH INTERBED COOLING AND INTERPASS ABSORPTION</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">Gas heats up in each adiabatic catalyst bed and is cooled before the next; SO₃ is absorbed before bed 4</text>
+<path d="M 154.0,185 L 640,185 L 640,240.0" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 154.0,140 L 420,140 L 420,185" fill="none" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<circle cx="420" cy="185" fill="#3f7a4d" r="3.2"></circle>
+<text fill="#3f7a4d" font-size="12" font-weight="bold" text-anchor="start" x="60" y="219">SO₂ GAS FROM SULFUR BURNER</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="60" y="235">after waste-heat boiler (cooled)</text>
+<text fill="#3f7a4d" font-size="12" font-weight="bold" text-anchor="start" x="60" y="118">HOT GAS BYPASSING THE BOILER</text>
+<path d="M 715.0,350 L 802.43,350" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 977.57,350 L 1010,350 L 1010,420 L 715.0,420" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 715.0,510 L 802.43,510" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 977.57,510 L 1010,510 L 1010,580 L 715.0,580" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 715.0,660 L 815.0,660" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 965.0,660 L 1080,660 L 1080,728 L 1143.0,728" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1180,460.0 L 1180,420 L 1300,420 L 1300,872 L 640,872 L 640,840.0" fill="none" marker-end="url(#L23f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="end" x="1290" y="410">SO₃-free gas, reheated</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="1290" y="395">(reheat exchangers not shown)</text>
+<path d="M 565.0,700 L 164.0,700" fill="none" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#3f7a4d" font-size="12" font-weight="bold" text-anchor="start" x="60" y="736">TO FINAL ABSORBER</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="60" y="752">and stack</text>
+<path d="M 1100,500.0 L 1143.0,500.0" fill="none" marker-end="url(#L23f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 1180,760.0 L 1180,798.0" fill="none" marker-end="url(#L23f0-aBlue)" stroke="#1d4e89" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#1d4e89" font-size="11.5" font-weight="bold" text-anchor="end" x="1092" y="504.0">STRONG ACID</text>
+<text fill="#1d4e89" font-size="11.5" font-weight="bold" text-anchor="end" x="1168" y="794.0">ACID OUT</text>
+<path d="M 930,302.0 L 930,328.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 850,328.0 L 850,302.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 930,462.0 L 930,488.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 850,488.0 L 850,462.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 930,612.0 L 930,638.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 850,638.0 L 850,612.0" fill="none" marker-end="url(#L23f0-aCyan)" stroke="#2a7f8f" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#2a7f8f" font-size="11" font-weight="normal" text-anchor="middle" x="890" y="294.0">coolant (steam raising or gas–gas)</text>
+<g data-iso="HX-1" id="L23f0-hx">
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="#ffffff" stroke="none" transform="translate(890,350) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,350) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M0.00,14.00H8.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,350) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00H111.45" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,350) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M8.00,14.00C25.05,14.00,31.86,23.00,45.50,21.00C59.14,19.00,52.32,9.00,65.95,7.00C79.59,5.00,86.41,14.00,103.45,14.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,350) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+</g>
+<g data-iso="HX-1" id="L23f0-hx">
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="#ffffff" stroke="none" transform="translate(890,510) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,510) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M0.00,14.00H8.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,510) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00H111.45" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,510) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M8.00,14.00C25.05,14.00,31.86,23.00,45.50,21.00C59.14,19.00,52.32,9.00,65.95,7.00C79.59,5.00,86.41,14.00,103.45,14.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,510) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+</g>
+<g data-iso="HX-1" id="L23f0-hx">
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="#ffffff" stroke="none" transform="translate(890,660) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00C103.45,21.73,82.08,28.00,55.73,28.00C29.38,28.00,8.00,21.73,8.00,14.00C8.00,6.27,29.38,0.00,55.73,0.00C82.08,0.00,103.45,6.27,103.45,14.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,660) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M0.00,14.00H8.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,660) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M103.45,14.00H111.45" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,660) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+<path d="M8.00,14.00C25.05,14.00,31.86,23.00,45.50,21.00C59.14,19.00,52.32,9.00,65.95,7.00C79.59,5.00,86.41,14.00,103.45,14.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.273" transform="translate(890,660) rotate(0) scale(1.5714,1.5714) translate(-55.73,-14.00)"></path>
+</g>
+<g data-iso="VS-1" id="L23f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,5.37,0.00,12.00,0.00C18.63,0.00,24.00,4.03,24.00,9.00L24.00,87.00C24.00,91.97,18.63,96.00,12.00,96.00C5.37,96.00,0.00,91.97,0.00,87.00Z" fill="#ffffff" stroke="none" transform="translate(640,540.0) rotate(0) scale(6.2500,6.2500) translate(-12.00,-48.00)"></path>
+<path d="M0.00,9.00C0.00,4.03,5.37,0.00,12.00,0.00C18.63,0.00,24.00,4.03,24.00,9.00L24.00,87.00C24.00,91.97,18.63,96.00,12.00,96.00C5.37,96.00,0.00,91.97,0.00,87.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.352" transform="translate(640,540.0) rotate(0) scale(6.2500,6.2500) translate(-12.00,-48.00)"></path>
+</g>
+<g data-iso="TW-2" id="L23f0-packed_tower">
+<path d="M3.00,8.00C3.00,3.58,9.62,0.00,17.80,0.00C25.98,0.00,32.60,3.58,32.60,8.00L32.60,112.00C32.60,116.42,25.98,120.00,17.80,120.00C9.62,120.00,3.00,116.42,3.00,112.00Z" fill="#ffffff" stroke="none" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+<path d="M3.00,8.00C3.00,3.58,9.62,0.00,17.80,0.00C25.98,0.00,32.60,3.58,32.60,8.00L32.60,112.00C32.60,116.42,25.98,120.00,17.80,120.00C9.62,120.00,3.00,116.42,3.00,112.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+<path d="M0.00,8.00H35.60" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+<path d="M0.00,112.00H35.60" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+<path d="M3.00,14.00H32.60M3.00,58.00H32.60M3.00,62.00H32.60M3.00,106.00H32.60" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+<path d="M3.00,14.00L32.60,58.00M32.60,14.00L3.00,58.00M3.00,62.00L32.60,106.00M32.60,62.00L3.00,106.00" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(1180,610) rotate(0) scale(2.5000,2.5000) translate(-17.80,-60.00)"></path>
+</g>
+<g data-iso="PI-1" id="L23f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(140,185) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(140,185) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.169" transform="translate(140,185) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(140,185) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L23f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(140,140) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(140,140) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.169" transform="translate(140,140) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(140,140) rotate(0) scale(2.0000,2.0000) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L23f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(150,700) rotate(0) scale(-2.0000,2.0000) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(150,700) rotate(0) scale(-2.0000,2.0000) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.169" transform="translate(150,700) rotate(0) scale(-2.0000,2.0000) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.800" transform="translate(150,700) rotate(0) scale(-2.0000,2.0000) translate(-23.00,-7.00)"></path>
+</g>
+<rect fill="#efe3c8" height="50" stroke="#343a46" stroke-width="1.2" width="138" x="571" y="284"></rect>
+<line stroke="#b9a77c" stroke-width="0.8" x1="571" x2="596.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="583" x2="608.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="595" x2="620.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="607" x2="632.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="619" x2="644.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="631" x2="656.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="643" x2="668.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="655" x2="680.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="667" x2="692.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="679" x2="704.0" y1="334" y2="284"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="691" x2="709" y1="334" y2="298"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="703" x2="709" y1="334" y2="322"></line>
+<text fill="#111418" font-size="12.5" font-weight="bold" text-anchor="middle" x="640" y="314.0">BED 1</text>
+<rect fill="#efe3c8" height="50" stroke="#343a46" stroke-width="1.2" width="138" x="571" y="440"></rect>
+<line stroke="#b9a77c" stroke-width="0.8" x1="571" x2="596.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="583" x2="608.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="595" x2="620.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="607" x2="632.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="619" x2="644.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="631" x2="656.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="643" x2="668.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="655" x2="680.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="667" x2="692.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="679" x2="704.0" y1="490" y2="440"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="691" x2="709" y1="490" y2="454"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="703" x2="709" y1="490" y2="478"></line>
+<text fill="#111418" font-size="12.5" font-weight="bold" text-anchor="middle" x="640" y="470.0">BED 2</text>
+<rect fill="#efe3c8" height="40" stroke="#343a46" stroke-width="1.2" width="138" x="571" y="600"></rect>
+<line stroke="#b9a77c" stroke-width="0.8" x1="571" x2="591.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="583" x2="603.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="595" x2="615.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="607" x2="627.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="619" x2="639.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="631" x2="651.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="643" x2="663.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="655" x2="675.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="667" x2="687.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="679" x2="699.0" y1="640" y2="600"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="691" x2="709" y1="640" y2="604"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="703" x2="709" y1="640" y2="628"></line>
+<text fill="#111418" font-size="12.5" font-weight="bold" text-anchor="middle" x="640" y="625.0">BED 3</text>
+<rect fill="#efe3c8" height="68" stroke="#343a46" stroke-width="1.2" width="138" x="571" y="722"></rect>
+<line stroke="#b9a77c" stroke-width="0.8" x1="571" x2="605.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="583" x2="617.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="595" x2="629.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="607" x2="641.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="619" x2="653.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="631" x2="665.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="643" x2="677.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="655" x2="689.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="667" x2="701.0" y1="790" y2="722"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="679" x2="709" y1="790" y2="730"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="691" x2="709" y1="790" y2="754"></line>
+<line stroke="#b9a77c" stroke-width="0.8" x1="703" x2="709" y1="790" y2="778"></line>
+<text fill="#111418" font-size="12.5" font-weight="bold" text-anchor="middle" x="640" y="761.0">BED 4</text>
+<line stroke="#343a46" stroke-width="3" x1="565" x2="715" y1="380" y2="380"></line>
+<line stroke="#343a46" stroke-width="3" x1="565" x2="715" y1="540" y2="540"></line>
+<line stroke="#343a46" stroke-width="3" x1="565" x2="715" y1="680" y2="680"></line>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="end" x="553" y="820">R-1</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="end" x="553" y="836">CONVERTER</text>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="middle" x="890" y="390.0">E-1</text>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="middle" x="890" y="550.0">E-2</text>
+<text fill="#111418" font-size="14" font-weight="bold" text-anchor="middle" x="890" y="700.0">E-3</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="1232" y="760">T-1</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="1232" y="776">INTERPASS</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="1232" y="791">ABSORBER</text>
+<path d="M 286,132 L 286,148 L 300,140 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<path d="M 314,132 L 314,148 L 300,140 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="miter" stroke-width="1.6"></path>
+<line stroke="#343a46" stroke-width="1.6" x1="300" x2="300" y1="140" y2="127"></line>
+<path d="M 288,127 C 288,120.4 293.4,115 300,115 C 306.6,115 312,120.4 312,127 Z" fill="#ffffff" stroke="#343a46" stroke-linejoin="round" stroke-width="1.6"></path>
+<circle cx="300" cy="140" fill="#343a46" r="1.8"></circle>
+<text fill="#111418" font-size="10.5" font-weight="bold" text-anchor="middle" x="300" y="168">TV-1</text>
+<line stroke="#343a46" stroke-width="1.2" x1="640" x2="708" y1="212" y2="212"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="708" y="190"></rect>
+<circle cx="730" cy="212" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="730" y="210">TIC</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="730" y="224">1</text>
+<path d="M 730,190 L 730,100 L 300,100 L 300,113" fill="none" marker-end="url(#L23f0-aSig)" stroke="#50565f" stroke-dasharray="7,5.5" stroke-width="1.35"></path>
+<line stroke="#343a46" stroke-width="1.2" x1="760" x2="760" y1="350" y2="363"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="738" y="363"></rect>
+<circle cx="760" cy="385" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="760" y="383">TI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="760" y="397">2</text>
+<line stroke="#343a46" stroke-width="1.2" x1="300" x2="300" y1="700" y2="656"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="278" y="612"></rect>
+<circle cx="300" cy="634" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="300" y="632">AI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="300" y="646">1</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="start" x="330" y="608">SO₂ at stack</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="60" y="902">Illustrative and generic. Gas flows down through beds 1–3 and up through bed 4. Not shown: blower, sulfur burner, boiler, reheat exchangers, final absorber, isolation, relief and start-up heater.</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="840" x2="885" y1="150" y2="150"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="895" y="155">Process gas</text>
+<line stroke="#1d4e89" stroke-width="2.8" x1="1010.625" x2="1055.625" y1="150" y2="150"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="1065.625" y="155">Sulfuric acid</text>
+<line stroke="#2a7f8f" stroke-width="2.8" x1="1195.0" x2="1240.0" y1="150" y2="150"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="1250.0" y="155">Coolant</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="916">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—PFD — Four-bed SO2 converter R-1 with interbed coolers E-1 to E-3 and interpass absorber T-1. Generic and illustrative.</figcaption></figure><p><strong>The ceiling.</strong> The reaction is SO2 + ½ O2 ⇌ SO3. At equilibrium the partial pressures, each gas's share of the total pressure, satisfy:</p><aside class="gloss eqnote">Equilibrium Constant</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><msub><mi>p</mi><msub><mtext>SO</mtext><mn>3</mn></msub></msub><mrow><msub><mi>p</mi><msub><mtext>SO</mtext><mn>2</mn></msub></msub><mtext> </mtext><msubsup><mi>p</mi><msub><mtext>O</mtext><mn>2</mn></msub><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">K = \frac{p_{\text{SO}_3}}{p_{\text{SO}_2}\,p_{\text{O}_2}^{1/2}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.436em;vertical-align:-1.3284em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.0448em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3936em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.2748em;"><span class="pstrut" style="height:3.0448em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.7218em;"><span class="pstrut" style="height:3.0448em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3284em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>ln</mi><mo>⁡</mo><mi>K</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>H</mi></mrow><mrow><mi>R</mi><mtext> </mtext><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\ln K}{dT} = \frac{\Delta H}{R\,T^{2}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> = </span><span class="w-def">equilibrium constant of the reaction</span><span class="w-unit">, bar^-1/2</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><msub><mtext>SO</mtext><mn>2</mn></msub></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>p</mi><msub><mtext>O</mtext><mn>2</mn></msub></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>p</mi><msub><mtext>SO</mtext><mn>3</mn></msub></msub></mrow><annotation encoding="application/x-tex">p_{\text{SO}_2},\ p_{\text{O}_2},\ p_{\text{SO}_3}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">partial pressure of each gas</span><span class="w-unit">, bar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">\Delta H</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> = </span><span class="w-def">heat of reaction, negative when heat is released (about -99 kJ per mole of SO2)</span><span class="w-unit">, J/mol</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> = </span><span class="w-def">gas constant, 8.314</span><span class="w-unit">, J/(mol·K)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = </span><span class="w-def">absolute temperature of the gas</span><span class="w-unit">, K</span>.</div></div></div><aside class="gloss"><b>equilibrium constant</b> The fixed ratio of product to reactant partial pressures that a reacting mixture settles at, for a given temperature.</aside><p>where K is the equilibrium constant (bar^−½), p is partial pressure (bar), ΔH is the heat of reaction (J/mol, negative when heat is released), R is the gas constant, 8.314 J/(mol·K), and T is absolute temperature (K).</p><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle" rel="noopener noreferrer" target="_blank" title="Chemistry 2e, 13.3 Shifting Equilibria (Effect of a Change in Temperature). Shows how heat shifts an equilibrium, treating heat as a reactant or a product.">Le Chatelier's principle</a><span class="b-src">OpenStax</span></aside><aside class="brush"><b>Sharpen</b><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_(LibreTexts)/26:_Chemical_Equilibrium/26.07:_The_van_'t_Hoff_Equation" rel="noopener noreferrer" target="_blank" title="Physical Chemistry, 26.7 The van 't Hoff Equation. Derives how the equilibrium constant changes with temperature from the heat of reaction.">Van 't Hoff equation</a><span class="b-src">LibreTexts</span></aside><p>The second half, the van 't Hoff relation, says how K moves with temperature. Because ΔH is negative, about −99 kJ per mole of sulfur dioxide <a class="cite" href="#ref-8">8</a><span class="cite-sep">,</span><a class="cite" href="#ref-9">9</a>, K falls as T rises. It falls fast: from about 286 bar^−½ at 427 °C to about 6.7 at 627 °C, roughly 43 times smaller <a class="cite" href="#ref-7">7</a>. For our gas at 1.3 bar, that moves the most that could ever convert from about 99 % at 420 °C to 94 % at 500 °C, 76 % at 600 °C and 67 % at 630 °C. This is Le Chatelier's principle with numbers: for a reaction that gives off heat, heat acts like a product, and adding it pushes the mix back.</p><aside class="brush"><b>Sharpen</b><a href="https://websites.umich.edu/~elements/7e/11chap/summary.html" rel="noopener noreferrer" target="_blank" title="Chapter 11 summary: Adiabatic Reactions; Interstage Cooling/Heating. Derives the straight line between conversion and temperature and the adiabatic equilibrium conversion.">Adiabatic energy balance</a><span class="b-src">University of Michigan</span></aside><p><strong>The path.</strong> Inside an adiabatic bed, all the heat released stays in the gas, so temperature and conversion move together along a nearly straight line:</p><aside class="gloss eqnote">Adiabatic Line</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mtext>in</mtext></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub><mtext> </mtext><mi>X</mi></mrow><annotation encoding="application/x-tex">T = T_{\text{in}} + \Delta T_{\text{ad}}\,X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><span class="eqno">(2)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>y</mi><msub><mtext>SO</mtext><mn>2</mn></msub></msub><mtext> </mtext><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>H</mi><mo stretchy="false">)</mo></mrow><msub><mover accent="true"><mi>c</mi><mo>ˉ</mo></mover><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta T_{\text{ad}} = \frac{y_{\text{SO}_2}\,(-\Delta H)}{\bar c_p}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">T_{\text{in}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">in</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">bed inlet temperature</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mtext>ad</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta T_{\text{ad}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">ad</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">temperature rise if all the entering SO2 converted</span><span class="w-unit">, K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> = </span><span class="w-def">fraction of the entering SO2 converted</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><msub><mtext>SO</mtext><mn>2</mn></msub></msub></mrow><annotation encoding="application/x-tex">y_{\text{SO}_2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mole fraction of SO2 in the feed</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>c</mi><mo>ˉ</mo></mover><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\bar c_p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8539em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">mean heat capacity per mole of feed gas</span><span class="w-unit">, J/(mol·K)</span>.</div></div></div><p>where <i>T</i><sub>in</sub> is the bed inlet temperature (K), X is the fraction of the entering sulfur dioxide converted, <i>y</i><sub>SO2</sub> is the mole fraction of sulfur dioxide in the feed, and c̄p is the mean heat capacity per mole of feed gas (J/(mol·K)); the line is exactly straight only if c̄p and ΔH stay constant.</p><p>For 10 % sulfur dioxide the gas warms about 2.9 °C for every percentage point converted. A bed cannot leave its straight line, and its outlet cannot cross the equilibrium curve. So an adiabatic bed has a ceiling: the point where its line meets the curve. The bed's own heat lowers its own ceiling.</p><p><strong>The rate.</strong> Speed is the forward reaction minus the backward one. A simple form, used here for illustration (real vanadium catalysts follow more complex rate laws <a class="cite" href="#ref-2">2</a>), is:</p><aside class="gloss eqnote">Net Rate</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>k</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>E</mi><mi mathvariant="normal">/</mi><mi>R</mi><mi>T</mi></mrow></msup><mrow><mo fence="true">(</mo><msub><mi>p</mi><msub><mtext>SO</mtext><mn>2</mn></msub></msub><mtext> </mtext><msubsup><mi>p</mi><msub><mtext>O</mtext><mn>2</mn></msub><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup><mo>−</mo><mfrac><msub><mi>p</mi><msub><mtext>SO</mtext><mn>3</mn></msub></msub><mi>K</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">r = k_0\,e^{-E/RT}\left(p_{\text{SO}_2}\,p_{\text{O}_2}^{1/2} - \frac{p_{\text{SO}_3}}{K}\right)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.836em;vertical-align:-0.686em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">O</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3936em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> = </span><span class="w-def">net rate of reaction</span><span class="w-unit">, mol/(kg·s)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">k_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">rate constant of the catalyst</span><span class="w-unit">, mol/(kg·s·bar^1.5)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> = </span><span class="w-def">activation energy</span><span class="w-unit">, J/mol</span>.</div></div></div><aside class="gloss"><b>activation energy</b> The energy barrier a reaction must cross; the larger it is, the faster the rate rises with temperature.</aside><aside class="brush"><b>Sharpen</b><a href="https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory" rel="noopener noreferrer" target="_blank" title="Chemistry 2e, 12.5 Collision Theory (Activation Energy and the Arrhenius Equation). Refreshes how activation energy sets the rise of rate with temperature.">Arrhenius equation</a><span class="b-src">OpenStax</span></aside><p>where r is the net rate of reaction (mol per kg of catalyst per second), k₀ is a constant for the catalyst (mol/(kg·s·bar^1.5)), and E is the activation energy (J/mol), the energy barrier that makes the reaction so sensitive to temperature.</p><p>This form shows the tension directly. The exponential term grows with temperature: hotter catalyst, faster forward reaction. The bracket shrinks with temperature, because K falls, so the backward term grows. At low temperature the first wins; close to equilibrium the second wins and the net rate drops to zero. In between there is a temperature of fastest net rate for every degree of conversion (Figure 2).</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Net rate against temperature at three conversions, each with a peak below the equilibrium temperature" height="281.52pt" role="img" version="1.1" viewbox="0 0 511.918555 281.52" width="511.918555pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-21T03:19:47.204476</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L23f1-figure_1">
+<g id="L23f1-patch_1">
+<path d="M 0 281.52 
+L 511.918555 281.52 
+L 511.918555 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f1-axes_1">
+<g id="L23f1-patch_2">
+<path d="M 47.83918 239.88 
+L 503.278555 239.88 
+L 503.278555 8.64 
+L 47.83918 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f1-matplotlib.axis_1">
+<g id="L23f1-xtick_1">
+<g id="L23f1-line2d_1">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 77.222365 239.88 
+L 77.222365 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L23f1-m44c6ed3add" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="77.222365" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 77.222365 254.857539)" x="77.222365" y="254.857539">400</text>
+</g>
+</g>
+<g id="L23f1-xtick_2">
+<g id="L23f1-line2d_3">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 150.680329 239.88 
+L 150.680329 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="150.680329" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 150.680329 254.857539)" x="150.680329" y="254.857539">450</text>
+</g>
+</g>
+<g id="L23f1-xtick_3">
+<g id="L23f1-line2d_5">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 224.138293 239.88 
+L 224.138293 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="224.138293" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 224.138293 254.857539)" x="224.138293" y="254.857539">500</text>
+</g>
+</g>
+<g id="L23f1-xtick_4">
+<g id="L23f1-line2d_7">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 297.596256 239.88 
+L 297.596256 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="297.596256" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 297.596256 254.857539)" x="297.596256" y="254.857539">550</text>
+</g>
+</g>
+<g id="L23f1-xtick_5">
+<g id="L23f1-line2d_9">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 371.05422 239.88 
+L 371.05422 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="371.05422" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 371.05422 254.857539)" x="371.05422" y="254.857539">600</text>
+</g>
+</g>
+<g id="L23f1-xtick_6">
+<g id="L23f1-line2d_11">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 444.512184 239.88 
+L 444.512184 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="444.512184" xlink:href="#L23f1-m44c6ed3add" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 444.512184 254.857539)" x="444.512184" y="254.857539">650</text>
+</g>
+</g>
+<g id="L23f1-text_7">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 275.558867 270.117305)" x="275.558867" y="270.117305">Gas temperature, °C</text>
+</g>
+</g>
+<g id="L23f1-matplotlib.axis_2">
+<g id="L23f1-ytick_1">
+<g id="L23f1-line2d_13">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 239.88 
+L 503.278555 239.88 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_14">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L23f1-me212544efc" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="239.88"></use>
+</g>
+</g>
+<g id="L23f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 243.86877)" x="40.83918" y="243.86877">0.0</text>
+</g>
+</g>
+<g id="L23f1-ytick_2">
+<g id="L23f1-line2d_15">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 198.587143 
+L 503.278555 198.587143 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="198.587143"></use>
+</g>
+</g>
+<g id="L23f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 202.575912)" x="40.83918" y="202.575912">0.2</text>
+</g>
+</g>
+<g id="L23f1-ytick_3">
+<g id="L23f1-line2d_17">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 157.294286 
+L 503.278555 157.294286 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="157.294286"></use>
+</g>
+</g>
+<g id="L23f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 161.283055)" x="40.83918" y="161.283055">0.4</text>
+</g>
+</g>
+<g id="L23f1-ytick_4">
+<g id="L23f1-line2d_19">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 116.001429 
+L 503.278555 116.001429 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="116.001429"></use>
+</g>
+</g>
+<g id="L23f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 119.990198)" x="40.83918" y="119.990198">0.6</text>
+</g>
+</g>
+<g id="L23f1-ytick_5">
+<g id="L23f1-line2d_21">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 74.708571 
+L 503.278555 74.708571 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="74.708571"></use>
+</g>
+</g>
+<g id="L23f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 78.697341)" x="40.83918" y="78.697341">0.8</text>
+</g>
+</g>
+<g id="L23f1-ytick_6">
+<g id="L23f1-line2d_23">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 33.415714 
+L 503.278555 33.415714 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.83918" xlink:href="#L23f1-me212544efc" y="33.415714"></use>
+</g>
+</g>
+<g id="L23f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.83918 37.404484)" x="40.83918" y="37.404484">1.0</text>
+</g>
+</g>
+<g id="L23f1-text_14">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 124.26)" x="17.378203" y="124.26">Net rate, relative to its peak</text>
+</g>
+</g>
+<g id="L23f1-line2d_25">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 234.066105 
+L 59.93904 232.742074 
+L 70.694472 231.352428 
+L 81.449903 229.734213 
+L 90.860906 228.107421 
+L 100.271909 226.261341 
+L 109.682911 224.173019 
+L 117.749485 222.171806 
+L 125.816059 219.958546 
+L 133.882633 217.516655 
+L 141.949206 214.828929 
+L 150.01578 211.877777 
+L 156.737925 209.204397 
+L 163.46007 206.32536 
+L 170.182214 203.230397 
+L 176.904359 199.909428 
+L 183.626504 196.352689 
+L 190.348649 192.55089 
+L 197.070793 188.49538 
+L 203.792938 184.178353 
+L 210.515083 179.593079 
+L 217.237228 174.734156 
+L 223.959372 169.597814 
+L 230.681517 164.182243 
+L 237.403662 158.487976 
+L 244.125807 152.518306 
+L 250.847951 146.279764 
+L 258.914525 138.453407 
+L 266.981099 130.278219 
+L 275.047673 121.788016 
+L 284.458675 111.554687 
+L 296.558536 98.041597 
+L 316.72497 75.451062 
+L 324.791544 66.771272 
+L 331.513688 59.881947 
+L 336.891404 54.683626 
+L 342.26912 49.841081 
+L 346.302407 46.490553 
+L 350.335694 43.422152 
+L 354.368981 40.675966 
+L 358.402267 38.295271 
+L 361.091125 36.934089 
+L 363.779983 35.770715 
+L 366.468841 34.820588 
+L 369.157699 34.099915 
+L 371.846557 33.625698 
+L 374.535415 33.415767 
+L 377.224273 33.488811 
+L 379.913131 33.864411 
+L 382.601989 34.563075 
+L 385.290847 35.606272 
+L 387.979704 37.016469 
+L 390.668562 38.817167 
+L 393.35742 41.032942 
+L 396.046278 43.689482 
+L 398.735136 46.813629 
+L 401.423994 50.433423 
+L 404.112852 54.578139 
+L 406.80171 59.278341 
+L 409.490568 64.56592 
+L 412.179426 70.455953 
+L 414.868283 76.988003 
+L 417.557141 84.208471 
+L 420.245999 92.154848 
+L 422.934857 100.866189 
+L 425.623715 110.383177 
+L 428.312573 120.74817 
+L 431.001431 132.005263 
+L 433.690289 144.200345 
+L 436.379147 157.381159 
+L 439.068005 171.597366 
+L 441.756862 186.900605 
+L 444.44572 203.344561 
+L 447.134578 220.985033 
+L 449.823436 239.88 
+L 449.823436 239.88 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_26">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L23f1-m964b5a0461" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L23f1-p4e4df2ded1)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="375.208243" xlink:href="#L23f1-m964b5a0461" y="33.415714"></use>
+</g>
+</g>
+<g id="L23f1-line2d_27">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 224.889767 
+L 55.83604 222.72718 
+L 62.833293 220.621059 
+L 69.830545 218.298566 
+L 76.827798 215.74308 
+L 83.825051 212.937496 
+L 90.822303 209.864352 
+L 96.819948 207.003895 
+L 102.817593 203.92278 
+L 108.815239 200.610011 
+L 114.812884 197.054852 
+L 120.810529 193.24637 
+L 126.808174 189.174892 
+L 132.805819 184.831659 
+L 138.803464 180.208735 
+L 144.801109 175.299514 
+L 150.798755 170.099049 
+L 156.7964 164.604424 
+L 162.794045 158.815171 
+L 168.79169 152.733752 
+L 174.789335 146.366097 
+L 181.786588 138.58901 
+L 188.78384 130.460348 
+L 196.780701 120.785037 
+L 205.777168 109.49668 
+L 217.772459 94.02598 
+L 232.766571 74.718384 
+L 239.763824 66.066933 
+L 245.761469 59.022216 
+L 250.759507 53.51854 
+L 254.757937 49.421533 
+L 258.756367 45.653177 
+L 261.75519 43.077143 
+L 264.754012 40.737692 
+L 267.752835 38.657253 
+L 270.751657 36.87607 
+L 273.75048 35.426096 
+L 275.749695 34.660195 
+L 277.74891 34.067255 
+L 279.748125 33.658389 
+L 281.74734 33.445186 
+L 283.746555 33.439728 
+L 285.74577 33.654607 
+L 287.744985 34.102942 
+L 289.7442 34.798397 
+L 291.743415 35.755201 
+L 293.74263 36.988165 
+L 295.741845 38.512702 
+L 297.74106 40.344849 
+L 299.740275 42.501285 
+L 301.73949 44.999355 
+L 303.738706 47.857087 
+L 305.737921 51.093222 
+L 307.737136 54.727229 
+L 309.736351 58.779336 
+L 311.735566 63.270549 
+L 313.734781 68.222678 
+L 315.733996 73.658366 
+L 317.733211 79.601111 
+L 319.732426 86.075296 
+L 321.731641 93.106215 
+L 323.730856 100.720103 
+L 325.730071 108.944164 
+L 328.728894 122.48631 
+L 331.727716 137.564615 
+L 334.726539 154.284111 
+L 337.725361 172.755537 
+L 340.724184 193.095604 
+L 343.723006 215.427265 
+L 346.721829 239.88 
+L 346.721829 239.88 
+" style="fill: none; stroke: #d9822b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_28">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L23f1-m9414ea428a" style="stroke: #d9822b"></path>
+</defs>
+<g clip-path="url(#L23f1-p4e4df2ded1)">
+<use style="fill: #d9822b; stroke: #d9822b" x="282.800162" xlink:href="#L23f1-m9414ea428a" y="33.415714"></use>
+</g>
+</g>
+<g id="L23f1-line2d_29">
+<path clip-path="url(#L23f1-p4e4df2ded1)" d="M 47.83918 178.094032 
+L 52.876423 172.993251 
+L 57.913667 167.586635 
+L 62.95091 161.871351 
+L 67.988154 155.847387 
+L 73.585091 148.796321 
+L 79.182028 141.379054 
+L 85.338659 132.818939 
+L 91.49529 123.8745 
+L 98.771309 112.881372 
+L 107.726408 98.900283 
+L 125.636607 70.7988 
+L 131.233544 62.490799 
+L 135.711094 56.217331 
+L 139.62895 51.097293 
+L 142.987113 47.052268 
+L 145.785581 43.970333 
+L 148.58405 41.192448 
+L 151.382519 38.760835 
+L 153.621293 37.095442 
+L 155.860068 35.705924 
+L 158.098843 34.618963 
+L 159.777924 34.019289 
+L 161.457006 33.618331 
+L 163.136087 33.429277 
+L 164.815168 33.465918 
+L 166.494249 33.742667 
+L 168.17333 34.274585 
+L 169.852411 35.077403 
+L 171.531493 36.167546 
+L 173.210574 37.562163 
+L 174.889655 39.279149 
+L 176.568736 41.337174 
+L 178.247817 43.75571 
+L 179.926898 46.555064 
+L 181.60598 49.756403 
+L 183.285061 53.381786 
+L 184.964142 57.454198 
+L 186.643223 61.997582 
+L 188.881998 68.831293 
+L 191.120773 76.608687 
+L 193.359548 85.395116 
+L 195.598323 95.259486 
+L 197.837098 106.27442 
+L 200.075872 118.516431 
+L 202.314647 132.0661 
+L 204.553422 147.008258 
+L 206.792197 163.432183 
+L 209.030972 181.431798 
+L 211.269747 201.105875 
+L 213.508522 222.558257 
+L 215.187603 239.88 
+L 215.187603 239.88 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-line2d_30">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L23f1-maed4ca0ba9" style="stroke: #b03a2e"></path>
+</defs>
+<g clip-path="url(#L23f1-p4e4df2ded1)">
+<use style="fill: #b03a2e; stroke: #b03a2e" x="163.711069" xlink:href="#L23f1-maed4ca0ba9" y="33.415714"></use>
+</g>
+</g>
+<g id="L23f1-patch_3">
+<path d="M 47.83918 239.88 
+L 47.83918 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-patch_4">
+<path d="M 47.83918 239.88 
+L 503.278555 239.88 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 454.230914 233.686071)" x="454.230914" y="233.686071">60 %</text>
+</g>
+<g id="L23f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #d9822b" transform="rotate(-0 351.129307 233.686071)" x="351.129307" y="233.686071">80 %</text>
+</g>
+<g id="L23f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 219.595081 233.686071)" x="219.595081" y="233.686071">95 %</text>
+</g>
+<g id="L23f1-text_18">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 56.654135 23.0925)" x="56.654135" y="23.0925">labels: fraction already converted (rate falls to zero at the equilibrium limit)</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L23f1-p4e4df2ded1">
+<rect height="231.24" width="455.439375" x="47.83918" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Net rate against temperature at 60 %, 80 % and 95 % converted, each scaled to its own peak (illustrative kinetics, E = 90 kJ/mol).</figcaption></figure><p>With this simple rate form, the peak falls where the backward rate is a fixed share of the forward rate, E/(E + |ΔH|). Taking an illustrative activation energy of 90 kJ/mol, that share is about half, and the peak sits about 35 to 50 °C below the equilibrium temperature for that conversion. As conversion rises, the best temperature falls.</p><aside class="brush"><b>Sharpen</b><a href="L04.html" title="Lesson 4: Thermal Runaway in Semi-Batch Reactors. A reactor where heat release outruns cooling, and how temperature feeds back on rate.">Heat release and runaway</a><span class="b-src">ChE Mētis</span></aside><p><strong>How big is it?</strong> The heat is not small. Converting 70 % of a 10 % gas raises it about 200 °C, enough to carry it from a catalyst barely awake to the edge of what the catalyst will survive. And near the ceiling the trade is steep: when a bed is held by equilibrium, each 10 °C added at its inlet costs about 1.5 points of conversion.</p><p>That closes the Puzzle. The first bed was already sitting on its ceiling. Raising its inlet from 425 to 445 °C lowered that ceiling from about 69 % to about 66 % conversion, three points less reaction, which at 2.9 °C a point is the 9 °C smaller rise the operator saw. The catalyst was faster, but there was less room left to be fast in.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><p>The question: how far can each bed of the converter in Figure 1 go, and why does it take four beds and an absorber to reach the emission limit?</p><p><strong>Basis &amp; Assumptions (illustrative).</strong> Feed 10 % SO2, 11 % O2, 79 % N2, as from burning sulfur in dry air. Pressure 1.3 bar absolute. Bed inlets 420, 440, 435 and 425 °C. Each bed's ceiling is where its adiabatic line meets equilibrium; real beds stop a little short. Equilibrium constants from the NIST-JANAF tables <a class="cite" href="#ref-7">7</a>; heat of reaction from the standard heats of formation <a class="cite" href="#ref-8">8</a><span class="cite-sep">,</span><a class="cite" href="#ref-9">9</a>; heat capacities of SO2 and SO3 from NIST <a class="cite" href="#ref-8">8</a>, and of O2 and N2 estimated (DIPPR Equation 107, via Cranium), within 0.1 % of the JANAF values at 700 K.</p><p>Figure 3 shows beds 1 to 3 on one map. The black curve is the ceiling set by equilibrium. Each bed climbs a straight line up and to the right until it nearly touches the curve. Each cooler drops the gas back to the left at constant conversion, so the next bed starts far below the curve, where the net rate is high again. The amber line marks the fastest rate: an ideal reactor would follow it, and the beds zigzag around it. Bed 4, after the absorber, starts on a new map, because removing the product moves the equilibrium curve.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Conversion-temperature map with equilibrium curve, fastest-rate line and three adiabatic beds" height="339.12pt" role="img" version="1.1" viewbox="0 0 511.654844 339.12" width="511.654844pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-21T03:19:47.105951</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L23f2-figure_1">
+<g id="L23f2-patch_1">
+<path d="M 0 339.12 
+L 511.654844 339.12 
+L 511.654844 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f2-axes_1">
+<g id="L23f2-patch_2">
+<path d="M 47.840977 297.48 
+L 492.993906 297.48 
+L 492.993906 8.64 
+L 47.840977 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f2-matplotlib.axis_1">
+<g id="L23f2-xtick_1">
+<g id="L23f2-line2d_1">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 88.309425 297.48 
+L 88.309425 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L23f2-m8bf82c5722" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="88.309425" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 88.309425 312.457539)" x="88.309425" y="312.457539">400</text>
+</g>
+</g>
+<g id="L23f2-xtick_2">
+<g id="L23f2-line2d_3">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 155.756838 297.48 
+L 155.756838 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="155.756838" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 155.756838 312.457539)" x="155.756838" y="312.457539">450</text>
+</g>
+</g>
+<g id="L23f2-xtick_3">
+<g id="L23f2-line2d_5">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 223.204252 297.48 
+L 223.204252 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="223.204252" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 223.204252 312.457539)" x="223.204252" y="312.457539">500</text>
+</g>
+</g>
+<g id="L23f2-xtick_4">
+<g id="L23f2-line2d_7">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 290.651665 297.48 
+L 290.651665 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="290.651665" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 290.651665 312.457539)" x="290.651665" y="312.457539">550</text>
+</g>
+</g>
+<g id="L23f2-xtick_5">
+<g id="L23f2-line2d_9">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 358.099079 297.48 
+L 358.099079 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="358.099079" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 358.099079 312.457539)" x="358.099079" y="312.457539">600</text>
+</g>
+</g>
+<g id="L23f2-xtick_6">
+<g id="L23f2-line2d_11">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 425.546493 297.48 
+L 425.546493 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="425.546493" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 425.546493 312.457539)" x="425.546493" y="312.457539">650</text>
+</g>
+</g>
+<g id="L23f2-xtick_7">
+<g id="L23f2-line2d_13">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 492.993906 297.48 
+L 492.993906 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="492.993906" xlink:href="#L23f2-m8bf82c5722" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 492.993906 312.457539)" x="492.993906" y="312.457539">700</text>
+</g>
+</g>
+<g id="L23f2-text_8">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 270.417441 327.717305)" x="270.417441" y="327.717305">Gas temperature, °C</text>
+</g>
+</g>
+<g id="L23f2-matplotlib.axis_2">
+<g id="L23f2-ytick_1">
+<g id="L23f2-line2d_15">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 297.48 
+L 492.993906 297.48 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_16">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L23f2-m4786e95a59" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="297.48"></use>
+</g>
+</g>
+<g id="L23f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 301.46877)" x="40.840977" y="301.46877">0.0</text>
+</g>
+</g>
+<g id="L23f2-ytick_2">
+<g id="L23f2-line2d_17">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 240.844706 
+L 492.993906 240.844706 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="240.844706"></use>
+</g>
+</g>
+<g id="L23f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 244.833475)" x="40.840977" y="244.833475">0.2</text>
+</g>
+</g>
+<g id="L23f2-ytick_3">
+<g id="L23f2-line2d_19">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 184.209412 
+L 492.993906 184.209412 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="184.209412"></use>
+</g>
+</g>
+<g id="L23f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 188.198181)" x="40.840977" y="188.198181">0.4</text>
+</g>
+</g>
+<g id="L23f2-ytick_4">
+<g id="L23f2-line2d_21">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 127.574118 
+L 492.993906 127.574118 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="127.574118"></use>
+</g>
+</g>
+<g id="L23f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 131.562887)" x="40.840977" y="131.562887">0.6</text>
+</g>
+</g>
+<g id="L23f2-ytick_5">
+<g id="L23f2-line2d_23">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 70.938824 
+L 492.993906 70.938824 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="70.938824"></use>
+</g>
+</g>
+<g id="L23f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 74.927593)" x="40.840977" y="74.927593">0.8</text>
+</g>
+</g>
+<g id="L23f2-ytick_6">
+<g id="L23f2-line2d_25">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 47.840977 14.303529 
+L 492.993906 14.303529 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="47.840977" xlink:href="#L23f2-m4786e95a59" y="14.303529"></use>
+</g>
+</g>
+<g id="L23f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 40.840977 18.292299)" x="40.840977" y="18.292299">1.0</text>
+</g>
+</g>
+<g id="L23f2-text_15">
+<g style="fill: #1f1d1a" transform="translate(17.38 227.12) rotate(-90)">
+<text>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="0" y="-0.265625">F</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="6.614746" y="-0.265625">r</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="11.342773" y="-0.265625">a</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="18.389893" y="-0.265625">c</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="24.712646" y="-0.265625">t</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="29.22168" y="-0.265625">i</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="32.416748" y="-0.265625">o</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="39.452637" y="-0.265625">n</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="46.741211" y="-0.265625"> </tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="50.396729" y="-0.265625">o</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="57.432617" y="-0.265625">f</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="61.481201" y="-0.265625"> </tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="65.136719" y="-0.265625">S</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="72.436523" y="-0.265625">O</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="87.034448" y="-0.265625"> </tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="90.689966" y="-0.265625">c</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="97.01272" y="-0.265625">o</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="104.048608" y="-0.265625">n</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="111.337183" y="-0.265625">v</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="118.142847" y="-0.265625">e</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="125.218042" y="-0.265625">r</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="129.946069" y="-0.265625">t</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="134.455103" y="-0.265625">e</tspan>
+<tspan style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="141.530298" y="-0.265625">d</tspan>
+<tspan style="font-size: 8.05px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" x="81.59834" y="1.459369">2</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="L23f2-patch_3">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 34.351494 297.48 
+L 115.28839 297.48 
+L 115.28839 8.64 
+L 34.351494 8.64 
+z
+" style="fill: #eef3f4"></path>
+</g>
+<g id="L23f2-patch_4">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 398.567527 297.48 
+L 492.993906 297.48 
+L 492.993906 8.64 
+L 398.567527 8.64 
+z
+" style="fill: #f6e3df"></path>
+</g>
+<g id="L23f2-line2d_27">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 61.330459 15.320571 
+L 84.429507 15.918353 
+L 103.197483 16.61224 
+L 120.521768 17.470548 
+L 136.402363 18.484007 
+L 150.839268 19.633859 
+L 163.832482 20.888303 
+L 176.825696 22.3822 
+L 188.37522 23.936974 
+L 199.924743 25.729382 
+L 210.030576 27.511026 
+L 220.13641 29.507905 
+L 230.242243 31.734904 
+L 240.348076 34.206017 
+L 250.453909 36.933976 
+L 260.559742 39.928492 
+L 269.221885 42.705117 
+L 277.884028 45.687763 
+L 286.546171 48.879245 
+L 295.208313 52.28083 
+L 303.870456 55.892129 
+L 313.976289 60.367432 
+L 324.082123 65.118772 
+L 334.187956 70.136375 
+L 344.293789 75.407199 
+L 354.399622 80.915068 
+L 365.949146 87.475428 
+L 377.49867 94.287738 
+L 390.491884 102.207281 
+L 407.816169 113.068735 
+L 429.471526 126.959438 
+L 469.894859 152.942701 
+L 487.219144 163.76561 
+L 492.993906 167.300306 
+L 492.993906 167.300306 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 2.4; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_28">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 421.740413 170.050588 
+L 416.052106 166.165988 
+L 410.433796 162.281388 
+L 404.876263 158.396787 
+L 399.370719 154.512187 
+L 393.789005 150.627587 
+L 388.363962 146.742986 
+L 382.980831 142.858386 
+L 377.616981 138.973786 
+L 372.264596 135.089186 
+L 366.915826 131.204585 
+L 361.562712 127.319985 
+L 356.197111 123.435385 
+L 350.810607 119.550784 
+L 345.394416 115.666184 
+L 339.939282 111.781584 
+L 334.435353 107.896983 
+L 328.87204 104.012383 
+L 323.237852 100.127783 
+L 317.520188 96.243183 
+L 311.705097 92.358582 
+L 305.776973 88.473982 
+L 299.718177 84.589382 
+L 293.508553 80.704781 
+L 287.124814 76.820181 
+L 280.539723 72.935581 
+L 273.721021 69.05098 
+L 266.629955 65.16638 
+L 259.112522 61.28178 
+L 251.315129 57.397179 
+L 243.107017 53.512579 
+L 234.351666 49.627979 
+L 224.92122 45.743379 
+L 214.639599 41.858778 
+L 203.253984 37.974178 
+L 190.381292 34.089578 
+L 175.397285 30.204977 
+L 157.172821 26.320377 
+L 133.299198 22.435777 
+L 96.755293 18.551176 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 2"></path>
+</g>
+<g id="L23f2-line2d_29">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 115.28839 297.48 
+L 121.017787 293.462242 
+L 126.739925 289.444485 
+L 132.454816 285.426727 
+L 138.162473 281.40897 
+L 143.862913 277.391212 
+L 149.556162 273.373454 
+L 155.242222 269.355697 
+L 160.921138 265.337939 
+L 166.592898 261.320182 
+L 172.257548 257.302424 
+L 177.915098 253.284666 
+L 183.565562 249.266909 
+L 189.208978 245.249151 
+L 194.845346 241.231394 
+L 200.474699 237.213636 
+L 206.097065 233.195879 
+L 211.712444 229.178121 
+L 217.320873 225.160363 
+L 222.922379 221.142606 
+L 228.516969 217.124848 
+L 234.104669 213.107091 
+L 239.685511 209.089333 
+L 245.259515 205.071575 
+L 250.826686 201.053818 
+L 256.387064 197.03606 
+L 261.940692 193.018303 
+L 267.487729 189.000545 
+L 273.02821 184.982787 
+L 278.562165 180.96503 
+L 284.089618 176.947272 
+L 289.610587 172.929515 
+L 295.125093 168.911757 
+L 300.633148 164.893999 
+L 306.134777 160.876242 
+L 311.630003 156.858484 
+L 317.118848 152.840727 
+L 322.601332 148.822969 
+L 328.077475 144.805211 
+L 333.547299 140.787454 
+L 339.010823 136.769696 
+L 344.468062 132.751939 
+L 349.919044 128.734181 
+L 355.363789 124.716423 
+L 360.80232 120.698666 
+L 366.234655 116.680908 
+L 371.660817 112.663151 
+L 377.080826 108.645393 
+L 382.494703 104.627636 
+L 387.902469 100.609878 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_30">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="L23f2-m2f4932cead" style="stroke: #0b5e6b"></path>
+</defs>
+<g clip-path="url(#L23f2-p1b79088b5f)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="387.902469" xlink:href="#L23f2-m2f4932cead" y="100.609878"></use>
+</g>
+</g>
+<g id="L23f2-line2d_31">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 142.267356 100.609878 
+L 144.207286 99.23402 
+L 146.146354 97.858162 
+L 148.084554 96.482303 
+L 150.02189 95.106445 
+L 151.958366 93.730587 
+L 153.893983 92.354729 
+L 155.828743 90.978871 
+L 157.762647 89.603013 
+L 159.695696 88.227155 
+L 161.627891 86.851296 
+L 163.559223 85.475438 
+L 165.489702 84.09958 
+L 167.41933 82.723722 
+L 169.348109 81.347864 
+L 171.27604 79.972006 
+L 173.203123 78.596148 
+L 175.12936 77.220289 
+L 177.054741 75.844431 
+L 178.979277 74.468573 
+L 180.90297 73.092715 
+L 182.825821 71.716857 
+L 184.747831 70.340999 
+L 186.669002 68.965141 
+L 188.589332 67.589282 
+L 190.508815 66.213424 
+L 192.427461 64.837566 
+L 194.345273 63.461708 
+L 196.26225 62.08585 
+L 198.178394 60.709992 
+L 200.093707 59.334134 
+L 202.008179 57.958275 
+L 203.921819 56.582417 
+L 205.83463 55.206559 
+L 207.746615 53.830701 
+L 209.657773 52.454843 
+L 211.568106 51.078985 
+L 213.477606 49.703127 
+L 215.386279 48.327268 
+L 217.294131 46.95141 
+L 219.201162 45.575552 
+L 221.107374 44.199694 
+L 223.012768 42.823836 
+L 224.917333 41.447978 
+L 226.82108 40.07212 
+L 228.724012 38.696261 
+L 230.626131 37.320403 
+L 232.527438 35.944545 
+L 234.427928 34.568687 
+L 236.327599 33.192829 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_32">
+<g clip-path="url(#L23f2-p1b79088b5f)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="236.327599" xlink:href="#L23f2-m2f4932cead" y="33.192829"></use>
+</g>
+</g>
+<g id="L23f2-line2d_33">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 135.522614 33.192829 
+L 135.903927 32.922241 
+L 136.285196 32.651654 
+L 136.666448 32.381067 
+L 137.047644 32.110479 
+L 137.428823 31.839892 
+L 137.809958 31.569304 
+L 138.191064 31.298717 
+L 138.572138 31.02813 
+L 138.953172 30.757542 
+L 139.334183 30.486955 
+L 139.715145 30.216367 
+L 140.096088 29.94578 
+L 140.476984 29.675192 
+L 140.857855 29.404605 
+L 141.23869 29.134018 
+L 141.619488 28.86343 
+L 142.000261 28.592843 
+L 142.380988 28.322255 
+L 142.761697 28.051668 
+L 143.142354 27.781081 
+L 143.52299 27.510493 
+L 143.903586 27.239906 
+L 144.28415 26.969318 
+L 144.664684 26.698731 
+L 145.045176 26.428143 
+L 145.425649 26.157556 
+L 145.806069 25.886969 
+L 146.186472 25.616381 
+L 146.566829 25.345794 
+L 146.947159 25.075206 
+L 147.327455 24.804619 
+L 147.707714 24.534032 
+L 148.087949 24.263444 
+L 148.468135 23.992857 
+L 148.848304 23.722269 
+L 149.228423 23.451682 
+L 149.60852 23.181094 
+L 149.988578 22.910507 
+L 150.368603 22.63992 
+L 150.7486 22.369332 
+L 151.128553 22.098745 
+L 151.508489 21.828157 
+L 151.88837 21.55757 
+L 152.268234 21.286983 
+L 152.648054 21.016395 
+L 153.027847 20.745808 
+L 153.407606 20.47522 
+L 153.787327 20.204633 
+L 154.167025 19.934045 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-line2d_34">
+<g clip-path="url(#L23f2-p1b79088b5f)">
+<use style="fill: #0b5e6b; stroke: #0b5e6b" x="154.167025" xlink:href="#L23f2-m2f4932cead" y="19.934045"></use>
+</g>
+</g>
+<g id="L23f2-line2d_35">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 387.902469 100.609878 
+L 142.267356 100.609878 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 1.6"></path>
+</g>
+<g id="L23f2-line2d_36">
+<path clip-path="url(#L23f2-p1b79088b5f)" d="M 236.327599 33.192829 
+L 135.522614 33.192829 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #6fa3aa; stroke-width: 1.6"></path>
+</g>
+<g id="L23f2-patch_5">
+<path d="M 47.840977 297.48 
+L 47.840977 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-patch_6">
+<path d="M 47.840977 297.48 
+L 492.993906 297.48 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b5e6b" transform="rotate(-0 109.892597 288.984706)" x="109.892597" y="288.984706">bed 1</text>
+</g>
+<g id="L23f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 150.361045 116.184584)" x="150.361045" y="116.184584">bed 2</text>
+</g>
+<g id="L23f2-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 143.616304 48.767535)" x="143.616304" y="48.767535">bed 3</text>
+</g>
+<g id="L23f2-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 341.9117 34.125882)" x="341.9117" y="34.125882">equilibrium limit</text>
+</g>
+<g id="L23f2-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #9a5a16" transform="translate(214.764898 129.13089)">fastest</text>
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #9a5a16" transform="translate(221.982827 141.732941)">rate</text>
+</g>
+<g id="L23f2-text_21">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(61.813902 251.496089)">catalyst</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(60.754527 263.498824)">too slow</text>
+</g>
+<g id="L23f2-text_22">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(426.029935 251.496089)">catalyst</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(422.18306 263.498824)">damaged</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L23f2-p1b79088b5f">
+<rect height="288.84" width="445.15293" x="47.840977" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Conversion against temperature: equilibrium limit, fastest-rate line, the three adiabatic beds and the coolers between them, and the temperature window the catalyst can work in.</figcaption></figure><div class="table-wrap"><table class="data"><tr><th><strong>Bed</strong></th><th><strong>Inlet, °C</strong></th><th><strong>Conversion in, %</strong></th><th><strong>Ceiling conversion, %</strong></th><th><strong>Outlet at ceiling, °C</strong></th></tr><tr><td>1</td><td>420</td><td>0</td><td>69.5</td><td>622</td></tr><tr><td>2</td><td>440</td><td>69.5</td><td>93.3</td><td>510</td></tr><tr><td>3</td><td>435</td><td>93.3</td><td>98.0</td><td>449</td></tr><tr><td>4, no absorber</td><td>425</td><td>98.0</td><td>98.8</td><td>427</td></tr><tr><td>4, after absorber T-1</td><td>425</td><td>0 of the 0.23 % SO2 left</td><td>98.7 of what is left</td><td>432</td></tr><tr class="total"><td><strong>Overall, with absorber</strong></td><td><strong></strong></td><td><strong></strong></td><td><strong>99.97</strong></td><td><strong></strong></td></tr></table></div><p>Three things stand out. Bed 1 does about 70 % of all the work and takes about 70 % of the total temperature rise; it is the bed that runs closest to the catalyst's upper limit. Each later bed gains less, because the gas is closer to the curve before it starts. And without the absorber, a fourth bed adds less than one point: by 98 % converted, so much sulfur trioxide is present that the backward reaction nearly matches the forward one, even at 425 °C.</p><p>Removing the sulfur trioxide in T-1 resets the balance. The gas entering bed 4 has about 0.23 % sulfur dioxide, 7.2 % oxygen and no product, so the same catalyst can now convert nearly all of what is left.</p><aside class="box result"><div class="box-label">Result</div><p>With four beds and no absorber, the ceiling is about 98.8 % overall, which leaves about 8 kg of SO2 per tonne of acid. Absorbing the SO3 before bed 4 raises the ceiling to about 99.97 %, about 0.2 kg per tonne. The US standard for new plants is 2 kg per tonne of acid, which needs 99.7 % conversion <a class="cite" href="#ref-1">1</a><span class="cite-sep">,</span><a class="cite" href="#ref-10">10</a>; real double-absorption plants reach 99.7 % and higher, below the ceiling because real beds stop short of equilibrium <a class="cite" href="#ref-1">1</a>.</p></aside><h2 id="operating-envelope"><span class="secno">§ 5</span><span class="sectitle">Operating Envelope</span></h2><p>The map has walls on both sides, and they come from the catalyst, not from the chemistry.</p><aside class="gloss"><b>ignition temperature</b> The lowest temperature at which a catalyst becomes noticeably active and the reaction starts to heat the bed.</aside><p><strong>The cold wall.</strong> Conventional vanadium catalyst works because its active part is a salt that melts on the support at operating temperature. Below a certain temperature it effectively goes to sleep. One supplier quotes an ignition temperature of 380 °C for its first-bed catalyst and an operating range of 420 to 630 °C, adding that continuous operation generally needs 30 to 50 °C more than the ignition value <a class="cite" href="#ref-3">3</a>. A textbook example puts the rate as negligible below about 400 °C <a class="cite" href="#ref-2">2</a>. Cesium-promoted catalysts wake up colder: the same supplier quotes ignition at 340 °C and an operating range from 375 °C, depending on pellet shape <a class="cite" href="#ref-3">3</a>, and another says its cesium catalyst can operate as low as 385 °C <a class="cite" href="#ref-5">5</a>.</p><p><strong>The hot wall.</strong> The same supplier rates its first-bed catalyst for 630 °C continuously, with 650 °C as a short-term peak <a class="cite" href="#ref-3">3</a>. Running hotter damages the catalyst permanently. In our case, bed 1's ceiling sits at about 622 °C, close to that wall. Stronger gas, which sulfur-burning plants often run (the same supplier rates its first-bed catalyst for up to 13 % SO2 <a class="cite" href="#ref-3">3</a>), finishes even hotter, so it needs a colder start: a lower inlet, or a thin layer of cesium catalyst on top of bed 1 to light the reaction at a lower temperature <a class="cite" href="#ref-3">3</a>.</p><p><strong>How close to run.</strong> These walls are why inlet temperatures look so similar from plant to plant. Bed 1 runs at the low end of its window to give the most room below the ceiling and the most margin below the hot wall. The last bed, after the absorber, also wants to run as cold as the catalyst will allow, because at very high conversion even a few degrees move the ceiling noticeably. That is where the cesium catalysts earn their price.</p><h2 id="then-and-now"><span class="secno">§ 6</span><span class="sectitle">Then and Now</span></h2><p>The contact process at BASF used platinum on asbestos when Rudolf Knietsch brought it into production in 1888 <a class="cite" href="#ref-3">3</a>. Platinum is active, but costly and easily poisoned. In 1913 BASF was granted patents for a catalyst of vanadium pentoxide with potassium oxide on silica <a class="cite" href="#ref-3">3</a>; the same family of catalysts fills most converters today.</p><aside class="gloss"><b>double absorption</b> A sulfuric acid flowsheet that absorbs the sulfur trioxide part-way through the converter and again at the end, so the last beds can convert almost all the remaining sulfur dioxide.</aside><p>The ceiling in the Worked Case shaped the next step. Single-absorption plants are limited to roughly 95 to 98 % conversion <a class="cite" href="#ref-1">1</a>. Removing the product between beds, interpass or double absorption, lifts conversion to 99.7 % and higher <a class="cite" href="#ref-1">1</a>, and the US standard for new plants was set at 2 kg of sulfur dioxide per tonne of acid <a class="cite" href="#ref-10">10</a>, a level single absorption cannot meet without tail-gas treatment.</p><p>The latest gains came from moving the cold wall. Topsoe launched a cesium-promoted catalyst in 1996, designed for the lean gas in the lower beds of double-absorption plants, and reports up to 50 % lower sulfur dioxide emissions when it fills the last bed <a class="cite" href="#ref-6">6</a>. The physics has not changed: every improvement either lets a bed start colder, or removes product so the ceiling rises again. The same map governs ammonia and methanol synthesis and the water-gas shift, all reversible and exothermic.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><aside class="gloss"><b>gas strength</b> The concentration of sulfur dioxide in the gas entering the converter, usually in volume per cent.</aside><p><strong>Field signs.</strong> On the control system, the most useful numbers are each bed's inlet and outlet temperatures, the gas strength from an analyser on the converter inlet (not shown in Figure 1), and the stack reading from AI-1. The temperature rise across a bed measures its conversion and also indicates the gas strength <a class="cite" href="#ref-4">4</a>. A useful rule: each percentage point of conversion raises the gas about 0.29 °C for each percent of sulfur dioxide in it, so about 2.9 °C at 10 % and 2.6 °C at 9 %. Dividing a bed's rise by that figure gives its conversion within a few points.</p><p><strong>What to check first.</strong> Before changing anything, check whether a bed is short of equilibrium or short of activity. Work out its conversion from its rise, then compare its outlet with the equilibrium temperature for that conversion. A bed whose outlet sits on the equilibrium curve is equilibrium-limited: a hotter inlet will make it worse, as in the Puzzle. A bed that stops well short of the curve is rate-limited: its catalyst is too cold, aged or fouled, and a slightly hotter inlet will help.</p><p>Figure 4 shows both regimes for an illustrative bed 1 calibrated to stop one point short of its ceiling at 420 °C. Below about 415 °C the catalyst is slow and the rise collapses; above about 425 °C the bed sits on its ceiling and every added degree lowers it. The best inlet is just above the point where the bed stops being rate-limited.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Bed 1 temperature rise and conversion against inlet temperature" height="367.920898pt" role="img" version="1.1" viewbox="0 0 511.916172 367.920898" width="511.916172pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-21T03:19:47.336094</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L23f3-figure_1">
+<g id="L23f3-patch_1">
+<path d="M 0 367.920898 
+L 511.916172 367.920898 
+L 511.916172 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f3-axes_1">
+<g id="L23f3-patch_2">
+<path d="M 67.288164 156.27 
+L 503.276172 156.27 
+L 503.276172 8.64 
+L 67.288164 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f3-matplotlib.axis_1">
+<g id="L23f3-xtick_1">
+<g id="L23f3-line2d_1">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 87.105801 156.27 
+L 87.105801 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L23f3-m487c82b984" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="87.105801" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_2">
+<g id="L23f3-line2d_3">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 136.649893 156.27 
+L 136.649893 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="136.649893" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_3">
+<g id="L23f3-line2d_5">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 186.193984 156.27 
+L 186.193984 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="186.193984" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_4">
+<g id="L23f3-line2d_7">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 235.738076 156.27 
+L 235.738076 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="235.738076" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_5">
+<g id="L23f3-line2d_9">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 285.282168 156.27 
+L 285.282168 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="285.282168" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_6">
+<g id="L23f3-line2d_11">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 334.82626 156.27 
+L 334.82626 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="334.82626" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_7">
+<g id="L23f3-line2d_13">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 384.370352 156.27 
+L 384.370352 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="384.370352" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_8">
+<g id="L23f3-line2d_15">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 433.914443 156.27 
+L 433.914443 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="433.914443" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+<g id="L23f3-xtick_9">
+<g id="L23f3-line2d_17">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 483.458535 156.27 
+L 483.458535 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="483.458535" xlink:href="#L23f3-m487c82b984" y="156.27"></use>
+</g>
+</g>
+</g>
+</g>
+<g id="L23f3-matplotlib.axis_2">
+<g id="L23f3-ytick_1">
+<g id="L23f3-line2d_19">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 67.288164 156.27 
+L 503.276172 156.27 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_20">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L23f3-mcd113e44ee" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="156.27"></use>
+</g>
+</g>
+<g id="L23f3-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 160.25877)" x="60.288164" y="160.25877">0</text>
+</g>
+</g>
+<g id="L23f3-ytick_2">
+<g id="L23f3-line2d_21">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 67.288164 124.176522 
+L 503.276172 124.176522 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="124.176522"></use>
+</g>
+</g>
+<g id="L23f3-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 128.165291)" x="60.288164" y="128.165291">50</text>
+</g>
+</g>
+<g id="L23f3-ytick_3">
+<g id="L23f3-line2d_23">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 67.288164 92.083043 
+L 503.276172 92.083043 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="92.083043"></use>
+</g>
+</g>
+<g id="L23f3-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 96.071813)" x="60.288164" y="96.071813">100</text>
+</g>
+</g>
+<g id="L23f3-ytick_4">
+<g id="L23f3-line2d_25">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 67.288164 59.989565 
+L 503.276172 59.989565 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="59.989565"></use>
+</g>
+</g>
+<g id="L23f3-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 63.978335)" x="60.288164" y="63.978335">150</text>
+</g>
+</g>
+<g id="L23f3-ytick_5">
+<g id="L23f3-line2d_27">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 67.288164 27.896087 
+L 503.276172 27.896087 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="27.896087"></use>
+</g>
+</g>
+<g id="L23f3-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 31.884856)" x="60.288164" y="31.884856">200</text>
+</g>
+</g>
+<g id="L23f3-text_6">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(18.529326 137.044063) rotate(-90)">Bed 1 temperature</text>
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(32.332471 100.375234) rotate(-90)">rise, K</text>
+</g>
+</g>
+<g id="L23f3-line2d_29">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 87.105801 128.39303 
+L 111.877847 122.64852 
+L 136.649893 115.308609 
+L 161.421938 105.701368 
+L 186.193984 92.796265 
+L 210.96603 75.251755 
+L 235.738076 53.161269 
+L 260.510122 34.577108 
+L 285.282168 28.365444 
+L 310.054214 28.378935 
+L 334.82626 29.685586 
+L 359.598306 31.198834 
+L 384.370352 32.745707 
+L 409.142397 34.29957 
+L 433.914443 35.855965 
+L 458.686489 37.413909 
+L 483.458535 38.972922 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_30">
+<path clip-path="url(#L23f3-pb029152dbc)" d="M 285.282168 156.27 
+L 285.282168 8.64 
+" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.2"></path>
+</g>
+<g id="L23f3-patch_3">
+<path d="M 67.288164 156.27 
+L 67.288164 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-patch_4">
+<path d="M 67.288164 156.27 
+L 503.276172 156.27 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9a5a16" transform="rotate(-0 295.190986 137.013913)" x="295.190986" y="137.013913">best inlet</text>
+</g>
+<g id="L23f3-text_8">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #4a5561" transform="rotate(-0 101.969028 31.105435)" x="101.969028" y="31.105435">too cold: rate-limited</text>
+</g>
+<g id="L23f3-text_9">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 473.549717 66.408261)" x="473.549717" y="66.408261">too hot: equilibrium-limited</text>
+</g>
+</g>
+<g id="L23f3-axes_2">
+<g id="L23f3-patch_5">
+<path d="M 67.288164 326.28 
+L 503.276172 326.28 
+L 503.276172 178.65 
+L 67.288164 178.65 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L23f3-matplotlib.axis_3">
+<g id="L23f3-xtick_10">
+<g id="L23f3-line2d_31">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 87.105801 326.28 
+L 87.105801 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="87.105801" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 87.105801 341.257539)" x="87.105801" y="341.257539">380</text>
+</g>
+</g>
+<g id="L23f3-xtick_11">
+<g id="L23f3-line2d_33">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 136.649893 326.28 
+L 136.649893 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="136.649893" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 136.649893 341.257539)" x="136.649893" y="341.257539">390</text>
+</g>
+</g>
+<g id="L23f3-xtick_12">
+<g id="L23f3-line2d_35">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 186.193984 326.28 
+L 186.193984 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="186.193984" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 186.193984 341.257539)" x="186.193984" y="341.257539">400</text>
+</g>
+</g>
+<g id="L23f3-xtick_13">
+<g id="L23f3-line2d_37">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 235.738076 326.28 
+L 235.738076 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_38">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="235.738076" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 235.738076 341.257539)" x="235.738076" y="341.257539">410</text>
+</g>
+</g>
+<g id="L23f3-xtick_14">
+<g id="L23f3-line2d_39">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 285.282168 326.28 
+L 285.282168 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_40">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="285.282168" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 285.282168 341.257539)" x="285.282168" y="341.257539">420</text>
+</g>
+</g>
+<g id="L23f3-xtick_15">
+<g id="L23f3-line2d_41">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 334.82626 326.28 
+L 334.82626 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_42">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="334.82626" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 334.82626 341.257539)" x="334.82626" y="341.257539">430</text>
+</g>
+</g>
+<g id="L23f3-xtick_16">
+<g id="L23f3-line2d_43">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 384.370352 326.28 
+L 384.370352 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_44">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="384.370352" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 384.370352 341.257539)" x="384.370352" y="341.257539">440</text>
+</g>
+</g>
+<g id="L23f3-xtick_17">
+<g id="L23f3-line2d_45">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 433.914443 326.28 
+L 433.914443 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_46">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="433.914443" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 433.914443 341.257539)" x="433.914443" y="341.257539">450</text>
+</g>
+</g>
+<g id="L23f3-xtick_18">
+<g id="L23f3-line2d_47">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 483.458535 326.28 
+L 483.458535 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_48">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="483.458535" xlink:href="#L23f3-m487c82b984" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 483.458535 341.257539)" x="483.458535" y="341.257539">460</text>
+</g>
+</g>
+<g id="L23f3-text_19">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 285.282168 356.518203)" x="285.282168" y="356.518203">Bed 1 inlet temperature, °C</text>
+</g>
+</g>
+<g id="L23f3-matplotlib.axis_4">
+<g id="L23f3-ytick_6">
+<g id="L23f3-line2d_49">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 67.288164 326.28 
+L 503.276172 326.28 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_50">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="326.28"></use>
+</g>
+</g>
+<g id="L23f3-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 330.26877)" x="60.288164" y="330.26877">0</text>
+</g>
+</g>
+<g id="L23f3-ytick_7">
+<g id="L23f3-line2d_51">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 67.288164 289.3725 
+L 503.276172 289.3725 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_52">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="289.3725"></use>
+</g>
+</g>
+<g id="L23f3-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 293.36127)" x="60.288164" y="293.36127">20</text>
+</g>
+</g>
+<g id="L23f3-ytick_8">
+<g id="L23f3-line2d_53">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 67.288164 252.465 
+L 503.276172 252.465 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_54">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="252.465"></use>
+</g>
+</g>
+<g id="L23f3-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 256.45377)" x="60.288164" y="256.45377">40</text>
+</g>
+</g>
+<g id="L23f3-ytick_9">
+<g id="L23f3-line2d_55">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 67.288164 215.5575 
+L 503.276172 215.5575 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_56">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="215.5575"></use>
+</g>
+</g>
+<g id="L23f3-text_23">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 219.54627)" x="60.288164" y="219.54627">60</text>
+</g>
+</g>
+<g id="L23f3-ytick_10">
+<g id="L23f3-line2d_57">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 67.288164 178.65 
+L 503.276172 178.65 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_58">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="67.288164" xlink:href="#L23f3-mcd113e44ee" y="178.65"></use>
+</g>
+</g>
+<g id="L23f3-text_24">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 60.288164 182.63877)" x="60.288164" y="182.63877">80</text>
+</g>
+</g>
+<g id="L23f3-text_25">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 40.164219 252.465)" x="40.164219" y="252.465">Bed 1 conversion, %</text>
+</g>
+</g>
+<g id="L23f3-line2d_59">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 87.105801 299.637492 
+L 111.877847 294.060182 
+L 136.649893 286.905237 
+L 161.421938 277.494643 
+L 186.193984 264.776648 
+L 210.96603 247.348866 
+L 235.738076 225.180216 
+L 260.510122 206.295135 
+L 285.282168 199.831099 
+L 310.054214 199.68412 
+L 334.82626 200.853423 
+L 359.598306 202.23498 
+L 384.370352 203.654199 
+L 409.142397 205.083932 
+L 433.914443 206.519616 
+L 458.686489 207.960232 
+L 483.458535 209.405275 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-line2d_60">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 87.105801 187.017366 
+L 111.877847 188.354277 
+L 136.649893 189.701908 
+L 161.421938 191.059764 
+L 186.193984 192.427365 
+L 210.96603 193.804232 
+L 235.738076 195.189892 
+L 260.510122 196.583876 
+L 285.282168 197.985724 
+L 310.054214 199.394983 
+L 334.82626 200.809666 
+L 359.598306 202.2284 
+L 384.370352 203.653253 
+L 409.142397 205.083794 
+L 433.914443 206.519595 
+L 458.686489 207.960229 
+L 483.458535 209.405277 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #1f1d1a; stroke-width: 1.6"></path>
+</g>
+<g id="L23f3-line2d_61">
+<path clip-path="url(#L23f3-p48f2df7b13)" d="M 285.282168 326.28 
+L 285.282168 178.65 
+" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #d9822b; stroke-width: 1.2"></path>
+</g>
+<g id="L23f3-patch_6">
+<path d="M 67.288164 326.28 
+L 67.288164 178.65 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-patch_7">
+<path d="M 67.288164 326.28 
+L 503.276172 326.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-legend_1">
+<g id="L23f3-line2d_62">
+<path d="M 367.470156 294.881719 
+L 377.970156 294.881719 
+L 388.470156 294.881719 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L23f3-text_26">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 396.870156 298.556719)" x="396.870156" y="298.556719">illustrative bed</text>
+</g>
+<g id="L23f3-line2d_63">
+<path d="M 367.470156 310.632539 
+L 377.970156 310.632539 
+L 388.470156 310.632539 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #1f1d1a; stroke-width: 1.6"></path>
+</g>
+<g id="L23f3-text_27">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 396.870156 314.307539)" x="396.870156" y="314.307539">equilibrium ceiling</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L23f3-pb029152dbc">
+<rect height="147.63" width="435.988008" x="67.288164" y="8.64"></rect>
+</clippath>
+<clippath id="L23f3-p48f2df7b13">
+<rect height="147.63" width="435.988008" x="67.288164" y="178.65"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 4.</span>—Bed 1 temperature rise and conversion against inlet temperature for an illustrative bed, with the equilibrium ceiling.</figcaption></figure><p><strong>Common misdiagnoses.</strong> A smaller rise in bed 1 is often blamed on dying catalyst when the gas strength simply fell: check the analyser and the sulfur feed before the catalyst. A higher inlet is often tried as a cure-all, when it helps only a rate-limited bed. And a bed-1 outlet climbing toward 630 °C after a gas-strength increase is a warning about the hot wall, not a sign of good conversion.</p><p><strong>The practical rules.</strong> Keep every bed outlet below the catalyst's rated maximum, typically about 630 °C <a class="cite" href="#ref-3">3</a>. Optimise inlet temperatures one bed at a time, in steps of about 5 °C, waiting about 4 hours after each step, and keep the setting that gives the largest rise; if several give the same rise, keep the lowest; for the last beds, where the rise is too small to read, use the stack sulfur dioxide instead <a class="cite" href="#ref-4">4</a>. Repeat the exercise as the catalyst ages, because the best inlet temperature moves <a class="cite" href="#ref-4">4</a>.</p><p><strong>Scenario.</strong> Over three weeks the stack reading at AI-1 has crept up, and the shift asks to raise the bed-1 inlet at TIC-1 by 15 °C. You know the following (illustrative): gas strength is steady at 10 %; bed 1 inlet is 425 °C and its rise has fallen from about 199 °C to 180 °C; bed 2's rise has grown; the pressure drop across the converter has crept up; no one has checked the thermocouples.</p><ol><li>Confirm the measurements. Check the inlet analyser against a lab sample and compare TI-2 with a neighbouring thermocouple. A drifting analyser or a failed thermocouple explains many "catalyst" problems.</li><li>Find the regime. A 180 °C rise at 10 % gas means about 62 % conversion. Bed 1's ceiling at a 425 °C inlet is about 69 %. The bed now stops about 7 points short: it is rate-limited, not equilibrium-limited, so a hotter inlet should help, unlike in the Puzzle.</li><li>Ask why it lost activity. Bed 2 taking more of the load and a rising pressure drop point to dust building up on top of bed 1, covering catalyst, rather than to uniform ageing.</li><li>Check the margin. The outlet is now about 605 °C. A hotter inlet will push it toward the 630 °C wall, so the room to raise the inlet is limited.</li><li>Decide. Raise the inlet in 5 °C steps, not one 15 °C step, and watch the bed-1 rise and the stack. Stop when the rise stops growing or the outlet nears 625 °C, and step back if the rise falls. Plan to screen the top of bed 1 at the next shutdown. The inlet trim costs nothing and can be reversed in minutes; an unplanned shutdown to screen catalyst costs days of production, so it is justified only if the stack approaches its permit limit.</li></ol><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>Heat raises the speed but lowers the ceiling.</strong> In a reversible reaction that gives off heat, the forward rate climbs with temperature while the equilibrium conversion falls, so for every conversion there is a temperature of fastest net rate.</li><li><strong>An adiabatic bed sets its own limit.</strong> Its own heat moves it along a straight line until it meets the equilibrium curve; that is why converters cool the gas between beds, and why removing the product between beds lifts conversion above 99.7 %.</li><li><strong>The temperature rise is the bed's conversion meter.</strong> About 0.29 °C per point of conversion per percent of sulfur dioxide; read it before touching anything.</li><li><strong>Find out which limit a bed is on before moving its inlet.</strong> On the equilibrium curve, hotter costs conversion; well short of it, a few degrees hotter wakes the catalyst. The best inlet sits just above where the bed stops being rate-limited.</li><li><strong>The catalyst draws the walls.</strong> It is too slow below roughly 400 °C and is damaged above roughly 630 °C, and good converter design fits the whole zigzag inside that window.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] US EPA, "AP-42 Section 8.10: Sulfuric Acid" (7/93, reformatted 1/95). <a href="https://www.epa.gov/sites/production/files/2020-09/documents/8.10_sulfuric_acid.pdf" target="_blank" rel="noopener noreferrer">https://www.epa.gov/sites/production/files/2020-09/documents/8.10_sulfuric_acid.pdf</a></p><p id="ref-2">[2] H. S. Fogler, Elements of Chemical Reaction Engineering, professional reference shelf, "R8.4 Industrial Example of Nonadiabatic Reactor Operation: Oxidation of Sulfur Dioxide" (University of Michigan). <a href="https://public.websites.umich.edu/~elements/08chap/html/sulfuricacid.pdf" target="_blank" rel="noopener noreferrer">https://public.websites.umich.edu/~elements/08chap/html/sulfuricacid.pdf</a></p><p id="ref-3">[3] BASF, "Sulfuric Acid Catalysts" brochure (2023). <a href="https://chemical-catalysts-and-adsorbents.basf.com/dam/jcr:0c1aaf3c-b9bb-42e5-96aa-c7730254ea1e/basf/chemical-catalysts-and-adsorbents/Sulfuric-Acid/BASF_SulfuricAcid_brochure_screen.pdf" target="_blank" rel="noopener noreferrer">https://chemical-catalysts-and-adsorbents.basf.com/dam/jcr:0c1aaf3c-b9bb-42e5-96aa-c7730254ea1e/basf/chemical-catalysts-and-adsorbents/Sulfuric-Acid/BASF_SulfuricAcid_brochure_screen.pdf</a></p><p id="ref-4">[4] Elessent Clean Technologies, "MECS Catalyst for Sulfuric Acid: Instructions for Bed Inlet Temperature Optimization" (2022). <a href="https://elessentct.com/wp-content/uploads/2023/03/Temperature-Rise-Optimization_2022.pdf" target="_blank" rel="noopener noreferrer">https://elessentct.com/wp-content/uploads/2023/03/Temperature-Rise-Optimization_2022.pdf</a></p><p id="ref-5">[5] Elessent Clean Technologies, "MECS Cesium Catalyst for Lowest Emissions and Faster Plant Startups". <a href="https://elessentct.com/technologies/mecs/mecsr-sulfuric-acid-catalyst/mecsr-cesium-catalyst/" target="_blank" rel="noopener noreferrer">https://elessentct.com/technologies/mecs/mecsr-sulfuric-acid-catalyst/mecsr-cesium-catalyst/</a></p><p id="ref-6">[6] M. A. Alvarez, "Launched in 1996, VK69 is more relevant than ever", Topsoe (2026). <a href="https://www.topsoe.com/knowledge-and-insights/expert-articles/launched-in-1996-vk69-is-more-relevant-than-ever" target="_blank" rel="noopener noreferrer">https://www.topsoe.com/knowledge-and-insights/expert-articles/launched-in-1996-vk69-is-more-relevant-than-ever</a></p><p id="ref-7">[7] NIST-JANAF Thermochemical Tables, "Sulfur Trioxide (SO3)", ideal gas, table O-058 (companion table for SO2: https://janaf.nist.gov/tables/O-034.txt). <a href="https://janaf.nist.gov/tables/O-058.html" target="_blank" rel="noopener noreferrer">https://janaf.nist.gov/tables/O-058.html</a></p><p id="ref-8">[8] NIST Chemistry WebBook, SRD 69, "Sulphur trioxide": gas-phase thermochemistry and Shomate heat capacity (SO2 page: https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446095&amp;Mask=45). <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446119&amp;Mask=8D" target="_blank" rel="noopener noreferrer">https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446119&amp;Mask=8D</a></p><p id="ref-9">[9] J. D. Cox, D. D. Wagman, V. A. Medvedev, CODATA Key Values for Thermodynamics, Hemisphere (1989), SO2(g) heat of formation (via Cranium). <a href="https://www.codata.info/resources/databases/key1.html" target="_blank" rel="noopener noreferrer">https://www.codata.info/resources/databases/key1.html</a></p><p id="ref-10">[10] 40 CFR § 60.82, "Standard for sulfur dioxide" (sulfuric acid plants). <a href="https://www.law.cornell.edu/cfr/text/40/60.82" target="_blank" rel="noopener noreferrer">https://www.law.cornell.edu/cfr/text/40/60.82</a></p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><p>M. King, M. Moats, W. G. Davenport, Sulfuric Acid Manufacture: Analysis, Control and Optimization, 2nd ed., Elsevier (2013): the practitioner's book on this exact map, with chapters on equilibrium curves, heatup paths and multi-bed converter calculations. <a href="https://shop.elsevier.com/books/sulfuric-acid-manufacture/king/978-0-08-098220-5" target="_blank" rel="noopener noreferrer">https://shop.elsevier.com/books/sulfuric-acid-manufacture/king/978-0-08-098220-5</a></p><p>Fogler, Chapter 11 summary, Elements of Chemical Reaction Engineering, 7th ed.: adiabatic energy balance, adiabatic equilibrium conversion and interstage cooling, compactly. <a href="https://websites.umich.edu/~elements/7e/11chap/summary.html" target="_blank" rel="noopener noreferrer">https://websites.umich.edu/~elements/7e/11chap/summary.html</a></p><p>University of Michigan ChE 344, "Lecture 15: Non-isothermal reactor design: Reactor staging, Heat exchange" (8 March 2022): slides on why staging with cooling beats a single adiabatic reactor. <a href="https://websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%2015-Reactor%20staging%20and%20heat%20exchangers.pdf" target="_blank" rel="noopener noreferrer">https://websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%2015-Reactor%20staging%20and%20heat%20exchangers.pdf</a></p><p>Fogler, "R8.4 Oxidation of Sulfur Dioxide" (also reference 2): read it for a full worked converter with a real vanadium rate law, for readers who want to do the numbers. <a href="https://public.websites.umich.edu/~elements/08chap/html/sulfuricacid.pdf" target="_blank" rel="noopener noreferrer">https://public.websites.umich.edu/~elements/08chap/html/sulfuricacid.pdf</a></p><p>US EPA AP-42 Section 8.10 (also reference 1): read it for Table 8.10-1, which maps every conversion from 93 to 100 % to stack emissions. <a href="https://www.epa.gov/sites/production/files/2020-09/documents/8.10_sulfuric_acid.pdf" target="_blank" rel="noopener noreferrer">https://www.epa.gov/sites/production/files/2020-09/documents/8.10_sulfuric_acid.pdf</a></p>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 25 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.epa.gov/sites/production/files/2020-09/documents/8.10_sulfuric_acid.pdf" target="_blank" rel="noopener">US EPA AP-42 Section 8.10: Sulfuric Acid</a></li><li><a href="https://public.websites.umich.edu/~elements/08chap/html/sulfuricacid.pdf" target="_blank" rel="noopener">Fogler, R8.4 Industrial Example of Nonadiabatic Reactor Operation: Oxidation of Sulfur Dioxide</a></li><li><a href="https://www.topsoe.com/knowledge-and-insights/expert-articles/launched-in-1996-vk69-is-more-relevant-than-ever" target="_blank" rel="noopener">Topsoe: Launched in 1996, VK69 is more relevant than ever</a></li><li><a href="https://elessentct.com/technologies/mecs/mecsr-sulfuric-acid-catalyst/mecsr-cesium-catalyst/" target="_blank" rel="noopener">Elessent: MECS Cesium Catalyst for Lowest Emissions and Faster Plant Startups</a></li><li><a href="https://elessentct.com/wp-content/uploads/2023/03/Temperature-Rise-Optimization_2022.pdf" target="_blank" rel="noopener">Elessent: MECS Catalyst for Sulfuric Acid, Instructions for Bed Inlet Temperature Optimization (2022)</a></li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446119&amp;Mask=8D" target="_blank" rel="noopener">NIST Chemistry WebBook: Sulphur trioxide</a></li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446095&amp;Mask=45" target="_blank" rel="noopener">NIST Chemistry WebBook: Sulfur dioxide</a></li><li><a href="https://janaf.nist.gov/tables/O-058.txt" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: Sulfur Trioxide (SO3), data</a></li><li><a href="https://janaf.nist.gov/tables/O-058.html" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: Sulfur Trioxide (SO3)</a></li><li><a href="https://janaf.nist.gov/tables/O-034.txt" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: Sulfur Dioxide (SO2)</a></li><li><a href="https://janaf.nist.gov/tables/O-029.txt" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: Oxygen (O2)</a></li><li><a href="https://janaf.nist.gov/tables/N-023.txt" target="_blank" rel="noopener">NIST-JANAF Thermochemical Tables: Nitrogen (N2)</a></li><li><a href="https://www.codata.info/resources/databases/key1.html" target="_blank" rel="noopener">CODATA Key Values for Thermodynamics</a></li><li><a href="https://basf.com/dam/jcr:9fcde8fa-d44c-393c-9cc6-88d97382ea7a/basf/www/global/images/about-us/history/BASF_Chronik_Gesamt_en.pdf" target="_blank" rel="noopener">BASF History 1865-2015 chronicle</a></li><li><a href="https://chemical-catalysts-and-adsorbents.basf.com/dam/jcr:0c1aaf3c-b9bb-42e5-96aa-c7730254ea1e/basf/chemical-catalysts-and-adsorbents/Sulfuric-Acid/BASF_SulfuricAcid_brochure_screen.pdf" target="_blank" rel="noopener">BASF Sulfuric Acid Catalysts brochure (2023)</a></li><li><a href="https://www.law.cornell.edu/cfr/text/40/60.82" target="_blank" rel="noopener">40 CFR 60.82 Standard for sulfur dioxide</a></li><li><a href="https://en.wikipedia.org/wiki/Contact_process" target="_blank" rel="noopener">Contact process (Wikipedia)</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle" target="_blank" rel="noopener">OpenStax Chemistry 2e, 13.3 Shifting Equilibria: Le Chatelier&#x27;s Principle</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory" target="_blank" rel="noopener">OpenStax Chemistry 2e, 12.5 Collision Theory</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/16-4-free-energy" target="_blank" rel="noopener">OpenStax Chemistry 2e, 16.4 Free Energy</a></li><li><a href="https://websites.umich.edu/~elements/7e/11chap/summary.html" target="_blank" rel="noopener">Elements of Chemical Reaction Engineering 7e, Chapter 11 summary</a></li><li><a href="https://websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%2015-Reactor%20staging%20and%20heat%20exchangers.pdf" target="_blank" rel="noopener">UMich ChE 344 Lecture 15: Reactor staging, Heat exchange (2022)</a></li><li><a href="https://shop.elsevier.com/books/sulfuric-acid-manufacture/king/978-0-08-098220-5" target="_blank" rel="noopener">King, Moats &amp; Davenport, Sulfuric Acid Manufacture, 2nd ed. (Elsevier)</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_(LibreTexts)/26:_Chemical_Equilibrium/26.07:_The_van_&#x27;t_Hoff_Equation" target="_blank" rel="noopener">LibreTexts Physical Chemistry, 26.7 The van &#x27;t Hoff Equation</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">25</span> sources read · <span class="num">10</span> cited · <span class="num">46</span> claims fact-checked (<span class="num">20</span> corrected) · <span class="num">3</span> equations · <span class="num">4</span> figures · <span class="num">6</span> terms defined · <span class="num">3,253</span> words · <span class="num">119,515</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L22.html"><span>← Lesson XXII</span>Steam Ejector Vacuum Systems</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>
