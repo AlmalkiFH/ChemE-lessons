@@ -66,10 +66,12 @@ def greek_safe(html_text):
     return re.sub(r"([\u0370-\u03FF]+)", r'<span class="nt">\1</span>', html_text)
 
 
-def topbar(home, tag, sec, extra="", pct=False):
+def topbar(home, tag, sec, extra="", pct=False, current=""):
+    """The same bar on every page: logo, section links, bell, theme. `current` is the section shown in red."""
+    root = home[:-len("index.html")]
     return (f'<nav class="topbar"><a href="{home}" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true">'
             f'<span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a>'
-            f'<span class="tb-no">' + (f'<span class="tb-tag">{tag}</span>' if tag else '') + f'<span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>'
+            f'<span class="tb-no">' + (f'<span class="tb-tag">{tag}</span>' if tag else '') + f'<span class="tb-sec" id="tb-sec">{greek_safe(sec)}</span></span>' + nav(current, root)
             + ('<span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span>' if pct else "")
             + extra + bell() +
             '<button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
@@ -77,11 +79,11 @@ def topbar(home, tag, sec, extra="", pct=False):
             '</svg></button></nav>')
 
 
-def nav(current=""):
-    """Section links in the top bar (home page and lessons.html)."""
+def nav(current="", root=""):
+    """Section links in the top bar."""
     items = (("lessons.html", "Lessons"), ("notes.html", "Notes"), ("terms.html", "Glossary"), ("about.html", "About"), ("changelog.html", "Changelog"))
     return ('<span class="hb-nav" aria-label="Sections">'
-            + "".join(f'<a href="{u}"' + (' aria-current="page"' if u == current else "") + f">{t}</a>" for u, t in items) + "</span>")
+            + "".join(f'<a href="{root}{u}"' + (' aria-current="page"' if u == current else "") + f">{t}</a>" for u, t in items) + "</span>")
 
 
 def colophon(meta, body):
@@ -301,7 +303,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 </head>
 <body class="lesson ink" data-lesson="{n}">
 <div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
-{topbar('../index.html', f'L{n:02d}', e(meta['title']), plates, pct=True)}
+{topbar('../index.html', f'L{n:02d}', e(meta['title']), plates, pct=True, current='lessons.html')}
 <article class="book">
 <header class="opener">
 <p class="lesson-no">Lesson {roman(n)}</p>
@@ -479,7 +481,7 @@ def home_page(index, B, notes_html="", archive=False):
     plural = lambda k, w: f"{k} {w}{'' if k == 1 else 's'}"
     imprint = (f'<span class="vol">Volume I</span> · {plural(n, "lesson")} · {plural(eps, "audio episode")} · '
                f'{plural(n_terms, "glossary term")} · about {hours:.1f} hours of reading')
-    today, new_link = "", ""
+    today = ""
     if latest:
         L = latest
         href = f'lessons/L{L["number"]:02d}.html'
@@ -491,14 +493,12 @@ def home_page(index, B, notes_html="", archive=False):
                  + (f'<p class="td-sub">{e(L["subtitle"])}</p>' if L.get("subtitle") else "")
                  + f'<p class="td-read"><a href="{href}">Read the lesson · {L.get("read_min") or 14} min</a></p>'
                  + tb_player(L, B, root="") + '</section>')
-        new_link = f'<a class="hb-new" id="hb-new" href="{href}" data-n="{L["number"]}"><span>New</span> · Lesson {rn}</a>'
     desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
-    links = nav("lessons.html" if archive else "")
     page_title = f"Lessons — {B.SITE_TITLE}" if archive else B.SITE_TITLE
     if archive:
         desc = f"All {n} ChE Mētis lessons by date, with search and subjects."
         today, notes_html = "", ""
-    bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=links + new_link)
+    bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', current='lessons.html' if archive else '')
     front = f"""<header class="frontis">
 <div class="fr-grid">
 {plate("I", "The oldest way", alembic_svg(), NOTES_ALB, "pl-old")}
@@ -601,7 +601,7 @@ def terms_page(index, B):
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page terms">
-{topbar('index.html', '', 'Glossary')}
+{topbar('index.html', '', 'Glossary', current='terms.html')}
 <article class="book">
 <header class="opener"><p class="lesson-no">Back Matter</p><h1>Glossary</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
@@ -636,7 +636,7 @@ def changelog_page(index, B):
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page">
-{topbar('index.html', 'LOG', 'Changelog')}
+{topbar('index.html', 'LOG', 'Changelog', current='changelog.html')}
 <article class="book">
 <header class="opener"><p class="lesson-no">Notes on this Edition</p><h1>Changelog</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
@@ -720,7 +720,7 @@ def about_page(index, B):
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page about">
-{topbar('index.html', 'PREF', 'About')}
+{topbar('index.html', 'PREF', 'About', current='about.html')}
 <article class="book">
 <header class="opener"><p class="lesson-no">Front Matter</p><h1>About</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>

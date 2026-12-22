@@ -82,7 +82,7 @@ def page(index, calls, notes, B, TB):
 <link rel="stylesheet" href="assets/plant.css">
 </head>
 <body class="plant">
-{TB.topbar('index.html', '', '', extra=TB.nav())}
+{TB.topbar('index.html', '', '')}
 <div class="pw" id="pw">
 <script>var a=' first';try{{if(sessionStorage.getItem('ej-plant'))a=' seen-before'}}catch(e){{}}document.getElementById('pw').className+=a</script>
 <main>

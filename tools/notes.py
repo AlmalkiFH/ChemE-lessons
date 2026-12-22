@@ -130,7 +130,7 @@ def note_page(n, prev_n, next_n, B):
 <link rel="stylesheet" href="../assets/textbook.css">
 </head>
 <body class="page note" data-note="{n['number']}">
-{TB.topbar('../index.html', '', f"Note {n['number']}")}
+{TB.topbar('../index.html', '', f"Note {n['number']}", current='notes.html')}
 <article class="book">
 <header class="opener"><p class="lesson-no">Note {n['number']}</p><h1>{e(n['title'])}</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
@@ -184,7 +184,7 @@ def index_page(notes, B):
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page notes-index">
-{TB.topbar('index.html', '', 'Notes')}
+{TB.topbar('index.html', '', 'Notes', current='notes.html')}
 <article class="book">
 <header class="opener"><p class="lesson-no">Thursdays</p><h1>Notes</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>

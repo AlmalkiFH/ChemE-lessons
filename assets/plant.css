@@ -3,15 +3,6 @@
 html.tb body.plant { --body:#FDF9EC; --ground:#E9DEC2; --soil:#DCCDAA; --pencil:#C2B797; --liq:#C9B58B; --cut:#EDE3CA; --fire:#B23A22; --fire2:#E8A24C; --win:#EDE3CA; --ice:#DCE3DF; --sky:#8D8061; --sun:#F5EFDF; --star:transparent; --glow:transparent; --far:#E4D9BD; }
 html.tb[data-theme="dark"] body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; } }
-/* the top bar sits on the page itself, and phones get the first two sections */
-html.tb body.plant .topbar { position: sticky; background: color-mix(in srgb, var(--paper) 94%, transparent); padding-left: max(20px, calc((100vw - 1160px) / 2)); padding-right: max(20px, calc((100vw - 1160px) / 2)); }
-html.tb body.plant .topbar .tb-no { visibility: hidden; }
-@media (max-width: 1100px) {
-  html.tb body.plant .topbar .tb-no { display: none; }
-  html.tb body.plant .hb-nav { display: flex; gap: 1.3rem; margin-left: auto; font: 400 17px/1 var(--serif-tb); }
-  html.tb body.plant .hb-nav a { text-decoration: none; padding: 14px 0; }
-}
-@media (max-width: 620px) { html.tb body.plant .hb-nav a:nth-child(n+3) { display: none; } }
 html.tb .pw * { box-sizing:border-box; min-width:0 }
 html.tb body.plant { background: var(--paper); overflow-x: clip }
 html.tb .pw { font: 430 19px/1.5 var(--serif-tb); font-variant-numeric: normal; hyphens: manual; -webkit-hyphens: manual }
