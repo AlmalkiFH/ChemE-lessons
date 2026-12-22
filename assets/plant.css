@@ -74,9 +74,17 @@ html.tb .pw .tag.raw .tc { stroke:var(--pencil) }
 html.tb .pw #plate .tag.raw text { fill:var(--muted) }
 html.tb .pw .unit.raw .shade { opacity:.6 }
 html.tb .pw .tag { transition:opacity .4s }
+/* the control room's rooftop sign; it is lit at night */
+html.tb .pw #plate .sign { font: 600 74px "EB Garamond Greek", var(--serif-tb); letter-spacing: .02em; fill: var(--red); }
+html.tb .pw #plate .halo { fill: none; stroke: var(--glow); stroke-width: 10; stroke-linejoin: round; opacity: .3; }
+html.tb .pw #plate .h1 { stroke-width: 38; opacity: .13; }
+html.tb .pw #plate .h2 { stroke-width: 23; opacity: .2; }
+html.tb[data-theme="dark"] .pw #plate .sign:not(.halo) { fill: var(--fire2); }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .pw #plate .sign:not(.halo) { fill: var(--fire2); } }
+html.tb .pw #plate .unit.raw .sign { fill: var(--pencil); }
+html.tb .pw #plate .unit.raw .halo { opacity: 0; }
 html.tb .pw .unit.dim, html.tb .pw .tag.dim { opacity:.16 }
 html.tb .pw .far { fill:var(--far) }
-html.tb .pw .gr {  }
 html.tb .pw .ground {  }
 html.tb .pw #plate .gr { fill:var(--ground) }
 html.tb .pw .soil { fill:var(--soil) }
@@ -231,7 +239,6 @@ html.tb[data-theme="dark"] .pw .birds { display: none; }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .pw .birds { display: none; } }
 html.tb .pw .mast { position: relative; text-align: center; padding: clamp(18px, 2.4vw, 34px) 12px 0; pointer-events: none; }
 html.tb .pw .mast .sub { font-style: italic; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; }
-html.tb .pw .mast .gr { font: 400 .92em/1 "EB Garamond Greek", var(--serif-tb); font-style: normal; color: var(--red); margin-right: .5em; }
 /* the letters are solid at the top and turn into the ruled lines of the sky towards the horizon */
 html.tb .pw .mast h1 { font-weight: 460; font-size: var(--t); line-height: .98; letter-spacing: -.005em; white-space: nowrap; margin: 0; }
 html.tb .pw .mast h1 span { display: inline-block; padding: 0 .06em; color: var(--ink); }
@@ -266,7 +273,6 @@ html.tb .pw .bar { display: none; gap: 8px; }
   html.tb .pw .hero { --t: 22vw; }
   html.tb .pw .mast { padding-top: 20px; }
   html.tb .pw .mast .sub { font-size: 19.5px; }
-  html.tb .pw .mast .gr { display: block; margin: 0 0 .15em; }
   html.tb .pw .mast h1 { margin-top: .04em; }
   html.tb .pw .stage { margin-top: calc(var(--t) * -.16); }
   html.tb .pw .glow { width: 24%; margin: -12% 0 0 -12%; }

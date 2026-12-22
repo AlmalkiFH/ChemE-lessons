@@ -88,7 +88,7 @@ def page(index, calls, notes, B, TB):
 <main>
 <section class="hero" id="hero">
 <div class="sky" aria-hidden="true"><div class="rules"></div><div class="orb" id="orb"><svg viewBox="-52 -52 104 104"><circle class="disc" r="50"/><path class="dark" id="moon" d=""/></svg></div>{CLOUDS}{BIRDS}</div>
-<div class="mast"><p class="sub"><span class="gr" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</span>Practical Judgment for Chemical Engineers</p><h1><span>ChE Mētis</span></h1></div>
+<div class="mast"><p class="sub">Practical Judgment for Chemical Engineers</p><h1><span>ChE Mētis</span></h1></div>
 <svg class="stars" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{STARS}</svg>
 <div class="stage"><div class="scr" id="scr">{plant.svg()}</div></div>
 <div class="wh"><button class="whole" id="whole" hidden>Whole plant</button></div>
