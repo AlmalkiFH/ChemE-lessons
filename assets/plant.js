@@ -11,7 +11,10 @@ let cur=null,touched=false,near=null;
 const last=()=>D[D.length-1],at=k=>D.filter(d=>d.p===k).sort((a,b)=>b.n-a.n),url=d=>'lessons/L'+String(d.n).padStart(2,'0')+'.html',many=(n,w)=>n+' '+w+(n===1?'':'s');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const row=d=>`<li><a href="${url(d)}"><span>${esc(d.t)}</span><i>${d.r} min</i></a></li>`;
-const mark=k=>{$$('#plate .sel').forEach(x=>x.classList.remove('sel'));if(k)$$(`#plate [data-p="${k}"]`).forEach(x=>x.classList.add('sel'));$$('#bar button').forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on);if(on&&k)b.parentElement.scrollTo({left:b.offsetLeft-20,behavior:still?'auto':'smooth'})})};
+// the row of buttons: the chosen one in the middle, never past either end (an iPhone's smooth scroll can stop beyond the end)
+const slide=smooth=>{const r=$('#bar'),b=r.querySelector('.on');if(!b||!r.clientWidth)return;const end=Math.max(0,r.lastElementChild.offsetLeft+r.lastElementChild.offsetWidth+20-r.clientWidth),x=Math.round(Math.min(end,Math.max(0,b.offsetLeft+b.offsetWidth/2-r.clientWidth/2)));
+ if(smooth&&!still){r.scrollTo({left:x,behavior:'smooth'});clearTimeout(slide.t);slide.t=setTimeout(()=>{if(r.scrollLeft>end)r.scrollLeft=end},700)}else r.scrollLeft=x};
+const mark=k=>{$$('#plate .sel').forEach(x=>x.classList.remove('sel'));if(k)$$(`#plate [data-p="${k}"]`).forEach(x=>x.classList.add('sel'));$$('#bar button').forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on)});if(k)slide(touched)};
 const centre=(k,smooth)=>scr.scrollTo({left:pl(k).x*plate.clientWidth/PW-scr.clientWidth/2,behavior:smooth&&!still?'smooth':'auto'});
 const arrows='<span><button data-s="-1" aria-label="Previous place">←</button><button data-s="1" aria-label="Next place">→</button></span>';
 // wide screens: a chosen place is magnified; the title and sky step back
@@ -61,7 +64,7 @@ orb();new MutationObserver(orb).observe(document.documentElement,{attributes:tru
 const line=$('#line');let T=null,len=0,ticking=false;
 const bend=(P,r)=>P.map((p,i)=>{if(!i)return`M${p[0]} ${p[1]}`;const n=P[i+1];if(!n)return`L${p[0]} ${p[1]}`;const a=P[i-1],k=(u,v)=>{const l=Math.hypot(u[0]-v[0],u[1]-v[1])||1,q=Math.min(r,l/2);return[v[0]+(u[0]-v[0])*q/l,v[1]+(u[1]-v[1])*q/l]},s=k(a,p),e=k(n,p);return`L${s[0]} ${s[1]}Q${p[0]} ${p[1]} ${e[0]} ${e[1]}`}).join('');
 const build=()=>{const R=pw.getBoundingClientRect(),W=R.width,top=e=>e.getBoundingClientRect().top-R.top,small=W<761,call=$('.call'),foot=$('#foot');if(!W||call.hidden){line.innerHTML='';T=null;return}
- const c0=W>1200?(W-1200)/2+20:20,X=small?10:Math.max(c0/2,c0-44),XR=W-X,w=small?7:11,y0=top(hero)+hero.offsetHeight+(small?4:12),ct=top(call),cb=ct+call.offsetHeight,l=$('#lens').getBoundingClientRect(),r=l.width/2+(small?5:7),cx=l.left-R.left+l.width/2,cy=l.top-R.top+l.height/2,
+ const c0=W>1200?(W-1200)/2+20:20,X=small?10:Math.max(c0/2,c0-44),XR=W-X,w=small?7:11,bar=$('#bar'),y0=bar.offsetHeight?top(bar)+bar.offsetHeight+9:top(hero)+hero.offsetHeight+12,ct=top(call),cb=ct+call.offsetHeight,l=$('#lens').getBoundingClientRect(),r=l.width/2+(small?5:7),cx=l.left-R.left+l.width/2,cy=l.top-R.top+l.height/2,
   one=Math.abs(cx-W/2)<6,nt=top($('.new')),tw=small?104:150,th=small?34:46,ty=top(foot)+foot.offsetHeight-62;
  const A=[[X,y0],[X,ct],[cx,ct],[cx,cy-r]],B=one?[[cx-r,cy],[X,cy],[X,ty],[W/2-tw/2,ty]]:[[cx,cy+r],[cx,cb],[X,cb],[X,nt],[XR,nt],[XR,ty],[W/2+tw/2,ty]];
  const run=P=>P.slice(1).reduce((s,p,i)=>s+Math.abs(p[0]-P[i][0])+Math.abs(p[1]-P[i][1]),0),la=run(A),lb=run(B),ring=one?90:140;
@@ -87,6 +90,7 @@ pw.classList.add('lined');
 const css=CSS.supports('animation-timeline: scroll()');
 addEventListener('scroll',()=>{go();if(!css&&!still&&scrollY<1200){$('.mast').style.transform=`translateY(${scrollY*.46}px)`;$('#orb').style.transform=`translateY(${scrollY*.3}px)`}},{passive:true});
 scr.addEventListener('scroll',()=>{if(!still)$('.sky').style.translate=(-scr.scrollLeft*.05)+'px 0'},{passive:true});
+if(document.fonts)document.fonts.ready.then(()=>slide());addEventListener('load',()=>slide());addEventListener('pageshow',()=>slide());
 let q=0;new ResizeObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(build)}).observe(pw);addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{orb();build()})});
 // parts of the plant that are off screen stand still
 const off=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('far',!e.isIntersecting)),{rootMargin:'60px'});$$('#plate .life .unit').forEach(x=>off.observe(x));
