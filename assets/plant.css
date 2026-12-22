@@ -136,7 +136,7 @@ html.tb .pw .cap { grid-template-columns:minmax(0,1fr); padding-block:16px 18px;
 html.tb .pw .cap .d { gap:16px }
 html.tb .pw .cap .d span { margin-left:auto }
 html.tb .pw .cap.pl { grid-template-columns:minmax(0,1fr) }
-html.tb .pw .cap { min-height:330px; align-content:start }
+html.tb .pw .cap { min-height:0; align-content:start }
 html.tb .pw .play { line-height:1.35; padding-block:12px 4px; gap:0 }
 }
 html.tb .pw .call { background:var(--ground); margin-top:clamp(28px,5vw,60px); border-block:1px solid var(--rule) }
