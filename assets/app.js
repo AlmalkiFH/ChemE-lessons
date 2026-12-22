@@ -18,6 +18,21 @@
     store.set('ej-theme', next);
   });
 
+  // fetch a page (and its style sheets) as soon as a finger or pointer is on its link, so it opens without a wait
+  var warmed = {};
+  function warm(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.origin !== location.origin || a.pathname === location.pathname || !/(\.html|\/)$/.test(a.pathname)) return;
+    var u = a.origin + a.pathname; if (warmed[u]) return; warmed[u] = 1;
+    if (navigator.connection && navigator.connection.saveData) return;
+    fetch(u).then(function (r) { return r.text(); }).then(function (t) {
+      (t.match(/<link rel="stylesheet" href="[^"]+/g) || []).forEach(function (l) {
+        var c = new URL(l.slice(l.lastIndexOf('"') + 1), u).href; if (!warmed[c]) { warmed[c] = 1; fetch(c).catch(function () {}); }
+      });
+    }).catch(function () { delete warmed[u]; });
+  }
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) { document.addEventListener(t, warm, { passive: true }); });
+
   var read = store.get('ej-read') || {};
 
   // lesson page: reading progress, mark as read near the end, remember position

@@ -966,6 +966,11 @@ def bust():
                  *sorted(OUT_LESSONS.glob("L*.html")), *sorted((ROOT / "notes").glob("N*.html"))]:
         t = page.read_text()
         t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)
+        if DESIGN == "textbook":   # scripts move to the head and hold the first paint, so page transitions show a finished page
+            tags = re.findall(r'<script src="[^"]*assets/(?:app|plant)\.js[^"]*" defer></script>\n?', t)
+            for x in tags:
+                t = t.replace(x, "", 1)
+            t = t.replace("</head>", "".join(x.strip().replace(" defer>", ' defer blocking="render">') + "\n" for x in tags) + "</head>", 1)
         page.write_text(t)
 
 

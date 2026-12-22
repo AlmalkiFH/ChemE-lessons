@@ -790,10 +790,27 @@ html.tb .prose figure .plate::after { content: "⤢"; position: absolute; right:
   border: .75px solid var(--faint); pointer-events: none; }
 @media print { html.tb .prose figure .plate::after { display: none; } }
 
-/* moving between pages: the bar stays, the rest cross-fades, and a lesson's title travels from the home page to its own page */
-@media (prefers-reduced-motion: no-preference) {
+/* moving between pages: the logo and bar stay, the old page steps back, then the new one rises in. The two never show
+   through each other. app.js is render-blocking (tools/build.py), so a page is complete, in the right theme and at the
+   reader's saved place before it appears. */
+@media (prefers-reduced-motion: no-preference) { @supports not (font: -apple-system-body) {
   @view-transition { navigation: auto; }
   html.tb .topbar { view-transition-name: topbar; }
-  html.tb body.lesson .opener h1, html.tb .pw .cap:not(.pl) h2 { view-transition-name: lesson-title; }
-  ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .05, .12, 1); }
-}
+  html.tb .topbar .mini-tiles { view-transition-name: logo; }
+  ::view-transition { background: var(--paper); }
+  ::view-transition-group(*) { animation-duration: .36s; animation-timing-function: cubic-bezier(.3, .05, .12, 1); }
+  ::view-transition-group(topbar) { z-index: 2; }
+  ::view-transition-group(logo) { z-index: 3; }
+  ::view-transition-old(root) { animation: tb-page-out .13s ease-in both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: tb-page-in .34s .11s cubic-bezier(.16, .74, .16, 1) both; mix-blend-mode: normal; }
+} }
+/* Safari (Mac and iPhone) takes a picture of the whole page for a view transition, which is slow on a long lesson. There the
+   new page only rises in under the bar: no picture, same look. */
+@media (prefers-reduced-motion: no-preference) { @supports (font: -apple-system-body) {
+  html.tb .opener, html.tb main, html.tb .site-foot { animation: tb-page-in .4s .05s cubic-bezier(.16, .74, .16, 1) backwards; }
+  html.tb body.plant main { animation: none; }
+} }
+/* the logo sits at the same place on every page on phones */
+@media (max-width: 760px) { html.tb .topbar { padding-left: 20px; padding-right: 20px; } }
+@keyframes tb-page-out { to { opacity: 0; } }
+@keyframes tb-page-in { from { opacity: 0; transform: translateY(14px); } }
