@@ -789,3 +789,11 @@ html.tb .prose figure .plate::after { content: "⤢"; position: absolute; right:
   display: grid; place-items: center; font: 15px/1 system-ui, sans-serif; color: var(--ink-2); background: color-mix(in srgb, var(--paper) 85%, transparent);
   border: .75px solid var(--faint); pointer-events: none; }
 @media print { html.tb .prose figure .plate::after { display: none; } }
+
+/* moving between pages: the bar stays, the rest cross-fades, and a lesson's title travels from the home page to its own page */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html.tb .topbar { view-transition-name: topbar; }
+  html.tb body.lesson .opener h1, html.tb .pw .cap:not(.pl) h2 { view-transition-name: lesson-title; }
+  ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .05, .12, 1); }
+}

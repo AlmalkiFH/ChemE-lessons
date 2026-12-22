@@ -3,13 +3,22 @@
 The page keeps the same length however many lessons there are: twelve places, five recent lessons, one question.
 The full list by date is lessons.html (tools/textbook.py, contents_page). To go back to the old home page, set
 "home": "contents" in src/site.json and rebuild."""
-import html, json
+import html, json, random
 from collections import Counter
 import plant
 
 e = html.escape
 POOL = 40        # the question of the day rotates through this many of the newest questions
 FALLBACK = "control"
+
+
+_r = random.Random(5)
+STARS = "".join(f'<circle cx="{_r.randint(4, 996)}" cy="{_r.randint(4, 330)}" r="{_r.choice((.6, .8, 1.1))}"/>' for _ in range(110))
+_cloud = lambda n, w, h, d, c: f'<svg class="cloud {n}" viewBox="0 0 {w} {h}"><path class="cf" d="{d}Z"/><path class="cl" d="{c}"/></svg>'
+CLOUDS = (_cloud("c1", 300, 60, "M4 52C20 34 52 40 66 26S116 4 146 16S196 14 214 28S276 34 296 52", "M4 52C20 34 52 40 66 26S116 4 146 16S196 14 214 28S276 34 296 52M60 44C84 34 110 40 132 32M176 42C200 34 222 40 246 42")
+          + _cloud("c2", 240, 46, "M4 40C24 24 50 30 70 16S130 6 156 18S212 26 236 40", "M4 40C24 24 50 30 70 16S130 6 156 18S212 26 236 40M52 34C78 26 104 32 126 26")
+          + _cloud("c3", 200, 40, "M4 34C20 20 46 26 62 14S112 6 132 16S178 22 196 34", "M4 34C20 20 46 26 62 14S112 6 132 16S178 22 196 34M46 30C68 22 90 28 108 24"))
+BIRDS = '<div class="birds"><svg viewBox="0 0 120 50">' + "".join(f'<g transform="translate({x} {y}) scale({k})"><path class="bird" style="animation-delay:{d}s" d="M-11 -5Q-5 -8 0 0Q5 -8 11 -5"/></g>' for x, y, k, d in ((20, 26, 1, 0), (48, 14, .8, -.3), (74, 32, .7, -.55), (98, 18, .6, -.2))) + "</svg></div>"
 
 
 def place_of(meta, warn=True):
@@ -71,18 +80,26 @@ def page(index, calls, notes, B, TB):
 </head>
 <body class="plant">
 {TB.topbar('index.html', '', '', extra=TB.nav())}
-<div class="pw">
+<div class="pw" id="pw">
+<script>var a=' first';try{{if(sessionStorage.getItem('ej-plant'))a=' seen-before'}}catch(e){{}}document.getElementById('pw').className+=a</script>
 <main>
-<div class="mast"><h1>ChE Mētis</h1><p class="sub"><span class="gr" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</span>Practical Judgment for Chemical Engineers</p>
-<p class="say">One working plant. Tap any part of it to learn why it misbehaves and what an experienced engineer would do about it.</p></div>
-<div class="stage"><div class="scr" id="scr">{plant.svg()}</div><div class="bar" id="bar" role="group" aria-label="Go to a part of the plant"></div></div>
+<section class="hero" id="hero">
+<div class="sky" aria-hidden="true"><div class="rules"></div><div class="orb" id="orb"><svg viewBox="-52 -52 104 104"><circle class="disc" r="50"/><path class="dark" id="moon" d=""/></svg></div>{CLOUDS}{BIRDS}</div>
+<div class="mast"><p class="sub"><span class="gr" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</span>Practical Judgment for Chemical Engineers</p><h1><span>ChE Mētis</span></h1></div>
+<svg class="stars" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{STARS}</svg>
+<div class="stage"><div class="scr" id="scr">{plant.svg()}</div></div>
+<div class="wh"><button class="whole" id="whole" hidden>Whole plant</button></div>
+</section>
+<div class="bar" id="bar" role="group" aria-label="Go to a part of the plant"></div>
+<p class="say">Tap any part of the plant to learn why it misbehaves and what an experienced engineer would do about it.</p>
 <div class="in"><div class="cap" id="cap" aria-live="polite"><div class="c"><p class="e">Latest lesson, in {e(name)}</p><h2>{e(last["title"])}</h2><p class="s">{e(last.get("subtitle") or "")}</p></div><div class="d"><a class="go" href="{url(last)}">Read, {mins(last)} min</a>{listen}</div></div>
 <div class="play"><span id="cnt">{len(L)} lessons</span><button class="lk" id="rp">Watch the plant being drawn</button></div></div>
 <section class="call"><div class="in"><div><h2>Your call</h2><p id="cq"></p><div id="co"></div><div id="cw" aria-live="polite"></div></div><div class="lens" id="lens" aria-hidden="true"></div></div></section>
 <section class="key in" id="key"><div class="kh"><h2>Lessons by place</h2><input id="find" type="search" placeholder="Search every lesson" aria-label="Search every lesson" autocomplete="off"></div><div id="chips" role="group" aria-label="Subjects">{chips}</div><div class="cols" id="cols"></div><ol class="rows" id="hits" hidden></ol><p id="zero" hidden></p>
 <div class="new"><div><h2>Recent lessons</h2><ol class="rows rec" id="rec">{"".join(row(m) for m in L[::-1][:5])}</ol><a class="lk" href="lessons.html">All {len(L)} lessons, by date</a></div>{note}</div></section>
 </main>
-<footer><div class="in"><span>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</span><nav aria-label="More"><a class="lk" href="terms.html">Glossary</a><a class="lk" href="about.html">About</a><a class="lk" href="changelog.html">Changelog</a></nav></div></footer>
+<footer id="foot"><div class="in"><span>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</span><nav aria-label="More"><a class="lk" href="terms.html">Glossary</a><a class="lk" href="about.html">About</a><a class="lk" href="changelog.html">Changelog</a></nav></div></footer>
+<svg class="line" id="line" aria-hidden="true"></svg>
 </div>
 <script type="application/json" id="plant-data">{blob}</script>
 <script src="assets/app.js" defer></script>

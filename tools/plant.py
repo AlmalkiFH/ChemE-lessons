@@ -4,7 +4,7 @@ The drawing is permanent. It has twelve named places (PLACES) and every lesson i
 "place" in its meta file, so a new lesson never needs a new drawing: its place turns red while it is the latest,
 and a place with no lesson yet is drawn in pencil. EQ holds pieces first drawn for a lesson (keyed by its number),
 X the others. Light comes from the left; shade is ruled lines that tighten towards the dark side."""
-import math, random
+import random, re
 R = random.Random(7)
 W, H, GB, GF, GS = 3900, 1300, 870, 1100, 1186      # width, height, back-row grade, front edge, foot of the soil      # sheet, back-row grade, front edge of the ground
 f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
@@ -156,7 +156,7 @@ s += pipe("M2259 642V560", 17) + flange(2259, 636, 32) + flange(2259, 558, 38)
 s += P("M2237 552L2281 552L2271 522H2247Z", "o") + P("M2247 522H2300V496H2283V478H2235V522Z", "o") + rect(2237, 398, 44, 82, "cut", 3) + rect(2231, 474, 56, 8) + rect(2243, 380, 32, 18) + rect(2252, 368, 14, 13)
 s += '<g class="lift">' + P("M2242 470L2276 463L2242 453L2276 446L2242 436L2276 429L2242 419L2276 412L2246 404", "spr") + line(2259, 404, 2259, 540) + rect(2246, 536, 26, 7, "k") + "</g>"
 s += pipe("M2300 509H2328V330", 19) + plume(2320, 322, 1.0)
-s += P("M2214 440q-12 18 0 36M2202 430q-18 28 0 56M2190 420q-24 38 0 76", "wave")
+s += "".join(f'<g class="puls" style="animation-delay:{i*.18:.2f}s">'+P(d, "wave")+"</g>" for i, d in enumerate(("M2214 440q-12 18 0 36", "M2202 430q-18 28 0 56", "M2190 420q-24 38 0 76")))
 eq(24, 2, "Relief valve on a knock-out drum", (2182, 200, 168, 672), (2208, 372), s)
 
 # ---- utilities and control ------------------------------------------------------------------------
@@ -198,7 +198,7 @@ eq(7, 3, "Control room", (3066, 584, 134, 148), (3050, 566), s)
 X = {}
 X["sphere"] = ((524, 562, 160, 310), circ(604, 640, 72) + shade_v(556, 584, 96, 112) + P("M532 640q72 26 144 0M604 568q-34 72 0 144", "t") + P("M546 684L536 870M662 684L672 870M604 712V870M539 800L604 740L669 800", "l"))
 X["truck"] = ((30, 1006, 220, 92), drum(34, 1012, 160, 54) + P("M74 1012v54M114 1012v54M154 1012v54", "t") + rect(96, 1004, 26, 9) + P("M200 1024H226L242 1048V1076H200Z", "o") + P("M208 1030H223L234 1048H208Z", "cut") + P("M34 1070H242", "l") + "".join(circ(x, 1082, 13) + circ(x, 1082, 4, "k") for x in (62, 94, 172, 222)))
-X["hammer"] = ((0, 1106, 912, 74), pipe("M0 1144H912", 28) + P("".join(f"M{x} 1133V1155" for x in range(24, 760, 58)), "t") + P("M792 1100V1180H896V1100", "pit") + pipe("M792 1144H896", 28) + bow(844, 1144, 27, 21) + P("M844 1123V1108M829 1108h30", "l") + "".join(P(f"M{800-i*21-i*i*2.6:.0f} 1132q-9 12 0 24", "wave") for i in range(9)))
+X["hammer"] = ((0, 1106, 912, 74), pipe("M0 1144H912", 28) + P("".join(f"M{x} 1133V1155" for x in range(24, 760, 58)), "t") + P("M792 1100V1180H896V1100", "pit") + pipe("M792 1144H896", 28) + bow(844, 1144, 27, 21) + P("M844 1123V1108M829 1108h30", "l") + "".join(f'<g class="puls" style="animation-delay:{i*.16:.2f}s">'+P(f"M{800-i*21-i*i*2.6:.0f} 1132q-9 12 0 24", "wave")+"</g>" for i in range(9)))
 _fan = lambda x: f'<g class="fan">' + P(f"M{x} 1036C{x-14} 1027 {x-30} 1029 {x-32} 1036C{x-24} 1042 {x-10} 1040 {x} 1036C{x+14} 1045 {x+30} 1043 {x+32} 1036C{x+24} 1030 {x+10} 1032 {x} 1036Z", "k") + "</g>"
 X["aircooler"] = ((1126, 900, 206, 196), P("M1138 1040V1095M1229 1040V1095M1320 1040V1095M1138 1090L1229 1046L1320 1090", "l") + rect(1128, 968, 202, 34) + P("".join(f"M{x} 970V1000" for x in range(1136, 1328, 6)), "t") + P("M1134 1002L1148 1032H1212L1224 1002ZM1234 1002L1248 1032H1312L1324 1002Z", "o") + P("M1144 1032H1216V1042H1144ZM1244 1032H1316V1042H1244Z", "o") + _fan(1180) + _fan(1280) + pipe("M1140 970V946H1128", 10) + "".join(P(f"M{x} 958c-7 -10 7 -18 0 -30s6 -14 0 -22", "bub") for x in (1170, 1202, 1234, 1266, 1298)))
 X["reflux"] = ((1698, 936, 152, 160), saddle(1732, 1066, 1095, 18) + saddle(1814, 1066, 1095, 18) + drum(1702, 1028, 144, 42) + P("M1716 1046q8 -4 16 0t16 0t16 0t16 0t16 0t16 0t16 0L1826 1064H1720Z", "q") + P("M1726 990V1030M1822 990V1030", "l") + drum(1710, 956, 128, 34) + rect(1726, 952, 6, 42) + pipe("M1774 958V936", 10) + pipe("M1774 990V1030", 10))
@@ -241,45 +241,46 @@ LENS = {"storage": (10, 180, 730, 165), "piping": (1, 640, 880, 95), "heat": (16
         "solids": ("solids", 1524, 440, 125), "compressors": (12, 2476, 795, 120), "steam": (18, 2716, 715, 195), "cooling": (9, 2974, 760, 150), "control": ("control", 3472, 770, 130), "relief": (24, 2272, 470, 150)}
 LENS_ART = {20: (2094, 800, 112), 19: (3143, 800, 92), 21: (460, 790, 140), 5: (1131, 870, 85), 13: (1218, 660, 180), 22: (2110, 560, 150), 3: (1650, 460, 370), 4: (1514, 740, 145), 2: (440, 900, 130), 11: (2840, 880, 90), 6: (1005, 762, 120), 8: (2476, 620, 145)}
 
-def sky():
-    o = []
-    y = 24
-    while y < 838:
-        o.append(f"M0 {f(y)}H{W}"); y += 9 + 7*(y/838)
-    clouds = "M0 330C80 300 130 330 210 300S420 270 520 312S640 330 700 318C640 352 500 356 400 346S120 366 0 356ZM940 190C1010 160 1090 178 1160 156S1340 150 1420 184C1360 214 1250 204 1160 214S1000 222 940 190ZM2500 250C2580 214 2680 236 2760 214S2960 200 3060 236S3180 250 3200 244V292C3100 300 3000 280 2880 292S2600 296 2500 250Z"
-    m = f'<mask id="sk"><rect width="{W}" height="{H}" fill="#fff"/><circle cx="2310" cy="330" r="186" fill="#000"/><path d="{clouds}" fill="#000"/></mask>'
-    stars = "".join(f'<circle cx="{R.randint(10, W-10)}" cy="{R.randint(16, 520)}" r="{R.choice((1.6, 2, 2.8))}"/>' for _ in range(90))
-    return (f'<defs>{m}</defs><path class="sky" mask="url(#sk)" d="{"".join(o)}"/><g class="stars">{stars}</g><circle class="sun" cx="2310" cy="330" r="180"/>'
-            f'<path class="cl" d="M210 300S420 270 520 312M1160 156S1340 150 1420 184M940 190C1010 160 1090 178 1160 156M2760 214S2960 200 3060 236M2500 250C2580 214 2680 236 2760 214"/>'
-            f'<path class="far" d="M0 838C300 800 520 826 820 806S1500 826 1900 800S2700 822 3200 792S3700 820 3900 804V880H0Z"/>')
+def far():
+    """Low ground on the horizon. The sky itself, the sun, the clouds and the title are page layers behind the plate."""
+    return '<path class="far" d="M0 838C300 800 520 826 820 806S1500 826 1900 800S2700 822 3200 792S3700 820 3900 804V880H0Z"/>'
 def ground():
     g = f'<path class="gr" d="M0 {GB-6}H{W}V{GF}H0Z"/><path class="l gl" d="M0 {GB}H{W}"/>'
     g += P("".join(f"M{f(x)} {f(y)}h{R.randint(16, 90)}" for x, y in ((R.uniform(0, W), GB+10+(GF-GB-18)*R.random()) for _ in range(330))), "t gl")
     g += f'<path class="soil" d="M0 {GF}H{W}V{GS}H0Z"/><path class="l gl" d="M0 {GF}H{W}"/>'
     g += P("".join(f"M{x} {GF+4}l-22 {R.randint(16, 28)}" for x in range(10, W+26, 13)), "t gl")
     g += P("".join(f"M{f(x)} {f(y)}q5 -4 10 0" for x, y in ((R.uniform(0, W), R.uniform(GF+36, GS-8)) for _ in range(190))), "t gl")
-    return g + f'<path class="l gl" d="M0 {GS}H{W}"/>'
+    return g + f'<path class="base" d="M0 {GS}H{W}V{H}H0Z"/><path class="l gl" d="M0 {GS}H{W}"/>'
 def rack():
     xs = range(850, 3180, 155)
     return '<g class="rack">' + pipe("M800 742H3190", 11) + pipe("M800 760H3190", 9) + pipe("M800 778H3190", 12) + P("".join(f"M{x} 734V870M{x-12} 786h24M{x-12} 768h24" for x in xs), "l") + "</g>"
 
 def art_of(a): return (EQ[a]["art"], EQ[a]["box"]) if isinstance(a, int) else (X[a][1], X[a][0])
+MOVING = re.compile(r'<g class="(?:plume|fan|flame|stir|drip|rise|spin|lift|puls)"[^>]*>.*?</g>', re.S)     # none of these holds another <g>
+
+
 def svg():
-    """Back row first, then the front row, so nearer pieces cover farther ones."""
+    """Two layers of the same size: the still drawing, and above it only the parts that move, so the browser never has to
+    repaint the drawing to turn a fan. In the still layer the back row comes first, so nearer pieces cover farther ones."""
     R.seed(11)      # the same drawing on every build
-    back, front = [], []
+    back, front, live = [], [], []
     for k, (name, scope, x0, x1, pieces) in PLACES.items():
         for a, dx, dy in pieces:
             art, (x, y, w, h) = art_of(a)
-            g = (f'<g class="unit" data-p="{k}" data-a="{a}" aria-hidden="true"' + (f' transform="translate({dx} {dy})"' if dx or dy else "") + f'><rect class="hit" x="{x}" y="{y}" width="{w}" height="{h}"/><g class="art">{art}</g></g>')
+            head = f'<g class="unit" data-p="{k}" data-a="{a}"' + (f' transform="translate({dx} {dy})"' if dx or dy else "") + ">"
+            g = head + f'<rect class="hit" x="{x}" y="{y}" width="{w}" height="{h}"/><g class="art">{MOVING.sub("", art)}</g></g>'
             (front if y+h+dy > GB+75 else back).append(g)
+            mv = "".join(MOVING.findall(art))
+            if mv:
+                live.append(head + f'<g class="art">{mv}</g></g>')
     labs = []
     for k, (name, scope, x0, x1, pieces) in PLACES.items():
         c = (x0+x1)/2; ls = name.split("|")
         labs.append(f'<g class="lab" data-p="{k}" tabindex="0" role="button" aria-label="{name.replace("|", " ")}"><rect class="hit" x="{x0-8}" y="{GS+2}" width="{x1-x0+16}" height="{H-GS-2}"/><path class="br" d="M{x0} {GS+12}v9H{x1}v-9"/>'
                     + "".join(f'<text x="{f(c)}" y="{GS+58+i*40}">{t}</text>' for i, t in enumerate(ls)) + "</g>")
-    return (f'<svg id="plate" viewBox="0 0 {W} {H}" role="group" aria-label="Engraved elevation of a working plant in twelve named places. Each place holds the lessons about it.">'
-            + "".join([sky(), rack(), ground()] + back + front + labs) + "</svg>")
+    box = f'viewBox="0 0 {W} {H}"'
+    return (f'<div id="plate"><div class="wipe"><div class="wi"><svg class="still" {box} role="group" aria-label="Engraved elevation of a working plant in twelve named places. Each place holds the lessons about it.">'
+            + "".join([far(), rack(), ground()] + back + front + labs) + f'</svg><svg class="life" {box} aria-hidden="true">' + "".join(live) + '</svg></div></div><i class="glow" aria-hidden="true"></i><i class="nib" aria-hidden="true"></i></div>')
 def places():
     return [dict(k=k, n=v[0].replace("|", " "), s=v[1], x=(v[2]+v[3])/2) for k, v in PLACES.items()]
 def lens(number, place):
