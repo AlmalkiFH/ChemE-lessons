@@ -159,6 +159,17 @@ The close-up beside the question is chosen from the place, so it needs nothing. 
 change to `tools/plant.py`, made only when asked for. To go back to the previous home page, set `"home": "contents"` in
 `src/site.json` and rebuild.
 
+## Home page: how the scene works (only when changing the home page)
+
+- One scene in layers, back to front: sky and sun or moon, title, stars, plant. The title sets behind the plant on scroll.
+- The sun follows the reader's clock; in dark mode the moon shows its real phase (`orb` in `assets/plant.js`).
+- First visit of a session: a pencil copy of the plant is inked by one sweep (`.first`, `.wipe`, `.wi`, `.nib`). It moves two
+  layers and repaints nothing. Keep it that way: animating every line at once dropped it to 15 frames a second on phones.
+- From 1180 px wide, choosing a place magnifies the plant (`zoom`); below that the plant scrolls sideways.
+- The pipe down the page (`#line`) is calculated from where the sections sit, so sections can change height freely.
+  A new section needs nothing unless the pipe should turn at it (`build` in `assets/plant.js`).
+- Readers who ask for reduced motion, have no JavaScript, or print get the finished picture without movement.
+
 ## Sharpen notes (left margin, required)
 
 `src/side/LNN.json` holds `"brush": [{"anchor", "topic", "why", "title", "source", "url"}]`. Each note shows the word Sharpen, the topic (linked) and the publisher, and sits in the left margin beside the first paragraph containing `anchor` (the build warns if the anchor is not found). An earlier lesson is linked as `"url": "L01.html"`. Which sources qualify and how many notes a lesson gets are in the daily lesson task.

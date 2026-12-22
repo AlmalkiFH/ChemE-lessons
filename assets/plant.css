@@ -153,7 +153,7 @@ html.tb .pw #cw { margin-top:18px; min-height:7.6em }
 html.tb .pw #cw p { max-width:36em }
 html.tb .pw #cw b { font-weight:600 }
 html.tb .pw #cw div { display:flex; flex-wrap:wrap; gap:4px 26px; margin-top:6px }
-html.tb .pw .lens { aspect-ratio:1; max-width:400px; width:100%; justify-self:center; border-radius:50%; overflow:hidden; border:1px solid var(--rule); outline:1px solid var(--rule); outline-offset:6px; background:repeating-linear-gradient(var(--paper) 0 9px,color-mix(in srgb,var(--sky) 40%,var(--paper)) 9px 10px) }
+html.tb .pw .lens { aspect-ratio:1; max-width:400px; width:100%; justify-self:center; border-radius:50%; overflow:hidden; border:1px solid var(--rule); outline:1px solid var(--rule); outline-offset:6px; background:linear-gradient(var(--paper) 9px,color-mix(in srgb,var(--sky) 40%,var(--paper)) 9px) 0 0/100% 10px }
 html.tb .pw .lens svg { width:100%; height:100%; display:block; --s:var(--ink) }
 html.tb .pw .lens .unit, html.tb .pw .lens .art { --s:var(--ink) }
 @media(max-width:860px) {
@@ -257,15 +257,18 @@ html.tb[data-theme="dark"] .pw .mast { mix-blend-mode: difference; --ink: #FFF7D
 html.tb .pw .stage { position: relative; display: flow-root; margin-top: calc(var(--t) * -.3); pointer-events: none; }
 html.tb .pw .scr { padding-top: calc(var(--t) * 1.5); margin-top: calc(var(--t) * -1.5); pointer-events: auto; }
 html.tb .pw #plate svg { display: block; width: 100%; height: auto; }
-html.tb .pw #plate .life { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+/* its own layer: without this Safari repaints the whole engraving for every flicker of a flame */
+html.tb .pw #plate .life { will-change: transform; position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 html.tb .pw .base { fill: var(--paper); }
-html.tb .pw .glow { position: absolute; left: 97.4%; top: 10%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%; pointer-events: none;
+html.tb .pw .glow { display: none; position: absolute; left: 97.4%; top: 10%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, var(--glow), transparent 62%); animation: pw-glow 3.4s ease-in-out infinite; }
+html.tb[data-theme="dark"] .pw .glow { display: block; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .pw .glow { display: block; } }
 html.tb .pw .unit { transition: opacity .35s, --s .45s; }
 html.tb .pw .unit .fi, html.tb .pw .unit .fi2, html.tb .pw .unit .rust, html.tb .pw .unit .q, html.tb .pw .unit .crk, html.tb .pw .unit .bolt, html.tb .pw .unit .wv { transition: opacity .6s, fill .6s; }
 html.tb .pw .puls { animation: pw-puls 1.6s ease-in-out infinite; }
 html.tb .pw .unit.raw .puls, html.tb .pw .unit.raw .plume { opacity: 0; animation: none; }
-html.tb .pw .rest .life *, html.tb .pw .rest .sky *, html.tb .pw .rest .sky, html.tb .pw .rest .glow { animation-play-state: paused; }
+html.tb .pw .life .far *, html.tb .pw .rest .life *, html.tb .pw .rest .sky *, html.tb .pw .rest .sky, html.tb .pw .rest .glow { animation-play-state: paused; }
 html.tb .pw .say { max-width: 46em; margin: 18px auto 0; padding: 0 20px; text-align: center; color: var(--ink-2); font-style: italic; text-wrap: balance; }
 html.tb .pw .bar { display: none; gap: 8px; }
 @media (max-width: 760px) {
@@ -278,6 +281,7 @@ html.tb .pw .bar { display: none; gap: 8px; }
   html.tb .pw .glow { width: 24%; margin: -12% 0 0 -12%; }
   html.tb .pw .orb { width: calc(var(--t) * 1.5); margin-left: calc(var(--t) * -.75); }
   html.tb .pw .bar { display: flex; }
+  html.tb .pw .cloud { animation: none; }
   html.tb .pw .say { font-size: 17.5px; line-height: 1.38; margin-top: 16px; }
 }
 /* magnified view (wide screens) */

@@ -88,6 +88,8 @@ const css=CSS.supports('animation-timeline: scroll()');
 addEventListener('scroll',()=>{go();if(!css&&!still&&scrollY<1200){$('.mast').style.transform=`translateY(${scrollY*.46}px)`;$('#orb').style.transform=`translateY(${scrollY*.3}px)`}},{passive:true});
 scr.addEventListener('scroll',()=>{if(!still)$('.sky').style.translate=(-scr.scrollLeft*.05)+'px 0'},{passive:true});
 let q=0;new ResizeObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(build)}).observe(pw);addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{orb();build()})});
+// parts of the plant that are off screen stand still
+const off=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('far',!e.isIntersecting)),{rootMargin:'60px'});$$('#plate .life .unit').forEach(x=>off.observe(x));
 new IntersectionObserver(e=>hero.classList.toggle('rest',!e[0].isIntersecting)).observe(hero);
 
 const fill=()=>{const has=new Set(D.map(d=>d.p));P.forEach(p=>{if(!has.has(p.k))$$(`#plate [data-p="${p.k}"]`).forEach(x=>x.classList.add('raw'))});tally();$('#rec').innerHTML=D.slice(-5).reverse().map(row).join('');clear();latest();centre(cur)};

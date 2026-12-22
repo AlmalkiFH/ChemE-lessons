@@ -3,7 +3,7 @@
 The page keeps the same length however many lessons there are: twelve places, five recent lessons, one question.
 The full list by date is lessons.html (tools/textbook.py, contents_page). To go back to the old home page, set
 "home": "contents" in src/site.json and rebuild."""
-import html, json, random
+import html, json, random, re
 from collections import Counter
 import plant
 
@@ -31,6 +31,9 @@ def place_of(meta, warn=True):
     return FALLBACK
 
 
+def glue(t):
+    """Keep a number and its unit on one line."""
+    return re.sub(r"(\d) (?=(?:%|°C|K|m|mm|cm|m²|m³|bar|barg|bara|kPa|MPa|kW|MW|s|min|h|kg|t)(?![\w]))", "\\1\u00a0", t)
 def call_of(meta, required_from=25):
     """The lesson's question, checked: {"q", "options": [{"text", "right", "why"}, ...]} with exactly one right answer."""
     c, n = meta.get("call"), meta["number"]
@@ -43,7 +46,7 @@ def call_of(meta, required_from=25):
     if not ok:
         print(f"WARNING: L{n:02d}.meta.json: call needs q and 2 or 3 options with text and why, exactly one of them right; left off the home page")
         return None
-    return {"n": n, "q": c["q"], "o": [{"t": o["text"], "ok": 1 if o.get("right") else 0, "w": o["why"]} for o in c["options"]], "v": plant.lens(n, place_of(meta, False))}
+    return {"n": n, "q": glue(c["q"]), "o": [{"t": glue(o["text"]), "ok": 1 if o.get("right") else 0, "w": glue(o["why"])} for o in c["options"]], "v": plant.lens(n, place_of(meta, False))}
 
 
 def page(index, calls, notes, B, TB):
