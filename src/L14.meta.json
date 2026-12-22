@@ -1,6 +1,7 @@
 {
  "number": 14,
  "topic": "Distillation Tray Flooding",
+ "place": "distillation",
  "date": "2026-12-11",
  "tags": [
   "Separations",
@@ -21,5 +22,19 @@
   "file": "audio/L14.mp3",
   "bytes": 3615842,
   "seconds": 603
+ },
+ "call": {
+  "q": "You added steam to pull a light component out of the bottoms. Now the column’s pressure drop is high and swinging, the base level is falling, and both products are off spec. Next move?",
+  "options": [
+   {
+    "text": "More reflux, to wash the top clean.",
+    "why": "The trays already cannot drain, and reflux sends them more liquid. A flooding column gets worse with more steam or more reflux."
+   },
+   {
+    "text": "Cut the steam back.",
+    "right": true,
+    "why": "A high, swinging pressure drop with a falling base level is flooding: the vapour is holding the liquid up. Back off first, then ask why it flooded at this rate."
+   }
+  ]
  }
 }

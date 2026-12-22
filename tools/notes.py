@@ -143,7 +143,7 @@ def note_page(n, prev_n, next_n, B):
 <p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>
 </main>
 {nav}
-<footer class="site-foot"><a href="../index.html">Contents</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="../lessons.html">Lessons</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
 </article>
 <script src="../assets/app.js" defer></script>
 </body>
@@ -190,7 +190,7 @@ def index_page(notes, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">{e(desc)}</p></header>
 <main class="prose"><ul class="notes-list">{rows or '<li class="empty">The first note is on its way.</li>'}</ul></main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Glossary</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="lessons.html">Lessons</a> · <a href="terms.html">Glossary</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>

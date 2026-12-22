@@ -471,7 +471,7 @@ html.tb .card { border-top: .5px solid var(--faint); }
 html.tb .card.first { border-top: 0; }
 html.tb .card a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: baseline; column-gap: .4rem; padding: .85rem 0 .9rem;
   background: none; border: 0; border-radius: 0; text-decoration: none; color: var(--ink); }
-html.tb .card .cno { color: var(--red); font-size: 15px; letter-spacing: .04em; }
+html.tb .card .cno { color: var(--red); font-size: 15px; letter-spacing: .04em; white-space: nowrap; }
 html.tb .card .ctitle { display: block; font-size: 18px; line-height: 1.3; }
 html.tb .card .csub { display: block; hyphens: manual; -webkit-hyphens: manual; margin-top: .25rem; font: italic 15.5px/1.42 var(--serif-tb); color: var(--ink-2); text-wrap: pretty; }
 html.tb .card .cmeta { display: block; margin-top: .3rem; font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
@@ -621,7 +621,7 @@ html.tb .prose table.about-nums td:last-child { text-align: right; font-variant-
   html.tb .td-sub { font-size: 15.5px; }
   html.tb .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; margin-right: -1.2rem; padding-right: 1.2rem; }
   html.tb .chips::-webkit-scrollbar { display: none; }
-  html.tb .card a { grid-template-columns: 2.4rem minmax(0, 1fr); padding: .9rem 0 .95rem; }
+  html.tb .card a { grid-template-columns: 3.4rem minmax(0, 1fr); padding: .9rem 0 .95rem; }
   html.tb .card .ctitle { font-size: 17.5px; }
   html.tb .card .csub { font-size: 14.5px; line-height: 1.4; }
   html.tb .card .cmeta { font-size: 13px; }

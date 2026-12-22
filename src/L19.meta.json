@@ -1,6 +1,7 @@
 {
  "number": 19,
  "topic": "Gas Crossover in Water Electrolysers",
+ "place": "reactors",
  "date": "2026-12-16",
  "tags": [
   "Energy",
@@ -22,5 +23,19 @@
   "file": "audio/L19.mp3",
   "bytes": 3388034,
   "seconds": 565
+ },
+ "call": {
+  "q": "The sun goes down, and an alkaline electrolyser is cut to one fifth of its current at the same pressure. What happens to the oxygen it makes?",
+  "options": [
+   {
+    "text": "It gets safer. Everything is gentler.",
+    "why": "Less gas is made, but about the same amount of hydrogen still slips across. With less oxygen to dilute it, the mixture gets richer."
+   },
+   {
+    "text": "It moves closer to explosive.",
+    "right": true,
+    "why": "Nearly the same hydrogen slips across into a fifth of the oxygen. In the lesson’s case 0.6 % hydrogen heads for 3 %: past the usual 2 % trip, and close to the 4 % where it burns."
+   }
+  ]
  }
 }

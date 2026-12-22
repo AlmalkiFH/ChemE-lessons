@@ -1,6 +1,7 @@
 {
  "number": 9,
  "topic": "Cooling-Tower Performance",
+ "place": "cooling",
  "date": "2026-12-05",
  "tags": [
   "Heat transfer",

@@ -77,6 +77,13 @@ def topbar(home, tag, sec, extra="", pct=False):
             '</svg></button></nav>')
 
 
+def nav(current=""):
+    """Section links in the top bar (home page and lessons.html)."""
+    items = (("lessons.html", "Lessons"), ("notes.html", "Notes"), ("terms.html", "Glossary"), ("about.html", "About"), ("changelog.html", "Changelog"))
+    return ('<span class="hb-nav" aria-label="Sections">'
+            + "".join(f'<a href="{u}"' + (' aria-current="page"' if u == current else "") + f">{t}</a>" for u, t in items) + "</span>")
+
+
 def colophon(meta, body):
     """The work behind the lesson, counted from the lesson itself and from what the run recorded in meta.json.
     Nothing here is estimated: a figure that was not recorded is simply left out."""
@@ -315,7 +322,7 @@ def lesson_page(meta, body, prev_l, next_l, B):
 {B.consulted_list(meta)}
 {colophon(meta, body)}
 <nav class="prevnext">{''.join(nav)}</nav>
-<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="../lessons.html">All lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
 </article>
 <script src="../assets/app.js" defer></script>
 </body>
@@ -434,7 +441,8 @@ def area_of(meta):
     return " · ".join(p for p in out if p)
 
 
-def home_page(index, B, notes_html=""):
+def home_page(index, B, notes_html="", archive=False):
+    """The list of lessons by date. archive=True: lessons.html. Otherwise the original home page, kept for rollback."""
     tags = sorted({t for m in index for t in (m.get("tags") or [])})
     n = len(index)
     count = {t: sum(1 for m in index if t in (m.get("tags") or [])) for t in tags}
@@ -470,7 +478,7 @@ def home_page(index, B, notes_html=""):
     latest = max(index, key=lambda m: m["number"]) if index else None
     plural = lambda k, w: f"{k} {w}{'' if k == 1 else 's'}"
     imprint = (f'<span class="vol">Volume I</span> · {plural(n, "lesson")} · {plural(eps, "audio episode")} · '
-               f'{plural(n_terms, "glossary term")} · about {hours:.1f} hours of reading · issued daily since {e(first)}')
+               f'{plural(n_terms, "glossary term")} · about {hours:.1f} hours of reading')
     today, new_link = "", ""
     if latest:
         L = latest
@@ -485,25 +493,13 @@ def home_page(index, B, notes_html=""):
                  + tb_player(L, B, root="") + '</section>')
         new_link = f'<a class="hb-new" id="hb-new" href="{href}" data-n="{L["number"]}"><span>New</span> · Lesson {rn}</a>'
     desc = "Practical judgment for chemical engineers, one real problem at a time: first principles, the numbers, the money and the judgment calls."
-    nav = ('<span class="hb-nav" aria-label="Sections"><a href="index.html" aria-current="page">Contents</a>'
-           '<a href="notes.html">Notes</a><a href="terms.html">Glossary</a><a href="about.html">About</a><a href="changelog.html">Changelog</a></span>')
-    bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=nav + new_link)
-    return f"""<!DOCTYPE html>
-<html lang="en" class="tb">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{B.SITE_TITLE}</title>
-<meta name="description" content="{e(desc)}">
-{og(B.SITE_TITLE, desc, "", B)}
-{HEAD_LINKS.format(r='')}
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/textbook.css">
-</head>
-<body class="home"{f' data-lesson="{latest["number"]}"' if latest else ''}>
-{bar}
-<article class="book">
-<header class="frontis">
+    links = nav("lessons.html" if archive else "")
+    page_title = f"Lessons — {B.SITE_TITLE}" if archive else B.SITE_TITLE
+    if archive:
+        desc = f"All {n} ChE Mētis lessons by date, with search and subjects."
+        today, notes_html = "", ""
+    bar = topbar('index.html', '', f'<span class="tb-ed" id="tb-ed"></span>', extra=links + new_link)
+    front = f"""<header class="frontis">
 <div class="fr-grid">
 {plate("I", "The oldest way", alembic_svg(), NOTES_ALB, "pl-old")}
 <div class="titlepage">
@@ -512,13 +508,33 @@ def home_page(index, B, notes_html=""):
 <p class="tp-greek" lang="grc" title="mētis: practical wisdom, the skill that comes from experience">μῆτις</p>
 <p class="tp-sub">Practical Judgment for Chemical Engineers</p>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
-<p class="tp-desc">Short working lessons, each built around one real industrial problem: explained from first principles, worked with real numbers, priced in money, and finished with the judgment call an experienced engineer would make.</p>
+<p class="tp-desc">Short working lessons, each built around one real industrial problem: explained from first principles, worked with real numbers, and finished with the judgment call an experienced engineer would make.</p>
 <p class="tp-about"><a href="about.html">About this site</a></p>
 </div>
 {plate("II", "The modern way", column_svg(), NOTES_COL, "pl-new")}
 </div>
 <p class="imprint">{imprint}</p>
-</header>
+</header>"""
+    if archive:
+        front = f"""<header class="opener"><p class="lesson-no">By Date</p><h1>Lessons</h1>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="dek">{plural(n, "lesson")}, {plural(n_terms, "glossary term")}, about {hours:.1f} hours of reading.</p></header>"""
+    return f"""<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{page_title}</title>
+<meta name="description" content="{e(desc)}">
+{og(page_title, desc, "lessons.html" if archive else "", B)}
+{HEAD_LINKS.format(r='')}
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/textbook.css">
+</head>
+<body class="home"{f' data-lesson="{latest["number"]}"' if latest else ''}>
+{bar}
+<article class="book">
+{front}
 {today}
 {notes_html}
 <main class="home-main">
@@ -593,7 +609,7 @@ def terms_page(index, B):
 <input id="tq" type="search" placeholder="Find a term" aria-label="Find a term" autocomplete="off"></header>
 <nav class="az" aria-label="Letters">{az}</nav>
 <main class="prose index-terms">{''.join(groups)}<p id="tempty" class="empty" hidden>No terms match.</p></main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="lessons.html">Lessons</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -626,7 +642,7 @@ def changelog_page(index, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">Changes to the site, the podcast and how each lesson is made. The lessons themselves are listed in the contents.</p></header>
 <main class="prose changelog">{entries}</main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a></footer>
+<footer class="site-foot"><a href="lessons.html">Lessons</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>
@@ -673,7 +689,7 @@ def about_page(index, B):
 <li><b>Equations</b> are numbered on the right and named in the margin, the way a textbook does it.</li>
 <li><b>Plates</b> switches the figures between clean charts and an engraved, printed look.</li>
 <li><b>The pipe</b> at the top of a lesson fills as you read, and flows with your scrolling.</li>
-<li><b>Notify me</b> on the contents page sends a phone or browser alert when a new lesson is published.</li>
+<li>The <b>bell</b> in the top bar sends a phone or browser alert when a new lesson is published.</li>
 <li><b>Dark mode</b> is the half-filled circle in the top bar.</li>
 </ul>"""),
         sec(6, "By the Numbers", f"""
@@ -710,7 +726,7 @@ def about_page(index, B):
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">What this is, why it exists, and how each lesson is built.</p></header>
 <main class="prose">{body}</main>
-<footer class="site-foot"><a href="index.html">Contents</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a></footer>
+<footer class="site-foot"><a href="lessons.html">Lessons</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>

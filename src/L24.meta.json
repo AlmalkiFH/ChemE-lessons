@@ -1,6 +1,7 @@
 {
  "number": 24,
  "topic": "Relief-Valve Chatter",
+ "place": "relief",
  "date": "2026-12-22",
  "tags": [
   "Process safety",
@@ -22,5 +23,19 @@
   "file": "audio/L24.mp3",
   "bytes": 3229058,
   "seconds": 538
+ },
+ "call": {
+  "q": "A gas relief valve sits at the end of a 9 m inlet line. Friction takes 0.7 % of set pressure, far below the 3 % limit. Is it clear of chatter?",
+  "options": [
+   {
+    "text": "Yes. It passes the rule.",
+    "why": "The rule measures only steady friction. It says nothing about the pressure wave that runs back up the line to the vessel at the moment the valve opens."
+   },
+   {
+    "text": "Not yet.",
+    "right": true,
+    "why": "On a gas line more than a few metres long, the opening wave usually takes more pressure than friction does. Both come out of the same small budget, the blowdown."
+   }
+  ]
  }
 }

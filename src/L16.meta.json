@@ -1,6 +1,7 @@
 {
  "number": 16,
  "topic": "Excess Air in Fired Heaters",
+ "place": "heat",
  "date": "2026-12-13",
  "tags": [
   "Energy",
@@ -22,5 +23,19 @@
   "file": "audio/L16.mp3",
   "bytes": 3480770,
   "seconds": 580
+ },
+ "call": {
+  "q": "A gas-fired heater reads 6 % oxygen at the stack. Energy guides say 2 to 3 %. Do you close the burner air registers?",
+  "options": [
+   {
+    "text": "Yes. It is heating air for nothing.",
+    "why": "The stack counts all the air, including air that leaks in above the flames. Close the registers on a leaky heater and the burners starve while the stack still looks comfortable."
+   },
+   {
+    "text": "Not until I know where the air gets in.",
+    "right": true,
+    "why": "The gap between the oxygen at the arch and at the stack sizes the leak. Fix the leaks first, then trim the registers on the arch reading, not the stack, and stop if carbon monoxide rises."
+   }
+  ]
  }
 }

@@ -39,6 +39,7 @@ PUSH = json.loads(_pp.read_text()) if _pp.exists() else {}
 # Site design: "textbook" (tools/textbook.py) or "classic" (the original design, built by this file alone).
 _sp = Path(__file__).resolve().parent.parent / "src" / "site.json"
 DESIGN = (json.loads(_sp.read_text()).get("design") if _sp.exists() else None) or "classic"
+PLANT = DESIGN == "textbook" and (json.loads(_sp.read_text()).get("home") if _sp.exists() else None) == "plant"   # home page: the plant
 
 
 # ---------------------------------------------------------------- helpers
@@ -887,7 +888,9 @@ def build():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import textbook as TB
         TB.PUSH = PUSH
-    index = []
+    index, calls = [], []
+    if PLANT:
+        import home as HOME
     for i, (m, body) in enumerate(lessons):
         prev_l = lessons[i - 1][0] if i > 0 else None
         next_l = lessons[i + 1][0] if i + 1 < len(lessons) else None
@@ -896,13 +899,23 @@ def build():
         entry = {k: m.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "dek", "kicker",
                                         "read_min", "tags", "audio")}
         entry["teaser"] = m.get("teaser") or teaser(m.get("dek") or m.get("subtitle", ""))
+        if PLANT:
+            entry["place"] = HOME.place_of(m)
+            c = HOME.call_of(m)
+            if c:
+                calls.append(c)
         index.append(entry)
     (ROOT / "lessons.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     notes = []
     if TB:
         import notes as NOTES
         notes = NOTES.build(B, ROOT)
-    (ROOT / "index.html").write_text(TB.home_page(index, B, NOTES.home_section(notes) if TB else "") if TB else index_page(index))
+    if PLANT and index:
+        (ROOT / "index.html").write_text(HOME.page(index, calls, json.loads((ROOT / "notes.json").read_text()) if (ROOT / "notes.json").exists() else [], B, TB))
+    else:
+        (ROOT / "index.html").write_text(TB.home_page(index, B, NOTES.home_section(notes) if TB else "") if TB else index_page(index))
+    if TB:
+        (ROOT / "lessons.html").write_text(TB.home_page(index, B, archive=True))
     (ROOT / "changelog.html").write_text(TB.changelog_page(index, B) if TB else changelog_page(index))
     terms = ROOT / "terms.html"
     if TB:
@@ -920,7 +933,7 @@ def build():
 
 def site_maps(index, notes=()):
     """sitemap.xml and robots.txt so search engines find every lesson as the archive grows."""
-    urls = ["", "changelog.html"] + (["terms.html", "about.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index] + (["notes.html"] if notes else []) + [n["href"] for n in notes]
+    urls = ["", "changelog.html"] + (["lessons.html", "terms.html", "about.html"] if DESIGN == "textbook" else []) + [f"lessons/L{m['number']:02d}.html" for m in index] + (["notes.html"] if notes else []) + [n["href"] for n in notes]
     last = {f"lessons/L{m['number']:02d}.html": m["date"] for m in index}
     last.update({n["href"]: n["date"] for n in notes})
     newest = max((m["date"] for m in index), default=None)
@@ -949,7 +962,7 @@ def bust():
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
     pat = re.compile(r'((?:src|href)=")((?:\.\./)?)(assets/[^"?#]+|audio/[^"?#]+)(")')
     for page in [ROOT / "index.html", ROOT / "changelog.html", *([ROOT / "terms.html"] if (ROOT / "terms.html").exists() else []), *([ROOT / "about.html"] if (ROOT / "about.html").exists() else []),
-                 *([ROOT / "notes.html"] if (ROOT / "notes.html").exists() else []),
+                 *([ROOT / "notes.html"] if (ROOT / "notes.html").exists() else []), *([ROOT / "lessons.html"] if (ROOT / "lessons.html").exists() else []),
                  *sorted(OUT_LESSONS.glob("L*.html")), *sorted((ROOT / "notes").glob("N*.html"))]:
         t = page.read_text()
         t = pat.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + (f"?v={h(m.group(3))}" if h(m.group(3)) else "") + m.group(4), t)

@@ -1,6 +1,7 @@
 {
  "number": 20,
  "topic": "Film Boiling in Reboilers",
+ "place": "distillation",
  "date": "2026-12-18",
  "tags": [
   "Heat transfer",
@@ -22,5 +23,19 @@
   "file": "audio/L20.mp3",
   "bytes": 3125234,
   "seconds": 521
+ },
+ "call": {
+  "q": "A reboiler comes back from cleaning with bare tubes. Levels and venting are fine. At its old steam pressure it passes about a quarter of the heat it did when dirty. Which way do you move the steam pressure?",
+  "options": [
+   {
+    "text": "Up. It needs more push.",
+    "why": "The tubes are already wrapped in vapour, and hotter steam keeps them that way. In the lesson’s case, going from 3 to 4 bar absolute moved the steam from 2.5 to only 2.8 t/h. Normal load is 10."
+   },
+   {
+    "text": "Down.",
+    "right": true,
+    "why": "Clean tubes have probably gone past the boiling peak and sit wrapped in vapour. Step the steam down, with condensate still draining, until liquid wets them. Warn the column operator: the duty jumps when it does."
+   }
+  ]
  }
 }

@@ -14,7 +14,8 @@
    "Economics"
   ],
   "audio": null,
-  "teaser": "Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart…"
+  "teaser": "Why a variable speed drive saves half the power in one system and a third in another, and how to tell them apart…",
+  "place": "piping"
  },
  {
   "number": 2,
@@ -30,7 +31,8 @@
    "Thermodynamics"
   ],
   "audio": null,
-  "teaser": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal…"
+  "teaser": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal…",
+  "place": "piping"
  },
  {
   "number": 3,
@@ -47,7 +49,8 @@
    "Economics"
   ],
   "audio": null,
-  "teaser": "Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam…"
+  "teaser": "Why a relative volatility of 1.12 means 200 trays, a reflux nine times the feed, and a compressor in place of a steam…",
+  "place": "distillation"
  },
  {
   "number": 4,
@@ -63,7 +66,8 @@
    "Process safety"
   ],
   "audio": null,
-  "teaser": "Heat generation grows exponentially and removal only linearly."
+  "teaser": "Heat generation grows exponentially and removal only linearly.",
+  "place": "reactors"
  },
  {
   "number": 5,
@@ -79,7 +83,8 @@
    "Energy"
   ],
   "audio": null,
-  "teaser": "Retuning can't fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point."
+  "teaser": "Retuning can't fix a valve that sticks, and a steadier loop earns nothing until someone moves the set point.",
+  "place": "piping"
  },
  {
   "number": 6,
@@ -100,7 +105,8 @@
    "bytes": 1628642,
    "seconds": 271
   },
-  "teaser": "Why some exchangers foul and others do not, how to read a fouling trend, and how often cleaning pays."
+  "teaser": "Why some exchangers foul and others do not, how to read a fouling trend, and how often cleaning pays.",
+  "place": "heat"
  },
  {
   "number": 7,
@@ -116,7 +122,8 @@
    "Digital"
   ],
   "audio": null,
-  "teaser": "Weighted least squares, the global and measurement tests, and why redundancy decides what a plant balance can tell you."
+  "teaser": "Weighted least squares, the global and measurement tests, and why redundancy decides what a plant balance can tell you.",
+  "place": "control"
  },
  {
   "number": 8,
@@ -136,7 +143,8 @@
    "bytes": 3038402,
    "seconds": 506
   },
-  "teaser": "The oxygen-transport physics behind CUI, two-clock remaining life for small-bore lines, and when insulation costs…"
+  "teaser": "The oxygen-transport physics behind CUI, two-clock remaining life for small-bore lines, and when insulation costs…",
+  "place": "piping"
  },
  {
   "number": 9,
@@ -157,7 +165,8 @@
    "bytes": 3492290,
    "seconds": 582
   },
-  "teaser": "Why humidity, not air temperature, sets your cold water."
+  "teaser": "Why humidity, not air temperature, sets your cold water.",
+  "place": "cooling"
  },
  {
   "number": 10,
@@ -178,7 +187,8 @@
    "bytes": 3783458,
    "seconds": 630
   },
-  "teaser": "Why the liquid, not the tank, holds the charge."
+  "teaser": "Why the liquid, not the tank, holds the charge.",
+  "place": "storage"
  },
  {
   "number": 11,
@@ -199,7 +209,8 @@
    "bytes": 3533618,
    "seconds": 589
   },
-  "teaser": "Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how…"
+  "teaser": "Why the healthy trap makes the bigger cloud, why a failed one leaks the same whatever it discharges into, and how…",
+  "place": "steam"
  },
  {
   "number": 12,
@@ -220,7 +231,8 @@
    "bytes": 3602306,
    "seconds": 600
   },
-  "teaser": "Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on…"
+  "teaser": "Why the same compressor, cut to half flow, can save five-sixths of its power on one duty and only a quarter on…",
+  "place": "compressors"
  },
  {
   "number": 13,
@@ -240,7 +252,8 @@
    "bytes": 3945890,
    "seconds": 658
   },
-  "teaser": "How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry's…"
+  "teaser": "How hot hydrogen turns the carbon inside steel into trapped methane, why an exchanger can fail where the industry's…",
+  "place": "heat"
  },
  {
   "number": 14,
@@ -260,7 +273,8 @@
    "bytes": 3615842,
    "seconds": 603
   },
-  "teaser": "What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing…"
+  "teaser": "What physically happens when vapour and liquid can no longer get past each other on a distillation tray, why pushing…",
+  "place": "distillation"
  },
  {
   "number": 15,
@@ -280,7 +294,8 @@
    "bytes": 3582866,
    "seconds": 597
   },
-  "teaser": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it…"
+  "teaser": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it…",
+  "place": "piping"
  },
  {
   "number": 16,
@@ -301,7 +316,8 @@
    "bytes": 3480770,
    "seconds": 580
   },
-  "teaser": "Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners…"
+  "teaser": "Why a fired heater needs some excess air but pays for every bit more, why the stack oxygen reading can hide burners…",
+  "place": "heat"
  },
  {
   "number": 17,
@@ -322,7 +338,8 @@
    "bytes": 3377234,
    "seconds": 563
   },
-  "teaser": "How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how…"
+  "teaser": "How a molecular-sieve bed holds water as a moving front, what decides the hour that front reaches the outlet, and how…",
+  "place": "gas"
  },
  {
   "number": 18,
@@ -343,7 +360,8 @@
    "bytes": 3240578,
    "seconds": 540
   },
-  "teaser": "Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around…"
+  "teaser": "Why the water level in a steam drum first moves the wrong way when steam demand changes, how control is built around…",
+  "place": "steam"
  },
  {
   "number": 19,
@@ -364,7 +382,8 @@
    "bytes": 3388034,
    "seconds": 565
   },
-  "teaser": "How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer…"
+  "teaser": "How hydrogen slips across an electrolysis cell, why low load is the dangerous end of the range, and how an engineer…",
+  "place": "reactors"
  },
  {
   "number": 20,
@@ -385,7 +404,8 @@
    "bytes": 3125234,
    "seconds": 521
   },
-  "teaser": "Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the…"
+  "teaser": "Why a hotter tube can boil less, how to tell film boiling from fouling, and how an engineer finds and defends the…",
+  "place": "distillation"
  },
  {
   "number": 21,
@@ -406,7 +426,8 @@
    "bytes": 3350738,
    "seconds": 558
   },
-  "teaser": "Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a…"
+  "teaser": "Why a liquefied gas can freeze its own vessel, why cold steel cracks without warning, and how an engineer brings a…",
+  "place": "storage"
  },
  {
   "number": 22,
@@ -427,7 +448,8 @@
    "bytes": 3376658,
    "seconds": 563
   },
-  "teaser": "How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds…"
+  "teaser": "How a jet of steam pulls a vacuum with no moving parts, why that vacuum fails suddenly, and how an engineer finds…",
+  "place": "compressors"
  },
  {
   "number": 23,
@@ -448,7 +470,8 @@
    "bytes": 3529298,
    "seconds": 588
   },
-  "teaser": "Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed…"
+  "teaser": "Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed…",
+  "place": "reactors"
  },
  {
   "number": 24,
@@ -469,6 +492,7 @@
    "bytes": 3229058,
    "seconds": 538
   },
-  "teaser": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line…"
+  "teaser": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line…",
+  "place": "relief"
  }
 ]

@@ -10,13 +10,13 @@ This file covers file layout, formats and build mechanics. What to write (topic 
 
 | Path | What |
 |---|---|
-| `src/LNN.meta.json` | Lesson number, `topic`, date (YYYY-MM-DD), filter tags and a `synopsis`. Required. |
+| `src/LNN.meta.json` | Lesson number, `topic`, `place`, date (YYYY-MM-DD), filter tags, a `synopsis` and a `call`. Required. |
 | `src/LNN.email.html` | The lesson's HTML email body, exactly as sent. Converted automatically. |
 | `src/LNN.md` | Alternative source: Markdown with `::: eq NAME`, `::: result`, `::: note`, `::: challenge`, `::: sketch` blocks. |
 | `src/eqs/LNN.tex` | The lesson's equations in LaTeX, typeset with KaTeX at build time. One block per equation box, in page order: a line `%% EQUATION NAME (n)` followed by the TeX. Top-level `\qquad` splits a block onto separate lines on phones. |
 | `src/figs/LNN-attK.png` | Figures. `K` is the zero-based index used by `cid:attK` in the email. |
 | `src/anim/LNN-attK.html` | An animated figure that replaces the still `LNN-attK` on the site (optional). |
-| `tools/build.py` | Builds `index.html`, `lessons/LNN.html`, `lessons.json` and copies figures to `assets/figs/`. |
+| `tools/build.py` | Builds `index.html`, `lessons.html`, `lessons/LNN.html`, `lessons.json` and copies figures to `assets/figs/`. |
 | `assets/` | Stylesheet, script, icons. |
 
 ## Podcast
@@ -35,9 +35,10 @@ Audio is ~0.35 MB per minute; GitHub Pages sites are limited to 1 GB, so move ol
 ## Adding a lesson
 
 1. Save the email body as `src/LNN.email.html` and each inline figure as `src/figs/LNN-attK.png`.
-2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "topic": "Cooling-Tower Performance", "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
+2. Write `src/LNN.meta.json`, e.g. `{"number": 9, "topic": "Cooling-Tower Performance", "place": "cooling", "date": "2026-12-05", "tags": ["Heat transfer", "Economics"], "synopsis": "…"}`.
    **Topic (required):** the lesson's title on the site, a plain subject name (wording rules are in the daily lesson task). The headline title from the email header becomes the subtitle shown under it (a leading "Topic:" part is dropped when it repeats the topic), and the email's one-line subtitle is kept as `dek` for link previews, the podcast feed and the lesson alert. The build warns if it is missing.
    **Synopsis (required):** shown under the title as "Synopsis.—" (wording rules are in the daily lesson task). The build warns if it is missing.
+   **Place and call (required):** see "Home page: the plant" below.
    Reuse existing tag names where they fit so the filter chips stay short.
 3. Write `src/eqs/LNN.tex` with one TeX block per equation box, same order and names as the email.
    The build stops if the count does not match or any TeX fails to compile; fix the .tex file, never the generated page.
@@ -107,12 +108,56 @@ Draw every PFD with the `anthropic-skills:pfd-generator` skill and save its SVG 
 - **Textbook** (`tools/textbook.py` + `assets/textbook.css`, EB Garamond in `assets/fonts/`, OFL licence): chapter-style
   openers, § section marks, italic shoulder notes (glossary terms and equation names), equations numbered flush right,
   figures as engraved plates (inline SVG; readers can switch to colour), ruled tables, a Glossary (`terms.html`)
-  built from every lesson's `src/side/LNN.json` glossary, and a home page set as a table of contents.
+  built from every lesson's `src/side/LNN.json` glossary, `lessons.html` (every lesson by date) and the plant home page.
 - **Classic**: built by `tools/build.py` alone, byte-for-byte the design as it was on 5 Dec 2026.
 - To switch: GitHub → Actions → **Switch site design** → Run workflow → pick the design. Or edit `src/site.json` and run
   `python3 tools/build.py`. A frozen copy of the classic site is also kept on the `design-classic` branch.
 - Daily lessons need nothing extra for either design. Glossary terms in `src/side/LNN.json` now also feed the Index of
   Terms, so keep each definition a self-contained sentence.
+
+## Home page: the plant (`place` and `call` are required for every lesson)
+
+`index.html` is one permanent drawing of a plant with twelve named places (`tools/plant.py`, `tools/home.py`,
+`assets/plant.css`, `assets/plant.js`). Lessons are filed under a place, so a new lesson never needs a new drawing, and
+the page keeps the same length however many lessons there are. Every lesson adds two things to `src/LNN.meta.json`:
+
+**`place`**: exactly one of the names below. Pick the place where an engineer would be standing when the problem
+happens. If nothing fits, use `control`. A missing or unknown place gives a build warning and falls back to `control`.
+
+| `place` | What belongs there |
+|---|---|
+| `storage` | Tanks, spheres, cold and pressure storage, loading, static, boil-off |
+| `piping` | Pumps, pipes, valves: head, surge, insulation, control valves, pipelines |
+| `heat` | Fired heaters, shell-and-tube and air-cooled exchangers, fouling, hot hydrogen service |
+| `reactors` | Fixed and fluid beds, stirred tanks, runaway, mixing, electrolysers and fuel cells |
+| `distillation` | Columns, trays, packing, reboilers, condensers |
+| `gas` | Absorbers, dryers, adsorbers, membranes, separators, carbon capture |
+| `solids` | Dryers, filters, crystallisers, powders, dust |
+| `compressors` | Compressors, blowers, refrigeration, ejectors, vacuum |
+| `steam` | Boilers, turbines, steam traps, condensate, electrical power |
+| `cooling` | Cooling towers, water treatment, effluent |
+| `control` | Instruments, data, alarms, control strategy, economics, anything site-wide |
+| `relief` | Relief valves, blowdown, flares |
+
+**`call`**: the lesson's one judgment question, shown on the home page as "Your call" (one a day, from the newest 40).
+
+```json
+"call": {"q": "A plant situation, then: what do you do, or what happens?",
+         "options": [{"text": "The tempting move.", "why": "Why it is wrong."},
+                     {"text": "The better move.", "right": true, "why": "Why it is right."}]}
+```
+
+- Two or three options, exactly one with `"right": true`. Each `why` is one to three short sentences and works alone,
+  because the reader sees only the one for the option tapped. The page shuffles the order.
+- Ask about a situation, not a definition, and make the wrong option a mistake good engineers do make. The question holds
+  every fact needed to answer it, at most about 40 words, and does not give the answer away.
+- If acting on the advice has a safety limit (a trip, a high-high level, a carbon monoxide rise), say it in the `why`.
+- Use only facts and numbers from the lesson. Write it at the end of the lesson draft, so the independent fact check
+  covers it together with the lesson.
+
+The close-up beside the question is chosen from the place, so it needs nothing. Redrawing or adding equipment is a design
+change to `tools/plant.py`, made only when asked for. To go back to the previous home page, set `"home": "contents"` in
+`src/site.json` and rebuild.
 
 ## Sharpen notes (left margin, required)
 
@@ -127,7 +172,7 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 
 ## Notes (Thursdays, required format)
 
-Notes are short pieces published on Thursdays in place of the daily lesson, with their own page, a Notes list on the home page, `notes.html` and their own phone alert. What a Note contains and how it is written and fact-checked are in the Thursday Note task; `src/notes/N001.json` is the worked example.
+Notes are short pieces published on Thursdays in place of the daily lesson, with their own page, the latest one on the home page, `notes.html` and their own phone alert. What a Note contains and how it is written and fact-checked are in the Thursday Note task; `src/notes/N001.json` is the worked example.
 
 - Source: `src/notes/NNN.json` (three-digit number, starting at `N001.json`). Fields: `number`, `date`, `title`, `subtitle`, `teaser` (the phone alert's one line, at most 70 characters; falls back to the subtitle's first clause), `tags`, `body` (Markdown, citations inline as `[1]`), `field` (Markdown, shown in the "On the Plant" box), `figure` (`{"file", "alt", "caption", "credit"}`, the file in `src/notes/`), `references` (`[{"text", "url"}]`, numbered in order), `sources_consulted`, `fact_check` `{checked, corrected, removed}`, `fact_checked`, and `tokens` `{fact_check, input, output}` as for lessons (never estimated; leave out what was not reported).
 - Figure: drawn with `tools/figstyle.py` as `src/notes/NNN-fig1.svg`, or a public-domain image saved in `src/notes/`.

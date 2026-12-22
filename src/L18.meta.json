@@ -1,6 +1,7 @@
 {
  "number": 18,
  "topic": "Boiler Drum Shrink and Swell",
+ "place": "steam",
  "date": "2026-12-15",
  "tags": [
   "Process control",
@@ -22,5 +23,19 @@
   "file": "audio/L18.mp3",
   "bytes": 3240578,
   "seconds": 540
+ },
+ "call": {
+  "q": "A unit starts up and takes a sudden gulp of steam. The boiler drum level climbs well above normal, still short of the high-high limit. What do you do with the feedwater?",
+  "options": [
+   {
+    "text": "Cut it back. The drum is filling.",
+    "why": "That is the instinct, and it cuts water just when the boiler needs more. The steam rush dropped the pressure, so bubbles swell the water and lift the level while the drum is losing water."
+   },
+   {
+    "text": "Keep it on, and look at pressure and flows.",
+    "right": true,
+    "why": "Level up and pressure down, seconds after a jump in steam, means bubbles. More steam is leaving than water is coming in. If the level nears high-high, ease the steam demand first, then trim the feed."
+   }
+  ]
  }
 }
