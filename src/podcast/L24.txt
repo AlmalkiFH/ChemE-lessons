@@ -1,0 +1,51 @@
+HOST[1.08]: Here's a strange one. || A relief valve passes every friction check in the book... and the first time it lifts, it hammers like a machine gun.
+ENGINEER: And it's not a faulty valve. It's the pipe in front of it.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty-four: Relief-Valve Chatter. || So start me at the beginning. What does a relief valve actually do?
+ENGINEER: It's a vessel's last line of defence. If pressure keeps climbing after the controls fail, it opens by itself, sends gas to a flare, and closes when the pressure comes down.
+HOST[1.08]: And the common type is spring-loaded?
+ENGINEER: Right. A spring holds a disc down on a nozzle. When process pressure beats the spring, the disc lifts, gas spreads under a wider lip, the force jumps, and the disc snaps fully open. || And because that wider area keeps holding it up, the pressure has to fall well below the opening point before it closes again.
+HOST[1.1]: So there's a deliberate gap between open and shut.
+ENGINEER: That gap is called the blowdown. A few percent up to about ten percent of the set pressure for gas. || Think of a thermostat with its sensor right next to the heater. The moment the heater starts, the sensor reads hot, clicks off, cools, clicks on... forever. Fooled by its own action.
+HOST[1.08]: And chatter is the valve version of that?
+ENGINEER: Exactly. Chatter is rapid opening and closing, with the disc hammering its seat.
+HOST[1.06]: Okay, give me the puzzle.
+ENGINEER: A fuel-gas knock-out drum. Its relief valve is set at ten bar gauge, blowdown seven percent. For years the valve sat right on top of the drum, on one point two metres of three-inch pipe. || Then a revamp moves it up to a platform, at the end of nine metres of four-inch pipe. The engineer checks the friction loss at full flow. Zero point seven percent of set. The codes' limit is three.
+HOST[1.1]: Sounds fine to me!
+ENGINEER: It did to everyone. Then, on the first real lift, the valve hammered so hard the inlet line shook, and it leaked afterwards. || Friction had taken only a tenth of the blowdown. So what else robbed the valve of pressure?
+HOST[1.08]: Alright, first principles. Why does a valve close when it shouldn't?
+ENGINEER: Here's the key idea. Once the disc lifts, the valve stays open only while the pressure at its own inlet stays above its reseat pressure. || It doesn't feel the vessel. It feels the vessel minus whatever the inlet line takes away, minus any back pressure building in the outlet. If those losses add up to more than the blowdown, the valve closes, the flow stops, the pressure recovers, it pops again. Over and over.
+HOST[1.1]: So the blowdown is the whole budget.
+ENGINEER: The whole budget. || The first loss is ordinary pipe friction. || The second one people forget. When the disc snaps open, the gas next to it starts moving in milliseconds. But the gas back in the vessel doesn't know yet. A pressure drop races back up the pipe at the speed of sound, hits the vessel, reflects, and only then does steady flow settle in.
+HOST[1.08]: That sounds like water hammer.
+ENGINEER: It is water hammer, run backwards! Instead of a closing valve stopping flow and spiking the pressure, an opening valve starts flow and drops it. The size of the drop is density, times the speed of sound, times the gas velocity.
+HOST[1.1]: And does that always count?
+ENGINEER: Only if the wave is still travelling when the valve has finished opening. The round trip takes twice the length divided by the speed of sound. || So there's a critical length: the speed of sound times the opening time, divided by two. Longer than that, the full wave counts. Shorter, only part of it.
+HOST[1.06]: How big is this wave compared with friction?
+ENGINEER: This is the beautiful part. For a gas, the flow through the valve nozzle is choked. So the velocity in the inlet line doesn't depend on set pressure at all, only on how big the orifice is compared with the pipe. || For a typical valve, that gives a Mach number in the line of about zero point zero six. || Friction grows with the square of that Mach number. The wave grows with the Mach number itself. So friction comes out well under one percent, and the wave around seven and a half percent of absolute pressure. Roughly ten times bigger!
+HOST[1.1]: So the three percent rule is measuring the small thing.
+ENGINEER: And ignoring the big one, on any line long enough for the wave to count.
+HOST[1.08]: Let's put numbers on our drum.
+ENGINEER: Model the gas as methane at fifty degrees, relieving at eleven bar gauge. The speed of sound is about four hundred and sixty metres per second. || Take an opening time of fifteen milliseconds, and the critical length is about three and a half metres.
+HOST[1.1]: And the new line is nine.
+ENGINEER: Two and a half times too long. So the full wave counts. Gas at about twenty-seven metres per second gives a wave of zero point nine bar. That's nine percent of set, bigger than the entire zero point seven bar blowdown. || The stay-open condition fails by about a quarter of a bar. The valve closes before the vessel's pressure can arrive. And it chatters.
+HOST[1.06]: What about the original short line?
+ENGINEER: Here's a surprise. In three-inch pipe the gas moves fast, so the full wave would be over fifteen percent. The short line cuts that to about a third, which left only zero point one bar of margin. Stable, but only just. A slightly faster valve, ten milliseconds, and it would have failed too.
+HOST[1.1]: Wow. So where does the three percent rule break?
+ENGINEER: In a few places. It misses the wave entirely. A European test programme saw chatter on one point two two metres of straight inlet pipe, where the three percent rule allowed one point six two. || And for liquids, researchers found the rule has exactly the wrong trend at low flow.
+HOST[1.06]: What do the codes actually say?
+ENGINEER: The three percent rule is in A-P-I Standard five-twenty Part Two and the A-S-M-E pressure vessel code, and regulators expect you to follow it. || But A-P-I's twenty twenty edition adds an engineering analysis: a force balance with that wave term, the critical length check, and a look at the valve's history for signs of chatter.
+HOST[1.1]: Okay, I'm on the plant. How do I know it's happening?
+ENGINEER: When it happens, you'll hear it. A rapid hammering, faster than ten cycles a second, with the inlet line, the valve and the outlet line all vibrating. || But on the control system, it's easy to miss. A drum pressure logged once a second shows only a ragged plateau near set. || The evidence comes later: a valve that leaks after a lift, damaged seat faces, cracked lines. And chatter cuts capacity. One test programme found an unstable valve can discharge up to fifty percent less than its design flow.
+HOST[1.08]: What do I check first?
+ENGINEER: Did it really lift, and on what case? Walk the inlet line as built, not as drawn, including any isolation valve not fully open. Compare required flow with rated flow, check back pressure against the ten percent limit for a conventional valve, and pull the shop record.
+HOST[1.1]: And the classic mistakes?
+ENGINEER: Blaming the spring. Finding friction under three percent and closing the case. And shortening the blowdown to stop the valve dumping gas, which just shrinks your budget!
+HOST[1.06]: So what would you do with our drum?
+ENGINEER: Treat the valve as suspect and get it inspected. Then compare fixes. || Moving it back to the short three-inch line? Only a tenth of a bar of margin. Not robust. || Six-inch pipe on the same route drops the velocity to about twelve metres per second. The wave falls to four percent, and you keep about zero point three bar even with the full wave counted. That doesn't depend on the opening time at all. || Or a pilot-operated valve that senses pressure at the vessel.
+HOST[1.1]: So you'd go six-inch, or the pilot.
+ENGINEER: Choose on access and cost, confirm with the maker's opening time, and next time fit a fast pressure transducer at the valve inlet. Only hundreds of readings a second will show you the chatter itself.
+HOST[1.08]: Takeaways?
+ENGINEER: The blowdown is the whole budget. On a gas line more than a few metres long, the opening wave usually outweighs friction. Length decides how much of the wave counts; low velocity cuts it regardless. Passing three percent doesn't prove stability. And a valve that has chattered is suspect until inspected.
+HOST[1.1]: And a challenge for our listeners?
+ENGINEER: A spring-loaded valve set at five bar gauge, blowdown seven percent, protects a nitrogen receiver. Gas moves at thirty metres per second in a six-metre, three-inch inlet line. Density about seven and a half kilos per cubic metre, speed of sound about three hundred and fifty metres per second, friction about one point seven percent, opening time twenty milliseconds. || Does it pass three percent? Is the line acoustically long? Does it stay open? And if not, what would you change?
+HOST[1.06]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

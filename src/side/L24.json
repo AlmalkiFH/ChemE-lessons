@@ -1,0 +1,121 @@
+{
+ "nom": [
+  [
+   "P_{\\text{set}}",
+   "set pressure, where the valve opens",
+   "bar"
+  ],
+  [
+   "P_{\\text{reseat}}",
+   "reseat pressure, where the valve recloses; set minus reseat is the blowdown",
+   "bar"
+  ],
+  [
+   "\\Delta P_f",
+   "friction loss in the inlet line at rated flow",
+   "bar"
+  ],
+  [
+   "\\Delta P_{\\text{wave}}",
+   "pressure drop carried by the wave set off as the valve opens",
+   "bar"
+  ],
+  [
+   "\\Delta P_{\\text{bu}}",
+   "built-up back pressure in the outlet line",
+   "bar"
+  ],
+  [
+   "f",
+   "Darcy friction factor",
+   "-"
+  ],
+  [
+   "L,\\ D",
+   "length and inside diameter of the inlet line",
+   "m"
+  ],
+  [
+   "\\Sigma K",
+   "sum of fitting loss coefficients (entrance, elbows, tees)",
+   "-"
+  ],
+  [
+   "\\rho",
+   "gas density at line conditions",
+   "kg/m^3"
+  ],
+  [
+   "v",
+   "gas velocity in the inlet line",
+   "m/s"
+  ],
+  [
+   "c",
+   "speed of sound in the gas at line conditions",
+   "m/s"
+  ],
+  [
+   "L_{\\text{crit}}",
+   "critical inlet line length",
+   "m"
+  ],
+  [
+   "t_{\\text{open}}",
+   "time the valve takes to go from closed to full lift",
+   "s"
+  ]
+ ],
+ "gloss": [
+  [
+   "knock-out drum",
+   "A vessel that lets liquid droplets fall out of a gas stream before the gas goes on to burners or a compressor."
+  ],
+  [
+   "Joukowsky relation",
+   "The pressure change caused by a sudden change in flow velocity in a pipe: density times wave speed times the change in velocity."
+  ],
+  [
+   "Mach number",
+   "The ratio of a gas velocity to the local speed of sound."
+  ],
+  [
+   "built-up back pressure",
+   "The pressure that rises in a relief valve's outlet line because of the flow through it once the valve is open."
+  ],
+  [
+   "pilot-operated valve",
+   "A relief valve whose main valve is opened and closed by a small pilot valve that senses the pressure, which can be taken from the vessel itself."
+  ],
+  [
+   "acoustically short",
+   "Describes an inlet line short enough that a pressure wave can travel to the vessel and back before the valve finishes opening."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "Darcy-Weisbach relation",
+   "topic": "Pipe minor losses",
+   "why": "Refreshes friction factor, equivalent length and loss coefficients for fittings, with worked examples.",
+   "title": "Fluid Mechanics Lesson 8F: Pipe Flow Minor Losses",
+   "source": "Penn State ME 320",
+   "url": "https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_08F.pdf"
+  },
+  {
+   "anchor": "This is the same physics as water hammer",
+   "topic": "Pressure waves in pipes",
+   "why": "Builds the Joukowsky relation and the wave round-trip time from a closing valve.",
+   "title": "Lesson 15, Water Hammer in Liquid Pipelines",
+   "source": "ChE Mētis",
+   "url": "L15.html"
+  },
+  {
+   "anchor": "the flow through the valve nozzle is choked",
+   "topic": "Choked flow",
+   "why": "Shows why gas flow through a throat peaks at Mach 1 and scales with upstream pressure.",
+   "title": "Mass Flow Choking",
+   "source": "NASA Glenn",
+   "url": "https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html"
+  }
+ ]
+}

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 24 — Relief-Valve Chatter</title>
+<meta name="description" content="Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line can miss, and how an engineer judges whether an installation will stay stable.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 24 — Relief-Valve Chatter"><meta property="og:description" content="Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line can miss, and how an engineer judges whether an installation will stay stable."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L24.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/favicon-64.png?v=142770ba">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f9e4912b">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=be3103f9">
+<link rel="stylesheet" href="../assets/textbook.css?v=708537d1">
+</head>
+<body class="lesson ink" data-lesson="24">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L24</span><span class="tb-sec" id="tb-sec">Relief-Valve Chatter</span></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XXIV</p>
+<p class="area">Process Safety</p>
+<h1>Relief-Valve Chatter</h1>
+<p class="dek-sub">Short of the Blowdown: Why a Relief Valve Hammers on a Line That Passes the 3 % Rule</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A spring-loaded relief valve stays open only while the pressure at its own inlet stays above the point where it recloses, so anything that robs that inlet of pressure in the first milliseconds can make it slam shut and pop again many times a second. This lesson builds that budget from first principles, shows what a friction check misses, and explains how to judge whether an installation will chatter.</p>
+<p class="facts">Published 22 Dec 2026 · About 15 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 21 sources consulted</a> · <a href="#references">10 cited sources</a> · 5 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">10 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="576" aria-valuenow="0" aria-valuetext="0:00 of 9:36"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:36</span></div></div><audio id="ep" preload="none" src="../audio/L24.mp3?v=9ad383f1"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#where-the-rule-breaks">§ 5 Where the Rule Breaks</a></li><li><a href="#standards-and-codes">§ 6 Standards and Codes</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#challenge">§ 9 Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#where-the-rule-breaks">Where the Rule Breaks</a></li><li><a href="#standards-and-codes">Standards and Codes</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">A pressure relief valve is a vessel's last defence: if pressure keeps rising after controls fail, it opens by itself, sends gas to a safe place, usually a flare, and closes once pressure has fallen.</p><p>In the common spring-loaded type, a spring holds a disc on a nozzle. When process pressure beats the spring, the disc lifts, gas spreads under a wider lip, the force jumps and the disc snaps fully open. To close, pressure must fall well below the opening point, because the wider area keeps holding the disc up.</p><p>A thermostat has the same gap: heater on at 20 °C, off at 22 °C. Put its sensor beside the heater, so it reads 2 °C high the moment the heater starts, and it clicks off, on, off without end, fooled by its own action.</p><p>Four key terms follow. <strong>Set pressure</strong> is where the valve opens. <strong>Blowdown</strong> is how far pressure must fall below set before it recloses, as a percentage of set; a few per cent to about 10 % is usual for gas. <strong>Inlet line</strong> is the pipe from vessel to valve. <strong>Chatter</strong> is rapid opening and closing with the disc hammering its seat.</p><p>The chain: the valve stays open only while the pressure reaching it stays above its reseat point, and the inlet line takes pressure away by friction and by a pressure wave set off as the valve opens. The lesson shows which of the two decides and why the usual check sees only one.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><aside class="gloss"><b>knock-out drum</b> A vessel that lets liquid droplets fall out of a gas stream before the gas goes on to burners or a compressor.</aside><p>A fuel-gas knock-out drum, V-101, is protected by a spring-loaded relief valve, PSV-101, set at 10.0 barg with a blowdown of 7 %. For years the valve sat directly on the top nozzle on 1.2 m of 3-inch pipe. In a revamp it was moved to a platform at the end of 9 m of 4-inch pipe. The engineer checked the friction loss in the new line at the valve's full flow: 0.7 % of set pressure, far below the 3 % limit that the codes quote.</p><figure><div class="plate" tabindex="0"><svg aria-label="Fuel-gas knock-out drum V-101 with relief valve PSV-101 on a 9 m inlet line" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" height="940" role="img" viewbox="0 0 1400 940" width="1400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="L24f0-aBlue" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"></path></marker>
+<marker id="L24f0-aRust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"></path></marker>
+<marker id="L24f0-aSig" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"></path></marker>
+<marker id="L24f0-aCyan" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"></path></marker>
+<marker id="L24f0-aGreen" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"></path></marker>
+</defs>
+<rect fill="#ffffff" height="940" width="1400"></rect>
+<rect fill="none" height="900" stroke="#b8bec7" stroke-width="1" width="1360" x="20" y="20"></rect>
+<text fill="#111418" font-size="21" font-weight="bold" text-anchor="start" x="45" y="60">FUEL-GAS KNOCK-OUT DRUM V-101 AND ITS RELIEF VALVE PSV-101</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="45" y="82">After the revamp the valve sits on a platform at the end of 9 m of 4-inch inlet pipe</text>
+<path d="M 460,384.1 L 460,250 L 955.0,250 L 955.0,190.0" fill="none" marker-end="url(#L24f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="3.0"></path>
+<path d="M 975.0,170.0 L 1305.0,170.0" fill="none" marker-end="url(#L24f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 135.0,620 L 350.0,620" fill="none" marker-end="url(#L24f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<path d="M 510.02,440 L 1305.0,440" fill="none" marker-end="url(#L24f0-aGreen)" stroke="#3f7a4d" stroke-linejoin="round" stroke-width="2.4"></path>
+<g data-iso="VS-1" id="L24f0-vessel">
+<path d="M0.00,9.00C0.00,4.03,5.97,0.00,13.33,0.00C20.70,0.00,26.67,4.03,26.67,9.00L26.67,51.00C26.67,55.97,20.70,60.00,13.33,60.00C5.97,60.00,0.00,55.97,0.00,51.00Z" fill="#ffffff" stroke="none" transform="translate(430,560) rotate(0) scale(6.0000,6.0000) translate(-13.33,-30.00)"></path>
+<path d="M0.00,9.00C0.00,4.03,5.97,0.00,13.33,0.00C20.70,0.00,26.67,4.03,26.67,9.00L26.67,51.00C26.67,55.97,20.70,60.00,13.33,60.00C5.97,60.00,0.00,55.97,0.00,51.00Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.333" transform="translate(430,560) rotate(0) scale(6.0000,6.0000) translate(-13.33,-30.00)"></path>
+</g>
+<g data-iso="X2125" id="L24f0-safety_valve_spring_loaded_globe_angle_type">
+<path d="M7.09,0L7.09,3.18L14.17,6.37L0,12.75L14.17,19.13L0,25.5L7.09,28.69L7.09,31.88" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.709" transform="translate(960,155.0) rotate(0) scale(1.4113,1.4113) translate(-10.63,-24.80)"></path>
+<path d="M21.26,35.43L21.26,28.35L7.09,35.43L21.26,42.52L21.26,35.43" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.709" transform="translate(960,155.0) rotate(0) scale(1.4113,1.4113) translate(-10.63,-24.80)"></path>
+<path d="M7.09,49.6L14.17,49.6L7.09,35.43L0,49.6L7.09,49.6" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.709" transform="translate(960,155.0) rotate(0) scale(1.4113,1.4113) translate(-10.63,-24.80)"></path>
+<path d="M3.54,35.43C3.54,37.39,5.13,38.98,7.09,38.98C9.05,38.98,10.63,37.39,10.63,35.43C10.63,33.48,9.05,31.89,7.09,31.89C5.13,31.89,3.54,33.48,3.54,35.43" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.709" transform="translate(960,155.0) rotate(0) scale(1.4113,1.4113) translate(-10.63,-24.80)"></path>
+<path d="M16.15,28.58L16.15,42.29" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.824" transform="translate(960,155.0) rotate(0) scale(1.4113,1.4113) translate(-10.63,-24.80)"></path>
+</g>
+<g data-iso="PO-1" id="L24f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1320,170.0) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1320,170.0) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(1320,170.0) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1320,170.0) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+</g>
+<g data-iso="PI-1" id="L24f0-process_input">
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="#ffffff" stroke="none" transform="translate(120,620) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7C14,10.87,10.87,14,7,14C3.13,14,0,10.87,0,7C0,3.13,3.13,0,7,0C10.87,0,14,3.13,14,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(120,620) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M7,0C3.13,0,0,3.13,0,7C0,10.87,3.13,14,7,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(120,620) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+<path d="M14,7H30" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(120,620) rotate(0) scale(2.1429,2.1429) translate(-7.00,-7.00)"></path>
+</g>
+<g data-iso="PO-1" id="L24f0-process_output">
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="#ffffff" stroke="none" transform="translate(1320,440) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M30,7C30,10.87,26.87,14,23,14C19.13,14,16,10.87,16,7C16,3.13,19.13,0,23,0C26.87,0,30,3.13,30,7Z" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1320,440) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M23,0C26.87,0,30,3.13,30,7C30,10.87,26.87,14,23,14Z" fill="#343a46" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.158" transform="translate(1320,440) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+<path d="M0,7H16" fill="none" stroke="#343a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.747" transform="translate(1320,440) rotate(0) scale(2.1429,2.1429) translate(-23.00,-7.00)"></path>
+</g>
+<rect fill="url(#L24f0-none)" height="16" stroke="#343a46" stroke-dasharray="3,3" stroke-width="1.3" width="124.0" x="368.0" y="480.0"></rect>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="middle" x="430" y="514.0">mesh pad</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="middle" x="430" y="774.0">V-101</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="middle" x="430" y="792.0">FUEL-GAS KNOCK-OUT DRUM</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="middle" x="430" y="808.0">methane-rich gas, 50 °C</text>
+<text fill="#111418" font-size="15" font-weight="bold" text-anchor="start" x="984" y="116.0">PSV-101</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="984" y="133.0">spring-loaded, 3J4</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="start" x="984" y="149.0">set 10.0 barg, blowdown 7 %</text>
+<text fill="#3f7a4d" font-size="12.5" font-weight="bold" text-anchor="end" x="1336" y="146.0">TO FLARE HEADER</text>
+<text fill="#3f7a4d" font-size="12.5" font-weight="bold" text-anchor="end" x="1336" y="416">FUEL GAS TO BURNERS</text>
+<text fill="#3f7a4d" font-size="12.5" font-weight="bold" text-anchor="start" x="70" y="596">FUEL GAS IN</text>
+<text fill="#3f7a4d" font-size="12.5" font-weight="bold" text-anchor="middle" x="707.5" y="274">RELIEF INLET LINE: 9 m of 4-inch pipe, two elbows</text>
+<text fill="#5a6472" font-size="11.5" font-weight="normal" text-anchor="middle" x="707.5" y="291">(before the revamp: valve on the top nozzle, 1.2 m of 3-inch pipe)</text>
+<line stroke="#343a46" stroke-width="1.2" x1="350.0" x2="280.0" y1="445" y2="445"></line>
+<rect fill="#ffffff" height="44" stroke="#343a46" stroke-width="1.4" width="44" x="236.0" y="423"></rect>
+<circle cx="258.0" cy="445" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="258.0" y="443">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="258.0" y="457">101</text>
+<line stroke="#343a46" stroke-width="1.2" x1="885.0" x2="885.0" y1="250" y2="192"></line>
+<circle cx="885.0" cy="170" fill="#ffffff" r="22" stroke="#343a46" stroke-width="1.4"></circle>
+<text fill="#111418" font-size="11.5" font-weight="bold" text-anchor="middle" x="885.0" y="168">PI</text>
+<text fill="#111418" font-size="10" font-weight="normal" text-anchor="middle" x="885.0" y="182">102</text>
+<text fill="#5a6472" font-size="11" font-weight="normal" text-anchor="end" x="855.0" y="138">proposed temporary fast transducer</text>
+<text fill="#5a6472" font-size="12" font-weight="normal" text-anchor="start" x="60" y="866">Illustrative and generic. Shows only what the lesson uses: no isolation valves, drains, level instruments, controls or line numbers.</text>
+<line stroke="#3f7a4d" stroke-width="2.8" x1="60" x2="105" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="115" y="900">Process gas (relief path heavier)</text>
+<line stroke="#343a46" stroke-width="2.8" x1="390" x2="435" y1="895" y2="895"></line>
+<text fill="#5a6472" font-size="12.5" font-weight="normal" text-anchor="start" x="445" y="900">Pressure connection</text>
+<text fill="#5a6472" font-size="9" font-weight="normal" text-anchor="end" x="1345" y="912">Rev A · conceptual</text>
+</svg></div><figcaption><span class="figno">Fig. 1.</span>—Fuel-gas knock-out drum V-101 with PSV-101 on its 9 m revamp inlet line and the drum pressure indicator PI-101; PI-102 marks where a temporary fast pressure transducer can be fitted at the valve inlet.</figcaption></figure><p>Then, on the first real lift during a blocked outlet, the valve hammered so violently that the inlet line shook and the valve leaked afterwards. (The case is illustrative; the behaviour is well documented in tests.)</p><p>Friction took only a tenth of the blowdown. What else robbed the valve of pressure?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p>Once the disc has lifted, the valve stays open as long as the pressure at its inlet stays above the reseat pressure. It does not feel vessel pressure; it feels vessel pressure minus whatever the inlet line takes away while the gas starts moving, and it must also overcome any pressure that builds up in its outlet line.</p><aside class="gloss eqnote">Stay-open Condition</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>set</mtext></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mi>f</mi></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>wave</mtext></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>bu</mtext></msub><mo>&gt;</mo><msub><mi>P</mi><mtext>reseat</mtext></msub></mrow><annotation encoding="application/x-tex">P_{\text{set}} - \Delta P_f - \Delta P_{\text{wave}} - \Delta P_{\text{bu}} &gt; P_{\text{reseat}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">set</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">wave</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">bu</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">reseat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>set</mtext></msub></mrow><annotation encoding="application/x-tex">P_{\text{set}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">set</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">set pressure, where the valve opens</span><span class="w-unit">, bar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>reseat</mtext></msub></mrow><annotation encoding="application/x-tex">P_{\text{reseat}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">reseat</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">reseat pressure, where the valve recloses; set minus reseat is the blowdown</span><span class="w-unit">, bar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">\Delta P_f</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">friction loss in the inlet line at rated flow</span><span class="w-unit">, bar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>wave</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta P_{\text{wave}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">wave</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">pressure drop carried by the wave set off as the valve opens</span><span class="w-unit">, bar</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>bu</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta P_{\text{bu}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">bu</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">built-up back pressure in the outlet line</span><span class="w-unit">, bar</span>.</div></div></div><p>This is the force balance behind the standard engineering analysis of relief installations <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>. If it fails, the valve closes, flow stops, inlet pressure recovers, the valve pops again, and the cycle repeats: chatter. The whole budget is the blowdown: a single spring-loaded valve on an ASME Section VIII vessel typically recloses 7 to 10 % below set <a class="cite" href="#ref-6">6</a>.</p><aside class="brush"><b>Sharpen</b><a href="https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_08F.pdf" rel="noopener noreferrer" target="_blank" title="Fluid Mechanics Lesson 8F: Pipe Flow Minor Losses. Refreshes friction factor, equivalent length and loss coefficients for fittings, with worked examples.">Pipe minor losses</a><span class="b-src">Penn State ME 320</span></aside><p>The first loss is ordinary pipe friction, given by the Darcy-Weisbach relation with fittings counted as resistance coefficients:</p><aside class="gloss eqnote">Friction Loss</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mi>f</mi></msub><mo>=</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>f</mi><mtext> </mtext><mi>L</mi></mrow><mi>D</mi></mfrac><mo>+</mo><mi mathvariant="normal">Σ</mi><mi>K</mi><mo fence="true">)</mo></mrow><mfrac><mrow><mi>ρ</mi><mtext> </mtext><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\Delta P_f = \left(\frac{f\,L}{D} + \Sigma K\right)\frac{\rho\,v^{2}}{2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4411em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">Σ</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(2)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> = </span><span class="w-def">Darcy friction factor</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo separator="true">,</mo><mtext> </mtext><mi>D</mi></mrow><annotation encoding="application/x-tex">L,\ D</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">L</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> = </span><span class="w-def">length and inside diameter of the inlet line</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">\Sigma K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Σ</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> = </span><span class="w-def">sum of fitting loss coefficients (entrance, elbows, tees)</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> = </span><span class="w-def">gas density at line conditions</span><span class="w-unit">, kg/m^3</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> = </span><span class="w-def">gas velocity in the inlet line</span><span class="w-unit">, m/s</span>.</div></div></div><aside class="gloss"><b>Joukowsky relation</b> The pressure change caused by a sudden change in flow velocity in a pipe: density times wave speed times the change in velocity.</aside><aside class="brush"><b>Sharpen</b><a href="L15.html" title="Lesson 15, Water Hammer in Liquid Pipelines. Builds the Joukowsky relation and the wave round-trip time from a closing valve.">Pressure waves in pipes</a><span class="b-src">ChE Mētis</span></aside><p>The second loss is less familiar. When the disc snaps open, the gas next to it starts moving within milliseconds, but the gas in the vessel does not yet know. A pressure drop travels back up the line at the speed of sound, reaches the vessel, reflects, and only then does a steady flow establish itself. This is the same physics as water hammer, run in reverse: instead of a closing valve stopping a flow and raising the pressure, an opening valve starts a flow and lowers it. If the valve opens faster than a wave can make the round trip, the full drop is given by the Joukowsky relation:</p><aside class="gloss eqnote">Opening Pressure Wave</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mtext>wave</mtext></msub><mo>=</mo><mi>ρ</mi><mtext> </mtext><mi>c</mi><mtext> </mtext><mi>v</mi></mrow><annotation encoding="application/x-tex">\Delta P_{\text{wave}} = \rho\,c\,v</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">wave</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span><span class="eqno">(3)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> = </span><span class="w-def">speed of sound in the gas at line conditions</span><span class="w-unit">, m/s</span>.</div></div></div><p>The wave matters only if it is still on its way when the valve has finished opening. The round trip, vessel and back, takes 2L/c. If that is shorter than the time the valve takes to open, the vessel's pressure starts arriving before the valve is fully open and only part of the drop develops. This gives a critical length:</p><aside class="gloss eqnote">Critical Line Length</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>crit</mtext></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mtext> </mtext><msub><mi>t</mi><mtext>open</mtext></msub></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">L_{\text{crit}} = \frac{c\,t_{\text{open}}}{2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">crit</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.9781em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2921em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">open</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="eqno">(4)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>crit</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\text{crit}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">crit</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">critical inlet line length</span><span class="w-unit">, m</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext>open</mtext></msub></mrow><annotation encoding="application/x-tex">t_{\text{open}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">open</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">time the valve takes to go from closed to full lift</span><span class="w-unit">, s</span>.</div></div></div><aside class="gloss"><b>acoustically short</b> Describes an inlet line short enough that a pressure wave can travel to the vessel and back before the valve finishes opening.</aside><p>A line longer than <i>L</i><sub>crit</sub> must carry the full wave in equation (1) <a class="cite" href="#ref-5">5</a>. A shorter line is acoustically short and carries only part of it, roughly in proportion: about <i>ΔP</i><sub>wave</sub> × L / <i>L</i><sub>crit</sub> (the same scaling as the slow-closure form of water hammer).</p><aside class="gloss"><b>Mach number</b> The ratio of a gas velocity to the local speed of sound.</aside><aside class="brush"><b>Sharpen</b><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html" rel="noopener noreferrer" target="_blank" title="Mass Flow Choking. Shows why gas flow through a throat peaks at Mach 1 and scales with upstream pressure.">Choked flow</a><span class="b-src">NASA Glenn</span></aside><p><strong>How big is it?</strong> For a gas, the flow through the valve nozzle is choked: it moves at the speed of sound at the narrowest point, and the mass flow rises in proportion to the vessel pressure. The density in the inlet line rises in proportion too, so the velocity in the line does not depend on the set pressure at all. It depends only on how big the valve's orifice is compared with the pipe. For a gas like methane, the Mach number in the line (velocity divided by the speed of sound) is about 0.58 times the orifice area divided by the pipe area, times the valve's discharge coefficient. For a valve whose orifice is about a tenth of its inlet line's area, a common proportion, the Mach number is about 0.06.</p><p>Now compare the two losses as fractions of the absolute pressure. Friction is about (fL/D + ΣK) × 0.65 × Mach², a second-order effect. The wave is about 1.3 × Mach, a first-order effect. At a Mach number of 0.06, with a total resistance (fL/D + ΣK) of about 3, a typical value for a few metres of pipe and fittings, friction is under 1 % while the wave is about 7.5 % of absolute pressure: roughly ten times bigger. On a line long enough for the wave to count in full, that is the answer to the puzzle in one line: the 3 % rule measures the small term and ignores the big one.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><aside class="gloss"><b>built-up back pressure</b> The pressure that rises in a relief valve's outlet line because of the flow through it once the valve is open.</aside><p><strong>Basis and assumptions.</strong> The case is illustrative. V-101 holds a methane-rich fuel gas, modelled as pure methane. PSV-101 is a conventional spring-loaded valve of size 3J4 (3-inch inlet, standard J orifice of 830 mm², 4-inch outlet), set at 10.0 barg, blowdown 7 %, relieving at 10 % overpressure (11.0 barg, 12.0 bar absolute) and 50 °C. The discharge coefficient is 0.975. Built-up back pressure is taken as zero to isolate the inlet line. The valve opening time is taken as 15 ms; tests on spring-loaded valves measured 7 to 24 ms at 250 psig <a class="cite" href="#ref-1">1</a>. Pipe inside diameters are 77.9 mm (3-inch), 102.3 mm (4-inch) and 154.1 mm (6-inch), all schedule 40; roughness is 0.046 mm, with the friction factor from the Colebrook equation. Fitting coefficients are 0.5 for the entrance, 0.3 for each elbow and 0.2 for the tee run; the 9 m route has an entrance, two elbows and a tee run, and the small loss in the 4-to-3-inch reducer at the valve is neglected. Flow and density are taken at the relieving condition, as is usual for inlet-loss checks; measured against a budget that starts at set pressure, this is slightly conservative.</p><p><strong>Properties at relieving conditions</strong> (via Cranium <a class="cite" href="#ref-9">9</a>): molar mass 16.04 kg/kmol; ideal-gas heat capacity 2,289 J/(kg·K) at 50 °C, interpolated from measured data, giving a heat-capacity ratio of 1.29; density 7.3 kg/m³ and speed of sound 461 m/s, estimated (Peng-Robinson equation of state) at 1,201 kPa; viscosity 1.20 × 10⁻⁵ Pa·s, interpolated in pressure from measured data at 125 °F (51.7 °C), close enough to 50 °C. Both estimates agree with ideal-gas values within 2 %.</p><p><strong>Rated flow.</strong> By the choked-flow relation, PSV-101 passes about 5,750 kg/h at 11.0 barg. The inlet loss is checked at this rated flow, because once a spring-loaded valve pops it opens fully and passes what its orifice allows.</p><p><strong>Critical length.</strong> With c = 461 m/s and <i>t</i><sub>open</sub> = 15 ms, equation (4) gives <i>L</i><sub>crit</sub> ≈ 3.5 m (2.3 to 6.9 m for opening times of 10 to 30 ms). The 9 m revamp line would be acoustically short only if the valve took longer than about 39 ms to open.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Critical inlet line length against valve opening time for methane" height="274.320898pt" role="img" version="1.1" viewbox="0 0 511.915273 274.320898" width="511.915273pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-22T03:38:11.285075</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L24f1-figure_1">
+<g id="L24f1-patch_1">
+<path d="M 0 274.320898 
+L 511.915273 274.320898 
+L 511.915273 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L24f1-axes_1">
+<g id="L24f1-patch_2">
+<path d="M 44.502148 232.68 
+L 496.594648 232.68 
+L 496.594648 12.62877 
+L 44.502148 12.62877 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L24f1-matplotlib.axis_1">
+<g id="L24f1-xtick_1">
+<g id="L24f1-line2d_1">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 232.68 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L24f1-me9f029944a" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 44.502148 247.657539)" x="44.502148" y="247.657539">5</text>
+</g>
+</g>
+<g id="L24f1-xtick_2">
+<g id="L24f1-line2d_3">
+<path clip-path="url(#L24f1-p759605259f)" d="M 94.734648 232.68 
+L 94.734648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="94.734648" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 94.734648 247.657539)" x="94.734648" y="247.657539">10</text>
+</g>
+</g>
+<g id="L24f1-xtick_3">
+<g id="L24f1-line2d_5">
+<path clip-path="url(#L24f1-p759605259f)" d="M 144.967148 232.68 
+L 144.967148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="144.967148" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 144.967148 247.657539)" x="144.967148" y="247.657539">15</text>
+</g>
+</g>
+<g id="L24f1-xtick_4">
+<g id="L24f1-line2d_7">
+<path clip-path="url(#L24f1-p759605259f)" d="M 195.199648 232.68 
+L 195.199648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="195.199648" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 195.199648 247.657539)" x="195.199648" y="247.657539">20</text>
+</g>
+</g>
+<g id="L24f1-xtick_5">
+<g id="L24f1-line2d_9">
+<path clip-path="url(#L24f1-p759605259f)" d="M 245.432148 232.68 
+L 245.432148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="245.432148" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 245.432148 247.657539)" x="245.432148" y="247.657539">25</text>
+</g>
+</g>
+<g id="L24f1-xtick_6">
+<g id="L24f1-line2d_11">
+<path clip-path="url(#L24f1-p759605259f)" d="M 295.664648 232.68 
+L 295.664648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="295.664648" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 295.664648 247.657539)" x="295.664648" y="247.657539">30</text>
+</g>
+</g>
+<g id="L24f1-xtick_7">
+<g id="L24f1-line2d_13">
+<path clip-path="url(#L24f1-p759605259f)" d="M 345.897148 232.68 
+L 345.897148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="345.897148" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 345.897148 247.657539)" x="345.897148" y="247.657539">35</text>
+</g>
+</g>
+<g id="L24f1-xtick_8">
+<g id="L24f1-line2d_15">
+<path clip-path="url(#L24f1-p759605259f)" d="M 396.129648 232.68 
+L 396.129648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="396.129648" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 396.129648 247.657539)" x="396.129648" y="247.657539">40</text>
+</g>
+</g>
+<g id="L24f1-xtick_9">
+<g id="L24f1-line2d_17">
+<path clip-path="url(#L24f1-p759605259f)" d="M 446.362148 232.68 
+L 446.362148 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="446.362148" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 446.362148 247.657539)" x="446.362148" y="247.657539">45</text>
+</g>
+</g>
+<g id="L24f1-xtick_10">
+<g id="L24f1-line2d_19">
+<path clip-path="url(#L24f1-p759605259f)" d="M 496.594648 232.68 
+L 496.594648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="496.594648" xlink:href="#L24f1-me9f029944a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 496.594648 247.657539)" x="496.594648" y="247.657539">50</text>
+</g>
+</g>
+<g id="L24f1-text_11">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 270.548398 262.918203)" x="270.548398" y="262.918203">Valve opening time, ms</text>
+</g>
+</g>
+<g id="L24f1-matplotlib.axis_2">
+<g id="L24f1-ytick_1">
+<g id="L24f1-line2d_21">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 232.68 
+L 496.594648 232.68 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_22">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L24f1-ma5c561e72a" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="232.68"></use>
+</g>
+</g>
+<g id="L24f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 236.66877)" x="37.502148" y="236.66877">0</text>
+</g>
+</g>
+<g id="L24f1-ytick_2">
+<g id="L24f1-line2d_23">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 201.24411 
+L 496.594648 201.24411 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="201.24411"></use>
+</g>
+</g>
+<g id="L24f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 205.232879)" x="37.502148" y="205.232879">2</text>
+</g>
+</g>
+<g id="L24f1-ytick_3">
+<g id="L24f1-line2d_25">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 169.80822 
+L 496.594648 169.80822 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="169.80822"></use>
+</g>
+</g>
+<g id="L24f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 173.796989)" x="37.502148" y="173.796989">4</text>
+</g>
+</g>
+<g id="L24f1-ytick_4">
+<g id="L24f1-line2d_27">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 138.37233 
+L 496.594648 138.37233 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="138.37233"></use>
+</g>
+</g>
+<g id="L24f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 142.361099)" x="37.502148" y="142.361099">6</text>
+</g>
+</g>
+<g id="L24f1-ytick_5">
+<g id="L24f1-line2d_29">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 106.93644 
+L 496.594648 106.93644 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="106.93644"></use>
+</g>
+</g>
+<g id="L24f1-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 110.925209)" x="37.502148" y="110.925209">8</text>
+</g>
+</g>
+<g id="L24f1-ytick_6">
+<g id="L24f1-line2d_31">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 75.50055 
+L 496.594648 75.50055 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="75.50055"></use>
+</g>
+</g>
+<g id="L24f1-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 79.489319)" x="37.502148" y="79.489319">10</text>
+</g>
+</g>
+<g id="L24f1-ytick_7">
+<g id="L24f1-line2d_33">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 44.06466 
+L 496.594648 44.06466 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_34">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="44.06466"></use>
+</g>
+</g>
+<g id="L24f1-text_18">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 48.053429)" x="37.502148" y="48.053429">12</text>
+</g>
+</g>
+<g id="L24f1-ytick_8">
+<g id="L24f1-line2d_35">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 12.62877 
+L 496.594648 12.62877 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_36">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f1-ma5c561e72a" y="12.62877"></use>
+</g>
+</g>
+<g id="L24f1-text_19">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 16.617539)" x="37.502148" y="16.617539">14</text>
+</g>
+</g>
+<g id="L24f1-text_20">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 122.654385)" x="17.378203" y="122.654385">Critical inlet line length, m</text>
+</g>
+</g>
+<g id="L24f1-patch_3">
+<path clip-path="url(#L24f1-p759605259f)" d="M 64.595148 232.68 
+L 235.385648 232.68 
+L 235.385648 12.62877 
+L 64.595148 12.62877 
+z
+" style="fill: #d9822b; opacity: 0.15; stroke: #d9822b; stroke-linejoin: miter"></path>
+</g>
+<g id="L24f1-line2d_37">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 214.552887 
+L 49.068739 212.904968 
+L 53.63533 211.257048 
+L 58.201921 209.609129 
+L 62.768512 207.961209 
+L 67.335103 206.31329 
+L 71.901694 204.665371 
+L 76.468285 203.017451 
+L 81.034876 201.369532 
+L 85.601467 199.721613 
+L 90.168058 198.073693 
+L 94.734648 196.425774 
+L 99.301239 194.777855 
+L 103.86783 193.129935 
+L 108.434421 191.482016 
+L 113.001012 189.834096 
+L 117.567603 188.186177 
+L 122.134194 186.538258 
+L 126.700785 184.890338 
+L 131.267376 183.242419 
+L 135.833967 181.5945 
+L 140.400558 179.94658 
+L 144.967148 178.298661 
+L 149.533739 176.650741 
+L 154.10033 175.002822 
+L 158.666921 173.354903 
+L 163.233512 171.706983 
+L 167.800103 170.059064 
+L 172.366694 168.411145 
+L 176.933285 166.763225 
+L 181.499876 165.115306 
+L 186.066467 163.467387 
+L 190.633058 161.819467 
+L 195.199648 160.171548 
+L 199.766239 158.523628 
+L 204.33283 156.875709 
+L 208.899421 155.22779 
+L 213.466012 153.57987 
+L 218.032603 151.931951 
+L 222.599194 150.284032 
+L 227.165785 148.636112 
+L 231.732376 146.988193 
+L 236.298967 145.340273 
+L 240.865558 143.692354 
+L 245.432148 142.044435 
+L 249.998739 140.396515 
+L 254.56533 138.748596 
+L 259.131921 137.100677 
+L 263.698512 135.452757 
+L 268.265103 133.804838 
+L 272.831694 132.156918 
+L 277.398285 130.508999 
+L 281.964876 128.86108 
+L 286.531467 127.21316 
+L 291.098058 125.565241 
+L 295.664648 123.917322 
+L 300.231239 122.269402 
+L 304.79783 120.621483 
+L 309.364421 118.973564 
+L 313.931012 117.325644 
+L 318.497603 115.677725 
+L 323.064194 114.029805 
+L 327.630785 112.381886 
+L 332.197376 110.733967 
+L 336.763967 109.086047 
+L 341.330558 107.438128 
+L 345.897148 105.790209 
+L 350.463739 104.142289 
+L 355.03033 102.49437 
+L 359.596921 100.84645 
+L 364.163512 99.198531 
+L 368.730103 97.550612 
+L 373.296694 95.902692 
+L 377.863285 94.254773 
+L 382.429876 92.606854 
+L 386.996467 90.958934 
+L 391.563058 89.311015 
+L 396.129648 87.663096 
+L 400.696239 86.015176 
+L 405.26283 84.367257 
+L 409.829421 82.719337 
+L 414.396012 81.071418 
+L 418.962603 79.423499 
+L 423.529194 77.775579 
+L 428.095785 76.12766 
+L 432.662376 74.479741 
+L 437.228967 72.831821 
+L 441.795558 71.183902 
+L 446.362148 69.535982 
+L 450.928739 67.888063 
+L 455.49533 66.240144 
+L 460.061921 64.592224 
+L 464.628512 62.944305 
+L 469.195103 61.296386 
+L 473.761694 59.648466 
+L 478.328285 58.000547 
+L 482.894876 56.352628 
+L 487.461467 54.704708 
+L 492.028058 53.056789 
+L 496.594648 51.408869 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-line2d_38">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 91.218495 
+L 496.594648 91.218495 
+" style="fill: none; stroke-dasharray: 10.24,2.56,1.6,2.56; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.6"></path>
+</g>
+<g id="L24f1-line2d_39">
+<path clip-path="url(#L24f1-p759605259f)" d="M 44.502148 213.818466 
+L 496.594648 213.818466 
+" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.4"></path>
+</g>
+<g id="L24f1-patch_4">
+<path d="M 44.502148 232.68 
+L 44.502148 12.62877 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-patch_5">
+<path d="M 44.502148 232.68 
+L 496.594648 232.68 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 255.478648 86.503111)" x="255.478648" y="86.503111">revamp line, 9 m</text>
+</g>
+<g id="L24f1-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 486.548148 224.821027)" x="486.548148" y="224.821027">original line, 1.2 m</text>
+</g>
+<g id="L24f1-text_23">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #6a665c" transform="translate(116.074656 43.264587)">opening times</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #6a665c" transform="translate(119.976336 54.667185)">measured at</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #6a665c" transform="translate(129.589148 66.069783)">250 psig</text>
+</g>
+<g id="L24f1-legend_1">
+<g id="L24f1-line2d_40">
+<path d="M 53.052148 25.072285 
+L 62.552148 25.072285 
+L 72.052148 25.072285 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L24f1-text_24">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 28.397285)" x="79.652148" y="28.397285">Critical length, methane at 12 bar, 50 °C</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L24f1-p759605259f">
+<rect height="220.05123" width="452.0925" x="44.502148" y="12.62877"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Critical inlet line length against valve opening time for methane at the relieving state, with the original and revamp line lengths.</figcaption></figure><div class="table-wrap"><table class="data"><tr><th><strong>Inlet line</strong></th><th><strong>Velocity, m/s</strong></th><th><strong>Friction, % of set</strong></th><th><strong>Wave counted, % of set</strong></th><th><strong>Total, % of set</strong></th><th><strong>Margin to reseat, bar</strong></th></tr><tr><td>Original: 3-inch, 1.2 m</td><td>45.8</td><td>0.6</td><td>5.4 (reduced: line shorter than 3.5 m)</td><td>6.0</td><td>+0.10</td></tr><tr><td>Revamp: 4-inch, 9 m</td><td>26.6</td><td>0.7</td><td>9.0</td><td>9.7</td><td>−0.27</td></tr><tr><td>Same route in 3-inch, 9 m</td><td>45.8</td><td>2.6</td><td>15.5</td><td>18.0</td><td>−1.10</td></tr></table></div><p>The blowdown is 7 % of 10.0 barg, or 0.70 bar. The margin is 0.70 bar minus friction minus the counted wave. The full wave on the original line would be 15.5 %, because the gas moves fast in 3-inch pipe; its shortness cuts that to about a third.</p><aside class="box result"><div class="box-label">Result</div><p>The original short line loses 0.6 % of set to friction and, being acoustically short, only about a third of its wave, so PSV-101 keeps 0.10 bar in hand: stable, but only just, and it would fail with an opening time of 10 ms. The revamp line passes the 3 % rule easily (0.7 %), but at 9 m it is about two and a half times the critical length, and the opening wave of 0.90 bar (9.0 % of set) is larger than the whole 0.70 bar blowdown. The stay-open condition fails by 0.27 bar: the valve closes before the vessel's pressure can arrive, and chatters. Even a 3-inch line on the same route, which also "passes" at 2.6 %, fails by more than a bar.</p></aside><h2 id="where-the-rule-breaks"><span class="secno">§ 5</span><span class="sectitle">Where the Rule Breaks</span></h2><p>The 3 % rule limits the non-recoverable friction loss in the inlet line, at rated flow, to 3 % of set pressure. Its logic: with a blowdown of about 7 %, a friction loss well under it leaves the valve able to stay open <a class="cite" href="#ref-2">2</a>. Its weakness: it is a steady-flow rule applied to a fast, unsteady event.</p><p>It misses the wave, which grows with velocity, not length; length only decides how much of it counts. A European test programme recorded chatter on a 2J3 valve with 1.22 m of straight inlet pipe, where the 3 % rule allowed 1.62 m <a class="cite" href="#ref-2">2</a>. In tests reported in the literature, 18 spring-loaded valves were run on inlet pipes up to 6 ft (1.8 m); every one eventually became unstable, and none was stable on the 6 ft pipe <a class="cite" href="#ref-1">1</a>.</p><p>It has the trend wrong at low flow. Model and test work on valves in liquid service found many unstable points at low flow rates that sit beneath the 3 % curve; the authors note that the 3 % rule "has exactly the wrong trend" <a class="cite" href="#ref-3">3</a>. Oversizing is the other low-flow trap. An oversized valve relieves far more than the case needs, so it either drops the vessel below reseat and cycles, or sits near its seat at low flow, where it is least stable; reviews of test and model work single it out as a cause of instability on its own <a class="cite" href="#ref-1">1</a>.</p><p>Friction can even help. In reduced models of a valve on a gas-filled pipe, pipe friction damps the acoustic oscillation and is slightly stabilising <a class="cite" href="#ref-10">10</a>. Making a line bigger to cut friction does not cure acoustic chatter by itself; it helps only because it lowers the velocity, and so the wave.</p><p>Liquids differ: the wave travels faster, so tests found the critical length almost five times longer than for gas, but an unstable liquid valve jumps straight into violent chatter, with line pressure more than 300 % above set in one test <a class="cite" href="#ref-3">3</a>.</p><p>You notice the rule has broken when a valve that passed every friction check hammers, or is found damaged although it was set correctly. A European review notes that API 520 Part II lists, besides inlet loss, five further causes: excessive built-up back pressure, retrograde condensation, improper valve selection, oversizing and acoustic interaction <a class="cite" href="#ref-2">2</a>.</p><h2 id="standards-and-codes"><span class="secno">§ 6</span><span class="sectitle">Standards and Codes</span></h2><p>The 3 % rule appears in API Standard 520 Part II and in ASME Section VIII Division 1, Appendix M, and the US regulator OSHA treats it as recognised and generally accepted good engineering practice, so for installed valves it is enforced as if it were a requirement <a class="cite" href="#ref-5">5</a><span class="cite-sep">,</span><a class="cite" href="#ref-2">2</a>. ISO 4126-9 carries the same 3 % limit, and standards limit back pressure on conventional valves to 10 % of set <a class="cite" href="#ref-2">2</a>. The inlet loss is normally calculated at the valve's rated flow, not the flow the relief case needs.</p><p>API 520 Part II, 7th edition (2020), includes an engineering analysis for installations whose inlet loss exceeds 3 % <a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>. Its quantitative part is the force balance of equation (1), with the wave term, and an acoustic check using the critical length of equation (4); its qualitative part is a review of the valve's relief history and shop reports for signs of chatter <a class="cite" href="#ref-5">5</a>.</p><aside class="gloss"><b>pilot-operated valve</b> A relief valve whose main valve is opened and closed by a small pilot valve that senses the pressure, which can be taken from the vessel itself.</aside><p>In practice, some owners accept up to 5 % inlet loss on existing valves, and a pilot-operated valve that senses pressure at the vessel instead of at its own inlet can tolerate a higher loss in the line, provided the loss between the vessel and the sensing point still meets 3 % <a class="cite" href="#ref-8">8</a>. The full analysis needs the valve's opening and closing times and moving mass, which are often unavailable <a class="cite" href="#ref-8">8</a>.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>Field signs.</strong> Chatter is loud and unmistakable when it happens: a rapid hammering from the valve, with oscillation typically faster than ten cycles a second and the whole relief system, inlet line, valve and outlet line, vibrating <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-7">7</a>. On the control system it is easy to miss: a drum pressure recorded once a second shows only a ragged plateau near set pressure. The evidence is usually found afterwards: a valve whose seat leaks after a lift, damaged seat and disc faces or misaligned and damaged internals in the shop, and cracked lines or fatigue damage on the inlet and outlet piping <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-7">7</a><span class="cite-sep">,</span><a class="cite" href="#ref-8">8</a>. Chatter also cuts capacity: a test programme found an unstable valve can discharge up to 50 % less than its stable design flow <a class="cite" href="#ref-2">2</a>.</p><p><strong>Check first.</strong></p><ul><li>Did the valve really lift, and what was the relief case? A process upset log, the flare flow and the drum pressure trend from PI-101 show when.</li><li>The inlet line as built, not as drawn: length, diameter, every fitting, any reducer, an inlet pipe smaller than the valve inlet, and any isolation valve that is not fully open.</li><li>Required flow against rated flow. A valve rated at twice the flow its case needs is a candidate for cycling and chatter.</li><li>Back pressure in the outlet line during the relief, against the 10 % limit for a conventional valve.</li><li>The shop record: set pressure, blowdown ring setting and the condition of the trim when it was last overhauled.</li></ul><p><strong>Common misdiagnoses.</strong> Blaming the spring or the set pressure; finding the friction loss under 3 % and closing the case; and shortening the blowdown with the rings "to stop it dumping so much gas", which shrinks the margin in equation (1).</p><p><strong>The rules an engineer acts on.</strong> Friction loss at rated flow within 3 % of set; built-up back pressure within 10 % for a conventional valve; inlet line shorter than the critical length where possible, and where it is longer, friction plus wave plus back pressure below the blowdown with a margin; never an inlet pipe smaller than the valve inlet.</p><p><strong>Scenario.</strong> The operations manager asks whether PSV-101 can go back in service as is, and what to change. You know the line and the valve type, but not the valve's real opening time, and the relief case was last reviewed years ago.</p><ol><li>Treat the valve as suspect: shop-inspect seat and guide, and walk the lines for cracked connections and damaged supports.</li><li>Re-check the relief case. Suppose the governing case is a blocked outlet needing 3,000 kg/h, about half of PSV-101's rated 5,750 kg/h (an illustrative figure).</li><li>Run the screening analysis with a range of opening times, 7 to 30 ms. The critical length is then 1.6 to 6.9 m; the 9 m line is too long for any of them, so the full wave must be counted, and it fails.</li><li>Compare the fixes, each against equation (1):<ul><li>Move the valve back to the top nozzle on its short 3-inch line: the original installation kept only 0.10 bar at 15 ms and fails below about 13 ms, because the gas moves fast in 3-inch pipe. Cheap, but not robust.</li><li>Replace the inlet with 6-inch pipe on the same route: velocity falls to 11.7 m/s, friction to 0.1 %, the wave to 4.0 %, and the margin is +0.29 bar. A larger nozzle on the drum may be needed.</li><li>Fit a smaller valve with an H orifice (506 mm², for example a 2H3) on the same 4-inch line, rated at about 3,510 kg/h, which still covers the 3,000 kg/h case: the wave falls to 5.5 % and the margin to +0.13 bar. This also cures the oversizing, but the margin is thin and the sizing calculation must be re-issued.</li><li>Fit a pilot-operated valve with its sensing line taken to the vessel, so the valve responds to vessel pressure, not inlet pressure <a class="cite" href="#ref-8">8</a>.</li></ul></li><li>Decide. PSV-101 should not go back as is. The short line's 0.10 bar rests on an opening time nobody has measured. The other two hardware fixes already count the full wave, so they do not depend on it, but the smaller valve's 0.13 bar leaves little room for back pressure or error, while the 6-inch line keeps 0.29 bar. The 6-inch line is the first choice; the remote-sensing pilot valve is the alternative if the drum nozzle cannot be enlarged. Choose between them on access and cost, and confirm the final installation with the manufacturer's opening time, or with a dynamic analysis if the margin is still under about a quarter of the blowdown (an illustrative screening threshold, not a code value). For any future check, fit a temporary fast transducer, PI-102, at the valve inlet: only hundreds of readings a second show the chatter cycle.</li></ol><figure><div class="plate" tabindex="0">
+<svg aria-label="Stacked bars of friction loss and opening wave for five inlet line options against blowdown and the 3 % rule" height="303.122227pt" role="img" version="1.1" viewbox="0 0 511.917148 303.122227" width="511.917148pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-22T04:10:47.309213</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L24f2-figure_1">
+<g id="L24f2-patch_1">
+<path d="M 0 303.122227 
+L 511.917148 303.122227 
+L 511.917148 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L24f2-axes_1">
+<g id="L24f2-patch_2">
+<path d="M 44.502148 253.274434 
+L 503.277148 253.274434 
+L 503.277148 8.64 
+L 44.502148 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L24f2-matplotlib.axis_1">
+<g id="L24f2-xtick_1">
+<g id="L24f2-line2d_1">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 90.562975 253.274434 
+L 90.562975 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L24f2-mb9d1327c64" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="90.562975" xlink:href="#L24f2-mb9d1327c64" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_1">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(71.975631 268.443877)">Original</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(64.787545 279.846475)">3-in, 1.2 m</text>
+</g>
+</g>
+<g id="L24f2-xtick_2">
+<g id="L24f2-line2d_3">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 182.226312 253.274434 
+L 182.226312 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="182.226312" xlink:href="#L24f2-mb9d1327c64" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_2">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(162.851507 268.443135)">Revamp</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(160.982679 279.845732)">4-in, 9 m</text>
+</g>
+</g>
+<g id="L24f2-xtick_3">
+<g id="L24f2-line2d_5">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 273.889648 253.274434 
+L 273.889648 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="273.889648" xlink:href="#L24f2-mb9d1327c64" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_3">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 273.889648 267.492949)" x="273.889648" y="267.492949">3-in, 9 m</text>
+</g>
+</g>
+<g id="L24f2-xtick_4">
+<g id="L24f2-line2d_7">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 365.552985 253.274434 
+L 365.552985 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="365.552985" xlink:href="#L24f2-mb9d1327c64" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_4">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(354.50404 268.443877)">Fix 1</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(344.309352 279.846475)">6-in, 9 m</text>
+</g>
+</g>
+<g id="L24f2-xtick_5">
+<g id="L24f2-line2d_9">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 457.216322 253.274434 
+L 457.216322 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="457.216322" xlink:href="#L24f2-mb9d1327c64" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_5">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(446.167376 268.443877)">Fix 2</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(434.46308 279.846475)">4-in, 9 m,</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(439.358548 291.249072)">H valve</text>
+</g>
+</g>
+</g>
+<g id="L24f2-matplotlib.axis_2">
+<g id="L24f2-ytick_1">
+<g id="L24f2-line2d_11">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 253.274434 
+L 503.277148 253.274434 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L24f2-mc62dd9ffcb" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="253.274434"></use>
+</g>
+</g>
+<g id="L24f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 257.263203)" x="37.502148" y="257.263203">0</text>
+</g>
+</g>
+<g id="L24f2-ytick_2">
+<g id="L24f2-line2d_13">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 209.589713 
+L 503.277148 209.589713 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="209.589713"></use>
+</g>
+</g>
+<g id="L24f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 213.578483)" x="37.502148" y="213.578483">5</text>
+</g>
+</g>
+<g id="L24f2-ytick_3">
+<g id="L24f2-line2d_15">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 165.904993 
+L 503.277148 165.904993 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="165.904993"></use>
+</g>
+</g>
+<g id="L24f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 169.893763)" x="37.502148" y="169.893763">10</text>
+</g>
+</g>
+<g id="L24f2-ytick_4">
+<g id="L24f2-line2d_17">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 122.220273 
+L 503.277148 122.220273 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="122.220273"></use>
+</g>
+</g>
+<g id="L24f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 126.209042)" x="37.502148" y="126.209042">15</text>
+</g>
+</g>
+<g id="L24f2-ytick_5">
+<g id="L24f2-line2d_19">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 78.535552 
+L 503.277148 78.535552 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="78.535552"></use>
+</g>
+</g>
+<g id="L24f2-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 82.524322)" x="37.502148" y="82.524322">20</text>
+</g>
+</g>
+<g id="L24f2-ytick_6">
+<g id="L24f2-line2d_21">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 34.850832 
+L 503.277148 34.850832 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="44.502148" xlink:href="#L24f2-mc62dd9ffcb" y="34.850832"></use>
+</g>
+</g>
+<g id="L24f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 37.502148 38.839602)" x="37.502148" y="38.839602">25</text>
+</g>
+</g>
+<g id="L24f2-text_12">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 130.957217)" x="17.378203" y="130.957217">Pressure lost at valve inlet, % of set</text>
+</g>
+</g>
+<g id="L24f2-patch_3">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 65.355558 253.274434 
+L 115.770393 253.274434 
+L 115.770393 248.101728 
+L 65.355558 248.101728 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-patch_4">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 157.018894 253.274434 
+L 207.433729 253.274434 
+L 207.433729 247.033245 
+L 157.018894 247.033245 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-patch_5">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 248.682231 253.274434 
+L 299.097066 253.274434 
+L 299.097066 230.929489 
+L 248.682231 230.929489 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-patch_6">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 340.345568 253.274434 
+L 390.760403 253.274434 
+L 390.760403 252.305233 
+L 340.345568 252.305233 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-patch_7">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 432.008904 253.274434 
+L 482.423739 253.274434 
+L 482.423739 250.936952 
+L 432.008904 250.936952 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-patch_8">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 65.355558 248.101728 
+L 115.770393 248.101728 
+L 115.770393 201.220557 
+L 65.355558 201.220557 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-patch_9">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 157.018894 247.033245 
+L 207.433729 247.033245 
+L 207.433729 168.655099 
+L 157.018894 168.655099 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-patch_10">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 248.682231 230.929489 
+L 299.097066 230.929489 
+L 299.097066 95.762283 
+L 248.682231 95.762283 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-patch_11">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 340.345568 252.305233 
+L 390.760403 252.305233 
+L 390.760403 217.76375 
+L 340.345568 217.76375 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-patch_12">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 432.008904 250.936952 
+L 482.423739 250.936952 
+L 482.423739 203.124679 
+L 432.008904 203.124679 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-line2d_23">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 192.115825 
+L 503.277148 192.115825 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.8"></path>
+</g>
+<g id="L24f2-line2d_24">
+<path clip-path="url(#L24f2-p4f7bac7ece)" d="M 44.502148 227.063601 
+L 503.277148 227.063601 
+" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.4"></path>
+</g>
+<g id="L24f2-patch_13">
+<path d="M 44.502148 253.274434 
+L 44.502148 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-patch_14">
+<path d="M 44.502148 253.274434 
+L 503.277148 253.274434 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L24f2-text_13">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 90.562975 212.578585)" x="90.562975" y="212.578585">6.0 %</text>
+</g>
+<g id="L24f2-text_14">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 182.226312 165.597169)" x="182.226312" y="165.597169">9.7 %</text>
+</g>
+<g id="L24f2-text_15">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 273.889648 92.704353)" x="273.889648" y="92.704353">18.0 %</text>
+</g>
+<g id="L24f2-text_16">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 365.552985 214.70582)" x="365.552985" y="214.70582">4.1 %</text>
+</g>
+<g id="L24f2-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 457.216322 214.482706)" x="457.216322" y="214.482706">5.7 %</text>
+</g>
+<g id="L24f2-legend_1">
+<g id="L24f2-line2d_25">
+<path d="M 53.052148 21.083516 
+L 62.552148 21.083516 
+L 72.052148 21.083516 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.8"></path>
+</g>
+<g id="L24f2-text_18">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 24.408516)" x="79.652148" y="24.408516">Blowdown, 7 % of set: the valve recloses below this</text>
+</g>
+<g id="L24f2-line2d_26">
+<path d="M 53.052148 35.334258 
+L 62.552148 35.334258 
+L 72.052148 35.334258 
+" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #4a5561; stroke-width: 1.4"></path>
+</g>
+<g id="L24f2-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 38.659258)" x="79.652148" y="38.659258">3 % rule (friction only)</text>
+</g>
+<g id="L24f2-patch_15">
+<path d="M 53.052148 52.91 
+L 72.052148 52.91 
+L 72.052148 46.26 
+L 53.052148 46.26 
+z
+" style="fill: #0b5e6b"></path>
+</g>
+<g id="L24f2-text_20">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 52.91)" x="79.652148" y="52.91">Friction loss (Darcy-Weisbach)</text>
+</g>
+<g id="L24f2-patch_16">
+<path d="M 53.052148 67.160742 
+L 72.052148 67.160742 
+L 72.052148 60.510742 
+L 53.052148 60.510742 
+z
+" style="fill: #d9822b"></path>
+</g>
+<g id="L24f2-text_21">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 79.652148 67.160742)" x="79.652148" y="67.160742">Opening pressure wave (reduced in proportion on lines shorter than critical)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L24f2-p4f7bac7ece">
+<rect height="244.634434" width="458.775" x="44.502148" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—The pressure budget at the inlet of PSV-101 for the original line, the revamp, a 3-inch line on the same route and the two hardware fixes, split into friction and opening wave, against the 7 % blowdown and the 3 % rule.</figcaption></figure><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ul><li><strong>A spring-loaded valve stays open only while its own inlet pressure stays above reseat.</strong> Friction, the opening wave and back pressure all come out of one budget: the blowdown.</li><li><strong>On a gas line more than a few metres long, the opening pressure wave usually outweighs friction.</strong> The wave grows with the Mach number in the line, friction with its square, so at the low velocities of a well-sized line the wave can be ten times larger.</li><li><strong>Line length decides how much of the wave counts.</strong> A line shorter than the speed of sound times half the opening time carries only part of it; a longer one carries it all. Low velocity, from a generous line size, cuts the wave whatever the length.</li><li><strong>Passing the 3 % rule does not prove stability.</strong> It measures only steady friction.</li><li><strong>Chatter costs capacity and damages the valve.</strong> Treat a valve that has chattered as suspect until it is inspected and its installation fixed.</li></ul><h2 id="challenge"><span class="secno">§ 9</span><span class="sectitle">Challenge</span></h2><aside class="box challenge"><div class="box-label">Exercise for the Reader</div><p>A conventional spring-loaded valve set at 5.0 barg, with a blowdown of 7 %, protects a nitrogen receiver. At its rated flow the gas moves at 30 m/s in its 3-inch inlet line, which is 6 m long with an entrance and two elbows. At the relieving state, nitrogen has a density of about 7.5 kg/m³ and a speed of sound of about 350 m/s (estimated, Peng-Robinson, via Cranium). The friction loss works out at about 1.7 % of set, and back pressure is negligible. Take the valve opening time as 20 ms. Does the installation pass the 3 % rule? Is the line acoustically long? Does it satisfy the stay-open condition, and if not, which fix from this lesson would you choose and why? Reply with your attempt and we will work through it.</p></aside><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] C. J. Hős, A. R. Champneys, K. Paul, M. McNeely (2017). "Dynamic behaviour of direct spring loaded pressure relief valves connected to inlet piping: IV review and recommendations." Journal of Loss Prevention in the Process Industries. <a href="https://doi.org/10.1016/j.jlp.2017.04.005" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jlp.2017.04.005</a> (accepted manuscript: <a href="https://core.ac.uk/download/96781334.pdf" target="_blank" rel="noopener noreferrer">https://core.ac.uk/download/96781334.pdf</a>)</p><p id="ref-2">[2] T. Dannenmaier, J. Schmidt, J. Denecke, M. Odenwald (2016). "European Program on Evaluation of Safety Valve Stability." Chemical Engineering Transactions 48, 625–630. <a href="https://doi.org/10.3303/CET1648105" target="_blank" rel="noopener noreferrer">https://doi.org/10.3303/CET1648105</a> <a href="https://www.aidic.it/cet/16/48/105.pdf" target="_blank" rel="noopener noreferrer">https://www.aidic.it/cet/16/48/105.pdf</a></p><p id="ref-3">[3] C. J. Hős, A. R. Champneys, K. Paul, M. McNeely (2016). "Dynamic behaviour of direct spring loaded pressure relief valves: III valves in liquid service." Journal of Loss Prevention in the Process Industries 43, 1–9. <a href="https://doi.org/10.1016/j.jlp.2016.03.030" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jlp.2016.03.030</a> (accepted manuscript: <a href="https://research-information.bris.ac.uk/ws/files/72476017/JLPPI_PaperIII_liquids.pdf" target="_blank" rel="noopener noreferrer">https://research-information.bris.ac.uk/ws/files/72476017/JLPPI_PaperIII_liquids.pdf</a>)</p><p id="ref-4">[4] American Petroleum Institute (2020). API Standard 520, Sizing, Selection, and Installation of Pressure-Relieving Devices, Part II — Installation, 7th edition. <a href="https://www.api.org/products-and-services/standards/important-standards-announcements/520part-ii" target="_blank" rel="noopener noreferrer">https://www.api.org/products-and-services/standards/important-standards-announcements/520part-ii</a></p><p id="ref-5">[5] J. Udy (2024). "Understand the 3% rule, and how engineering analysis can prevent costly PSV modifications." Process Engineering Associates. <a href="https://processengr.com/understand-the-3-rule-and-how-engineering-analysis-can-prevent-costly-psv-modifications/" target="_blank" rel="noopener noreferrer">https://processengr.com/understand-the-3-rule-and-how-engineering-analysis-can-prevent-costly-psv-modifications/</a></p><p id="ref-6">[6] Emerson (2012). Pressure Relief Valve Engineering Handbook, TP-V300, Chapters 2 and 4. <a href="https://www.emerson.com/documents/automation/pressure-relief-valve-engineering-handbook-fr-ca-4259986.pdf" target="_blank" rel="noopener noreferrer">https://www.emerson.com/documents/automation/pressure-relief-valve-engineering-handbook-fr-ca-4259986.pdf</a></p><p id="ref-7">[7] CCPS (2013). "Messages for Manufacturing Personnel: Don't let your relief valves chatter!" Process Safety Beacon, April 2013. <a href="https://aiche.org/sites/default/files/beacon-article/2013-04-Beacon-English.pdf" target="_blank" rel="noopener noreferrer">https://aiche.org/sites/default/files/beacon-article/2013-04-Beacon-English.pdf</a></p><p id="ref-8">[8] V. Prabhu (2024). "How important is connected pipework to PSVs?" Hydrocarbon Processing, August 2024. <a href="https://read.nxtbook.com/gulf_energy_information/hydrocarbon_processing/august_2024/sf_prabhu_worley_india_pvt.html" target="_blank" rel="noopener noreferrer">https://read.nxtbook.com/gulf_energy_information/hydrocarbon_processing/august_2024/sf_prabhu_worley_india_pvt.html</a></p><p id="ref-9">[9] Physical properties via Cranium (Molecular Knowledge Systems physical-property knowledge base): viscosity, J. D. Baron, J. G. Roof, F. W. Wells (1959), J. Chem. Eng. Data 4, 283–288, <a href="https://doi.org/10.1021/je60003a024;" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/je60003a024;</a> ideal-gas heat capacity, G. Esper et al. (1995), Fluid Phase Equilibria 105, 173–192, <a href="https://doi.org/10.1016/0378-3812(94" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0378-3812(94</a>)02608-4; density and speed-of-sound estimates, D.-Y. Peng, D. B. Robinson (1976), Ind. Eng. Chem. Fundam. 15, 59–64, <a href="https://doi.org/10.1021/i160057a011" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/i160057a011</a> (all via Cranium).</p><p id="ref-10">[10] C. Hős, C. Bazsó, A. Champneys (2015). "Model reduction of a direct spring-loaded pressure relief valve with upstream pipe." IMA Journal of Applied Mathematics 80(4), 1009–1024. <a href="https://doi.org/10.1093/imamat/hxu034" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/imamat/hxu034</a> (accepted manuscript: <a href="https://core.ac.uk/download/42939886.pdf" target="_blank" rel="noopener noreferrer">https://core.ac.uk/download/42939886.pdf</a>)</p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>Hős et al. (2016), "Valves in liquid service." <a href="https://research-information.bris.ac.uk/ws/files/72476017/JLPPI_PaperIII_liquids.pdf" target="_blank" rel="noopener noreferrer">https://research-information.bris.ac.uk/ws/files/72476017/JLPPI_PaperIII_liquids.pdf</a> (reference 3) — for anyone with liquid-service valves: why the critical length is longer and the chatter more violent.</li><li>ioMosaic, "Bridging the 3% Inlet Pressure Loss Rule Gap." <a href="https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/Publications/bridging-the-3-inlet-pressure-loss-rule-gap" target="_blank" rel="noopener noreferrer">https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/Publications/bridging-the-3-inlet-pressure-loss-rule-gap</a> — a practitioner's view of the force balance and critical-length checks (full text needs free registration).</li><li>ioMosaic, "Analysis of PRV Stability in Relief Systems Part II." <a href="https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/papers/analysis-of-prv-stability-in-relief-systems-part-2" target="_blank" rel="noopener noreferrer">https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/papers/analysis-of-prv-stability-in-relief-systems-part-2</a> — the screening model built on speed of sound, opening time and acoustic pressure drop (free registration).</li><li>US Chemical Safety Board (2023). Safety alert on discharges from emergency pressure-relief systems. <a href="https://www.csb.gov/csb-issues-new-safety-alert-focused-on-the-potential-hazards-of-emergency-discharges-from-pressure-release-valves/" target="_blank" rel="noopener noreferrer">https://www.csb.gov/csb-issues-new-safety-alert-focused-on-the-potential-hazards-of-emergency-discharges-from-pressure-release-valves/</a> — the other half of relief design: where the gas goes once the valve opens.</li><li>ChE Mētis Lesson 12, Centrifugal Compressor Surge. <a href="https://almalkifh.github.io/ChemE-lessons/lessons/L12.html" target="_blank" rel="noopener noreferrer">https://almalkifh.github.io/ChemE-lessons/lessons/L12.html</a> — another self-excited instability in which a machine and its piping trade energy; compare how surge and chatter are both cured by changing the system, not the machine.</li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 21 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://www.aidic.it/cet/16/48/105.pdf" target="_blank" rel="noopener">European Program on Evaluation of Safety Valve Stability (Chem. Eng. Trans. 48, 2016)</a></li><li><a href="https://core.ac.uk/download/96781334.pdf" target="_blank" rel="noopener">Dynamic behaviour of direct spring loaded pressure relief valves connected to inlet piping: IV review and recommendations (Hős et al., 2017)</a></li><li><a href="https://research-information.bris.ac.uk/ws/files/72476017/JLPPI_PaperIII_liquids.pdf" target="_blank" rel="noopener">Dynamic behaviour of direct spring loaded pressure relief valves: III valves in liquid service (Hős et al., 2016)</a></li><li><a href="https://core.ac.uk/download/42939886.pdf" target="_blank" rel="noopener">Model reduction of a direct spring-loaded pressure relief valve with upstream pipe (Hős, Bazsó, Champneys, 2014)</a></li><li><a href="https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/Publications/bridging-the-3-inlet-pressure-loss-rule-gap" target="_blank" rel="noopener">Bridging the 3% Inlet Pressure Loss Rule Gap (ioMosaic)</a></li><li><a href="https://iomosaic.com/about/our-team/presentation-detail/docs/default-source/papers/analysis-of-prv-stability-in-relief-systems-part-2" target="_blank" rel="noopener">Analysis of PRV Stability in Relief Systems Part II (ioMosaic)</a></li><li><a href="https://read.nxtbook.com/gulf_energy_information/hydrocarbon_processing/august_2024/sf_prabhu_worley_india_pvt.html" target="_blank" rel="noopener">How important is connected pipework to PSVs? (Hydrocarbon Processing, Aug 2024)</a></li><li><a href="https://aiche.org/sites/default/files/beacon-article/2013-04-Beacon-English.pdf" target="_blank" rel="noopener">Don&#x27;t let your relief valves chatter! (CCPS Process Safety Beacon, April 2013)</a></li><li><a href="https://www.emerson.com/documents/automation/pressure-relief-valve-engineering-handbook-fr-ca-4259986.pdf" target="_blank" rel="noopener">Pressure Relief Valve Engineering Handbook TP-V300 (Emerson)</a></li><li><a href="https://www.api.org/products-and-services/standards/important-standards-announcements/520part-ii" target="_blank" rel="noopener">API 520 Part II, 7th Ed. announcement (API)</a></li><li><a href="https://www.grc.nasa.gov/WWW/k-12/airplane/mflchk.html" target="_blank" rel="noopener">Mass Flow Choking (NASA Glenn Research Center)</a></li><li><a href="https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_08F.pdf" target="_blank" rel="noopener">Fluid Mechanics Lesson 8F: Pipe Flow Minor Losses (Penn State ME 320)</a></li><li><a href="https://www.csb.gov/csb-issues-new-safety-alert-focused-on-the-potential-hazards-of-emergency-discharges-from-pressure-release-valves/" target="_blank" rel="noopener">CSB issues new safety alert on emergency discharges from pressure relief valves (2023)</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li><li><a href="https://research-information.bris.ac.uk/en/publications/dynamic-behaviour-of-direct-spring-loaded-pressure-relief-valves--2/" target="_blank" rel="noopener">Bristol research portal record: Dynamic behaviour of DSL PRVs IV</a></li><li><a href="https://real.mtak.hu/29947/" target="_blank" rel="noopener">REAL repository record: Model reduction of a direct spring-loaded pressure relief valve with upstream pipe</a></li><li><a href="https://processengr.com/understand-the-3-rule-and-how-engineering-analysis-can-prevent-costly-psv-modifications/" target="_blank" rel="noopener">Understand the 3% rule (Process Engineering Associates, canonical URL)</a></li><li><a href="https://knowledge.bsigroup.com/products/sizing-selection-and-installation-of-pressure-relieving-devices-part-ii-installation-1" target="_blank" rel="noopener">BSI Knowledge: API Std 520 Part II:2020</a></li><li><a href="https://standards.globalspec.com/std/14338721/api-std-520-p2" target="_blank" rel="noopener">GlobalSpec: API STD 520 P2</a></li><li><a href="https://manuscript.isc.ac/Inventory/10/1979578.htm" target="_blank" rel="noopener">ISC manuscript record: Esper et al. 1995</a></li><li><a href="https://issuu.com/palladianpublications/docs/wf9qpidvsn/s/13373348" target="_blank" rel="noopener">World Fertilizer, Sept 2021 (Issuu)</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">21</span> sources read · <span class="num">10</span> cited · <span class="num">68</span> claims fact-checked (<span class="num">23</span> corrected) · <span class="num">4</span> equations · <span class="num">3</span> figures · <span class="num">6</span> terms defined · <span class="num">3,443</span> words · <span class="num">136,685</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L23.html"><span>← Lesson XXIII</span>Reversible Exothermic Reactors</a><span></span></nav>
+<footer class="site-foot"><a href="../index.html">Contents of all lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+<script src="../assets/app.js?v=6216f07e" defer></script>
+</body>
+</html>

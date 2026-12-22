@@ -449,5 +449,26 @@
    "seconds": 588
   },
   "teaser": "Why heat both speeds up and holds back a reversible exothermic reaction, how that sets the shape of a multi-bed…"
+ },
+ {
+  "number": 24,
+  "date": "2026-12-22",
+  "date_human": "22 Dec 2026",
+  "title": "Relief-Valve Chatter",
+  "subtitle": "Short of the Blowdown: Why a Relief Valve Hammers on a Line That Passes the 3 % Rule",
+  "dek": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line can miss, and how an engineer judges whether an installation will stay stable.",
+  "kicker": "PROCESS SAFETY · RELIEF SYSTEMS · LESSON 24",
+  "read_min": 15,
+  "tags": [
+   "Process safety",
+   "Fluid mechanics",
+   "Troubleshooting"
+  ],
+  "audio": {
+   "file": "audio/L24.mp3",
+   "bytes": 3458738,
+   "seconds": 576
+  },
+  "teaser": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line…"
  }
 ]

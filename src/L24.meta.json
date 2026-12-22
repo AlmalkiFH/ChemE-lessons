@@ -1,0 +1,26 @@
+{
+ "number": 24,
+ "topic": "Relief-Valve Chatter",
+ "date": "2026-12-22",
+ "tags": [
+  "Process safety",
+  "Fluid mechanics",
+  "Troubleshooting"
+ ],
+ "synopsis": "A spring-loaded relief valve stays open only while the pressure at its own inlet stays above the point where it recloses, so anything that robs that inlet of pressure in the first milliseconds can make it slam shut and pop again many times a second. This lesson builds that budget from first principles, shows what a friction check misses, and explains how to judge whether an installation will chatter.",
+ "fact_checked": true,
+ "sources_consulted": 21,
+ "fact_check": {
+  "checked": 68,
+  "corrected": 23,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 136685
+ },
+ "audio": {
+  "file": "audio/L24.mp3",
+  "bytes": 3458738,
+  "seconds": 576
+ }
+}
