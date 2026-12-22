@@ -7,20 +7,20 @@
   "Fluid mechanics",
   "Troubleshooting"
  ],
- "synopsis": "A spring-loaded relief valve stays open only while the pressure at its own inlet stays above the point where it recloses, so anything that robs that inlet of pressure in the first milliseconds can make it slam shut and pop again many times a second. This lesson builds that budget from first principles, shows what a friction check misses, and explains how to judge whether an installation will chatter.",
+ "synopsis": "A relief valve can pass every friction check on its inlet line and still hammer itself open and shut many times a second on its first real lift. This lesson shows what the valve actually feels in the first hundredths of a second after it opens, turns that into a simple pressure budget, and explains how to judge an installation and choose a fix.",
  "fact_checked": true,
- "sources_consulted": 21,
+ "sources_consulted": 26,
  "fact_check": {
-  "checked": 68,
-  "corrected": 23,
+  "checked": 189,
+  "corrected": 55,
   "removed": 0
  },
  "tokens": {
-  "fact_check": 136685
+  "fact_check": 282155
  },
  "audio": {
   "file": "audio/L24.mp3",
-  "bytes": 3458738,
-  "seconds": 576
+  "bytes": 3229058,
+  "seconds": 538
  }
 }

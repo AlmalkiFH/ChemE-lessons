@@ -458,7 +458,7 @@
   "subtitle": "Short of the Blowdown: Why a Relief Valve Hammers on a Line That Passes the 3 % Rule",
   "dek": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line can miss, and how an engineer judges whether an installation will stay stable.",
   "kicker": "PROCESS SAFETY · RELIEF SYSTEMS · LESSON 24",
-  "read_min": 15,
+  "read_min": 13,
   "tags": [
    "Process safety",
    "Fluid mechanics",
@@ -466,8 +466,8 @@
   ],
   "audio": {
    "file": "audio/L24.mp3",
-   "bytes": 3458738,
-   "seconds": 576
+   "bytes": 3229058,
+   "seconds": 538
   },
   "teaser": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line…"
  }

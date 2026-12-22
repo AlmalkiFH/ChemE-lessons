@@ -197,7 +197,13 @@ def transform_body(body, num, ROOT):
 
     for k, fig in enumerate(s.find_all("figure")):
         img = fig.find("img")
-        if img is not None:
+        anim = None
+        if img is not None:  # an animated figure replaces the still, which stays for readers without scripts
+            anim = ROOT / "src/anim" / re.sub(r"\.\w+(\?.*)?$", ".html", Path(img["src"]).name)
+        if anim is not None and anim.exists():
+            still = str(img)
+            img.replace_with(BeautifulSoup(anim.read_text() + f"<noscript>{still}</noscript>", "html.parser"))
+        elif img is not None:
             rel = re.sub(r"\?.*$", "", img.get("src", "")).replace("../", "")
             name = Path(rel).name
             svgp = next((p for p in (ROOT / "src/figs" / re.sub(r"\.png$", ".svg", name),

@@ -1,0 +1,160 @@
+<!-- Lesson 24, Figure 2. Numbers from src/figsrc/L24_calc.py; wave model below. -->
+<div class="anim" id="l24-root">
+<style>
+.anim{--gas:light-dark(#DDD2B8,#443A2D);--push:light-dark(#0B5E6B,#6FB6C1);border:.5px solid var(--faint);padding:12px 10px 14px;text-align:left;max-width:30rem;margin:0 auto;hyphens:manual;-webkit-hyphens:manual}
+.anim .sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anim button{font:inherit;font-size:17px;min-height:44px;color:var(--ink);background:none;border:1px solid var(--ink-2);border-radius:0;cursor:pointer;padding:4px 8px}
+.anim button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.anim button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.anim #l24-say{min-height:3.1em;margin:12px 4px 4px;font-size:20px;line-height:1.35}
+.anim svg{display:block;width:100%;height:auto}
+.anim svg text{font:15px "EB Garamond",Garamond,Georgia,serif;fill:var(--ink-2)}
+.anim #l24-scene text{font-size:16px}
+.anim svg .i{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.anim .bar{display:flex;gap:12px;align-items:center;margin-top:8px}
+.anim .bar button{min-width:96px}
+.anim #l24-clock{white-space:nowrap;font-size:20px;font-variant-numeric:tabular-nums lining-nums}
+.anim #l24-scene #l24-num{font-size:31px;font-weight:400;font-variant-numeric:tabular-nums lining-nums;fill:var(--ink)}
+.anim #l24-scene #l24-num.low{fill:var(--red)}
+.anim #l24-seek{appearance:none;-webkit-appearance:none;display:block;width:calc(88.33% + 24px);margin:0 0 0 calc(9.44% - 12px);height:44px;background:linear-gradient(var(--ink-2),var(--ink-2)) center/calc(100% - 24px) 1.5px no-repeat;cursor:pointer}
+.anim #l24-seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
+.anim #l24-seek::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
+.anim #l24-seek:focus-visible{outline:2px solid var(--red)}
+@media print{.anim .sw,.anim .bar,.anim input{display:none!important}}
+</style>
+<div class="sw"><button id="l24-bL" aria-pressed="true">After: 9 m line</button><button id="l24-bS" aria-pressed="false">Before: 1.2 m line</button></div>
+<p id="l24-say">The valve pops at 10.0 barg.</p>
+<svg id="l24-scene" viewBox="-24 -14 384 232" role="img" aria-label="A blocked outlet raises drum V-101 from 9.0 to 10.0 barg, and relief valve PSV-101, drawn in cutaway at the end of its inlet line, pops. On the 9 m line the valve shuts at 12 milliseconds, before the reflected wave returns at 39. On the 1.2 m line the wave returns in 5 milliseconds and the valve stays open.">
+<g id="l24-drum"><path d="M-22 184H24M100 184H150" stroke="var(--ink)" stroke-width="8"/><path d="M-22 184H24M100 184H150" stroke="var(--gas)" stroke-width="5.5"/>
+<g id="l24-io" fill="var(--ink)"></g><path d="M22 154Q22 136 62 136T102 154V200Q102 214 62 214T22 200Z" id="l24-body" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="-22" y="173">gas in</text>
+<path id="l24-cv" d="M126 176V192L144 176V192Z" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M135 184V171M129 171H141" class="i"/><text id="l24-ot" x="156" y="189"></text>
+<text x="62" y="172" text-anchor="middle" style="fill:var(--ink)">V-101</text><text id="l24-dp" x="62" y="191" text-anchor="middle"></text></g>
+<path id="l24-tap" class="i" style="stroke-width:1.5"/>
+<path id="l24-wall" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linejoin="round"/>
+<path id="l24-bore" fill="none" stroke="var(--gas)" stroke-width="12" stroke-linejoin="round"/>
+<g id="l24-cells" fill="none" stroke-width="12"></g><g id="l24-dots" fill="var(--ink)"></g>
+<g id="l24-mark"><path d="M-6 -5L5 0L-6 5Z" id="l24-tri"/></g><text id="l24-mt" text-anchor="middle"></text>
+<g id="l24-valve"><path d="M-7.5 8V2L-20 -4V-28L-10 -34V-62H10V-34L20 -28V-22H36M7.5 8V2L20 -4V-8H36" fill="none" class="i"/>
+<path id="l24-jet" d="M-17 -3V-26H17V-20H36V-10H17V-3Z" fill="var(--gas)"/>
+<path class="i" d="M-7.5 8V0H-5.5M7.5 8V0H5.5"/>
+<path id="l24-spring" class="i"/><path id="l24-disc" d="M-10 -4H10V0H-10Z" fill="var(--ink)"/>
+<path id="l24-hit" d="M-26 4L-35 9M-27 -6H-37M-26 -16L-35 -21" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>
+<path id="l24-fl" d="M42 -15H58M53 -19L58 -15L53 -11" class="i"/></g>
+<g id="l24-dial"><circle r="31" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle r="27.5" fill="none" stroke="var(--ink)" stroke-width=".6"/><path id="l24-red" fill="none" stroke="var(--red)" stroke-width="4"/><g id="l24-tks" stroke="var(--ink)"></g>
+<path id="l24-ndl" d="M-1.6 7L-.5 -22H.5L1.6 7Z" fill="var(--ink)"/><circle r="3" fill="var(--ink)"/><text y="-35" text-anchor="middle">10</text></g>
+<g id="l24-rd"><text id="l24-num" x="55" y="42" text-anchor="end"></text><text x="59" y="42">barg</text><text x="1" y="60">at the valve</text></g>
+<text id="l24-vt"></text><text id="l24-ft"></text><text id="l24-lt"></text>
+</svg>
+<svg id="l24-trace" viewBox="0 0 360 142" role="img" aria-label="Pressure at the valve inlet against time, with the set pressure at 10.0 barg and the reseat pressure at 9.30 barg">
+<text x="4" y="13" style="fill:var(--ink)">Pressure at the valve inlet, barg</text>
+<rect x="34" y="99.5" width="322" height="20.5" fill="var(--red)" opacity=".13"/>
+<path d="M34 20V120H356" class="i" style="stroke-width:1"/>
+<path d="M34 61H356" stroke="var(--faint)"/><path d="M34 99.5H356" stroke="var(--red)" stroke-dasharray="6 4"/>
+<text x="30" y="66" text-anchor="end">10.0</text><text x="30" y="104" text-anchor="end">9.3</text>
+<text x="270" y="115" text-anchor="middle" style="fill:var(--red)">below reseat</text>
+<path d="M89 125L93 115M95 125L99 115" class="i" style="stroke-width:1"/><g id="l24-tk"></g><path id="l24-ln" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle id="l24-pt" r="4" fill="var(--red)"/>
+</svg>
+<label for="l24-seek" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Time in milliseconds</label><input type="range" id="l24-seek" min="0" max="1000" step="1" value="0">
+<div class="bar"><button id="l24-play">Pause</button><span id="l24-clock">Before lift</span><span style="margin-left:auto;font-size:16px;color:var(--ink-2);text-align:right">drag to move<br>through time</span></div>
+<script>
+{
+// 1-D wave model of the inlet line (method of characteristics), numbers from Lesson 24
+function simulate(cfg,T){
+  const c=461,rho=7.3,Z=rho*c/1e5,P0=10,SET=10,RES=9.3,dx=.05,dt=dx/c*1e3,tOpen=15;
+  const N=Math.round(cfg.L/dx),r=cfg.fr/(cfg.V*cfg.V*N);
+  let p=new Float64Array(N+1).fill(P0),v=new Float64Array(N+1),x=0,open=true,out=[];
+  for(let k=0;k*dt<=T;k++){
+    out.push({t:k*dt,p:Float32Array.from(p),v:Float32Array.from(v),x,open});
+    x=Math.min(1,Math.max(0,x+(open?1:-1)*dt/tOpen));
+    const q=new Float64Array(N+1),w=new Float64Array(N+1);
+    for(let i=0;i<=N;i++){
+      const a=i>0?p[i-1]+Z*v[i-1]-r*v[i-1]*Math.abs(v[i-1]):0,b=i<N?p[i+1]-Z*v[i+1]+r*v[i+1]*Math.abs(v[i+1]):0;
+      if(i===0){q[0]=P0;w[0]=(P0-b)/Z}
+      else if(i===N){w[N]=cfg.V*x;q[N]=a-Z*w[N]}
+      else{q[i]=(a+b)/2;w[i]=(a-b)/2/Z}
+    }
+    p=q;v=w;
+    if(open&&p[N]<RES)open=false;else if(!open&&p[N]>=SET-1e-3)open=true;
+  }
+  return out;
+}
+
+const $=i=>document.getElementById('l24-'+i),NS='http://www.w3.org/2000/svg';
+const cases={
+ L:{L:9,V:26.6,fr:.07,T:125,slow:42,path:'M62 138V92H294V70',vx:294,vy:70,dx:0,tap:'M287 78H232V71',dial:[232,40],rd:[98,0],
+  say:[[-8,'Normal running: gas in, gas out, steady at 9.0 barg. The relief valve is shut.'],[-6.5,'The outlet is blocked. Gas keeps coming in, so the pressure climbs.'],[-4.85,'9.30 barg and still shut: the spring holds until the set pressure, 10.0.'],[-1,'10.0 barg, the set pressure. The gas now beats the spring.'],[0,'The valve pops. The gas beside it starts to flow first.'],[4,'The pressure falls, and the drop travels to the drum at the speed of sound.'],[11.7,'9.30 barg is the reseat pressure. The spring starts to shut the valve.'],[19.5,'The pressure drop reaches the drum and reflects back as a pressure rise.'],[23.4,'The valve is shut. The reflected wave is still on its way.'],[39.1,'The reflected wave arrives and lifts the pressure. The valve pops again.'],[60.7,'Below reseat again, so it shuts again. This repeating cycle is chatter.']]},
+ S:{L:1.2,V:45.8,fr:.06,T:60,slow:16,path:'M122 138V98',vx:122,vy:98,dx:60,tap:'M130 114H222V77',dial:[222,46],rd:[273,6],
+  say:[[-8,'Normal running: gas in, gas out, steady at 9.0 barg. The relief valve is shut.'],[-6.5,'The outlet is blocked. Gas keeps coming in, so the pressure climbs.'],[-4.85,'9.30 barg and still shut: the spring holds until the set pressure, 10.0.'],[-1,'10.0 barg, the set pressure. The gas now beats the spring.'],[0,'The valve pops. The gas beside it starts to flow first.'],[2.6,'The pressure drop has already reached the drum and reflects back.'],[5.2,'The wave returns while the valve is opening. The fall stops at 9.46 barg.'],[15,'Fully open. The pressure ripples but stays above 9.30 barg.'],[34,'The valve stays open and does its job.']]}};
+const PRE=8,X=(c,t)=>t<0?34+(t+PRE)/PRE*60:94+t/c.T*258,Xi=(c,x)=>x<94?(x-34)/60*PRE-PRE:(x-94)/258*c.T;
+// illustrative build-up before the lift: steady at 9.0 barg, then a steady climb to the set pressure
+const build=t=>t<-6.5?9:t<-1?9+(t+6.5)/5.5:10;
+const Y=p=>61-(p-10)*55;
+// reserve the tallest caption's height so the drawing never moves
+const fit=()=>{const e=$('say'),o=e.textContent;e.style.minHeight=0;let h=0;for(const [,w] of c.say){e.textContent=w;h=Math.max(h,e.offsetHeight)}e.style.minHeight=h+'px';e.textContent=o};
+let seen=false,raf=0,c,key,t=0,on=true,hold=0,last=0,segs=[],dots=[],pos=[];
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+function load(k){
+ key=k;c=cases[k];c.f??=simulate(c,c.T);t=-PRE;hold=1.2;
+ $('wall').setAttribute('d',c.path);$('bore').setAttribute('d',c.path);
+ const len=$('bore').getTotalLength();c.len=len;$('cells').textContent='';$('dots').textContent='';segs=[];dots=[];
+ const n=k==='L'?75:12,P=s=>$('bore').getPointAtLength(s);
+ for(let i=0;i<n;i++){const a=P(i/n*len),m=P((i+.5)/n*len),b=P((i+1)/n*len);segs.push(el('path',{d:`M${a.x} ${a.y}L${m.x} ${m.y}L${b.x} ${b.y}`},$('cells')))}
+ // gas parcels: integrate the simulated velocity once, so a paused or replayed frame is always the same
+ const m=k==='L'?46:7,N=c.f[0].v.length-1,s=Array.from({length:m},(_,i)=>(i+.5)/m*c.L);
+ c.pos??=c.f.map((f,j)=>{const d=j?f.t-c.f[j-1].t:0;for(let i=0;i<m;i++){s[i]+=f.v[Math.min(N,Math.max(0,Math.round(s[i]/c.L*N)))]*d/1e3;s[i]=((s[i]%c.L)+c.L)%c.L}return Float32Array.from(s)});
+ for(let i=0;i<m;i++)dots.push(el('circle',{r:1.7},$('dots')));
+ $('valve').setAttribute('transform',`translate(${c.vx} ${c.vy})`);
+ const put=(i,x,y,a,s)=>{const e=$(i);e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor',a);e.textContent=s};
+ put('vt',c.vx,c.vy-68,'middle','PSV-101');
+ if(k==='L'){put('ft',358,42,'end','to flare');put('lt',240,156,'middle','9 m of 4-inch pipe')}
+ else{put('ft',152,102,'start','to flare');put('lt',174,152,'start','1.2 m of 3-inch pipe')}
+ $('drum').setAttribute('transform',`translate(${c.dx} 0)`);$('tap').setAttribute('d',c.tap);$('dial').setAttribute('transform',`translate(${c.dial})`);$('rd').setAttribute('transform',`translate(${c.rd})`);fit();
+ $('tk').textContent='';for(const [v,l] of k==='L'?[[-PRE,'build-up'],[0,'0'],[39,'39 ms, wave returns'],[100,'100 ms']]:[[-PRE,'build-up'],[5.2,'5 ms, wave returns'],[50,'50 ms']]){const x=X(c,v);if(v>0)el('path',{d:`M${x} 120v4`,stroke:'var(--ink)'},$('tk'));el('text',{x:v===0?x+3:x-(v>0?2:0),y:138,'text-anchor':v>9?'middle':'start'},$('tk')).textContent=l}
+ $('bL').setAttribute('aria-pressed',k==='L');$('bS').setAttribute('aria-pressed',k==='S');draw()}
+function draw(){
+ const dt=c.f[1].t,j=Math.max(0,Math.min(c.f.length-1,Math.round(t/dt))),f=c.f[j],N=f.p.length-1;
+ segs.forEach((e,i)=>{const d=f.p[Math.round((i+.5)/segs.length*N)]-10;e.setAttribute('stroke',d<0?'var(--red)':'var(--push)');e.setAttribute('opacity',Math.min(.85,Math.abs(d)*1.15).toFixed(2))});
+ dots.forEach((e,i)=>{const q=$('bore').getPointAtLength(c.pos[j][i]/c.L*c.len),o=(i%3-1)*2.8,h=q.y===92&&key==='L'&&q.x>63&&q.x<293;e.setAttribute('cx',q.x+(h?0:o));e.setAttribute('cy',q.y+(h?o:0))});
+ const y=-9*f.x;$('disc').setAttribute('transform',`translate(0 ${y})`);
+ let z=`M0 -60V-57`;const a=-57,b=-7+y;for(let i=0;i<7;i++)z+=`L${i%2?-6:6} ${a+(b-a)*(i+.5)/7}`;$('spring').setAttribute('d',z+`L0 ${b}V${y-4}`);
+ $('jet').setAttribute('opacity',f.x);$('fl').setAttribute('opacity',f.x);
+ let hit=0;for(let i=Math.max(1,j-Math.round(5/dt));i<=j;i++)if(c.f[i].x===0&&c.f[i-1].x>0)hit=1;$('hit').setAttribute('opacity',hit);
+ // the pressure drop on its way to the drum, then its reflection on the way back (first round trip only)
+ const R=2*c.L/461*1e3,go=t<R&&t>0;$('mark').setAttribute('opacity',go?1:0);$('mt').setAttribute('opacity',go?1:0);
+ if(go){const out=t<R/2,s=(out?1-t/(R/2):t/(R/2)-1)*c.len,at=z=>$('bore').getPointAtLength(Math.max(0,Math.min(c.len,z))),q=at(s),w=at(s+(out?-2:2)),r=at(s+(out?2:-2)),g=Math.atan2(w.y-r.y,w.x-r.x)*180/Math.PI,col=out?'var(--red)':'var(--push)';
+  let x,y,tx,ty,an='middle';
+  if(key==='S'){x=q.x-22;y=Math.max(q.y,104);tx=q.x-32;ty=y+5;an='end'}
+  else if(q.x<64){x=79;y=Math.max(q.y,107);tx=90;ty=y+5;an='start'}
+  else if(q.x>292){x=310;y=q.y;tx=310;ty=124}
+  else{x=q.x;y=107;tx=Math.min(310,Math.max(136,q.x));ty=125}
+  $('mark').setAttribute('transform',`translate(${x} ${y}) rotate(${g})`);$('tri').setAttribute('fill',col);
+  $('mt').style.fill=col;$('mt').textContent=out?'pressure drop':'reflected wave';$('mt').setAttribute('x',tx);$('mt').setAttribute('y',ty);$('mt').setAttribute('text-anchor',an)}
+ const pre=t<0,dr=pre?build(t):10,pv=pre?dr:f.p[N],shut=t>=-6.5;
+ $('num').textContent=pv.toFixed(2);$('num').setAttribute('class',!pre&&pv<9.305?'low':'');$('ndl').setAttribute('transform',`rotate(${(pv-10)*120})`);
+ $('dp').textContent=dr.toFixed(2)+' barg';
+ const tone=`color-mix(in srgb,var(--gas),var(--ink) ${((dr-9)*16).toFixed(1)}%)`;$('body').style.fill=tone;$('bore').style.stroke=tone;
+ $('cv').setAttribute('fill',shut?'var(--ink)':'var(--paper)');$('ot').textContent=shut?'outlet blocked':'gas out';$('ot').style.fill=shut?'var(--red)':'';
+ io.forEach((e,i)=>{const q=(((pre?t*.9:0)+i%3/3)%1+1)%1,o=i>2;e.setAttribute('cx',(o?103:-21)+q*44);e.setAttribute('cy',184);e.setAttribute('opacity',o&&shut?0:1)});
+ let d=`M34 ${Y(9)}`;for(const k of [-6.5,-1,0])d+=`L${X(c,Math.min(k,t))} ${Y(build(Math.min(k,t)))}`;if(!pre)for(let i=0;i<=j;i+=2)d+='L'+X(c,c.f[i].t).toFixed(1)+' '+Y(c.f[i].p[N]).toFixed(1);$('ln').setAttribute('d',d);
+ $('pt').setAttribute('cx',X(c,pre?t:f.t));$('pt').setAttribute('cy',Y(pv));
+ $('clock').textContent=pre?'Before lift':t.toFixed(1)+' ms';$('seek').value=(X(c,t)-34)/318*1000;$('seek').setAttribute('aria-valuetext',$('clock').textContent+', '+pv.toFixed(2)+' barg');
+ let s=c.say[0][1];for(const [a,b] of c.say)if(t>=a)s=b;if($('say').textContent!==s)$('say').textContent=s}
+function tick(n){if(!seen){raf=0;return}const d=Math.min(.05,(n-last)/1e3);last=n;
+ // build-up in seconds, then 2.5 ms of real time per second, with a short stop at each new step so the reading can be read
+ if(on){if(hold>0)hold-=d;else if(t>=c.T){t=-PRE;hold=1.2}else{const a=t;t=Math.min(c.T,t+d*(t<0?1:t<c.slow?2.5:8));const k=c.say.find(q=>q[0]>a&&q[0]<=t);if(k){t=k[0];hold=t<0?1.3:1.8}else if(t>=c.T)hold=3}draw()}
+ raf=requestAnimationFrame(tick)}
+const setOn=v=>{on=v;$('play').textContent=v?'Pause':'Play'};
+$('play').onclick=()=>setOn(!on);$('seek').oninput=e=>{setOn(false);hold=0;t=Xi(c,34+e.target.value/1000*318);draw()};$('bL').onclick=()=>{load('L');setOn(true)};$('bS').onclick=()=>{load('S');setOn(true)};
+// gauge face: 9.0 to 11.0 barg over 240 degrees, set pressure at the top, red below reseat
+for(let i=-10;i<=10;i++){const a=i*12*Math.PI/180,l=i%5?4:7.5;el('path',{d:`M${27*Math.sin(a)} ${-27*Math.cos(a)}L${(27-l)*Math.sin(a)} ${-(27-l)*Math.cos(a)}`,'stroke-width':i%5?.8:1.6},$('tks'))}
+{const g=v=>{const a=(v-10)*120*Math.PI/180;return `${(25*Math.sin(a)).toFixed(2)} ${(-25*Math.cos(a)).toFixed(2)}`};$('red').setAttribute('d',`M${g(9)}A25 25 0 0 1 ${g(9.3)}`)}
+const io=Array.from({length:6},()=>el('circle',{r:1.5},$('io')));
+load('L');addEventListener('resize',fit);document.fonts?.ready.then(fit);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){setOn(false);t=11.7;draw()}
+$('root').animAt=(k,v)=>{load(k);setOn(false);t=v;draw()};
+// run only while the figure is on screen, so the reader meets it at the start
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(n=>{last=n;tick(n)})},{threshold:.35}).observe($('root'));
+}
+</script>
+</div>

@@ -15,6 +15,7 @@ This file covers file layout, formats and build mechanics. What to write (topic 
 | `src/LNN.md` | Alternative source: Markdown with `::: eq NAME`, `::: result`, `::: note`, `::: challenge`, `::: sketch` blocks. |
 | `src/eqs/LNN.tex` | The lesson's equations in LaTeX, typeset with KaTeX at build time. One block per equation box, in page order: a line `%% EQUATION NAME (n)` followed by the TeX. Top-level `\qquad` splits a block onto separate lines on phones. |
 | `src/figs/LNN-attK.png` | Figures. `K` is the zero-based index used by `cid:attK` in the email. |
+| `src/anim/LNN-attK.html` | An animated figure that replaces the still `LNN-attK` on the site (optional). |
 | `tools/build.py` | Builds `index.html`, `lessons/LNN.html`, `lessons.json` and copies figures to `assets/figs/`. |
 | `assets/` | Stylesheet, script, icons. |
 
@@ -65,7 +66,7 @@ In-text citations like [3] are linked to the reference automatically.
 
 Write `src/side/LNN.json`: `{"nom": [[TeX symbol, meaning, unit], ...], "gloss": [[term, definition], ...]}`.
 - `nom`: every symbol used in the equations (KaTeX-compatible TeX; group related symbols as `"U,\\ U_c"`). The build places each symbol in a "where …" list inside the first equation box that uses it.
-- `gloss`: 4–6 less familiar concepts or terms (abbreviations, named methods, jargon), each defined in one plain sentence. The term must appear verbatim in the lesson text; the build places the note beside the paragraph where it first appears (margin on wide screens, inline note on phones) and warns if a term is not found.
+- `gloss`: 4–6 less familiar concepts or terms (abbreviations, named methods, jargon), each defined in one plain sentence. The term must appear verbatim in the lesson text; the build places the note beside the paragraph where it first appears (margin on wide screens; on phones, just after that paragraph) and warns if a term is not found.
 
 ## Sources consulted
 
@@ -80,6 +81,22 @@ Lessons that went through the independent fact-check get `"fact_checked": true` 
 The email copies of charts are small 14-colour PNGs; never let those be the only version. For every chart or drawing, also save a full-quality **SVG** from the same plotting script as `src/figs/LNN-attK.svg` (same K as the email attachment). Use `tools/figstyle.py` (`import figstyle; figstyle.apply()` then `figstyle.save(fig, path)`) so text stays real text and colours match the site. The build serves the SVG on the site automatically and keeps the PNG for the email.
 
 Do not show the author's name anywhere on the site.
+
+## Animated figures (only when the lesson calls for one)
+
+When a lesson gets one, and what it may show, is in the daily lesson task. Lesson 24's Figure 2 (`src/anim/L24-att1.html`) is the worked example: copy its structure.
+
+- File: `src/anim/LNN-attK.html`, where `attK` is the figure's index in the source. The build puts it in place of the still image, inside the same figure and caption. Keep the still too: `src/figs/LNN-attK.png`, a screenshot of the key moment, is shown to readers without scripts and used in the email copy. Do not keep an SVG with the same name.
+- One self-contained fragment: `<div class="anim" id="lNN-root">` holding its own `<style>`, controls, SVG and `<script>`. No libraries, no network calls. Every id starts with `lNN-`; every style rule starts with `.anim`.
+- Colours and type come from the site: `var(--ink)`, `var(--ink-2)`, `var(--paper)`, `var(--faint)`, `var(--red)`, EB Garamond, and `light-dark()` for any extra tone, so both themes work.
+- The script calculates the motion from the lesson's own numbers and draws any moment from its time value alone, so pausing and dragging always show the same picture.
+- Controls: Play/Pause, a slider to move through time and, when there are two cases, two buttons. It runs only while on screen, starts paused for readers who ask for reduced motion, and hides its controls in print.
+- The caption area keeps a fixed height, so the drawing never jumps between steps.
+- Before publishing, look at it at 360 and 390 px wide, in both themes, at every step, and check that nothing overlaps.
+
+## Basis of the Numbers
+
+A lesson with a calculation may end with an unnumbered `<h2>Basis of the Numbers</h2>` section, after the last numbered section and before References. It needs no other markup.
 
 ## Process flow diagrams (required when a lesson has one)
 

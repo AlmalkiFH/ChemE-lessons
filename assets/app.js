@@ -357,7 +357,22 @@
       while (a && a.tagName === 'ASIDE' && (a.classList.contains('gloss') || a.classList.contains('brush'))) a = a.nextElementSibling;
       return a;
     }
+    // On one-column screens a glossary note goes after the paragraph that uses the term, so it explains a word
+    // the reader has just met; on wide screens it hangs beside the paragraph, so it goes back in front.
+    var gl = tbNotes.filter(function (n) { return !n.classList.contains('eqnote'); }).map(function (n) { return { n: n, a: target(n) }; });
+    var isAfter = false;
+    function order(after) {
+      if (after === isAfter) return; isAfter = after;
+      gl.forEach(function (o) {
+        if (!o.a) return;
+        if (!after) { o.a.before(o.n); return; }
+        var ref = o.a, nx;
+        while ((nx = ref.nextElementSibling) && gl.some(function (g) { return g.n === nx && g.a === o.a; })) ref = nx;
+        ref.after(o.n);
+      });
+    }
     function lay() {
+      order(!wide.matches);
       if (!wide.matches) {
         prose.classList.remove('notes-js');
         tbNotes.concat(leftNotes).forEach(function (n) { n.classList.remove('placed'); n.style.top = ''; });

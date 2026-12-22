@@ -66,7 +66,7 @@ for k,(D,L,K) in cases.items():
 json.dump({"W":W,"g":g,"Z":Z,"rho":rho,"mu":mu,"phi":phi,"res":res},open("results.json","w"),indent=1)
 
 # ---------------- engineering analysis (force balance screening) ----------------
-import sys; sys.path.insert(0,'/home/claude/cheme-lessons/tools')
+import sys; sys.path.insert(0,'/home/claude/site/tools')
 import figstyle as fs, matplotlib.pyplot as plt, numpy as np
 t_open=0.015; Lcrit=c*t_open/2
 Pset=Pset_g*1e5; bd_bar=0.07*Pset
@@ -91,31 +91,30 @@ print(f"Lcrit={Lcrit:.2f} m (t_open {t_open*1000:.0f} ms); W_H={W_H*3600:.0f} kg
 for r in rows: print({k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()})
 json.dump(dict(W=W,W_H=W_H,g=g,Z=Z,rho=rho,mu=mu,phi=phi,c=c,Lcrit=Lcrit,rows=rows),open("results.json","w"),indent=1)
 
-def out(f,n):
-    f.savefig(f'L24-att{n}.png',dpi=150,bbox_inches='tight'); fs.save(f,f'L24-att{n}.svg')
-# Figure 2: pressure budget at the valve inlet
-f,ax=fs.fig(7.2,4.3)
-labels=["Original\n3-in, 1.2 m","Revamp\n4-in, 9 m","3-in, 9 m","Fix 1\n6-in, 9 m","Fix 2\n4-in, 9 m,\nH valve"]
-fr=[r['fric_pct'] for r in rows]; wv=[r['wave_pct'] for r in rows]
-x=np.arange(len(rows))
-ax.bar(x,fr,0.55,color=fs.PETROL,label="Friction loss (Darcy-Weisbach)")
-ax.bar(x,wv,0.55,bottom=fr,color=fs.AMBER,label="Opening pressure wave (reduced in proportion on lines shorter than critical)")
-ax.axhline(7,color=fs.RED,lw=1.8,ls='--',label="Blowdown, 7 % of set: the valve recloses below this")
-ax.axhline(3,color=fs.GREY,lw=1.4,ls=':',label="3 % rule (friction only)")
-for i,r in enumerate(rows): ax.text(i,fr[i]+wv[i]+(-1.3 if 5<fr[i]+wv[i]<7 else 0.35),f"{fr[i]+wv[i]:.1f} %",ha='center',fontsize=10)
-ax.set_xticks(x); ax.set_xticklabels(labels,fontsize=9.5); ax.set_ylabel("Pressure lost at valve inlet, % of set")
-ax.set_ylim(0,28); ax.legend(loc='upper left',fontsize=9.5)
-out(f,2)
-# Figure 3: critical line length vs opening time
-f,ax=fs.fig(7.2,3.9)
-t=np.linspace(5,50,100)
-ax.plot(t,c*t/1000/2,color=fs.PETROL,label="Critical length, methane at 12 bar, 50 °C")
-ax.axhline(9,color=fs.RED,lw=1.6,ls='-.'); ax.text(26,9.3,"revamp line, 9 m",ha='left',color=fs.RED,fontsize=10.5)
-ax.axhline(1.2,color=fs.GREY,lw=1.4,ls=':'); ax.text(49,0.5,"original line, 1.2 m",ha='right',color=fs.GREY,fontsize=10.5)
-ax.axvspan(7,24,color=fs.AMBER,alpha=0.15); ax.text(15.5,10.6,"opening times\nmeasured at\n250 psig",ha='center',fontsize=9.5,color=fs.MUTED)
-ax.set_xlabel("Valve opening time, ms"); ax.set_ylabel("Critical inlet line length, m")
-ax.set_ylim(0,14); ax.set_xlim(5,50); ax.legend(loc='upper left',fontsize=9.5)
-out(f,1)
+
+# ---------- rewrite, 22 Dec 2026: everything in bar out of the 0.70 bar blowdown; both fixes together ----------
+def budget(D,L,K,Wf,t=t_open):
+    r=loss(D,L,K,Wf); full=rho*c*r['v']/1e5; share=min(1.0,L/(c*t/2)); w=full*share; fr=r['dp']/1e5
+    return dict(v=r['v'],fric=fr,full=full,share=share,wave=w,total=fr+w,margin=0.70-fr-w)
+B=[("Before","3-in, 1.2 m",D3,1.2,0.5,W),("After","4-in, 9 m",D4,9.0,K9,W),("","3-in, 9 m",D3,9.0,K9,W),
+   ("A","6-in line",D6,9.0,K9,W),("B","H valve, 4-in",D4,9.0,K9,W_H),("C","H valve, 6-in",D6,9.0,K9,W_H),("H-short","H valve, 3-in 1.2 m",D3,1.2,0.5,W_H)]
+print("---- budget in bar")
+for n,l,*a in B: print(n,l,{k:round(v,3) for k,v in budget(*a).items()})
+print("round trip ms: 9 m",18/c*1e3,"1.2 m",2.4/c*1e3)
+for t in (0.007,0.010,0.013,0.0135,0.015,0.030): print("t",t,"Lcrit",round(c*t/2,2),"before",round(budget(D3,1.2,0.5,W,t)['margin'],3),"H-short",round(budget(D3,1.2,0.5,W_H,t)['margin'],3))
+rows3=[("Before",B[0]),("After",B[1]),("A: 6-inch\nline",B[3]),("B: smaller\nvalve",B[4]),("C: both",B[5])]
+f,ax=fs.fig(5.9,4.7)
+vals=[budget(*b[2:]) for _,b in rows3]; x=np.arange(5)
+fr=[v['fric'] for v in vals]; wv=[v['wave'] for v in vals]
+ax.bar(x,wv,0.74,bottom=fr,color=fs.AMBER); ax.bar(x,fr,0.74,color=fs.PETROL)
+ax.axhline(0.70,color=fs.RED,lw=1.8,ls='--')
+ax.text(4.42,0.725,"blowdown, 0.70 bar",ha='right',color=fs.RED,fontsize=13)
+for i,v in enumerate(vals): ax.text(i,v['total']+(0.015 if i!=0 else -0.055),f"{v['total']:.2f}",ha='center',fontsize=13.5,color=fs.INK)
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color=fs.AMBER,label="wave"),Patch(color=fs.PETROL,label="friction")],loc='upper right',fontsize=13,ncol=2,bbox_to_anchor=(1.0,1.02),handlelength=1,columnspacing=1.2)
+ax.set_xticks(x); ax.set_xticklabels([l for l,_ in rows3],fontsize=12.5); ax.tick_params(axis='y',labelsize=12.5)
+ax.set_ylabel("Pressure lost at the valve inlet, bar",fontsize=13); ax.set_ylim(0,1.1); ax.grid(axis='x',visible=False)
+f.savefig('L24-att2.png',dpi=150,bbox_inches='tight'); fs.save(f,'L24-att2.svg')
 
 # challenge check (not published)
 rhoN,cN=7.5057,349.52
