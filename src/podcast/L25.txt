@@ -1,0 +1,49 @@
+HOST[1.08]: Here's a strange one. || Triple the price of electricity, and the best size for a long water pipeline... moves by just one step. Why so stubborn?
+ENGINEER: Because friction is so steep that a tiny change in size soaks up a huge change in price. That's the whole story today, and it explains every velocity rule you've ever used.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty-five: economic pipe diameter. || Let's start simple. Why is choosing a pipe size even a decision?
+ENGINEER: Because it's a trade. A wide pipe costs more steel, welding and supports. A narrow pipe is cheap to build, but the liquid moves faster, and pushing it fast costs energy every hour the plant runs.
+HOST[1.08]: Where does that energy actually go?
+ENGINEER: Into friction. The liquid rubs on the wall and on itself, and the pump has to make up the pressure that's lost. || Think of sucking water through a thin coffee stirrer. Hard work! Through an ordinary straw a few times wider, it's almost effortless. Far more than a few times easier. The pump feels what your cheeks feel.
+HOST[1.1]: Okay. So give me the words we need.
+ENGINEER: Four of them. Velocity: the average speed of the liquid. Pressure drop: the pressure lost to friction. Installed cost: what the pipe costs, built and tested. And yearly cost: a share of that installed cost for each year, plus that year's power bill. || The size with the lowest yearly cost is the economic pipe diameter.
+HOST[1.08]: Now the puzzle.
+ENGINEER: Picture a new line, L-two-oh-one. Four hundred cubic metres an hour of water, two kilometres, pump to tank, all year round. The project engineer runs the costs and picks ten-inch. The water runs at two point one eight metres per second, and the pump needs about forty-three kilowatts against friction.
+HOST[1.06]: And then someone objects.
+ENGINEER: A reviewer says: nobody knows what power will cost in twenty years. Triple the electricity price and run it again. With friction that sensitive to diameter, surely the answer jumps to a much bigger pipe. || The rerun moves it by one size, to twelve-inch. And the ten-inch now costs only four percent more per year than the new best.
+HOST[1.1]: So why so little? Walk me through it.
+ENGINEER: Take one step up, ten-inch to twelve-inch, same flow. The inside diameter grows twenty percent. The flow area grows forty-three percent, so the water slows by thirty percent, to one point five two metres per second.
+HOST[1.08]: And friction?
+ENGINEER: Friction drops much faster than the speed! It goes with the square of velocity, and it's also smaller in a wider pipe. Over two kilometres the loss falls from two point seven five to one point one one bar. Sixty percent gone. Pump power falls from forty-three to about seventeen kilowatts.
+HOST[1.06]: And the pipe itself?
+ENGINEER: In this illustrative case, twenty-four percent more per metre. || So a twenty percent step in size costs a quarter more pipe and wipes out sixty percent of the friction. The pipe cost climbs slowly. The power cost collapses, then flattens. The lowest total sits where one more step adds as much pipe as it saves in power.
+HOST[1.1]: Let's get a feel for the money on the ten-inch line.
+ENGINEER: About three and a half million riyals installed. Charge fifteen percent a year for capital and upkeep: about five hundred and twenty thousand. || A kilowatt, running eight thousand hours at twenty-three halalas, plus its share of the pump and motor, costs about two thousand four hundred and forty riyals a year. So power is about a hundred and five thousand.
+HOST[1.08]: Wait. Power is the small one?
+ENGINEER: That's the first surprise! || Pipe cost rises with diameter to about the one point two power; friction falls with about the fifth. At the optimum, the power bill is one point two over five of the pipe charge. About a quarter.
+HOST[1.1]: And that's why tripling the price barely matters?
+ENGINEER: Right. The best diameter moves with the ratio of power cost to pipe cost, to about the one-sixth power. Tripling the tariff makes a kilowatt-year two and a half times dearer, and two and a half to the one-sixth is about one point one six. Sixteen percent bigger. One standard size.
+HOST[1.06]: Say the whole idea in three sentences.
+ENGINEER: A bigger pipe costs more roughly in step with its diameter, but saves power with nearly the fifth power, so there's a lowest point. Because friction is so steep, that point moves only with about the sixth root of prices, and there the power bill is only about a quarter of the pipe charge. A small change in size absorbs a big change in the price of power.
+HOST[1.08]: And the full table?
+ENGINEER: Ten-inch is cheapest. One size down triples the pump power and costs seventeen percent more a year; one size up, ten percent more. || The curve is lopsided. On the small side, steep friction punishes you. On the big side, you just pay for steel you didn't need. So when two sizes are close, and the flow might grow, take the bigger one.
+HOST[1.1]: Any quick estimates people can carry around?
+ENGINEER: A few. The economic velocity hardly depends on flow: about two metres per second at forty cubic metres an hour, two point three at four hundred, two point seven at four thousand. || If a study shows the power bill way above the pipe charge, the pipe's too small. And lighter fluids run faster, which is why gas lines run several times faster than liquid lines.
+HOST[1.06]: So where do the velocity rules break?
+ENGINEER: Few hours of use, for one. A line that flows a thousand hours a year has an economic velocity of about three and a quarter metres per second, not two point three. Make the pipe three times dearer, like alloy, and it's about three point three at full-time use, and four point six at a thousand hours.
+HOST[1.1]: So run faster and save money?
+ENGINEER: Cheap isn't the same as acceptable! Faster flow means more erosion, and a bigger pressure surge when a valve slams shut. Surge grows in direct proportion to the velocity you stop. For this line, an instant stop from two point one eight metres per second gives about twenty-six bar. || Viscous liquids break the rule too. In laminar flow, friction is directly proportional to viscosity. Cool glycerol from forty to thirty-five degrees and its friction jumps forty-six percent. So size viscous lines for the coldest day.
+HOST[1.08]: And when pressure is free?
+ENGINEER: Gravity drains and pump suctions have no energy bill to minimise. You size them to the pressure you have.
+HOST[1.06]: On a real plant, what does a wrong size look like?
+ENGINEER: Too small: the pump runs back on its curve, at less flow and more head than it was chosen for, with the control valve wide open and still short of set point. Too big: a control valve nearly shut, burning off pressure. || Check first: the real velocity and friction from measured flow, where the pump sits on its curve, how much the valve is taking, and how many hours a year the line actually flows.
+HOST[1.1]: What's the classic mistake?
+ENGINEER: Thinking a bigger pipe saves energy on an existing line. A fixed-speed pump with the same impeller makes the same pressure. If the pipe loses less, the valve just throttles more. You need an impeller trim or a variable-speed drive to bank the saving. || And second: treating an existing pipe like a new one. A pipe in the ground is already paid for.
+HOST[1.08]: Give me a scenario.
+ENGINEER: Five years on, operations want five hundred and twenty cubic metres an hour through L-two-oh-one. In the ten-inch line, that's two point eight four metres per second, and friction rises from two point seven five to four point five seven bar. The extra pumping costs about ninety-one thousand riyals a year.
+HOST[1.06]: And the alternatives?
+ENGINEER: A parallel eight-inch loop saves about ninety-seven thousand a year but costs about two point seven million. Payback, about twenty-seven years. || So: keep the pipe, re-rate the pump. Then test it. Surge rises from twenty-six to about thirty-four bar on an instant stop, so review fast valves and surge protection. The new impeller's pressure at zero flow must stay inside the line's design pressure and flange rating. Confirm suction margin, motor, control valve and meter, and hold four hundred until it's all closed out.
+HOST[1.1]: Takeaways!
+ENGINEER: One. Friction falls with nearly the fifth power of diameter, pipe cost rises roughly with the first. One size up: a quarter more pipe, sixty percent less friction. || Two. The best diameter moves only with about the sixth root of prices. || Three. At the economic size, power is the smaller cost, about a quarter of the pipe charge. || Four. Velocity guides hold for turbulent, full-time lines, but hours, pipe material and viscosity can move the answer a long way. || Five. On an existing line, the pipe is paid for and the pump sets the energy.
+HOST[1.06]: And today's challenge?
+ENGINEER: A terminal plans a one-and-a-half-kilometre line for a thousand cubic metres an hour of a light petroleum product, storage to jetty, ship loading only, about twelve hundred hours a year. A colleague proposes sixteen-inch, from a two-metres-per-second guide for continuous service. || Would the economic size be larger or smaller, and roughly how much faster? Which limits other than cost would you check, and which might end up setting the size?
+HOST[1.06]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

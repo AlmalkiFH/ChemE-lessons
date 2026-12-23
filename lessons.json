@@ -494,5 +494,27 @@
   },
   "teaser": "Why a spring-loaded relief valve can slam open and shut many times a second, what a friction check on its inlet line…",
   "place": "relief"
+ },
+ {
+  "number": 25,
+  "date": "2026-12-23",
+  "date_human": "23 Dec 2026",
+  "title": "Economic Pipe Diameter",
+  "subtitle": "Steep Friction, Steady Answer: How Firmly the Cheapest Pipe Size Holds When Power Gets Dearer",
+  "dek": "How the cost of a pipe and the cost of pushing liquid through it balance as the diameter changes, why that balance hardly shifts when prices do, and when the familiar velocity rules stop being a safe guide.",
+  "kicker": "INDUSTRIAL ECONOMICS · PIPING · LESSON 25",
+  "read_min": 14,
+  "tags": [
+   "Economics",
+   "Fluid mechanics",
+   "Energy"
+  ],
+  "audio": {
+   "file": "audio/L25.mp3",
+   "bytes": 3710162,
+   "seconds": 618
+  },
+  "teaser": "How the cost of a pipe and the cost of pushing liquid through it balance as the diameter changes, why that balance…",
+  "place": "piping"
  }
 ]

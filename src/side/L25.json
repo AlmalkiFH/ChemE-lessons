@@ -1,0 +1,145 @@
+{
+ "nom": [
+  [
+   "\\Delta P",
+   "friction loss along the line",
+   "Pa (100,000 Pa is 1 bar)"
+  ],
+  [
+   "f",
+   "Darcy friction factor",
+   "-"
+  ],
+  [
+   "L",
+   "line length, including fittings as equivalent length",
+   "m"
+  ],
+  [
+   "D",
+   "inside diameter",
+   "m"
+  ],
+  [
+   "\\rho",
+   "liquid density",
+   "kg/m^3"
+  ],
+  [
+   "v",
+   "average velocity in the pipe",
+   "m/s"
+  ],
+  [
+   "C",
+   "total yearly cost",
+   "SAR/y"
+  ],
+  [
+   "a",
+   "yearly charge on capital, as a fraction of installed cost",
+   "1/y"
+  ],
+  [
+   "C_{\\text{pipe}}",
+   "installed cost of the line",
+   "SAR"
+  ],
+  [
+   "P",
+   "power drawn to overcome friction",
+   "kW"
+  ],
+  [
+   "c_{\\text{kW}}",
+   "yearly cost of one kilowatt: electricity plus the pump and motor charge",
+   "SAR/(kW·y)"
+  ],
+  [
+   "Q",
+   "volume flow",
+   "m^3/s"
+  ],
+  [
+   "\\eta",
+   "combined pump and motor efficiency",
+   "-"
+  ],
+  [
+   "n",
+   "exponent of installed pipe cost on diameter (about 1 to 1.5)",
+   "-"
+  ],
+  [
+   "m",
+   "exponent with which friction falls as diameter grows (about 5 in turbulent flow)",
+   "-"
+  ],
+  [
+   "D_{\\text{opt}}",
+   "economic inside diameter",
+   "m"
+  ],
+  [
+   "k",
+   "installed pipe cost per metre for a unit diameter",
+   "SAR/m"
+  ]
+ ],
+ "gloss": [
+  [
+   "friction factor",
+   "A dimensionless number, read from the Moody chart or the Colebrook equation, that sets how much pressure a pipe loses per diameter of length for each unit of kinetic energy in the flow."
+  ],
+  [
+   "Reynolds number",
+   "The ratio of inertia to viscous forces in a flow; in pipes, flow below about 2,300 is laminar and well above it is turbulent."
+  ],
+  [
+   "capital recovery factor",
+   "The fraction of a capital cost that, paid every year for a set life at a set interest rate, exactly repays it."
+  ],
+  [
+   "impeller trim",
+   "Machining a centrifugal pump's impeller to a smaller diameter so the pump makes less head and uses less power at the same speed."
+  ],
+  [
+   "variable-speed drive",
+   "An electronic drive that changes a motor's speed, so a pump makes only the head the system needs instead of throttling the surplus in a valve."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "This is the Darcy–Weisbach equation",
+   "topic": "Pipe friction factor",
+   "why": "Builds the Darcy–Weisbach equation, the Moody chart and the Colebrook formula, laminar and turbulent.",
+   "title": "ME 305 Part 8: Viscous Flow in Pipes and Ducts (slides 8-6 to 8-12)",
+   "source": "METU",
+   "url": "https://users.metu.edu.tr/home204/csert/wwwhome/me305/ME%20305%20Part%208%20Viscous%20Flow%20in%20Pipes%20and%20Ducts.pdf"
+  },
+  {
+   "anchor": "for capital and upkeep",
+   "topic": "Capital recovery factor",
+   "why": "Shows how a one-off capital cost becomes an equal yearly charge at a given interest rate.",
+   "title": "Simple LCOE Calculator Documentation, Financial Assumptions",
+   "source": "National Laboratory of the Rockies",
+   "url": "https://www.nlr.gov/analysis/tech-lcoe-documentation.html"
+  },
+  {
+   "anchor": "water hammer, from an earlier lesson",
+   "topic": "Pressure surge",
+   "why": "Derives the surge from a sudden stop and the wave round-trip time that sets a safe closing time.",
+   "title": "Lesson 15, Water Hammer in Liquid Pipelines",
+   "source": "ChE Mētis",
+   "url": "L15.html"
+  },
+  {
+   "anchor": "the control valve simply throttles more",
+   "topic": "Pump and system curves",
+   "why": "Shows where a pump settles on a system curve and why throttling wastes the head it removes.",
+   "title": "Lesson 1, Pump Energy and Variable-Speed Drives",
+   "source": "ChE Mētis",
+   "url": "L01.html"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "number": 25,
+ "topic": "Economic Pipe Diameter",
+ "place": "piping",
+ "date": "2026-12-23",
+ "tags": [
+  "Economics",
+  "Fluid mechanics",
+  "Energy"
+ ],
+ "synopsis": "Friction in a pipe falls with almost the fifth power of its diameter, so you might expect the best pipe size to swing a long way whenever the price of electricity moves. This lesson shows why it hardly moves at all, what that means for the velocity rules every line-sizing guide uses, and how to judge the cases where those rules quietly stop working.",
+ "fact_checked": true,
+ "sources_consulted": 23,
+ "fact_check": {
+  "checked": 58,
+  "corrected": 21,
+  "removed": 1
+ },
+ "tokens": {
+  "fact_check": 102789
+ },
+ "call": {
+  "q": "An existing 10-inch water line must carry 30 % more flow. Friction rises by 1.8 bar. A 2.7-million-riyal parallel loop would save about SAR 97,000 a year in power. What do you do first?",
+  "options": [
+   {
+    "text": "Build the loop: it removes the extra friction.",
+    "why": "It saves power, but the payback is about 27 years. The pipe already in the ground is paid for, so only the cost of the change counts."
+   },
+   {
+    "text": "Check whether the pump can be re-rated within the line's limits.",
+    "right": true,
+    "why": "Extra power costs far less than a new loop here. Confirm the surge, the design pressure at the new impeller's zero-flow pressure, and the suction margin before raising the flow."
+   }
+  ]
+ },
+ "audio": {
+  "file": "audio/L25.mp3",
+  "bytes": 3710162,
+  "seconds": 618
+ }
+}
