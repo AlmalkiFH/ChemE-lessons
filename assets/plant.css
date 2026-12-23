@@ -107,11 +107,7 @@ html.tb .pw .lift { animation:pw-lf 2.6s linear infinite }
 @keyframes pw-sp { to{transform:rotate(360deg)} }
 @keyframes pw-lf { 0%,42%{transform:none}46%{transform:translateY(-11px)}50%{transform:none}54%{transform:translateY(-11px)}58%{transform:none}62%{transform:translateY(-11px)}66%{transform:none}70%{transform:translateY(-11px)}74%,100%{transform:none} }
 html.tb .pw .unit.raw .art * { animation-play-state:paused }
-html.tb .pw .bar button { min-height:40px; padding:0 14px; background:var(--paper); border:1px solid var(--rule); border-radius:99px; font-size:16px; line-height:1.1; white-space:nowrap }
-html.tb .pw .bar button.on { background:var(--ink); color:var(--paper) }
 @media(max-width:760px) {
-html.tb .pw .bar { display:flex; overflow-x:auto; padding:12px 20px 0; scrollbar-width:none }
-html.tb .pw .bar button { flex:none; min-height:44px }
 html.tb .pw #plate { min-width:0; width:1560px }
 }
 html.tb .pw .cap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 40px; align-items:center; padding-block:22px 26px; border-bottom:1px solid var(--rule) }
@@ -210,7 +206,7 @@ html.tb .pw .new { grid-template-columns:minmax(0,1fr) }
 html.tb .pw footer { padding-block:28px 48px; color:var(--ink-2); font-size:17.5px }
 html.tb .pw footer .in { display:flex; flex-wrap:wrap; gap:6px 28px; align-items:center; justify-content:space-between }
 html.tb .pw footer nav { display:flex; flex-wrap:wrap; gap:0 22px }
-@media print { html.tb .pw .d, html.tb .pw .wh, html.tb .pw .new .go, html.tb .pw .bar, html.tb .pw .play, html.tb .pw .call, html.tb .pw #chips, html.tb .pw #find { display: none } }
+@media print { html.tb .pw .d, html.tb .pw .wh, html.tb .pw .new .go, html.tb .pw .play, html.tb .pw .call, html.tb .pw #chips, html.tb .pw #find { display: none } }
 
 /* ---------- one scene: sky, title and plant ---------- */
 @property --s { syntax: "<color>"; inherits: true; initial-value: #1E1A14; }
@@ -268,7 +264,6 @@ html.tb .pw .puls { animation: pw-puls 1.6s ease-in-out infinite; }
 html.tb .pw .unit.raw .puls, html.tb .pw .unit.raw .plume { opacity: 0; animation: none; }
 html.tb .pw .life .far *, html.tb .pw .rest .life *, html.tb .pw .rest .sky *, html.tb .pw .rest .sky, html.tb .pw .rest .glow { animation-play-state: paused; }
 html.tb .pw .say { max-width: 46em; margin: 18px auto 0; padding: 0 20px; text-align: center; color: var(--ink-2); font-style: italic; text-wrap: balance; }
-html.tb .pw .bar { display: none; gap: 8px; }
 @media (max-width: 760px) {
   html.tb .pw .hero { --t: 22vw; }
   html.tb .pw .mast { padding-top: 20px; }
@@ -277,7 +272,6 @@ html.tb .pw .bar { display: none; gap: 8px; }
   html.tb .pw .stage { margin-top: calc(var(--t) * -.16); }
   html.tb .pw .glow { width: 24%; margin: -12% 0 0 -12%; }
   html.tb .pw .orb { width: calc(var(--t) * 1.5); margin-left: calc(var(--t) * -.75); }
-  html.tb .pw .bar { display: flex; }
   html.tb .pw .cloud { animation: none; }
   html.tb .pw .say { font-size: 17.5px; line-height: 1.38; margin-top: 16px; }
 }
@@ -337,7 +331,7 @@ html.tb .pw .line .hw { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: r
 html.tb .pw .line .on .vb { fill: var(--red); } html.tb .pw .line .on .hw { transform: scaleY(.35); }
 html.tb .pw .line .tk { fill: var(--body); stroke: var(--ink); stroke-width: 1.8; }
 html.tb .pw .line .lv { fill: var(--red); stroke: none; }
-html.tb .pw .call > .in, html.tb .pw .key, html.tb .pw footer > .in, html.tb .pw .bar, html.tb .pw .cap, html.tb .pw .play, html.tb .pw .say { position: relative; z-index: 2; }
+html.tb .pw .call > .in, html.tb .pw .key, html.tb .pw footer > .in, html.tb .pw .cap, html.tb .pw .play, html.tb .pw .say { position: relative; z-index: 2; }
 html.tb .pw.lined .lens { border-color: transparent; outline-color: transparent; }
 html.tb .pw.lined .call, html.tb .pw.lined .new { border-color: transparent; }
 html.tb .pw.lined footer { padding-bottom: 120px; }

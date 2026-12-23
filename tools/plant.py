@@ -6,7 +6,7 @@ and a place with no lesson yet is drawn in pencil. EQ holds pieces first drawn f
 X the others. Light comes from the left; shade is ruled lines that tighten towards the dark side."""
 import random, re
 R = random.Random(7)
-W, H, GB, GF, GS = 3900, 1300, 870, 1100, 1186      # width, height, back-row grade, front edge, foot of the soil      # sheet, back-row grade, front edge of the ground
+W, H, GB, GF, GS = 3900, 1310, 870, 1100, 1186      # width, height, back-row grade, front edge, foot of the soil      # sheet, back-row grade, front edge of the ground
 f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
 def P(d, c="l", **k): return f'<path class="{c}" d="{d}"{"".join(f" {a.replace("_","-")}={chr(34)}{v}{chr(34)}" for a, v in k.items())}/>'
 def rect(x, y, w, h, c="o", r=0): return f'<rect class="{c}" x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}"' + (f' rx="{r}"' if r else "") + "/>"
@@ -281,7 +281,7 @@ def svg():
     for k, (name, scope, x0, x1, pieces) in PLACES.items():
         c = (x0+x1)/2; ls = name.split("|")
         labs.append(f'<g class="lab" data-p="{k}" tabindex="0" role="button" aria-label="{name.replace("|", " ")}"><rect class="hit" x="{x0-8}" y="{GS+2}" width="{x1-x0+16}" height="{H-GS-2}"/><path class="br" d="M{x0} {GS+12}v9H{x1}v-9"/>'
-                    + "".join(f'<text x="{f(c)}" y="{GS+58+i*40}">{t}</text>' for i, t in enumerate(ls)) + "</g>")
+                    + "".join(f'<text x="{f(c)}" y="{GS+57+i*48}">{t}</text>' for i, t in enumerate(ls)) + "</g>")
     box = f'viewBox="0 0 {W} {H}"'
     return (f'<div id="plate"><div class="wipe"><div class="wi"><svg class="still" {box} role="group" aria-label="Engraved elevation of a working plant in twelve named places. Each place holds the lessons about it.">'
             + "".join([far(), rack(), ground()] + back + front + labs) + f'</svg><svg class="life" {box} aria-hidden="true">' + "".join(live) + '</svg></div></div><i class="glow" aria-hidden="true"></i><i class="nib" aria-hidden="true"></i></div>')
