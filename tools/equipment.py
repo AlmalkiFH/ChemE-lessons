@@ -352,22 +352,20 @@ X["turbine"] = ((2840, 978, 214, 118), s)
 
 # ---- cooling ---------------------------------------------------------------------------------------
 # natural-draught tower: a concrete hyperbola. Warm water rains through the fill at its foot, air is drawn in under the
-# shell, and the damp air condenses into a cloud above the rim
+# shell, and the damp air condenses into a cloud above the rim. The moving steam and rain are page layers (tools/steam.py);
+# class sr is the rain where nothing moves: reduced motion, print, and the round close-ups
 hyp = lambda y: 68*(1+((y-520)/196)**2)**.5
 ys = list(range(430, 801, 10))
-s = pipe("M120 860V690", 9) + P("M2 856H238V870H2Z", "o") + P("M8 859" + "q7 -3 14 0t14 0"*8 + "V867H8Z", "q") + P("".join(f"M{x} {R.randint(800, 806)}V{R.randint(846, 854)}" for x in range(20, 222, 8)), "t")
+s = pipe("M120 860V690", 9) + P("M2 856H238V870H2Z", "o") + P("M8 859" + "q7 -3 14 0t14 0"*8 + "V867H8Z", "q") + P("".join(f"M{x} {R.randint(800, 806)}V{R.randint(846, 854)}" for x in range(20, 222, 8)), "t sr")
 s += "".join(P(f"M{f(120-112+i*32)} 856L{f(120-112+i*32+16)} 800L{f(120-112+(i+1)*32)} 856", "l") for i in range(7))
 s += P(pts([(120-hyp(y), y) for y in ys] + [(120+hyp(y), y) for y in reversed(ys)], True), "o")
 s += P("".join(pts([(120+hyp(y)*k, y) for y in ys]) for k in (.44, .57, .68, .765, .835, .89, .935, .97)) + pts([(120-hyp(y)*.9, y) for y in ys]) + pts([(120-hyp(y)*.62, y) for y in ys]), "t")
-s += P("".join(f"M{f(120-hyp(y))} {y}Q120 {y+9} {f(120+hyp(y))} {y}" for y in (470, 520, 570, 620)), "t") + P("M46 430Q120 441 194 430", "l") + P(f"M{f(120-hyp(430))} 430Q120 417 {f(120+hyp(430))} 430Q120 443 {f(120-hyp(430))} 430Z", "cut")
+s += P("".join(f"M{f(120-hyp(y))} {y}Q120 {y+9} {f(120+hyp(y))} {y}" for y in (470, 520, 570, 620)), "t") + P("M46 430Q120 441 194 430", "l") + P(f"M{f(120-hyp(430))} 430Q120 417 {f(120+hyp(430))} 430Q120 443 {f(120-hyp(430))} 430Z", "cut st")
 wy = list(range(650, 801, 10))
 s += P(pts([(120-hyp(y)*.84, y) for y in wy] + [(120+hyp(y)*.84, y) for y in reversed(wy)], True), "cut")
 s += P("M" + "L".join(f"{f(54+i*5.5)} {664 if i % 2 else 670}" for i in range(25)), "l") + pipe("M52 690H188", 7) + "".join(P(f"M{x} 694v4M{x} 698l-7 9M{x} 698v9M{x} 698l7 9", "t") for x in range(60, 188, 15))
-s += rect(44, 712, 152, 36, "cut") + P("".join(f"M44 {y}H196" for y in (718, 724, 730, 736, 742)) + "".join(f"M{x} 712l12 36M{x+12} 712l-12 36" for x in range(46, 186, 12)), "t") + P("".join(f"M{x} {R.randint(752, 760)}v{R.randint(10, 18)}M{x+3} {R.randint(774, 780)}v{R.randint(8, 16)}" for x in range(36, 206, 9)), "rain")
+s += rect(44, 712, 152, 36, "cut") + P("".join(f"M44 {y}H196" for y in (718, 724, 730, 736, 742)) + "".join(f"M{x} 712l12 36M{x+12} 712l-12 36" for x in range(46, 186, 12)), "t") + P("".join(f"M{x} {R.randint(752, 760)}v{R.randint(10, 18)}M{x+3} {R.randint(774, 780)}v{R.randint(8, 16)}" for x in range(36, 206, 9)), "rain sr")
 def cloud(p, base): return P("M" + f"{p[0][0]} {p[0][1]}" + "".join(f"A{f(math.dist(a, b)*.56)} {f(math.dist(a, b)*.56)} 0 0 1 {b[0]} {b[1]}" for a, b in zip(p, p[1:])) + base + "Z", "mist")
-s += move("plume", cloud([(84, 318), (92, 294), (124, 276), (166, 284), (186, 312), (172, 340), (132, 350), (92, 340), (84, 318)], "") + P("M96 306q4 -14 18 -16M160 332q14 -4 14 -16", "t"), -2.5)
-s += move("plume", cloud([(66, 424), (58, 392), (74, 362), (106, 346), (142, 350), (168, 370), (176, 400), (170, 422)], "Q120 440 66 424") + P("M80 388q6 -20 26 -20M112 372q8 -6 16 -4M150 408q14 0 16 -14", "t"))
-s += move("drip", "".join(circ(x, y, 1.7, "k") for x, y in ((92, 798), (128, 792), (160, 800), (64, 796))))
 eq(9, 3, "Cooling tower", (-14, 262, 268, 610), (0, 660), s)
 
 def gasdots(at): return "".join(circ(x, y, 1.3, "gd") for x, y in at)      # gas at rest in a vapour space
@@ -430,7 +428,7 @@ X["deck"] = ((-4, 652, 364, 220), s)
 # the second cooling tower, farther off: only its shell, pale
 s = P("M4 858H236V870H4Z", "o") + "".join(P(f"M{f(8+i*32)} 858L{f(24+i*32)} 800L{f(40+i*32)} 858", "l") for i in range(7))
 s += P(pts([(120-hyp(y), y) for y in ys] + [(120+hyp(y), y) for y in reversed(ys)], True), "o") + P("".join(pts([(120+hyp(y)*k, y) for y in ys]) for k in (.44, .57, .68, .765, .835, .89, .935, .97)) + pts([(120-hyp(y)*.9, y) for y in ys]), "t")
-s += P(f"M{f(120-hyp(430))} 430Q120 417 {f(120+hyp(430))} 430Q120 443 {f(120-hyp(430))} 430Z", "cut") + cloud([(70, 422), (60, 392), (78, 362), (110, 350), (146, 352), (172, 374), (178, 402), (170, 422)], "Q120 440 70 422")
+s += P(f"M{f(120-hyp(430))} 430Q120 417 {f(120+hyp(430))} 430Q120 443 {f(120-hyp(430))} 430Z", "cut st")
 X["tower2"] = ((0, 340, 240, 532), s)
 
 # ==== the pipeline corridor and the piping system, at the front-stage scale (33 units to a metre) ======

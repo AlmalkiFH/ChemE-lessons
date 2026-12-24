@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engrave import *
 from equipment import EQ, X
+import steam
 
 # ---- the twelve places. A lesson is filed under exactly one: where you would stand when it goes wrong ----
 # Laid out as a site is: storage, then the process from left to right, utilities, the control room clear of the
@@ -63,6 +64,12 @@ def rack():
 def art_of(a): return (EQ[a]["art"], EQ[a]["box"]) if isinstance(a, int) else (X[a][1], X[a][0])
 
 
+def fx():
+    """the moving steam and water of the cooling towers, where the towers stand"""
+    at = {a: (X0-art_of(a)[1][0]*s, gy, s) for _, _, _, _, L in PLACES.values() for a, X0, gy, *z in L if a in (9, "tower2") for s in z}
+    (x, g, s), (x2, g2, s2) = at[9], at["tower2"]; rim = lambda g, s: g-(870-steam.RIM)*s
+    return (steam.plume("cooling", "pale2", x2+120*s2, rim(g2, s2), s2, 4, 18, 250, 130, "pw-s2", .55) + steam.plume("cooling", "near", x+120*s, rim(g, s), s, 7, 16, 330, 215, "pw-s1")
+            + steam.rain("cooling", x+120*s, g, s))
 def svg():
     """Two layers of the same size: the still drawing, and above it only the parts that move, so the browser never has to
     repaint the drawing to turn a fan. In the still layer the back row comes first, so nearer pieces cover farther ones."""
@@ -86,7 +93,7 @@ def svg():
                     + "".join(f'<text x="{f(c)}" y="{GS+57+i*48}">{t}</text>' for i, t in enumerate(ls)) + "</g>")
     box = f'viewBox="0 0 {W} {H}"'
     return (f'<div id="plate"><div class="wipe"><div class="wi"><svg class="still" {box} role="group" aria-label="Engraved elevation of a working plant in twelve named places. Each place holds the lessons about it.">'
-            + "".join([far(), rack(), ground()] + distant + back + ['<g class="folk">' + ''.join(man(x, y, .31) for x, y in PEOPLE) + '</g>'] + front + labs) + f'</svg><svg class="life" {box} aria-hidden="true">' + "".join(live) + '</svg></div></div><i class="glow" aria-hidden="true"></i><i class="nib" aria-hidden="true"></i></div>')
+            + "".join([far(), rack(), ground()] + distant + back + ['<g class="folk">' + ''.join(man(x, y, .31) for x, y in PEOPLE) + '</g>'] + front + labs) + f'</svg><svg class="life" {box} aria-hidden="true">' + "".join(live) + '</svg>' + fx() + '</div></div><i class="glow" aria-hidden="true"></i><i class="nib" aria-hidden="true"></i></div>')
 def places():
     return [dict(k=k, n=v[0].replace("|", " "), s=v[1], x=(v[2]+v[3])/2) for k, v in PLACES.items()]
 def lens(number, place):

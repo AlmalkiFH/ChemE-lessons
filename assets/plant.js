@@ -27,9 +27,9 @@ plate.addEventListener('keydown',e=>{const g=e.target.closest('.lab');if(g&&(e.k
 $('#cap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){const i=P.findIndex(p=>p.k===cur);place(P[(i+ +b.dataset.s+P.length)%P.length].k,true);const again=$(`#cap [data-s="${b.dataset.s}"]`);again&&again.focus({preventScroll:true})}
  if(b.dataset.all){clear();const t=$(`#cols details[data-p="${b.dataset.all}"]`);t.open=true;t.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}});
 // names to jump by, on screens where the plate scrolls
-const dim=set=>$$('#plate .unit,#plate .lab').forEach(x=>x.classList.toggle('dim',!!set&&!set.has(x.dataset.p)));
+const dim=set=>$$('#plate .unit,#plate .lab,#plate .fx').forEach(x=>x.classList.toggle('dim',!!set&&!set.has(x.dataset.p)));
 // ink: a place is drawn in ink once it holds a lesson
-const ink=k=>$$(`#plate [data-p="${k}"]`).forEach(x=>x.classList.remove('raw')),blank=()=>$$('#plate .unit,#plate .lab').forEach(x=>x.classList.add('raw'));
+const ink=k=>$$(`#plate [data-p="${k}"]`).forEach(x=>x.classList.remove('raw')),blank=()=>$$('#plate .unit,#plate .lab,#plate .fx').forEach(x=>x.classList.add('raw'));
 const tally=()=>{const f=new Set(D.map(d=>d.p)).size;$('#cnt').textContent=`${D.length} lessons in ${f} of ${P.length} places.`+(f===P.length?'':f===P.length-1?' The faint one is waiting for its first.':' The faint ones are waiting for their first.')};
 let run=0;const draw=async()=>{const id=++run,ms=pan()?620:330,seen=new Set(),S=D.filter(d=>!seen.has(d.p)&&seen.add(d.p)),wait=t=>new Promise(r=>setTimeout(r,t));
  $$('.ghost').forEach(x=>x.remove());zoom(null);blank();mark(0);touched=false;pw.classList.remove('replay','seen-before','first');void pw.offsetWidth;pw.classList.add('replay');await wait(700);
@@ -87,7 +87,7 @@ addEventListener('scroll',()=>{go();if(!css&&!still&&scrollY<1200){$('.mast').st
 scr.addEventListener('scroll',()=>{if(!still)$('.sky').style.translate=(-scr.scrollLeft*.05)+'px 0'},{passive:true});
 let q=0;new ResizeObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(build)}).observe(pw);addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{orb();build()})});
 // parts of the plant that are off screen stand still
-const off=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('far',!e.isIntersecting)),{rootMargin:'60px'});$$('#plate .life .unit').forEach(x=>off.observe(x));
+const off=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('far',!e.isIntersecting)),{rootMargin:'60px'});$$('#plate .life .unit,#plate .fx').forEach(x=>off.observe(x));
 new IntersectionObserver(e=>hero.classList.toggle('rest',!e[0].isIntersecting)).observe(hero);
 
 const fill=()=>{const has=new Set(D.map(d=>d.p));P.forEach(p=>{if(!has.has(p.k))$$(`#plate [data-p="${p.k}"]`).forEach(x=>x.classList.add('raw'))});tally();$('#rec').innerHTML=D.slice(-5).reverse().map(row).join('');clear();latest();centre(cur)};
