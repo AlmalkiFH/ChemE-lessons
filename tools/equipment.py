@@ -370,39 +370,41 @@ s += move("plume", cloud([(66, 424), (58, 392), (74, 362), (106, 346), (142, 350
 s += move("drip", "".join(circ(x, y, 1.7, "k") for x, y in ((92, 798), (128, 792), (160, 800), (64, 796))))
 eq(9, 3, "Cooling tower", (-14, 262, 268, 610), (0, 660), s)
 
+def gasdots(at): return "".join(circ(x, y, 1.3, "gd") for x, y in at)      # gas at rest in a vapour space
 # ---- relief and flare ------------------------------------------------------------------------------
 # air-assisted flare: two pipes, one inside the other, cut open from top to bottom. The gas riser comes up from the seal drum
-# through the middle; the blower fills the space round it. They meet only at the tip, where the air is swirled into the gas
+# through the middle; the blower fills the space round it. Gas is pale with loose dots all the way from the relief valve, air has fine dashes. They meet only at the tip, where the air is swirled into the gas
 c, half = 130, lambda y: 20+(y-236)*42/634
 lv = [236, 292, 352, 416, 484, 556, 632, 712, 792, 870]
 s = P("".join(f"M{f(c-half(a))} {a}L{f(c+half(b))} {b}M{f(c+half(a))} {a}L{f(c-half(b))} {b}M{f(c-half(b))} {b}H{f(c+half(b))}" for a, b in zip(lv, lv[1:-1] + [862])), "t")
 s += P(f"M{f(c-half(236))} 236L{f(c-half(870))} 870M{f(c+half(236))} 236L{f(c+half(870))} 870", "l") + P(f"M{f(c-half(236)+4)} 236L{f(c-half(870)+7)} 870M{f(c+half(236)-4)} 236L{f(c+half(870)-7)} 870", "t") + rect(c-70, 864, 18, 6) + rect(c+52, 864, 18, 6)
 s += platform(c-34, 236, 68) + platform(c-36, 484, 17) + ladder(c+17, 238, 848)
 s += f'<path class="bore" d="M36 833H{c}V847H36ZM{c-14} 852V176L{c-21} 143H{c+21}L{c+14} 176V852Z"/>'                          # the air: duct and outer pipe are one space
-s += pipe(f"M{c} 866V158", 12, True) + P(f"M{c-6} 162L{c-11} 147H{c+11}L{c+6} 162Z", "oq")                                       # the gas riser and its burner head
+s += pipe(f"M{c} 866V158", 13, "gas") + P(f"M{c-6.5} 162L{c-11} 147H{c+11}L{c+6.5} 162Z", "og")                                       # the gas riser and its burner head
 s += P("".join(f"M{c-13} {y}h6M{c+7} {y}h6" for y in (268, 384, 520, 672, 806)), "l") + P(f"M{c-17} 158l5 -9M{c-13} 168l5 -9M{c+17} 158l-5 -9M{c+13} 168l-5 -9", "l")      # lugs that centre it, swirl vanes
 s += P(f"M36 833H{c-14}V176L{c-21} 143M50 847H{c-14}V852M{c+14} 852V176L{c+21} 143", "l") + rect(c-19, 851, 38, 5) + P(f"M{c-26} 212V137l5 -4M{c+26} 212V137l-5 -4M{c-26} 196h12M{c+26} 196h-12", "l")
 s += move("flame", P(f"M{c-17} 143C{c-36} 108 {c-9} 92 {c-15} 44C{c+20} 74 {c+36} 104 {c+17} 143Z", "fi") + P(f"M{c-8} 143C{c-15} 120 {c-1} 112 {c-3} 88C{c+12} 106 {c+16} 124 {c+8} 143Z", "fi2"))
 s += rect(14, 864, 44, 6) + P("M22 864L26 852H46L50 864Z", "o") + circ(36, 849, 16) + circ(36, 849, 11, "cut") + rect(76, 829, 5, 22)
 s += move("spin", circ(36, 849, 10.5, "t") + "".join(P(f"M36 849m{f(3*cos(rad(a)))} {f(3*sin(rad(a)))}Q{f(36+7*cos(rad(a+18)))} {f(849+7*sin(rad(a+18)))} {f(36+10*cos(rad(a+50)))} {f(849+10*sin(rad(a+50)))}", "l") for a in range(0, 360, 60)) + circ(36, 849, 3, "k"))
-s += move("flow", P(f"M54 840H74M84 840H{c-10}V178M{c+10} 846V178", "fl3") + P(f"M{c} 846V166", "fa"))
+s += move("flow", P(f"M54 840H74M84 840H{c-10}V178M{c+10} 846V178", "air") + vapour(f"M{c-1.8} 846V152", f"M{c+1.8} 846V152"))
 X["flare"] = ((12, 34, 186, 838), s)
 
 # relief valve on a pressure vessel it protects (not on the knock-out drum it discharges to); outlet runs down to the flare
-s = pipe("M2300 752V728H2322", 9) + flange(2322, 728, 16, False) + pipe("M2259 752V716", 10) + P("M2198 838L2194 870H2226L2222 838ZM2296 838L2292 870H2324L2320 838Z", "o") + drum(2180, 748, 158, 92) + P("M2204 760H2314V826H2204Z", "cut") + P("M2204 790" + "q6.875 -4 13.750 0" + "t13.750 0"*7 + "V826H2204Z", "q")
+s = pipe("M2300 752V728H2322", 9) + flange(2322, 728, 16, False) + pipe("M2259 752V716", 10, "gas") + P("M2198 838L2194 870H2226L2222 838ZM2296 838L2292 870H2324L2320 838Z", "o") + drum(2180, 748, 158, 92) + P("M2204 760H2314V826H2204Z", "cut gv") + gasdots(((2212, 768), (2224, 777), (2239, 766), (2251, 779), (2266, 769), (2278, 780), (2291, 767), (2304, 775))) + P("M2204 790" + "q6.875 -4 13.750 0" + "t13.750 0"*7 + "V826H2204Z", "q")
 s += move("vap", "".join(circ(2212+R.random()*94, 796+R.random()*8, R.uniform(1.8, 3), "ring") for _ in range(7)), 0) + move("vap", "".join(circ(2212+R.random()*94, 798+R.random()*8, R.uniform(1.8, 3), "ring") for _ in range(6)), -1.1)
 s += P("M2180 772h-8v36h8M2172 778v24", "l") + rect(2202, 738, 26, 6) + rect(2205, 743, 20, 7) + P("M2210 735h10", "l") + rect(2247, 742, 24, 6) + sub(2150, 360, 206, 204, 2259-109*.45, 716-198*.45, .45,
-    flange(2259, 558, 38) + P("M2237 552L2281 552L2271 522H2247Z", "o") + P("M2247 522H2300V496H2283V478H2235V522Z", "o") + rect(2237, 398, 44, 82, "cut", 3) + rect(2231, 474, 56, 8) + rect(2243, 380, 32, 18) + rect(2252, 368, 14, 13) + P("M2266 376L2290 384v6", "l") + rect(2300, 492, 6, 34) + rect(2308, 492, 6, 34))
+    flange(2259, 558, 38) + P("M2237 552L2281 552L2271 522H2247Z", "og") + P("M2247 522H2300V496H2283V478H2235V522Z", "og") + rect(2237, 398, 44, 82, "cut", 3) + rect(2231, 474, 56, 8) + rect(2243, 380, 32, 18) + rect(2252, 368, 14, 13) + P("M2266 376L2290 384v6", "l") + rect(2300, 492, 6, 34) + rect(2308, 492, 6, 34))
 s += move("lift", sub(2150, 360, 206, 204, 2259-109*.45, 716-198*.45, .45, P("M2242 470L2276 463L2242 453L2276 446L2242 436L2276 429L2242 419L2276 412L2246 404", "spr") + line(2259, 404, 2259, 540) + rect(2246, 536, 26, 7, "k")))
-s += pipe("M2284 694H2431.200V764", 12, True)
+s += pipe("M2284 694H2431.200V764", 12, "gas") + move("flow", vapour("M2257.500 741V721", "M2260.500 741V721") + vapour("M2290 692.300H2432.900V758", "M2290 695.700H2429.500V758"))
 s += "".join(move("puls", P(d, "wave"), f"{i*.18:.2f}") for i, d in enumerate(("M2239 663q-6 8 0 17", "M2233 658q-9 13 0 27", "M2227 653q-12 18 0 37")))
 eq(24, 2, "Relief valve on a pressure vessel", (2166, 624, 206, 248), (2208, 372), s)
 
 # flare seal drum: the gas has to push down through the water, so air can never find its way back
-s = saddle(3640, 1056, 1095, 24) + saddle(3742, 1056, 1095, 24) + pipe("M3782 1000V820", 15, True) + pipe("M3776 1052V1074H3790V1064H3808", 7) + flange(3809, 1064, 14, False) + drum(3606, 996, 200, 62) + P("M3622 1006H3790V1048H3622Z", "cut") + P("M3622 1022" + "q7.875 -4 15.750 0" + "t15.750 0"*8 + "V1048H3622Z", "q")
-s += P("M3764 1016V1048", "l") + P("M3764 1036H3790V1048H3764Z", "q") + pipe("M3640 984V1036", 13, True) + P("M3628 1040l4 -5h16l4 5", "l") + flanged(3782, 986, 26, True) + flanged(3782, 826, 25, True) + flanged(3640, 988, 26, True)
+s = saddle(3640, 1056, 1095, 24) + saddle(3742, 1056, 1095, 24) + pipe("M3782 1000V820", 15, "gas") + pipe("M3776 1052V1074H3790V1064H3808", 7) + flange(3809, 1064, 14, False) + drum(3606, 996, 200, 62) + P("M3622 1006H3790V1048H3622Z", "cut gv") + gasdots(((3658, 1012), (3672, 1016), (3688, 1010.5), (3703, 1015.5), (3719, 1011), (3735, 1016), (3750, 1011), (3772, 1013), (3782, 1022), (3774, 1030))) + P("M3622 1022" + "q7.875 -4 15.750 0" + "t15.750 0"*8 + "V1048H3622Z", "q")
+s += P("M3764 1016V1048", "l") + P("M3764 1036H3790V1048H3764Z", "q") + pipe("M3640 984V1036", 13, "gas") + P("M3628 1040l4 -5h16l4 5", "l") + flanged(3782, 986, 26, True) + flanged(3782, 826, 25, True) + flanged(3640, 988, 26, True)
 s += move("vap", "".join(circ(x, 1034-(i % 2)*4, 2.4, "ring") for i, x in enumerate((3624.5, 3631, 3650, 3657, 3666))), 0) + move("vap", "".join(circ(x, 1035-(i % 2)*4, 2, "ring") for i, x in enumerate((3627, 3654, 3661))), -1.1)
 s += P("M3808 1012h7v30h-7M3815 1016v22", "l")
+s += move("flow", vapour("M3638 1000V1032", "M3642 1000V1032") + vapour("M3779.500 976V836", "M3784.500 976V836"))
 X["sealdrum"] = ((3600, 976, 222, 120), s)
 
 # ==== giants for the back stage (9 units to a metre) ===================================================

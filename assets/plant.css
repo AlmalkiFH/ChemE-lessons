@@ -1,8 +1,8 @@
 /* ChE Mētis home page: the plant. Loaded after textbook.css, on index.html only; everything is scoped to .pw.
    Paper, ink and red come from textbook.css, so day and night follow the rest of the site. */
-html.tb body.plant { --body:#FDF9EC; --ground:#E9DEC2; --soil:#DCCDAA; --pencil:#C2B797; --liq:#C9B58B; --cut:#EDE3CA; --fire:#B23A22; --fire2:#E8A24C; --win:#EDE3CA; --ice:#DCE3DF; --sky:#8D8061; --sun:#F5EFDF; --star:transparent; --glow:transparent; --far:#E4D9BD; }
-html.tb[data-theme="dark"] body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; }
-@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; } }
+html.tb body.plant { --body:#FDF9EC; --ground:#E9DEC2; --soil:#DCCDAA; --pencil:#C2B797; --liq:#C9B58B; --cut:#EDE3CA; --gas:#F5DDCA; --fire:#B23A22; --fire2:#E8A24C; --win:#EDE3CA; --ice:#DCE3DF; --sky:#8D8061; --sun:#F5EFDF; --star:transparent; --glow:transparent; --far:#E4D9BD; }
+html.tb[data-theme="dark"] body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --gas:#47251A; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) body.plant { --body:#2B241B; --ground:#2A231B; --soil:#1A1510; --pencil:#665A45; --liq:#6E5B39; --cut:#17130F; --gas:#47251A; --fire:#E2572F; --fire2:#FFC567; --win:#F0C36A; --ice:#4A5552; --sky:#6A5E48; --sun:#E3DDC9; --star:#EBE1CB; --glow:rgba(255,150,70,.5); --far:#1A1510; } }
 html.tb .pw * { box-sizing:border-box; min-width:0 }
 html.tb body.plant { background: var(--paper); overflow-x: clip }
 html.tb .pw { font: 430 19px/1.5 var(--serif-tb); font-variant-numeric: normal; hyphens: manual; -webkit-hyphens: manual }
@@ -89,6 +89,14 @@ html.tb .pw .folk { --k:.42; pointer-events:none }
 html.tb .pw .oq { fill:var(--liq); stroke:var(--s); stroke-width:calc(2.3px*var(--k,1)); stroke-linejoin:round }
 html.tb .pw .tun { fill:color-mix(in srgb,var(--soil) 70%,#000) }
 html.tb .pw .bore { fill:var(--cut) }
+/* what is inside: liquid is tan with streaks; gas is pale with loose dots; air has fine dashes */
+html.tb .pw .pi.gas { stroke:var(--gas) }
+html.tb .pw .gv { fill:var(--gas) }
+html.tb .pw .og { fill:var(--gas); stroke:var(--s); stroke-width:calc(2.3px*var(--k,1)); stroke-linejoin:round }
+html.tb .pw .gd { fill:var(--fire) }
+html.tb .pw .ga, html.tb .pw .gb { fill:none; stroke:var(--fire); stroke-width:2.3; stroke-linecap:round; stroke-dasharray:.1 8.9 .1 14.9 }
+html.tb .pw .gb { stroke-dasharray:.1 13.9 .1 9.9 }
+html.tb .pw .air { fill:none; stroke:var(--s); stroke-width:1.3; stroke-linecap:round; stroke-dasharray:5 11 }
 html.tb .pw .open { fill:var(--ground) }
 html.tb .pw .pi.liq { stroke:var(--liq) }
 /* the flow shows the direction; the arrows stand in for it where nothing may move (reduced motion, print) */

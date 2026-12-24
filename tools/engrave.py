@@ -26,13 +26,15 @@ def drum(x, y, w, h, c="o", shade=True):
     s = P(f"M{f(x+d)} {f(y)}H{f(x+w-d)}C{f(x+w+d*.33)} {f(y)} {f(x+w+d*.33)} {f(y+h)} {f(x+w-d)} {f(y+h)}H{f(x+d)}C{f(x-d*.33)} {f(y+h)} {f(x-d*.33)} {f(y)} {f(x+d)} {f(y)}Z", c)
     if shade: s += shade_h(x+2, y, w-4, h, d*.7) + P(f"M{f(x+d)} {f(y)}V{f(y+h)}M{f(x+w-d)} {f(y)}V{f(y+h)}", "t")
     return s
+BORE = {False: "pi", True: "pi liq", "gas": "pi gas"}
 def pipe(d, w=11, full=False, wall=4.6):
-    """full: a pipe that is running, drawn with the liquid in it. Draw a pipe before the vessel it enters, so that the
+    """full: a pipe that is running, drawn with what is in it: True for liquid (tan, streaks), "gas" for vapour (pale, loose dots). Draw a pipe before the vessel it enters, so that the
     vessel's wall closes the joint; end a loose end on a flange()"""
-    return f'<path class="po" d="{d}" stroke-width="{w}"/><path class="{"pi liq" if full else "pi"}" d="{d}" stroke-width="{f(w-wall)}"/>'
+    return f'<path class="po" d="{d}" stroke-width="{w}"/><path class="{BORE[full]}" d="{d}" stroke-width="{f(w-wall)}"/>'
 def joined(*lines):
     """pipes that open into each other, as (path, width, full): every outline first, then every bore, so no wall runs across a tee"""
-    return "".join(f'<path class="po" d="{d}" stroke-width="{w}"/>' for d, w, _ in lines) + "".join(f'<path class="{"pi liq" if full else "pi"}" d="{d}" stroke-width="{f(w-4.6)}"/>' for d, w, full in lines)
+    return "".join(f'<path class="po" d="{d}" stroke-width="{w}"/>' for d, w, _ in lines) + "".join(f'<path class="{BORE[full]}" d="{d}" stroke-width="{f(w-4.6)}"/>' for d, w, full in lines)
+def vapour(d1, d2): return P(d1, "ga") + P(d2, "gb")      # gas moving along two lines side by side: loose dots, where a liquid has streaks
 def flange(x, y, w, vert=True): return rect(x-w/2, y-3, w, 6) if vert else rect(x-3, y-w/2, 6, w)
 def bow(x, y, a=15, b=11, c="o"): return P(f"M{x-a} {y-b}L{x+a} {y+b}V{y-b}L{x-a} {y+b}Z", c)
 def saddle(x, y0, y1, w=26): return P(f"M{x-w/2} {y0}L{x-w/2-4} {y1}H{x+w/2+4}L{x+w/2} {y0}Z", "o")

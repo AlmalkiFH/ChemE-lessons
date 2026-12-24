@@ -167,6 +167,8 @@ change to `tools/plant.py`, made only when asked for. To go back to the previous
 - One scale per stage, so sizes can be compared. Back stage: giants only, about 9 units to a metre, with people 16 units
   tall (`PEOPLE`). Front stage: machines you can walk up to, about 33 units to a metre, beside the two operators (62 units).
   Something too small even for the front stage goes under a loupe, like the steam trap. Check a new piece against a person.
+- What is inside a pipe or vessel: liquid is tan with streaks (`pipe(…, True)`, `stream()`), gas and vapour are pale with loose
+  dots (`pipe(…, "gas")`, `vapour()`), air has fine dashes. Never draw a gas in the liquid colour.
 - One scene in layers, back to front: sky and sun or moon, title, stars, plant. The title sets behind the plant on scroll.
 - The sun follows the reader's clock; in dark mode the moon shows its real phase (`orb` in `assets/plant.js`).
 - First visit of a session: a pencil copy of the plant is inked by one sweep (`.first`, `.wipe`, `.wi`, `.nib`). It moves two
