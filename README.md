@@ -181,6 +181,33 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 - `"fact_check": {"checked": N, "corrected": N, "removed": N}`: the tally from the independent fact-check.
 - `"tokens": {"fact_check": N, "input": I, "output": O}`: `fact_check` is the verifier's token usage exactly as the system reports it when the verifier agent finishes (`subagent_tokens`). `input` and `output` are the whole run's totals as measured by the session itself, read by invoking the `explain-usage` skill just before the final build: `input` = input + cacheWrite + cacheRead, `output` = output, from its JSON. The Colophon combines them into one line, "40.4 M AI tokens for the whole run (40.3 M in, 90 k out, including 81,016 for the independent fact-check)"; the session's measurement includes the fact-check agent, so the figures are not added again. Never estimate a token count; leave a field out instead.
 
+## Worked calculations (required for every lesson)
+
+Set by the owner on 24 Dec 2026. Where the daily lesson task is looser (it says to work the numbers first and give the equation afterwards as their summary), this section replaces it.
+
+**The rule: arithmetic never goes into sentences.** A reader should see a calculation, not listen to one. Any step where numbers are combined to give a new number (a product, a ratio, a power, a balance, a unit change, a payback) goes into a calculation block. This holds in every section except The Basics and The Puzzle, for rough estimates as much as for exact ones, and inside numbered lists.
+
+- Order: one sentence on what is being worked out; the numbered equation when there is one; the calculation block, with the lesson's own numbers put into that equation; then one or two sentences on what the answer means. The sentences around a block never repeat its arithmetic.
+- Prose may still quote inputs, a single result, a measured or cited value, or a comparison ("30 % slower"). A paragraph that needs two or more operators, or the words "times", "divided by" or "multiplying" between numbers, is a calculation: move it.
+- Show every step a reader needs to repeat it: each line has a plain label, the numbers put in, the result and its unit. No jumps: a value that appears from nowhere gets its own line, or a label saying where it came from ("solved", "Eq. (7)", "from the map").
+- One idea per block, normally two to eight lines. Split a longer one into cases with small headings.
+- Example: Lesson 25, First Principles.
+
+Format, in an HTML lesson (`src/LNN.email.html`), as a direct child beside the paragraphs, or inside an `<li>`:
+
+    <div data-calc="L-201 in 10-inch pipe">
+    Kinetic energy | \frac{\rho v^2}{2} = \frac{994 \times 2.184^2}{2} = 2{,}370\ \text{Pa}
+    ## A small heading, to split cases
+    * Pressure drop | 0.0148 \times 7{,}860 \times 2{,}370 \approx 275{,}000\ \text{Pa} = 2.75\ \text{bar}
+    </div>
+
+- One line per step: `label | TeX`. `* ` marks the answer, set in bold under a rule. In a Markdown lesson use `::: calc Title` … `:::` with the same lines. Write `&lt;` and `&amp;` in HTML.
+- Units go in `\text{}` and may use plain characters: `\text{kg/m³}`, `\text{W/m²·K}`, `\text{°C}`, `\text{µC}`. Labels are plain text; `C_min` becomes a subscript.
+- Keep each side of an equals sign short enough for a phone (about 30 characters); lines wrap only at `=`, `+`, `−` and `×`.
+- `tools/calc.py` recomputes every line at build time and prints a WARNING when the two sides differ by more than 2 % (a unit change such as Pa to bar is allowed). Fix the number, or show one more digit; never loosen the check. Lines with symbols only are not checked, so put the numbers in.
+- The block is not a numbered equation: do not add it to `src/eqs/LNN.tex`. Glossary terms and Sharpen anchors must sit in a paragraph, not in a block.
+- Include the blocks in the text given to the independent fact-checker.
+
 ## Audience and examples (required for every lesson, Thumb Rule and podcast)
 
 The site is for all chemical engineers, whatever industry they work in. Set by the owner on 24 Dec 2026; where a task's own wording is looser (such as "storage terminals are welcome sometimes"), this section replaces it.

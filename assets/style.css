@@ -115,6 +115,13 @@ img { max-width: 100%; height: auto; }
 }
 .eq .eq-name { margin-top: 10px; }
 .eq .eq-name:first-child { margin-top: 0; }
+/* worked calculations */
+.calc { border-left: 3px solid var(--petrol); background: var(--petrol-wash); padding: 10px 12px; margin: 0 0 14px; }
+.calc-t { font-weight: 600; margin-bottom: 4px; }
+.calc-case { font: 600 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+.calc-row { padding: 5px 0; }
+.calc-l { display: block; color: var(--ink-2); font-size: 14px; }
+.calc-row.ans .calc-l { font-weight: 600; color: var(--ink); }
 pre.sketch {
   background: var(--petrol-wash); border: 1px solid var(--rule); border-radius: 6px;
   padding: 10px 12px; margin: 0 0 14px; overflow-x: auto;

@@ -93,7 +93,7 @@ def colophon(meta, body):
     from bs4 import BeautifulSoup as BS
     soup = BS(body, "html.parser")
     prose = BS(body, "html.parser")
-    for x in prose.select("aside, .eq, figure, table, h2, h3"):
+    for x in prose.select("aside, .eq, .calc, figure, table, h2, h3"):
         x.decompose()
     words = len(prose.get_text(" ").split())
     eqs = len(soup.select("div.eq"))
@@ -112,7 +112,8 @@ def colophon(meta, body):
         t = f"{n(fc['checked'])} claims fact-checked"
         extra = [f"{n(fc[k])} {w}" for k, w in (("corrected", "corrected"), ("removed", "removed")) if fc.get(k)]
         bits.append(t + (" (" + ", ".join(extra) + ")" if extra else ""))
-    bits += [f"{n(eqs)} equations", f"{n(figs)} figures", f"{n(terms)} terms defined", f"{n(words)} words"]
+    calcs = len(soup.select("div.calc"))
+    bits += [f"{n(eqs)} equations"] + ([f"{n(calcs)} worked calculation{'s' if calcs > 1 else ''}"] if calcs else []) + [f"{n(figs)} figures", f"{n(terms)} terms defined", f"{n(words)} words"]
     def short(v):                                   # 40,266,964 -> 40.3 M; 90,306 -> 90 k
         return (f"{v / 1e6:.1f} M" if v >= 1e6 else f"{v / 1e3:.0f} k" if v >= 1e4 else f"{v:,}")
     if tok.get("input") and tok.get("output"):       # whole run, as measured by the session; the fact-check agent is part of it

@@ -25,6 +25,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 import markdown
 import subprocess
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import calc
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT_LESSONS = ROOT / "lessons"
@@ -250,6 +253,8 @@ class EmailConverter:
             return "".join(self.convert(c) for td in cells for c in td.children)
         if name == "table":
             return self.data_table(el)
+        if name == "div" and el.has_attr("data-calc"):
+            return calc.source_div(el["data-calc"], el.get_text())
         if name in ("div", "td"):
             k = self.box_kind(el)
             if k:
@@ -294,7 +299,7 @@ class EmailConverter:
         # list items may contain nested lists
         out = []
         for c in li.children:
-            if isinstance(c, Tag) and c.name in ("ol", "ul"):
+            if isinstance(c, Tag) and (c.name in ("ol", "ul") or c.has_attr("data-calc")):
                 out.append(self.convert(c))
             else:
                 out.append(self.inline(c) if isinstance(c, Tag) else html.escape(str(c), quote=False))
@@ -331,6 +336,8 @@ def md_to_html(text, num):
                 if arg:
                     out.append(f'<div class="eq-name">{html.escape(arg)}</div>')
                 out.append('<div class="eq">' + "\n".join(block).strip("\n") + "</div>")
+            elif kind == "calc":
+                out.append(calc.source_div(arg, "\n".join(block)))
             elif kind == "sketch":
                 out.append('<pre class="sketch">' + html.escape("\n".join(block)) + "</pre>")
             else:
@@ -463,10 +470,15 @@ def where_lists(num, texs):
     if not nom:
         return [""] * len(texs)
 
+    deltas = [p_ for sym, _, _ in nom for p_ in re.split(r",\\?\s*(?:\\\s)?", sym) if re.fullmatch(r"\\Delta\s*[A-Za-z]", p_)]
+
     def clean(t):
         t = re.sub(r"\\(?:text|operatorname|mathsf|mathrm)\{[^}]*\}", " ", t)
         # an accented symbol (\dot V, \bar x, \hat{y}) is its own symbol, not the plain letter
         t = re.sub(r"\\(?:dot|ddot|bar|hat|tilde|vec|overline)\s*(?:\{[^}]*\}|\\?[A-Za-z]+)", " ", t)
+        # a difference (\\Delta P) is its own symbol when the lesson defines it, not the plain letter
+        for d in deltas:
+            t = re.sub(re.escape(d) + r"(?![A-Za-z])", " ", t)
         return t
 
     def hit(part, tex):
@@ -859,6 +871,7 @@ def build():
             print(f"skip {stem}: no source", file=sys.stderr)
             continue
         body = apply_equations(body, num)
+        body = calc.apply(body, num, render_tex)
         body = prose_subscripts(body)
         body = link_refs(body)
         body = glossary(body, num)

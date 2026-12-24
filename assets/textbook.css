@@ -265,6 +265,26 @@ html.tb .prose > aside.brush .b-src { display: block; font-style: italic; font-s
   html.tb .prose.notes-js > aside.brush.placed { position: absolute; float: none; clear: none; margin: 0; left: calc(-1 * var(--side)); width: var(--margin); }
 }
 
+/* worked calculations: a ruled account of the arithmetic, one line per step, the answer under a rule */
+html.tb .prose .calc { margin: 1.1rem 0 1.3rem; background: none; border-left: 0; border-top: 1.2px solid var(--rule); border-bottom: 1.2px solid var(--rule); padding: .55rem 0 .5rem; break-inside: avoid; }
+html.tb .prose .calc-t { font: italic 17px/1.35 var(--serif-tb); color: var(--ink); margin: 0 0 .3rem; }
+html.tb .prose .calc-case { font: italic 16px/1.4 var(--serif-tb); letter-spacing: 0; text-transform: none; color: var(--red); margin: .75rem 0 .1rem; }
+html.tb .prose .calc-row { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); column-gap: 1.2rem; align-items: baseline; padding: .32rem 0; border-top: .75px solid var(--faint); }
+html.tb .prose .calc-t + .calc-row, html.tb .prose .calc-case + .calc-row { border-top: 0; }
+html.tb .prose .calc-l { font: 400 16px/1.35 var(--serif-tb); color: var(--ink-2); text-align: left; hyphens: manual; }
+html.tb .prose .calc-m { min-width: 0; text-align: left; hyphens: manual; line-height: 1.75; }
+html.tb .prose .calc-m .katex { font-size: 1em; line-height: 1.5; }
+html.tb .prose .calc-row.ans { border-top: 1px solid var(--rule); }
+html.tb .prose .calc-t + .calc-row.ans, html.tb .prose .calc-case + .calc-row.ans { border-top: 0; }
+html.tb .prose .calc-row.ans .calc-l { color: var(--ink); font-weight: 650; }
+html.tb .prose .calc + p { text-indent: 0; }
+html.tb .prose li .calc { margin: .6rem 0 .8rem; }
+@media (max-width: 620px) {
+  html.tb .prose .calc-row { display: block; padding: .38rem 0 .42rem; }
+  html.tb .prose .calc-l { display: block; font-size: 15px; }
+  html.tb .prose .calc-m { display: block; margin-top: .3rem; }
+}
+
 /* equations: centred, numbered flush right, no boxes */
 html.tb .prose .eq, html.tb .prose .eq.math { margin: 1rem 0 1.1rem; padding: 0; background: none; border: 0; box-shadow: none; }
 html.tb .prose .eq-line { position: relative; padding: 0 2.6rem; border: 0 !important; }

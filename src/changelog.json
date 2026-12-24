@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-24",
-  "title": "Notes become Thumb Rules",
+  "title": "Notes become Thumb Rules, and calculations you can see",
   "items": [
    "Notes are now called Thumb Rules: one rule engineers use, what really decides it, and where it breaks. Page addresses are unchanged, so old links still work.",
    "Every Thumb Rule opens with the rule itself, drawn on a ruler: the safe stretch is solid, the bad one is hatched, and the limits are numbered. The list and the home page show the ruler too.",
@@ -9,7 +9,8 @@
    "Correction, Flash Point: the page had wrongly put naphtha with gasoline and crude as usually too rich to burn; its source says naphtha is inside the flammable range at 0 to 30 °C. The page is rewritten around the real condition for burning, a vapour share between the LEL and the UEL, with a new figure.",
    "NPSH, Glycol Antifreeze and DP Flowmeters were rechecked the same way: each card now states the physical condition that really decides the outcome, and the rules and rulers are more careful.",
    "New app icon: a distillation column in front of a red sun, taken from the home page.",
-   "Flash Point, NPSH and DP Flowmeters now use examples from process plants of every kind instead of storage tanks."
+   "Flash Point, NPSH and DP Flowmeters now use examples from process plants of every kind instead of storage tanks.",
+   "Calculations are now set out line by line instead of being told in sentences: what is being worked out, the numbers put in, and the answer with its unit. All 25 lessons were reworked, and every line of arithmetic is recomputed each time the site is built."
   ]
  },
  {
