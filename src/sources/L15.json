@@ -28,24 +28,12 @@
   "url": "https://digital.library.adelaide.edu.au/items/ed2bdeae-0b89-45f2-8d27-b8201aee297c"
  },
  {
-  "title": "Kondekar, Agarwal & Ethakota, Pressure Surge During Crude Unloading (Digital Refining)",
-  "url": "https://www.digitalrefining.com/article/1001327/pressure-surge-during-crude-unloading"
- },
- {
-  "title": "SIGTTO, Guidelines for the Alleviation of Excessive Surge Pressures on ESD (product page)",
-  "url": "https://www.amnautical.com/es/products/guidelines-for-the-alleviation-of-excessive-surge-pressures-on-esd-for-liquefied-gas-transfer-systems"
- },
- {
   "title": "Pumps & Systems, How to Avoid Valve Closure Water Hammer",
   "url": "https://www.pumpsandsystems.com/how-avoid-valve-closure-water-hammer"
  },
  {
   "title": "Ghidaoui et al., A Review of Water Hammer Theory and Practice (Western Sydney University record)",
   "url": "https://researchers.westernsydney.edu.au/en/publications/a-review-of-water-hammer-theory-and-practice/"
- },
- {
-  "title": "Pressure Surge Analysis in Tanker Loading/Unloading Systems (OSTI)",
-  "url": "https://www.osti.gov/scitech/biblio/256928"
  },
  {
   "title": "ASME B31.4-2002 (law.resource.org)",
@@ -66,5 +54,21 @@
  {
   "title": "CSB, Shock to the System (video)",
   "url": "https://www.csb.gov/videos/shock-to-the-system/"
+ },
+ {
+  "title": "Stone, Avoiding Pressure Surge Damage in Pipeline Systems (Engineers Australia)",
+  "url": "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/Avoiding%20Pressure%20Surge%20Damage%20in%20Pipeline%20Systems.pdf"
+ },
+ {
+  "title": "Zani & Flores, Surge relief in liquid pipelines (World Pipelines)",
+  "url": "https://www.worldpipelines.com/special-reports/19102023/surge-relief-in-liquid-pipelines/"
+ },
+ {
+  "title": "Stokes, Miller & Hocking, Pressure drop in pipelines due to pump trip event (ANZIAM Journal)",
+  "url": "https://digital.library.adelaide.edu.au/dspace/bitstream/2440/106045/3/hdl_106045.pdf"
+ },
+ {
+  "title": "Mylapilli et al., Hydraulic and Surge Analysis in a Pipeline Network (IJERT, 2015; hosted by Emerson)",
+  "url": "https://www.emerson.com/is/content/emerson/en/final-control/documents/d352402x012.pdf"
  }
 ]

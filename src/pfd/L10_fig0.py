@@ -9,7 +9,7 @@ from pfd_lib import PFDSymbols
 
 d = PID(1400, 940)
 sym = PFDSymbols(d); iso = ISO(d)
-d.title("TK-201 RECEIPT OF A LOW-CONDUCTIVITY FLAMMABLE LIQUID",
+d.title("FILLING TK-201 WITH A LOW-CONDUCTIVITY FLAMMABLE SOLVENT",
         "Where the charge is made (F-201), where it relaxes (pipe, RV-201) and where it accumulates (TK-201)",
         stamp=False)
 
@@ -24,7 +24,7 @@ rv = sym.place("vessel_h", 700, Y_LOW, width=150, height=56, tag="RV-201",
                service="RELAXATION VOLUME (OPTION O1)", tag_at=(700, Y_LOW + 58, "middle"), **P)
 tk = sym.place("storage_tank", 1060, 480, width=250, height=320,
                level=0.33, level_marks={"HH": .90, "H": .82, "L": .16, "LL": .09},
-               tag="TK-201", service="FIXED-ROOF STORAGE TANK", detail="12 m dia × 12 m  |  steel, earthed",
+               tag="TK-201", service="SOLVENT FEED TANK", detail="12 m dia × 12 m  |  steel, earthed",
                tag_at=(1060, 690, "middle"), **P)
 pvrv = iso.place("pvrv", 1150, 285, height=30, rotate=-90, **P)
 
@@ -49,7 +49,8 @@ for s in (src, pump, filt, rv, tk, pvrv):
     s.draw()
 
 # labels on lines
-d.txt(95, Y_DIS + 120 - 34, "FROM SHIP / TRUCK", size=10.5, fill=SUB, anchor="middle")
+d.txt(95, Y_DIS + 120 - 47, "FROM SOLVENT", size=10.5, fill=SUB, anchor="middle")
+d.txt(95, Y_DIS + 120 - 33, "RECOVERY", size=10.5, fill=SUB, anchor="middle")
 d.txt(515, Y_LOW + 24, "20 m DN150 to TK-201: ≈ 9 s residence", size=10, fill=SUB, anchor="middle")
 d.txt(X_UP + 10, 660, "bottom inlet", size=10, fill=SUB, anchor="start")
 d.txt(1170, 262, "PVRV", size=9, weight="bold", fill=SUB, anchor="start")

@@ -12,8 +12,8 @@
  "fact_checked": true,
  "sources_consulted": 23,
  "fact_check": {
-  "checked": 58,
-  "corrected": 21,
+  "checked": 72,
+  "corrected": 22,
   "removed": 1
  },
  "tokens": {
@@ -35,7 +35,7 @@
  },
  "audio": {
   "file": "audio/L25.mp3",
-  "bytes": 3710162,
-  "seconds": 618
+  "bytes": 3728162,
+  "seconds": 621
  }
 }

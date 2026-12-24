@@ -10,7 +10,8 @@
    "NPSH, Glycol Antifreeze and DP Flowmeters were rechecked the same way: each card now states the physical condition that really decides the outcome, and the rules and rulers are more careful.",
    "New app icon: a distillation column in front of a red sun, taken from the home page.",
    "Flash Point, NPSH and DP Flowmeters now use examples from process plants of every kind instead of storage tanks.",
-   "Calculations are now set out line by line instead of being told in sentences: what is being worked out, the numbers put in, and the answer with its unit. All 25 lessons were reworked, and every line of arithmetic is recomputed each time the site is built."
+   "Calculations are now set out line by line instead of being told in sentences: what is being worked out, the numbers put in, and the answer with its unit. All 25 lessons were reworked, and every line of arithmetic is recomputed each time the site is built.",
+   "Lessons 2, 10, 15 and 25 now follow process-plant cases (a polymer plant, a hydrotreater feed line, steam crackers) instead of storage terminals, with their numbers rechecked and the episodes for 10, 15 and 25 recorded again."
   ]
  },
  {

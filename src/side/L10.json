@@ -90,11 +90,11 @@
   ],
   [
    "static dissipater additive",
-   "A trace fuel additive that raises electrical conductivity so that charge relaxes in a fraction of a second."
+   "A trace additive, first used in fuels, that raises electrical conductivity so that charge relaxes in a fraction of a second."
   ],
   [
    "switch loading",
-   "Loading a less volatile product into a tank or compartment that still holds vapour from a more volatile one, which can create a flammable headspace."
+   "Pumping a less volatile liquid into a tank or container that still holds vapour from a more volatile one, which can create a flammable headspace."
   ]
  ],
  "brush": [

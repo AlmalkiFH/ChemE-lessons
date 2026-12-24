@@ -1,5 +1,5 @@
 """Lesson 15 — Water hammer: all numbers, the transient simulation and the charts.
-Basis is ILLUSTRATIVE (a generic shore-to-ship diesel loading line), not any real terminal."""
+Basis is ILLUSTRATIVE (a generic diesel feed line from a crude unit to a hydrotreater), not any real plant."""
 import sys, json, math, os
 sys.path.insert(0, '/home/claude/cheme-lessons/tools')
 import figstyle as fs
@@ -11,14 +11,14 @@ out = {}
 g = 9.81
 # ---------------- Basis (illustrative) ----------------
 L = 2000.0          # m, line length
-D = 0.387           # m, internal diameter (16-in, 9.53 mm wall)
-e = 0.00953         # m, wall thickness
+D = 0.2545          # m, internal diameter (10-in Sch 40, 9.27 mm wall)
+e = 0.00927         # m, wall thickness
 E = 207e9           # Pa, steel modulus
 rho = 830.0         # kg/m3, diesel
 K = 1.5e9           # Pa, diesel bulk modulus (illustrative typical value)
-Q0 = 1500 / 3600    # m3/s
+Q0 = 650 / 3600    # m3/s
 f_D = 0.015         # Darcy friction factor (illustrative, turbulent commercial steel)
-P_ship = 2.0e5      # Pa g, pressure downstream of the ship's manifold valve
+P_drum = 2.0e5      # Pa g, pressure in the hydrotreater's feed surge drum, just downstream of the valve
 P_design = 19.0     # barg, line design pressure (illustrative, ASME Class 150 at ambient is ~19.6 bar)
 A = math.pi * D**2 / 4
 v0 = Q0 / A
@@ -40,11 +40,11 @@ for t in (5, 10, 15, 30, 60):
     out[f'michaud_{t}s_bar'] = 2 * rho * L * v0 / t / 1e5
 # ---------------- Pump curve (illustrative) ----------------
 dP_valve_open = 0.2e5
-P_pump_rated = P_ship + dP_valve_open + dP_fric          # discharge pressure at rated flow, Pa g
+P_pump_rated = P_drum + dP_valve_open + dP_fric          # discharge pressure at rated flow, Pa g
 P_shut = P_pump_rated + 2.0e5                             # shut-off ~2 bar above rated (illustrative)
 kp = (P_shut - P_pump_rated) / Q0**2
 out.update(P_pump_rated_bar=P_pump_rated / 1e5, P_shut_bar=P_shut / 1e5,
-           P_valve_up_steady_bar=(P_ship + dP_valve_open) / 1e5)
+           P_valve_up_steady_bar=(P_drum + dP_valve_open) / 1e5)
 
 # ---------------- Valve characteristic (illustrative ball valve) ----------------
 def cv_frac(x):
@@ -67,7 +67,7 @@ def moc(opening, t_end=45.0, N=80):
     dx = L / N; dt = dx / a
     B = rho * a / A                       # Pa per (m3/s)
     R = f_D * dx / (2 * D * A**2) * rho   # Pa per (m3/s)^2
-    P = np.array([P_pump_rated - (P_pump_rated - (P_ship + dP_valve_open)) * i / N for i in range(N + 1)])
+    P = np.array([P_pump_rated - (P_pump_rated - (P_drum + dP_valve_open)) * i / N for i in range(N + 1)])
     Q = np.full(N + 1, Q0)
     ts, Pv, Qv, Pmax = [], [], [], P.copy()
     t = 0.0
@@ -84,15 +84,15 @@ def moc(opening, t_end=45.0, N=80):
         disc = B**2 - 4 * kp * (cm - P_shut)
         q = (-B + math.sqrt(disc)) / (2 * kp)
         Qn[0] = q; Pn[0] = cm + B * q
-        # downstream valve: Q = Cv*sqrt(P - P_ship), with C+: P = cp - B Q
+        # downstream valve: Q = Cv*sqrt(P - P_drum), with C+: P = cp - B Q
         cp = CP[-1]; Cv = Cmax * cv_frac(opening(t + dt))
         if Cv <= 1e-12:
             Qn[-1] = 0.0; Pn[-1] = cp
         else:
             # Q = Cv sqrt(cp - B Q - Ps)  -> Q^2 + Cv^2 B Q - Cv^2 (cp - Ps) = 0
-            bq = Cv**2 * B; cq = -Cv**2 * (cp - P_ship)
+            bq = Cv**2 * B; cq = -Cv**2 * (cp - P_drum)
             q = (-bq + math.sqrt(bq**2 - 4 * cq)) / 2
-            if cp - P_ship < 0:
+            if cp - P_drum < 0:
                 q = 0.0
             Qn[-1] = q; Pn[-1] = cp - B * q
         P, Q = Pn, Qn
@@ -145,7 +145,7 @@ def fig_pressure():
     ax.set_xlim(0, 45); ax.set_ylim(-1, max(res['ball5'][1].max(), 25) * 1.08)
     ax.set_xlabel('Time from start of valve closure (s)')
     ax.set_ylabel('Pressure just upstream\nof the valve (barg)')
-    ax.text(7.6, 1.0, '× vapour pressure reached:\n   liquid column separates', fontsize=9, color=fs.INK)
+    ax.text(9.0, 33.0, '× vapour pressure reached:\n   liquid column separates', fontsize=9, color=fs.INK)
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=9)
     return f
 

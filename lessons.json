@@ -23,7 +23,7 @@
   "date_human": "28 Nov 2026",
   "title": "Thermal Expansion of Blocked-In Liquids",
   "subtitle": "Why a Few Degrees Can Burst a Pipe",
-  "dek": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal relief valves are about set point and destination rather than capacity.",
+  "dek": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for light hydrocarbons, and why thermal relief valves are about set point and destination rather than capacity.",
   "kicker": "PROCESS SAFETY · THERMODYNAMICS · LESSON 02",
   "read_min": 14,
   "tags": [
@@ -31,7 +31,7 @@
    "Thermodynamics"
   ],
   "audio": null,
-  "teaser": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for LPG, and why thermal…",
+  "teaser": "Hydraulic expansion from first principles, why pipe stiffness matters for water but not for light hydrocarbons, and…",
   "place": "piping"
  },
  {
@@ -184,8 +184,8 @@
   ],
   "audio": {
    "file": "audio/L10.mp3",
-   "bytes": 3783458,
-   "seconds": 630
+   "bytes": 3917810,
+   "seconds": 653
   },
   "teaser": "Why the liquid, not the tank, holds the charge.",
   "place": "storage"
@@ -291,8 +291,8 @@
   ],
   "audio": {
    "file": "audio/L15.mp3",
-   "bytes": 3582866,
-   "seconds": 597
+   "bytes": 3679346,
+   "seconds": 613
   },
   "teaser": "Why stopping a moving liquid column sends a pressure wave down the line, why a valve's stroke time is not the time it…",
   "place": "piping"
@@ -511,8 +511,8 @@
   ],
   "audio": {
    "file": "audio/L25.mp3",
-   "bytes": 3710162,
-   "seconds": 618
+   "bytes": 3728162,
+   "seconds": 621
   },
   "teaser": "How the cost of a pipe and the cost of pushing liquid through it balance as the diameter changes, why that balance…",
   "place": "piping"

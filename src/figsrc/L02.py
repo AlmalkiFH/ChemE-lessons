@@ -35,16 +35,32 @@ ax.plot([dT_flange], [19.7], "o", color=fs.PETROL, ms=6)
 ax.set_xlim(0, 27); ax.set_ylim(0, 400); ax.set_xlabel("Temperature rise after block-in, ΔT (K)"); ax.set_ylabel("Pressure (barg)")
 fs.save(f, "src/figs/L02-att1.svg")
 
-# Figure 3: day profile, illustrative sinusoidal liquid temperature 28 -> 55 -> 28 C between 06:00 and 18:00
+# Figure 3: day profile, Eq. (5) with a sinusoidal sun from 06:00 to 18:00 and a loss to 28 C air fitted so that the liquid peaks at 55 C
 h = np.linspace(6, 18, 400)
-Tl = 28 + 27 * np.sin(np.pi * (h - 6) / 12)
+def day(k, n=20):
+    T, out = 0.0, [0.0]
+    for a, b in zip(h[:-1], h[1:]):
+        for j in range(n):
+            x = a + (b - a) * j / n
+            T += (5.07 * np.sin(np.pi * (x - 6) / 12) - k * T) * (b - a) / n
+        out.append(T)
+    return np.array(out)
+lo, hi = 0.0, 1.0
+for _ in range(50):
+    k = (lo + hi) / 2
+    if day(k).max() > 27: lo = k
+    else: hi = k
+Tl = 28 + day(k)
+print("loss coefficient %.3f 1/h, peak at %.1f h, rating passed at %.2f h" % (k, h[Tl.argmax()], np.interp(dT_flange, day(k)[:200], h[:200])))
 P_free = np.interp(Tl - 28, hex_[:, 0], hex_[:, 1]) / 1e5 - 1.013
 P_trv = np.minimum(P_free, 19.0)
+i = Tl.argmax()
+P_trv[i:] = 19.0 - 6.3 * (Tl[i] - Tl[i:])   # cooling after the TRV has let liquid out, about 6.3 bar/K near 55 C and 19 barg
 f, ax = fs.fig(7.2, 3.7)
 ax.plot(h, P_free, color=fs.RED, label="no relief path (if the joint survived)")
 ax.plot(h, P_trv, color=fs.PETROL, lw=3, label="with TRV set at 19 barg")
-ax.axhline(19.7, color=fs.MUTED, ls="--", lw=1); ax.text(6.2, 26, "Class 150 flange rating", color=fs.MUTED, fontsize=10)
+ax.axhline(19.7, color=fs.MUTED, ls="--", lw=1); ax.text(17.9, 26, "Class 150 flange rating", color=fs.MUTED, fontsize=10, ha="right")
 ax.set_xlim(6, 18); ax.set_ylim(0, 220); ax.set_xticks(range(6, 19, 2)); ax.set_xticklabels([f"{x:02d}:00" for x in range(6, 19, 2)])
-ax.set_xlabel("Time of day"); ax.set_ylabel("Pressure (barg)"); ax.legend(loc="center", bbox_to_anchor=(0.5, 0.42))
+ax.set_xlabel("Time of day"); ax.set_ylabel("Pressure (barg)"); ax.legend(loc="center", bbox_to_anchor=(0.72, 0.36))
 fs.save(f, "src/figs/L02-att2.svg")
 print("peak %.0f barg" % P_free.max())
