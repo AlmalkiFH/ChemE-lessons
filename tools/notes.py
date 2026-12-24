@@ -3,7 +3,7 @@
 Source: src/notes/NNN.json (three-digit number), one file per note:
   {
     "number": 1, "date": "YYYY-MM-DD",
-    "title": "...", "subtitle": "one line: the question the note answers",
+    "title": "...", "subtitle": "one line; not shown on the site, used for link previews",
     "tags": ["Fluid mechanics"],
     "body": "Markdown. The plain explanation, in short paragraphs; cite sources inline as [1], [2].",
     "field": "Markdown. One field sign or practical rule to notice or apply on a plant.",
@@ -134,7 +134,6 @@ def note_page(n, prev_n, next_n, B):
 <article class="book">
 <header class="opener"><p class="lesson-no">Note {n['number']}</p><h1>{e(n['title'])}</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
-<p class="dek">{e(n.get('subtitle', ''))}</p>
 <p class="provenance">{prov}</p>
 {TB.PDF_BTN}</header>
 <main class="prose note-body">{body}
@@ -154,8 +153,7 @@ def note_page(n, prev_n, next_n, B):
 def row(n, root=""):
     return (f'<li class="note-row"><a href="{root}{n["href"]}"><span class="nno">Note {n["number"]}</span>'
             f'<span class="nbody"><span class="ntitle">{e(n["title"])}</span>'
-            + (f'<span class="nsub">{e(n["subtitle"])}</span>' if n.get("subtitle") else "")
-            + f'<span class="nmeta">{e(n["date_human"].rsplit(" ", 1)[0])} · {n["read_min"]} min read</span></span></a></li>')
+            f'<span class="nmeta">{e(n["date_human"].rsplit(" ", 1)[0])} · {n["read_min"]} min read</span></span></a></li>')
 
 
 def home_section(notes, k=3):
