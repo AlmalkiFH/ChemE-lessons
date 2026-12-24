@@ -5,11 +5,11 @@
  "subtitle": "Vapour burns only when its share in the air is between the LEL and the UEL; what the flash point does and does not say about that.",
  "teaser": "Vapour burns between its LEL and UEL. Flash point is only a clue.",
  "rule": {
-  "text": "Judge a tank's headspace by its vapour mix, not by temperature alone: it can burn when the vapour's share in the air is between the LEL and the UEL.",
-  "condition": "Three things together: vapour between its two limits, enough oxygen, and an ignition source. The flash point only tells you roughly when a clean, settled tank reaches the lower limit.",
-  "breaks": "The flash point stops predicting the mix in a real tank. Vapour left by a lighter product, or mist, can burn below the flash point, and air moving in can bring a too-rich headspace back into the range.",
+  "text": "Judge the vapour space of any vessel by its mix, not by temperature alone: it can burn when the vapour's share in the air is between the LEL and the UEL.",
+  "condition": "Three things together: vapour between its two limits, enough oxygen, and an ignition source. The flash point only tells you roughly when a clean, settled vessel reaches the lower limit.",
+  "breaks": "The flash point stops predicting the mix in a real vessel. Vapour from another product or a connected unit, or mist, can burn below the flash point, and air leaking in can bring a too-rich vapour space back into the range.",
   "scale": {
-   "label": "Example: toluene vapour in air, % by volume. A tank can move from one zone to another.",
+   "label": "Example: toluene vapour in air, % by volume. A vessel can move from one zone to another.",
    "min": 0,
    "max": 10,
    "marks": [
@@ -39,13 +39,13 @@
   "Process safety",
   "Thermodynamics"
  ],
- "body": "A liquid does not burn; its vapour does, and only when it is mixed with air in the right share. Below the **lower explosive limit (LEL, also called LFL)** the mix has too little fuel; above the **upper explosive limit (UEL or UFL)** it is too rich [1]. For toluene those limits are 1.1 % and 7.1 % vapour by volume [2]. So the condition for burning is a composition: vapour between the two limits, with enough oxygen and an ignition source. Temperature is not on that list, though the limits do widen somewhat as the mix gets hotter.\n\nThe **flash point** is the lowest liquid temperature at which the vapour in a small test vessel can be lit [1]. It is a useful clue because a warmer liquid gives off more vapour. In a closed, clean tank left to settle, temperature fixes the vapour's share, and Figure 1 follows it for toluene: it reaches the LEL at about 3 °C, close to the listed flash point of 4 °C [2], and passes the UEL at about 38 °C. Even here the flash point is not a sharp edge. The flash test usually needs a slightly richer mix than the LEL, and an FAA review found that fuels in tanks can carry a flame at temperatures below it [4].\n\nThe trap is that a real tank is often neither clean nor settled, and then its vapour leaves the curve. Air drawn in while a tank is emptied can dilute a rich headspace down into the range. Vapour left by a lighter product can put a cool, high-flash liquid under a flammable headspace: a tank that had held gasoline was being filled with diesel when static lit the vapour [5]. Mist can burn below the flash point too [4].\n\nProducts differ as well. For undisturbed tanks at one refinery, a study calculated that gasoline and crude headspaces are usually too rich above 0 °C and kerosene too lean below 40 °C. Naphtha came out inside the range from 0 to 30 °C, an ordinary day; such tanks are usually blanketed with inert gas to keep air out [6].",
- "field": "**Ask what is in the vapour, not only how warm the liquid is.** What did the tank hold before? Is air coming in, because it is being emptied, cooling down or gas-freed? If it is blanketed, is the inert gas holding? It works by keeping oxygen too low to burn, and too low to breathe. Where a gas test is needed, check oxygen first: a catalytic LEL meter needs about 10 % oxygen to read correctly, and can read low without it [7]. It can also read near zero when the mix is too rich [8], so a low reading alone does not prove a tank is lean. Two common misreadings are \"the diesel is below its flash point, so the tank is safe\" and \"gasoline is too rich, so the tank is safe\". Until the vapour is known to be well below the LEL, not just under it, or the tank reliably inerted, and staying that way, treat the headspace as flammable and keep ignition sources out.",
+ "body": "A liquid does not burn; its vapour does, and only when it is mixed with air in the right share. Below the **lower explosive limit (LEL, also called LFL)** the mix has too little fuel; above the **upper explosive limit (UEL or UFL)** it is too rich [1]. For toluene those limits are 1.1 % and 7.1 % vapour by volume [2]. So the condition for burning is a composition: vapour between the two limits, with enough oxygen and an ignition source. Temperature is not on that list, though the limits do widen somewhat as the mix gets hotter.\n\nThe **flash point** is the lowest liquid temperature at which the vapour in a small test vessel can be lit [1]. It is a useful clue because a warmer liquid gives off more vapour. In a closed, clean vessel left to settle, temperature fixes the vapour's share, and Figure 1 follows it for toluene. It reaches the LEL at about 3 °C, close to the listed flash point of 4 °C [2], holds about 3 % at 20 °C, well inside the range, and passes the UEL at about 38 °C. Even here the flash point is not a sharp edge. The flash test usually needs a slightly richer mix than the LEL, and a US aviation review found that fuels can carry a flame at temperatures below it [4].\n\nThe trap is that a real vessel is often neither clean nor settled, and then its vapour leaves the curve. It can happen from either side. At a DuPont plant in 2010, welders worked on a tank that had been emptied and cleaned, and whose usual contents, a water-based slurry, could not burn. Flammable vapour had reached it, mainly from a flash tank, through an overflow line nobody had blinded, and it exploded [5]. At a paper mill in 2017, a process tank was meant to stay above the UEL, too rich to burn; air probably came in through its vacuum relief device, more so as it cooled during a shutdown, and brought the mix down into the range. It exploded during hot work on piping above it [6]. Mist can burn below the flash point too [4].",
+ "field": "**Ask what is in the vapour, not only how warm the liquid is.** What did the vessel hold before? What else is connected to it, and is that line blinded or only closed? Can air get in, as the vessel is emptied, cools or draws through a vent? If it is inerted, is the inert gas holding? It works by keeping oxygen too low to burn, and too low to breathe. Before hot work, isolate the vessel, clean or inert it, then test inside it, not only around it, and keep testing while the work goes on: in both explosions above nobody had tested inside [5][6]. Do not simply open a vessel that is meant to run too rich: that can let air in or toxic gas out. Sample it through a fixed point [6]. Check oxygen first, because a catalytic LEL meter needs about 10 % to read correctly, and can read low without it [7]. It can also read near zero when the mix is too rich [8], so a low reading alone does not prove a vessel is lean. The common misreading is \"the liquid is below its flash point\" or \"it is mostly water\", so it is safe. Until the vapour is known to be well below the LEL, not just under it, or the vessel reliably inerted, and staying that way, treat it as flammable and keep ignition sources out.",
  "figure": {
   "file": "N002-fig1.svg",
-  "alt": "Toluene vapour in a headspace against liquid temperature, with the range from 1.1 to 7.1 % shaded as able to burn: the curve for a clean, settled tank enters the range at about 3 °C and leaves it at about 38 °C, while arrows show leftover vapour raising a cold tank into the range and air drawn in lowering a warm one into it.",
-  "caption": "The shaded band is the condition for burning: a vapour share between the LEL and the UEL, at any temperature shown. The curve is what a clean, settled toluene tank holds as it warms, and it enters the band close to the flash point. The arrows show how a real tank leaves the curve: vapour from a lighter product lifts a cold tank into the band, and air drawn in brings a warm, rich one back down into it.",
-  "credit": "Curve drawn for this page from vapour pressures measured from 0 to 50 °C by Munday and others [3], via Cranium, at 1 atm; dashed where extended below 0 °C. Limits from NIOSH [2]. The arrows are schematic, and a mixture with another product has its own limits."
+  "alt": "Toluene vapour in a closed vessel against liquid temperature, with the range from 1.1 to 7.1 % shaded as able to burn: the curve for a clean, settled vessel enters the range at about 3 °C and leaves it at about 38 °C, while arrows show vapour from elsewhere raising a cold vessel into the range and air leaking in lowering a warm one into it.",
+  "caption": "The shaded band is the condition for burning: a vapour share between the LEL and the UEL, at any temperature shown. The curve is what a clean, settled vessel of toluene holds as it warms, and it enters the band close to the flash point. The arrows show how a real vessel leaves the curve: vapour from elsewhere lifts a cold one into the band, and air leaking in brings a warm, rich one back down into it.",
+  "credit": "Curve drawn for this page from vapour pressures measured from 0 to 50 °C by Munday and others [3], via Cranium, at 1 atm; dashed where extended below 0 °C. Limits from NIOSH [2]. The arrows are schematic, and a mixture with another vapour has its own limits."
  },
  "references": [
   {
@@ -65,12 +65,12 @@
    "url": "https://www.fire.tc.faa.gov/pdf/ar98-26.pdf"
   },
   {
-   "text": "Center for Chemical Process Safety. Process Safety Beacon: Oil Tank Fire Caused by Static Discharge. AIChE, December 2007.",
-   "url": "https://www.aiche.org/sites/default/files/cep/20071224.pdf"
+   "text": "U.S. Chemical Safety and Hazard Investigation Board. Flammable Vapor Explosion: Welding on Tank Containing Vinyl Fluoride (DuPont, Buffalo, New York, 9 November 2010). Case Study 2011-01-I-NY, April 2012.",
+   "url": "https://www.csb.gov/assets/1/20/FINAL_BUFFALO_DUPONT_.pdf?13674"
   },
   {
-   "text": "Tamimi, A. Explosion Hazards in Crude, Distillate Storage Tanks Assessed. Oil & Gas Journal, 19 November 1990.",
-   "url": "https://ogj.com/refining-processing/gas-processing/lpg-markets/article/17213859/explosion-hazards-in-crude-distillate-storage-tanks-assessed"
+   "text": "U.S. Chemical Safety and Hazard Investigation Board. Non-Condensable Gas System Explosion at PCA DeRidder Paper Mill (8 February 2017). Investigation Report 2017-03-I-LA, April 2018.",
+   "url": "https://www.csb.gov/assets/1/20/FINAL_PCA_Report_-_To_Post_(4-24-2018).pdf"
   },
   {
    "text": "Wang, Y. Why Do You Need 10% Vol Oxygen to Operate a Catalytic Bead LEL Sensor? Occupational Health & Safety, 1 August 2018.",
@@ -81,10 +81,10 @@
    "url": "https://ohsonline.com/articles/2004/05/accurate-measurement-of-flammable-gases.aspx?Page=2"
   }
  ],
- "sources_consulted": 20,
+ "sources_consulted": 23,
  "fact_check": {
-  "checked": 38,
-  "corrected": 9,
+  "checked": 46,
+  "corrected": 13,
   "removed": 0
  },
  "fact_checked": true,
@@ -92,5 +92,5 @@
   "fact_check": 116111
  },
  "revised": "2026-12-24",
- "correction": "Corrected 24 December 2026: this page first put naphtha with gasoline and crude as usually too rich to burn. Its own source says naphtha is inside the flammable range at 0 to 30 °C. The page was also rewritten around the vapour mix, the real condition for burning, instead of the flash point."
+ "correction": "Corrected 24 December 2026: this page first said that naphtha vapour, like gasoline's and crude's, is usually too rich to burn. A 1990 refinery study puts it inside the flammable range at 0 to 30 °C. The page was also rewritten around the vapour mix, the real condition for burning, with examples from process plants."
 }

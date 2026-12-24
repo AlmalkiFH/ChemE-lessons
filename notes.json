@@ -58,11 +58,11 @@
    "Thermodynamics"
   ],
   "rule": {
-   "text": "Judge a tank's headspace by its vapour mix, not by temperature alone: it can burn when the vapour's share in the air is between the LEL and the UEL.",
-   "condition": "Three things together: vapour between its two limits, enough oxygen, and an ignition source. The flash point only tells you roughly when a clean, settled tank reaches the lower limit.",
-   "breaks": "The flash point stops predicting the mix in a real tank. Vapour left by a lighter product, or mist, can burn below the flash point, and air moving in can bring a too-rich headspace back into the range.",
+   "text": "Judge the vapour space of any vessel by its mix, not by temperature alone: it can burn when the vapour's share in the air is between the LEL and the UEL.",
+   "condition": "Three things together: vapour between its two limits, enough oxygen, and an ignition source. The flash point only tells you roughly when a clean, settled vessel reaches the lower limit.",
+   "breaks": "The flash point stops predicting the mix in a real vessel. Vapour from another product or a connected unit, or mist, can burn below the flash point, and air leaking in can bring a too-rich vapour space back into the range.",
    "scale": {
-    "label": "Example: toluene vapour in air, % by volume. A tank can move from one zone to another.",
+    "label": "Example: toluene vapour in air, % by volume. A vessel can move from one zone to another.",
     "min": 0,
     "max": 10,
     "marks": [

@@ -8,7 +8,8 @@
    "The subtitle under each Thumb Rule's title is gone.",
    "Correction, Flash Point: the page had wrongly put naphtha with gasoline and crude as usually too rich to burn; its source says naphtha is inside the flammable range at 0 to 30 °C. The page is rewritten around the real condition for burning, a vapour share between the LEL and the UEL, with a new figure.",
    "NPSH, Glycol Antifreeze and DP Flowmeters were rechecked the same way: each card now states the physical condition that really decides the outcome, and the rules and rulers are more careful.",
-   "New app icon: a distillation column in front of a red sun, taken from the home page."
+   "New app icon: a distillation column in front of a red sun, taken from the home page.",
+   "Flash Point, NPSH and DP Flowmeters now use examples from process plants of every kind instead of storage tanks."
   ]
  },
  {

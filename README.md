@@ -181,6 +181,15 @@ The end of each lesson shows a Colophon counted from the lesson itself (equation
 - `"fact_check": {"checked": N, "corrected": N, "removed": N}`: the tally from the independent fact-check.
 - `"tokens": {"fact_check": N, "input": I, "output": O}`: `fact_check` is the verifier's token usage exactly as the system reports it when the verifier agent finishes (`subagent_tokens`). `input` and `output` are the whole run's totals as measured by the session itself, read by invoking the `explain-usage` skill just before the final build: `input` = input + cacheWrite + cacheRead, `output` = output, from its JSON. The Colophon combines them into one line, "40.4 M AI tokens for the whole run (40.3 M in, 90 k out, including 81,016 for the independent fact-check)"; the session's measurement includes the fact-check agent, so the figures are not added again. Never estimate a token count; leave a field out instead.
 
+## Audience and examples (required for every lesson, Thumb Rule and podcast)
+
+The site is for all chemical engineers, whatever industry they work in. Set by the owner on 24 Dec 2026; where a task's own wording is looser (such as "storage terminals are welcome sometimes"), this section replaces it.
+
+- Do not use tank farms, storage terminals, marine loading, jetties or product storage as the topic, the case, the example, the puzzle, the scenario, the challenge or the field sign. The author's own job is not a source of examples and never shapes the choice of topic.
+- Take examples from across the process industries: reactors, columns, exchangers, compressors, dryers, utilities; refining, petrochemicals, chemicals, polymers, pharmaceuticals, food, pulp and paper, power, water. Vary the industry from one piece to the next.
+- A vessel or tank may appear as ordinary process equipment (a feed tank, a slurry tank, a reflux drum). A real incident at a storage site may be cited only when no process-plant case shows the point, and then in one sentence.
+- Before publishing, search the text for: tank farm, terminal, jetty, berth, ship, marine, loading arm, tank gauging, bullet. Replace each one that is an example.
+
 ## Thumb Rules (Thursdays, required format; called Notes until 24 Dec 2026)
 
 Thumb Rules are short pieces, one rule engineers use, what really decides it and where it breaks, published on Thursdays in place of the daily lesson, with their own page, the latest one on the home page, `notes.html` and their own phone alert. Readers see the name Thumb Rules everywhere; files, addresses, field names and code keep `note`, so old links and the alert service go on working. What a Thumb Rule contains and how it is written and fact-checked are in the Thursday task; `src/notes/N001.json` is the worked example.
