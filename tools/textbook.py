@@ -18,7 +18,8 @@ e = html.escape
 HEAD_LINKS = """<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="{r}manifest.webmanifest">
-<link rel="icon" href="{r}assets/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="{r}assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="{r}assets/favicon-64.png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="ChE Mētis">
 <link rel="preload" href="{r}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>"""

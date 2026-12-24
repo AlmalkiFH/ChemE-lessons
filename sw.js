@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   const shown = self.registration.showNotification(d.title || 'ChE Mētis', {
-    body: d.body || 'A new lesson is out.', icon: 'assets/icon-192.png', badge: 'assets/icon-192.png',
+    body: d.body || 'A new lesson is out.', icon: 'assets/icon-192.png?v=2', badge: 'assets/badge-96.png',
     tag: d.note ? 'note-' + d.note : d.lesson ? 'lesson-' + d.lesson : 'lesson', renotify: !d.retry, data: { url: d.url || './' },
   });
   const receipt = shown.then(() => d.ack && (d.lesson || d.note) ? self.registration.pushManager.getSubscription() : null)
