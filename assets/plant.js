@@ -15,7 +15,7 @@ const mark=k=>{$$('#plate .sel').forEach(x=>x.classList.remove('sel'));if(k)$$(`
 const centre=(k,smooth)=>scr.scrollTo({left:pl(k).x*plate.clientWidth/PW-scr.clientWidth/2,behavior:smooth&&!still?'smooth':'auto'});
 const arrows='<span><button data-s="-1" aria-label="Previous place">←</button><button data-s="1" aria-label="Next place">→</button></span>';
 // wide screens: a chosen place is magnified; the title and sky step back
-const TALL=['distillation','gas','relief','reactors','heat'];
+const TALL=['distillation','gas','relief','reactors','heat','cooling','steam','solids'];
 let mv=0;const zoom=k=>{if(wide()&&!still&&k!==near){hero.classList.add('moving');clearTimeout(mv);mv=setTimeout(()=>hero.classList.remove('moving'),920)}near=k;hero.classList.toggle('zoom',!!k);$('#whole').hidden=!k;if(!k){plate.style.transform='';return}
  const W=scr.clientWidth,s=TALL.includes(k)?1.7:2.05,x=Math.min(0,Math.max(W-W*s,W/2-pl(k).x/PW*W*s));plate.style.transform=`translateX(${x}px) scale(${s})`};
 const caption=(cls,html)=>{const c=$('#cap');if(c.className===cls&&c.innerHTML===html)return;c.className=cls;c.innerHTML=html;if(!still&&touched)[...c.children].forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*60,easing:'cubic-bezier(.16,.74,.16,1)',fill:'backwards'}))};

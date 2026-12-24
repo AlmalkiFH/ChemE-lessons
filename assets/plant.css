@@ -25,27 +25,27 @@ html.tb .pw .scr::-webkit-scrollbar { display:none }
 html.tb .pw #plate { overflow-x:clip; overflow-y:visible; position:relative; width:100%; min-width:1180px; --s:var(--ink) }
 html.tb .pw #plate text { font:600 29px var(--serif-tb); text-anchor:middle; font-variant-numeric:lining-nums; fill:var(--ink) }
 html.tb .pw .lab { cursor:pointer; outline:none }
-html.tb .pw #plate .lab text { font:500 43px var(--serif-tb); fill:var(--ink); transition:fill .3s }
+html.tb .pw #plate .lab text { font:500 46px var(--serif-tb); fill:var(--ink); transition:fill .3s }
 html.tb .pw .lab .br { fill:none; stroke:var(--faint); stroke-width:2.4 }
 html.tb .pw .lab:hover text, html.tb .pw #plate .lab.sel text { fill:var(--red) }
 html.tb .pw .lab.sel .br { stroke:var(--red); stroke-width:5 }
 html.tb .pw .lab:focus-visible .hit { stroke:var(--red); stroke-width:4 }
 html.tb .pw #plate .lab.raw text { fill:var(--muted) }
 html.tb .pw .lab.dim { opacity:.25 }
-html.tb .pw .oil { fill:color-mix(in srgb,var(--liq) 45%,var(--cut)); stroke:var(--s); stroke-width:1.2 }
-html.tb .pw .o { fill:var(--body); stroke:var(--s); stroke-width:2.5; stroke-linejoin:round }
-html.tb .pw .l { fill:none; stroke:var(--s); stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round }
-html.tb .pw .t { fill:none; stroke:var(--s); stroke-width:1.15; stroke-linecap:round }
+html.tb .pw .oil { fill:color-mix(in srgb,var(--liq) 45%,var(--cut)); stroke:var(--s); stroke-width:calc(1.2px*var(--k,1)) }
+html.tb .pw .o { fill:var(--body); stroke:var(--s); stroke-width:calc(2.5px*var(--k,1)); stroke-linejoin:round }
+html.tb .pw .l { fill:none; stroke:var(--s); stroke-width:calc(2.3px*var(--k,1)); stroke-linecap:round; stroke-linejoin:round }
+html.tb .pw .t { fill:none; stroke:var(--s); stroke-width:calc(1.15px*var(--k,1)); stroke-linecap:round }
 html.tb .pw .k { fill:var(--s) }
-html.tb .pw .cut { fill:var(--cut); stroke:var(--s); stroke-width:1.8; stroke-linejoin:round }
+html.tb .pw .cut { fill:var(--cut); stroke:var(--s); stroke-width:calc(1.8px*var(--k,1)); stroke-linejoin:round }
 html.tb .pw .po { fill:none; stroke:var(--s); stroke-linejoin:round }
 html.tb .pw .pi { fill:none; stroke:var(--body); stroke-linejoin:round }
-html.tb .pw .q { fill:var(--liq); stroke:var(--s); stroke-width:1.3; transition:fill .7s }
+html.tb .pw .q { fill:var(--liq); stroke:var(--s); stroke-width:calc(1.3px*var(--k,1)); transition:fill .7s }
 html.tb .pw .fi { fill:var(--fire) }
 html.tb .pw .fi2 { fill:var(--fire2) }
 html.tb .pw .ice { fill:var(--ice) }
-html.tb .pw .coil { fill:none; stroke:var(--s); stroke-width:2 }
-html.tb .pw .ring { fill:var(--body); stroke:var(--s); stroke-width:1.2 }
+html.tb .pw .coil { fill:none; stroke:var(--s); stroke-width:calc(2px*var(--k,1)) }
+html.tb .pw .ring { fill:var(--body); stroke:var(--s); stroke-width:calc(1.2px*var(--k,1)) }
 html.tb .pw .cat { fill:var(--s); opacity:.75 }
 html.tb .pw .foul { fill:var(--s) }
 html.tb .pw .rust { fill:var(--fire) }
@@ -54,7 +54,7 @@ html.tb .pw .bolt, html.tb .pw .crk, html.tb .pw .wave, html.tb .pw .wv, html.tb
 html.tb .pw .bolt, html.tb .pw .wave { stroke-width:2.8 }
 html.tb .pw .film { stroke-width:1.2; stroke-dasharray:3 3 }
 html.tb .pw .pit { fill:var(--body); stroke:var(--s); stroke-width:2.3 }
-html.tb .pw .win { fill:var(--win); stroke:var(--s); stroke-width:2 }
+html.tb .pw .win { fill:var(--win); stroke:var(--s); stroke-width:calc(2px*var(--k,1)) }
 html.tb .pw .unit, html.tb .pw .pen, html.tb .pw .rack { transition:opacity .35s }
 html.tb .pw .unit { cursor:pointer; outline:none }
 html.tb .pw .hit { fill:transparent }
@@ -83,6 +83,22 @@ html.tb[data-theme="dark"] .pw #plate .sign:not(.halo) { fill: var(--fire2); }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .pw #plate .sign:not(.halo) { fill: var(--fire2); } }
 html.tb .pw #plate .unit.raw .sign { fill: var(--pencil); }
 html.tb .pw #plate .unit.raw .halo { opacity: 0; }
+html.tb .pw .unit.pale .art { opacity:.4 }
+html.tb .pw #plate > .wipe svg { overflow:visible }
+html.tb .pw .folk { --k:.42; pointer-events:none }
+html.tb .pw .oq { fill:var(--liq); stroke:var(--s); stroke-width:calc(2.3px*var(--k,1)); stroke-linejoin:round }
+html.tb .pw .tun { fill:color-mix(in srgb,var(--soil) 70%,#000) }
+html.tb .pw .open { fill:var(--ground) }
+html.tb .pw .pi.liq { stroke:var(--liq) }
+/* the flow shows the direction; the arrows stand in for it where nothing may move (reduced motion, print) */
+html.tb .pw .ar { fill:var(--s); display:none }
+@media (prefers-reduced-motion: reduce) { html.tb .pw .ar { display:inline } }
+@media print { html.tb .pw .ar { display:inline } }
+html.tb .pw .fa, html.tb .pw .fb { fill:none; stroke:var(--body); stroke-width:1.7; stroke-linecap:round; stroke-dasharray:11 21 4 12 }
+html.tb .pw .fb { stroke-dasharray:4 17 14 13 }
+html.tb .pw .bl { fill:none; stroke:var(--s); stroke-width:3.4; stroke-linecap:round }
+html.tb .pw .vane { animation:pw-vane 2.4s linear infinite }
+html.tb .pw .loupe { stroke-width:4.5 }
 html.tb .pw .unit.dim, html.tb .pw .tag.dim { opacity:.16 }
 html.tb .pw .far { fill:var(--far) }
 html.tb .pw .ground {  }
@@ -98,6 +114,23 @@ html.tb .pw .drip { animation:pw-dr 1.8s ease-in infinite }
 html.tb .pw .rise { animation:pw-ri 1.6s ease-in-out infinite }
 html.tb .pw .spin { animation:pw-sp 2.4s linear infinite; transform-box:fill-box; transform-origin:center }
 html.tb .pw .lift { animation:pw-lf 2.6s linear infinite }
+html.tb .pw .fl1, html.tb .pw .fl2, html.tb .pw .fl3 { fill:none; stroke:var(--s); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 11 }
+html.tb .pw .mist { fill:var(--body); stroke:var(--s); stroke-width:calc(1.6px*var(--k,1)); stroke-linejoin:round }
+html.tb .pw .fl1 { stroke:var(--body); stroke-width:3.2; stroke-dasharray:7 9 }
+html.tb .pw .fl3 { stroke-width:1.5; stroke-dasharray:1.5 6.5 }
+html.tb .pw .flow { animation:pw-flow 1.5s linear infinite }
+html.tb .pw .vap { animation:pw-vap 2.2s linear infinite }
+html.tb .pw .bob { animation:pw-bob 3.6s ease-in-out infinite }
+html.tb .pw .rod { animation:pw-rod 1.2s ease-in-out infinite }
+html.tb .pw .rod.r { animation-name:pw-rodr }
+html.tb .pw .spin.slow { animation-duration:2.4s }
+/* a blade crosses the front of the impeller from top to bottom, then goes round the back unseen */
+@keyframes pw-vane { 0%{transform:translateY(-29px);opacity:1;animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:translateY(29px);opacity:1}50.1%{transform:translateY(29px);opacity:0}99.9%{transform:translateY(-29px);opacity:0}100%{transform:translateY(-29px);opacity:1} }
+@keyframes pw-flow { to{stroke-dashoffset:-48} }
+@keyframes pw-vap { 0%{transform:translateY(7px);opacity:0}20%{opacity:1}75%{opacity:1}100%{transform:translateY(-32px);opacity:0} }
+@keyframes pw-bob { 0%,30%{transform:none}48%,72%{transform:translateY(12px)}90%{transform:none} }
+@keyframes pw-rod { 50%{transform:translateX(-9px)} }
+@keyframes pw-rodr { 50%{transform:translateX(9px)} }
 @keyframes pw-pl { 50%{transform:translateY(-9px);opacity:.55} }
 @keyframes pw-fan { 50%{transform:scaleX(.18)} }
 @keyframes pw-fl { 50%{transform:translateY(3px)} }
@@ -108,7 +141,7 @@ html.tb .pw .lift { animation:pw-lf 2.6s linear infinite }
 @keyframes pw-lf { 0%,42%{transform:none}46%{transform:translateY(-11px)}50%{transform:none}54%{transform:translateY(-11px)}58%{transform:none}62%{transform:translateY(-11px)}66%{transform:none}70%{transform:translateY(-11px)}74%,100%{transform:none} }
 html.tb .pw .unit.raw .art * { animation-play-state:paused }
 @media(max-width:760px) {
-html.tb .pw #plate { min-width:0; width:1560px }
+html.tb .pw #plate { min-width:0; width:1796px }
 }
 html.tb .pw .cap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 40px; align-items:center; padding-block:22px 26px; border-bottom:1px solid var(--rule) }
 html.tb .pw .cap .e { color:var(--red); font-size:17.5px }
@@ -254,7 +287,7 @@ html.tb .pw #plate svg { display: block; width: 100%; height: auto; }
 /* its own layer: without this Safari repaints the whole engraving for every flicker of a flame */
 html.tb .pw #plate .life { will-change: transform; position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 html.tb .pw .base { fill: var(--paper); }
-html.tb .pw .glow { display: none; position: absolute; left: 97.4%; top: 10%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%; pointer-events: none;
+html.tb .pw .glow { display: none; position: absolute; left: 98.3%; top: 5.4%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, var(--glow), transparent 62%); animation: pw-glow 3.4s ease-in-out infinite; }
 html.tb[data-theme="dark"] .pw .glow { display: block; }
 @media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .pw .glow { display: block; } }
