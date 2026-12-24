@@ -37,7 +37,7 @@ PLACES = {
  "relief":      ("Relief and|flare", "Relief valves, blowdown and flaring", 4060, 4472, [("flare", 4289.5, B, 1.06), (24, 4058, F, .89), ("sealdrum", 4260, F, .85)]),
 }
 PEOPLE = [(281, 870), (1201, 870), (1336, 870), (1541, 870), (1796, 870), (1960, 870), (2152, 870), (2306, 870), (2500, 870), (2856, 870), (3230, 870), (4054, 870), (4264, 870), (4274, 870),
-          (391, 675), (1831, 170), (2275, 418), (3163, 388), (4408, 198)]
+          (391, 675), (1831, 170), (2275, 418), (3163, 388), (4386, 198)]
 BASE = {1: 942, 2: 970, 5: 934, 22: 562, "sign": 678}       # where a piece stands in its own drawing, if not on 870 or 1095
 FAR = ("tower2", 9)      # drawn before the rest of the back stage; tower2 is pale
 # Round close-ups beside a question: a lesson's own piece where one is drawn, otherwise its place's.

@@ -88,6 +88,7 @@ html.tb .pw #plate > .wipe svg { overflow:visible }
 html.tb .pw .folk { --k:.42; pointer-events:none }
 html.tb .pw .oq { fill:var(--liq); stroke:var(--s); stroke-width:calc(2.3px*var(--k,1)); stroke-linejoin:round }
 html.tb .pw .tun { fill:color-mix(in srgb,var(--soil) 70%,#000) }
+html.tb .pw .bore { fill:var(--cut) }
 html.tb .pw .open { fill:var(--ground) }
 html.tb .pw .pi.liq { stroke:var(--liq) }
 /* the flow shows the direction; the arrows stand in for it where nothing may move (reduced motion, print) */
