@@ -263,7 +263,6 @@ html.tb .pw .unit .fi, html.tb .pw .unit .fi2, html.tb .pw .unit .rust, html.tb 
 html.tb .pw .puls { animation: pw-puls 1.6s ease-in-out infinite; }
 html.tb .pw .unit.raw .puls, html.tb .pw .unit.raw .plume { opacity: 0; animation: none; }
 html.tb .pw .life .far *, html.tb .pw .rest .life *, html.tb .pw .rest .sky *, html.tb .pw .rest .sky, html.tb .pw .rest .glow { animation-play-state: paused; }
-html.tb .pw .say { max-width: 46em; margin: 18px auto 0; padding: 0 20px; text-align: center; color: var(--ink-2); font-style: italic; text-wrap: balance; }
 @media (max-width: 760px) {
   html.tb .pw .hero { --t: 22vw; }
   html.tb .pw .mast { padding-top: 20px; }
@@ -273,7 +272,6 @@ html.tb .pw .say { max-width: 46em; margin: 18px auto 0; padding: 0 20px; text-a
   html.tb .pw .glow { width: 24%; margin: -12% 0 0 -12%; }
   html.tb .pw .orb { width: calc(var(--t) * 1.5); margin-left: calc(var(--t) * -.75); }
   html.tb .pw .cloud { animation: none; }
-  html.tb .pw .say { font-size: 17.5px; line-height: 1.38; margin-top: 16px; }
 }
 /* magnified view (wide screens) */
 @media (min-width: 1180px) {
@@ -295,8 +293,7 @@ html.tb .pw .whole[hidden] { display: none; }
 html.tb .pw .mast h1 span { animation: pw-rise 1.9s cubic-bezier(.16, .74, .16, 1) backwards; }
 html.tb .pw .orb svg { animation: pw-rise 2.3s cubic-bezier(.16, .74, .16, 1) backwards; }
 html.tb .pw .mast .sub { animation: pw-in .9s .75s ease-out backwards; }
-html.tb .pw .say { animation: pw-in .9s 1s ease-out backwards; }
-html.tb .pw.seen-before .mast h1 span, html.tb .pw.seen-before .orb svg, html.tb .pw.seen-before .mast .sub, html.tb .pw.seen-before .say { animation: none; }
+html.tb .pw.seen-before .mast h1 span, html.tb .pw.seen-before .orb svg, html.tb .pw.seen-before .mast .sub { animation: none; }
 /* first visit: the pencil drawing is inked by one sweep from left to right. Two opposite slides, so the
    picture stands still while its edge moves; nothing is repainted and it stays smooth on slow phones */
 html.tb .pw .wipe { position: relative; z-index: 1; }
@@ -331,7 +328,7 @@ html.tb .pw .line .hw { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: r
 html.tb .pw .line .on .vb { fill: var(--red); } html.tb .pw .line .on .hw { transform: scaleY(.35); }
 html.tb .pw .line .tk { fill: var(--body); stroke: var(--ink); stroke-width: 1.8; }
 html.tb .pw .line .lv { fill: var(--red); stroke: none; }
-html.tb .pw .call > .in, html.tb .pw .key, html.tb .pw footer > .in, html.tb .pw .cap, html.tb .pw .play, html.tb .pw .say { position: relative; z-index: 2; }
+html.tb .pw .call > .in, html.tb .pw .key, html.tb .pw footer > .in, html.tb .pw .cap, html.tb .pw .play { position: relative; z-index: 2; }
 html.tb .pw.lined .lens { border-color: transparent; outline-color: transparent; }
 html.tb .pw.lined .call, html.tb .pw.lined .new { border-color: transparent; }
 html.tb .pw.lined footer { padding-bottom: 120px; }

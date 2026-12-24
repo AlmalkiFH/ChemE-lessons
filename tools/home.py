@@ -94,7 +94,6 @@ def page(index, calls, notes, B, TB):
 <div class="stage"><div class="scr" id="scr">{plant.svg()}</div></div>
 <div class="wh"><button class="whole" id="whole" hidden>Whole plant</button></div>
 </section>
-<p class="say">Tap any part of the plant to learn why it misbehaves and what an experienced engineer would do about it.</p>
 <div class="in"><div class="cap" id="cap" aria-live="polite"><div class="c"><p class="e">Latest lesson, in {e(name)}</p><h2>{e(last["title"])}</h2><p class="s">{e(last.get("subtitle") or "")}</p></div><div class="d"><a class="go" href="{url(last)}">Read, {mins(last)} min</a>{listen}</div></div>
 <div class="play"><span id="cnt">{len(L)} lessons</span><button class="lk" id="rp">Watch the plant being drawn</button></div></div>
 <section class="call"><div class="in"><div><h2>Your call</h2><p id="cq"></p><div id="co"></div><div id="cw" aria-live="polite"></div></div><div class="lens" id="lens" aria-hidden="true"></div></div></section>
