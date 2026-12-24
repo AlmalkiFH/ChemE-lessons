@@ -1,0 +1,48 @@
+{
+ "number": 4,
+ "date": "2026-12-24",
+ "title": "DP Flowmeters: Why the Bottom Tenth of the Range Is Hard to Read",
+ "subtitle": "Why an orifice meter's signal grows with the square of the flow, why that makes low flows so hard to read, and how to tell when the square root is taken twice.",
+ "teaser": "At 10 % flow an orifice meter sees only 1 % of its DP span.",
+ "tags": [
+  "Measurement & data",
+  "Fluid mechanics",
+  "Troubleshooting"
+ ],
+ "body": "An orifice plate, venturi or other **differential-pressure (DP) flowmeter** does not measure flow directly. It narrows the pipe; the fluid speeds up through the restriction and its pressure falls. A transmitter measures that **differential pressure**, the difference between the pressures upstream and downstream of the restriction. The pressure difference grows with the square of the flow, so the flow is proportional to the square root of the DP [2]. Turning one into the other, in the transmitter or the control system, is called **square-root extraction**.\n\nThe trap is what this does at low flow. Figure 1 shows it: halve the flow and the DP falls to a quarter; at 10 % of full-scale flow the DP is only 1 % of its full-scale value [1]. The whole bottom tenth of the flow range is squeezed into the bottom hundredth of the transmitter's span. A small DP error, say a zero drift of a tenth of a percent of span, barely registers at full flow, but at 10 % flow it is a tenth of the whole signal and puts the flow reading about 5 % of reading out (about 0.5 % of full scale). The smaller the DP, the faster the error grows [2].\n\nThat is why a DP meter's **turndown**, the ratio of the highest to the lowest flow it measures well, is limited: typically about 5:1 to 8:1 with one transmitter [2]. Where a wider range is needed, plants fit a second transmitter with a lower DP range on the same plate [1][2]. And many control systems force the reading to zero below a set **low-flow cut-off**, often around 1 % of DP (10 % of flow), because the signal there jumps around too much to be useful [3].",
+ "field": "**Rule: do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale.** The field signs are a reading that wanders at low rates, or one that snaps to zero while the line is plainly flowing, which is the low-flow cut-off at work; check its configured value [3]. If a meter disagrees with tank gauging across its range, check first where the square root is taken: it must be taken exactly once. Taken in both the transmitter and the control system, the meter reads high everywhere between zero and full scale [4]; at half the true flow it shows about 71 %, and the error grows as flow falls. Taken nowhere, it reads low, 25 % at half flow. A roughly constant percentage error points instead to a wrong range, bore or density setting. The common misreading is to blame the orifice plate or the pump for what is a configuration fault.",
+ "figure": {
+  "file": "N004-fig1.svg",
+  "alt": "Differential pressure against flow, both as a percentage of full scale: the curve rises as the square of flow, giving 25 % DP at 50 % flow and only 1 % DP at 10 % flow, below a dashed straight line for comparison.",
+  "caption": "The differential pressure across an orifice plate against the flow, both as a percentage of full scale. The DP follows the square of the flow: half flow gives a quarter of the DP, and 10 % flow only 1 % [1]. The shaded band, the bottom tenth of the flow range, sits in the bottom hundredth of the transmitter's span, where small DP errors become large flow errors [2]. The dashed line is what a meter whose signal rose in step with flow would give.",
+  "credit": "Schematic drawn for this note from the square-root law of DP flowmeters [1][2]; an ideal curve, not test data for a particular meter."
+ },
+ "references": [
+  {
+   "text": "Spitzer, D. W. This is NOT your grandfather's orifice plate flowmeter. PI Process Instrumentation, 17 September 2025.",
+   "url": "https://piprocessinstrumentation.com/flowmeters/article/55309810/this-is-not-your-grandfathers-orifice-plate-flowmeter"
+  },
+  {
+   "text": "Flesch, M. (Emerson). Differential Flowmeter Selection for Challenging Compressible Fluid Flow Applications. ISA, 23 April 2024.",
+   "url": "https://www.isa.org/web/acom/article/differential-flow-meter-selection-fluid-flow"
+  },
+  {
+   "text": "Espy, N. (Beamex). Webinar Recording: How Does Low Flow Affect Differential Pressure Flowmeter Calibration? Automation.com (ISA), 17 August 2016.",
+   "url": "https://www.automation.com/article/low-flow-cut-off-strategy-differential-pressure-flowmeter-calibration"
+  },
+  {
+   "text": "Kuphaldt, T. R. Pressure-based flowmeter calculations (worksheet). Socratic Instrumentation, undated; accessed December 2026.",
+   "url": "https://ibiblio.org/kuphaldt/socratic/sinst/output/squareroot.pdf"
+  }
+ ],
+ "sources_consulted": 7,
+ "fact_check": {
+  "checked": 16,
+  "corrected": 4,
+  "removed": 0
+ },
+ "fact_checked": true,
+ "tokens": {
+  "fact_check": 63173
+ }
+}

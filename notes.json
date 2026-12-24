@@ -41,5 +41,20 @@
   ],
   "alert_title": "Glycol Antifreeze",
   "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C."
+ },
+ {
+  "number": 4,
+  "date": "2026-12-24",
+  "date_human": "24 Dec 2026",
+  "title": "DP Flowmeters: Why the Bottom Tenth of the Range Is Hard to Read",
+  "subtitle": "Why an orifice meter's signal grows with the square of the flow, why that makes low flows so hard to read, and how to tell when the square root is taken twice.",
+  "read_min": 2,
+  "tags": [
+   "Measurement & data",
+   "Fluid mechanics",
+   "Troubleshooting"
+  ],
+  "alert_title": "DP Flowmeters",
+  "teaser": "At 10 % flow an orifice meter sees only 1 % of its DP span."
  }
 ]
