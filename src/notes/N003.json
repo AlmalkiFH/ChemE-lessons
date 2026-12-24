@@ -4,6 +4,37 @@
  "title": "Glycol Antifreeze: Why Adding More Can Make It Freeze Sooner",
  "subtitle": "How glycol stops water freezing, why pure glycol protects worse than a half-and-half mix, and what to check before topping up a cooling loop.",
  "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C.",
+ "rule": {
+  "text": "Keep the ethylene glycol in a cooling loop between about 30 % and 60 %, freezing at least 3 °C below the coldest temperature expected.",
+  "why": "Water and glycol each keep the other from crystallising, so the mix freezes at a lower temperature than either does alone.",
+  "breaks": "Somewhere past 60 % the freezing point turns and climbs again. Pure glycol freezes at about −12 °C.",
+  "scale": {
+   "label": "Ethylene glycol in the mix, % by weight",
+   "min": 0,
+   "max": 100,
+   "marks": [
+    30,
+    60
+   ],
+   "zones": [
+    {
+     "to": 30,
+     "kind": "bad",
+     "label": "too little"
+    },
+    {
+     "to": 60,
+     "kind": "good",
+     "label": "keep it here"
+    },
+    {
+     "to": 100,
+     "kind": "bad",
+     "label": "too much"
+    }
+   ]
+  }
+ },
  "tags": [
   "Heat transfer",
   "Thermodynamics",
@@ -15,7 +46,7 @@
   "file": "N003-fig1.svg",
   "alt": "Freezing point against ethylene glycol content: it falls from 0 °C for water to −48 °C at 60 % glycol, lies below −51 °C in a shaded band from 65 to 75 %, then rises from −47 °C at 80 % to −12 °C for pure glycol.",
   "caption": "The temperature at which the first crystals form as ethylene glycol is added to water. Left of the shaded band, each addition buys protection; right of it, each addition takes protection away. In the band, 65 to 75 %, the maker's table says only \"below −51 °C\" [2]. The open circle is pure glycol [1]; the dashed line only joins it to the last mixture.",
-  "credit": "Drawn for this note from typical values in Dow's table for an inhibited ethylene glycol fluid [2] (mixtures) and the melting point measured by Parks and Kelley [1], via Cranium (pure glycol)."
+  "credit": "Drawn for this page from typical values in Dow's table for an inhibited ethylene glycol fluid [2] (mixtures) and the melting point measured by Parks and Kelley [1], via Cranium (pure glycol)."
  },
  "references": [
   {

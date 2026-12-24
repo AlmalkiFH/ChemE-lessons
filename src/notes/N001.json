@@ -4,6 +4,37 @@
  "title": "NPSH: Why the Number on the Pump Curve Is Not a Safe Limit",
  "subtitle": "What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.",
  "teaser": "The NPSH figure on a pump curve already allows some cavitation.",
+ "rule": {
+  "text": "Keep the NPSH available at least 25 % above the pump-curve value, at the highest flow and with the hottest liquid.",
+  "why": "The curve value is measured where the head is already 3 % down, so a pump that only just meets it is already cavitating.",
+  "breaks": "The margin protects the head, not the impeller: bubbles typically start at two to twenty times the curve value. Away from the best efficiency point, keep more.",
+  "scale": {
+   "label": "NPSH available, % of the pump-curve value",
+   "min": 80,
+   "max": 180,
+   "marks": [
+    100,
+    125
+   ],
+   "zones": [
+    {
+     "to": 100,
+     "kind": "bad",
+     "label": "short"
+    },
+    {
+     "to": 125,
+     "kind": "mid",
+     "label": "too thin"
+    },
+    {
+     "to": 180,
+     "kind": "good",
+     "label": "keep it here"
+    }
+   ]
+  }
+ },
  "tags": [
   "Fluid mechanics",
   "Reliability"
@@ -42,6 +73,6 @@
   "file": "N001-fig1.svg",
   "alt": "Pump head against NPSH available at constant flow: head stays at 100 % of the curve value from the onset of cavitation down to near NPSH3, where it has fallen 3 %, then drops steeply.",
   "caption": "What a pump does as its suction margin shrinks, at constant flow. Head stays on the curve until the available NPSH nears NPSH3, the value printed on the pump curve, where it is already 3 % down [2]; below that it falls away. Bubbles start much earlier, at the onset of cavitation [3], so across the shaded band the pump is cavitating while its gauges look normal. The common 25 % design margin [1] sits inside that band: it protects the head, not the impeller.",
-  "credit": "Schematic drawn for this note after the Hydraulic Institute's NPSH3 definition [2] and Budris's data on cavitation onset [3]; not test data for a particular pump."
+  "credit": "Schematic drawn for this page after the Hydraulic Institute's NPSH3 definition [2] and Budris's data on cavitation onset [3]; not test data for a particular pump."
  }
 }

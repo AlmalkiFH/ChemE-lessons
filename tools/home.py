@@ -62,9 +62,10 @@ def page(index, calls, notes, B, TB):
     row = lambda m: f'<li><a href="{url(m)}"><span>{e(m["title"])}</span><i>{mins(m)} min</i></a></li>'
     note = ""
     if notes:
+        import notes as NOTES
         N = max(notes, key=lambda n: n["number"])
-        note = (f'<div><p class="r">Note {N["number"]}, the short read</p><h2>{e(N["alert_title"])}</h2><em>{e(N["teaser"])}</em>'
-                f'<div class="two"><a class="go" href="notes/N{N["number"]:03d}.html">Read, {N["read_min"]} min</a><a class="lk" href="notes.html">All {len(notes)} notes</a></div></div>')
+        note = (f'<div><p class="r">Thumb Rule {N["number"]}, the short read</p><h2>{e(N["alert_title"])}</h2><em>{e(N["teaser"])}</em>{NOTES.ruler(N)}'
+                f'<div class="two"><a class="go" href="notes/N{N["number"]:03d}.html">Read, {N["read_min"]} min</a><a class="lk" href="notes.html">All {len(notes)} Thumb Rules</a></div></div>')
     name = plant.PLACES[last["place"]][0].replace("|", " ").lower()
     desc = "Practical judgment for chemical engineers: one working plant, and a lesson behind every part of it on why it misbehaves and what an experienced engineer would do."
     listen = f'<a class="lk" href="{url(last)}">Listen</a>' if last.get("audio") else ""

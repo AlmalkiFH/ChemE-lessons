@@ -81,7 +81,7 @@ def topbar(home, tag, sec, extra="", pct=False, current=""):
 
 def nav(current="", root=""):
     """Section links in the top bar."""
-    items = (("lessons.html", "Lessons"), ("notes.html", "Notes"), ("terms.html", "Glossary"), ("about.html", "About"), ("changelog.html", "Changelog"))
+    items = (("lessons.html", "Lessons"), ("notes.html", "Thumb Rules"), ("terms.html", "Glossary"), ("about.html", "About"), ("changelog.html", "Changelog"))
     return ('<span class="hb-nav" aria-label="Sections">'
             + "".join(f'<a href="{root}{u}"' + (' aria-current="page"' if u == current else "") + f">{t}</a>" for u, t in items) + "</span>")
 
@@ -549,7 +549,7 @@ def home_page(index, B, notes_html="", archive=False):
 <p id="empty" class="empty" hidden>No lessons match.</p>
 </div>
 </main>
-<footer class="site-foot"><a href="notes.html">Notes</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="notes.html">Thumb Rules</a> · <a href="about.html">About</a> · <a href="terms.html">Glossary</a> · <a href="changelog.html">Changelog</a><br>Case-study data in the lessons are illustrative unless a source is cited. Not engineering advice for a specific plant.</footer>
 </article>
 <script src="assets/app.js" defer></script>
 </body>

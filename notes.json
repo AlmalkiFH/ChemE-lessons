@@ -10,6 +10,37 @@
    "Fluid mechanics",
    "Reliability"
   ],
+  "rule": {
+   "text": "Keep the NPSH available at least 25 % above the pump-curve value, at the highest flow and with the hottest liquid.",
+   "why": "The curve value is measured where the head is already 3 % down, so a pump that only just meets it is already cavitating.",
+   "breaks": "The margin protects the head, not the impeller: bubbles typically start at two to twenty times the curve value. Away from the best efficiency point, keep more.",
+   "scale": {
+    "label": "NPSH available, % of the pump-curve value",
+    "min": 80,
+    "max": 180,
+    "marks": [
+     100,
+     125
+    ],
+    "zones": [
+     {
+      "to": 100,
+      "kind": "bad",
+      "label": "short"
+     },
+     {
+      "to": 125,
+      "kind": "mid",
+      "label": "too thin"
+     },
+     {
+      "to": 180,
+      "kind": "good",
+      "label": "keep it here"
+     }
+    ]
+   }
+  },
   "alert_title": "NPSH",
   "teaser": "The NPSH figure on a pump curve already allows some cavitation."
  },
@@ -24,6 +55,37 @@
    "Process safety",
    "Thermodynamics"
   ],
+  "rule": {
+   "text": "Treat a tank's headspace as flammable whenever the liquid may be between its flash point and the temperature where the vapour becomes too rich to burn.",
+   "why": "Vapour burns only between a lower and an upper limit, and the liquid's temperature sets how much vapour there is.",
+   "breaks": "Too rich does not mean safe. Cooling, or air drawn in as the tank empties, brings the vapour back into the window.",
+   "scale": {
+    "label": "Example: toluene in a closed, settled tank; liquid temperature, °C",
+    "min": -30,
+    "max": 70,
+    "marks": [
+     4,
+     38
+    ],
+    "zones": [
+     {
+      "to": 4,
+      "kind": "mid",
+      "label": "too lean"
+     },
+     {
+      "to": 38,
+      "kind": "bad",
+      "label": "can burn"
+     },
+     {
+      "to": 70,
+      "kind": "mid",
+      "label": "too rich, for now"
+     }
+    ]
+   }
+  },
   "alert_title": "Flash Point",
   "teaser": "The high-flash tank can be the flammable one on a hot day."
  },
@@ -39,6 +101,37 @@
    "Thermodynamics",
    "Reliability"
   ],
+  "rule": {
+   "text": "Keep the ethylene glycol in a cooling loop between about 30 % and 60 %, freezing at least 3 °C below the coldest temperature expected.",
+   "why": "Water and glycol each keep the other from crystallising, so the mix freezes at a lower temperature than either does alone.",
+   "breaks": "Somewhere past 60 % the freezing point turns and climbs again. Pure glycol freezes at about −12 °C.",
+   "scale": {
+    "label": "Ethylene glycol in the mix, % by weight",
+    "min": 0,
+    "max": 100,
+    "marks": [
+     30,
+     60
+    ],
+    "zones": [
+     {
+      "to": 30,
+      "kind": "bad",
+      "label": "too little"
+     },
+     {
+      "to": 60,
+      "kind": "good",
+      "label": "keep it here"
+     },
+     {
+      "to": 100,
+      "kind": "bad",
+      "label": "too much"
+     }
+    ]
+   }
+  },
   "alert_title": "Glycol Antifreeze",
   "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C."
  },
@@ -54,6 +147,31 @@
    "Fluid mechanics",
    "Troubleshooting"
   ],
+  "rule": {
+   "text": "Do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale.",
+   "why": "The DP follows the square of the flow, so the bottom 10 % of the flow range gets only 1 % of the transmitter's span.",
+   "breaks": "10 % is the floor, not the good range. One transmitter typically measures well only down to about 12–20 % of full scale (a turndown of 8:1 to 5:1).",
+   "scale": {
+    "label": "Flow, % of the meter's full scale",
+    "min": 0,
+    "max": 100,
+    "marks": [
+     10
+    ],
+    "zones": [
+     {
+      "to": 10,
+      "kind": "bad",
+      "label": "don't trust"
+     },
+     {
+      "to": 100,
+      "kind": "good",
+      "label": "better the higher it reads"
+     }
+    ]
+   }
+  },
   "alert_title": "DP Flowmeters",
   "teaser": "At 10 % flow an orifice meter sees only 1 % of its DP span."
  }

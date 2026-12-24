@@ -656,19 +656,9 @@ html.tb #ptr .g-cap { font: italic 14px/1 var(--serif-tb); letter-spacing: 0; te
 html.tb #ptr.ready .g-cap { color: var(--red); }
 
 
-/* ---------- notes: short Thursday pieces (home section, notes.html, notes/NNN.html) ---------- */
+/* ---------- Thumb Rules ("notes" in the code): notes.html, notes/NNN.html, home ---------- */
 html.tb .home-notes { max-width: var(--measure); margin: 0 auto 3rem; }
 html.tb .home-notes .toc-head { border-bottom: .75px solid var(--rule); padding: .3rem 0 .45rem; text-align: center; }
-html.tb .notes-dek { margin: .6rem 0 .2rem; text-align: center; font: italic 15px/1.4 var(--serif-tb); color: var(--ink-2); }
-html.tb .notes-list { list-style: none; margin: 0; padding: 0; }
-html.tb .note-row + .note-row { border-top: .5px solid var(--faint); }
-html.tb .note-row a { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); align-items: baseline; column-gap: .4rem; padding: .8rem 0 .85rem;
-  text-decoration: none; color: var(--ink); background: none; border: 0; }
-html.tb .note-row .nno { font: 400 11.5px/1.3 var(--serif-tb); letter-spacing: .16em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
-html.tb .note-row .ntitle { display: block; font-size: 18px; line-height: 1.3; }
-html.tb .note-row .nsub { display: block; margin-top: .2rem; font: italic 15px/1.42 var(--serif-tb); color: var(--ink-2); hyphens: manual; }
-html.tb .note-row .nmeta { display: block; margin-top: .25rem; font: italic 13.5px/1.3 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
-html.tb .note-row a:hover .ntitle { color: var(--red); }
 html.tb .notes-more { margin: .6rem 0 0; text-align: center; font: italic 15px/1.3 var(--serif-tb); }
 html.tb .notes-more a { color: var(--ink-2); text-decoration: none; border-bottom: .75px solid var(--red); }
 html.tb body.notes-index .prose { max-width: var(--measure); margin-left: auto; margin-right: auto; }
@@ -677,9 +667,61 @@ html.tb .prose aside.box.field { margin: 1.6rem 0 1.4rem; }
 html.tb .prose > p[id^="nref-"] { font-size: 15px; line-height: 1.45; text-indent: 0; text-align: left; overflow-wrap: anywhere; margin: 0 0 .4rem; }
 @media (max-width: 600px) {
   html.tb .home-notes { margin-bottom: 2rem; }
-  html.tb .note-row a { grid-template-columns: 3.6rem minmax(0, 1fr); }
-  html.tb .note-row .ntitle { font-size: 17px; }
 }
+
+/* the ruler: one scale with the safe stretch solid, the bad one hatched and the limits numbered */
+html.tb .ruler { --good: #3F6B57; display: block; margin: 1.1rem 0 0; padding-top: 24px; text-align: left; font-family: var(--serif-tb); color: var(--ink); hyphens: none; -webkit-hyphens: none; }
+html.tb .ruler .rb { display: block; position: relative; height: 26px; border: 1px solid var(--rule); box-sizing: border-box; }
+html.tb .ruler .rz { position: absolute; top: 0; bottom: 0; }
+html.tb .ruler .rz + .rz { box-shadow: -1.25px 0 0 var(--rule); }
+html.tb .ruler .rz i { position: absolute; inset: 0; }
+html.tb .ruler .good i { background: var(--good); }
+html.tb .ruler .bad i { background: repeating-linear-gradient(135deg, var(--red) 0 1.5px, transparent 1.5px 6px); }
+html.tb .ruler .rz b { position: absolute; bottom: calc(100% + 5px); left: 0; right: 0; text-align: center; font: italic 400 15px/1 var(--serif-tb); white-space: nowrap; color: var(--ink-2); }
+html.tb .ruler .good b { color: var(--good); font-weight: 600; }
+html.tb .ruler .bad b { color: var(--red); }
+html.tb .ruler .slim b { right: auto; text-align: left; }
+html.tb .ruler .rt { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; pointer-events: none;
+  background: linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 100% / 10% 9px repeat-x, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 100% / 2% 5px repeat-x; }
+html.tb .ruler .rn { display: block; position: relative; height: 25px; }
+html.tb .ruler .rm { position: absolute; top: 4px; transform: translateX(-50%); font: 500 19px/1.1 var(--serif-tb); font-variant-numeric: lining-nums; }
+html.tb .ruler .rl { display: block; text-align: center; font: italic 14px/1.35 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
+html.tb[data-theme="dark"] .ruler { --good: #8DBBA2; }
+@media (prefers-color-scheme: dark) { html.tb:not([data-theme="light"]) .ruler { --good: #8DBBA2; } }
+
+/* the rule card at the top of each page */
+html.tb .rule-card { max-width: var(--measure); box-sizing: border-box; margin: 0 auto 2.4rem; padding: 1.3rem 1.8rem 1.4rem; border: .75px solid var(--rule);
+  outline: .75px solid var(--rule); outline-offset: 3px; background: var(--paper-box); break-inside: avoid; }
+html.tb .rule-card .rc-label { margin: 0 0 .7rem; text-align: center; font: 400 12.5px/1.2 var(--serif-tb); letter-spacing: .3em; text-transform: uppercase; color: var(--red); }
+html.tb .rule-card .rc-text { margin: 0; text-align: center; font: 450 1.5rem/1.28 var(--serif-tb); color: var(--ink); text-wrap: balance; hyphens: none; -webkit-hyphens: none; font-variant-numeric: lining-nums; }
+html.tb .rule-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 1.3rem 0 0; padding-top: 1.1rem; border-top: .5px solid var(--faint); }
+html.tb .rule-card dt { margin: 0 0 .25rem; font: italic 400 16px/1.2 var(--serif-tb); color: var(--red); }
+html.tb .rule-card dd { margin: 0; font: 400 16px/1.42 var(--serif-tb); color: var(--ink); hyphens: none; -webkit-hyphens: none; font-variant-numeric: lining-nums; }
+
+/* the list */
+html.tb .rule-list, html.tb .prose ul.rule-list { list-style: none; margin: 0; padding: 0; }
+html.tb .prose ul.rule-list > li { margin: 0; text-align: left; }
+html.tb .prose ul.rule-list > li::before { content: none; }
+html.tb .rule-row + .rule-row { border-top: .75px solid var(--rule); }
+html.tb .rule-row a, html.tb .prose .rule-row a:not(.cite) { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); padding: 1.7rem 0 1.6rem; text-decoration: none; color: var(--ink); }
+html.tb .rule-row .rr-no { font: 400 3.6rem/.82 var(--serif-tb); color: var(--red); font-variant-numeric: lining-nums; }
+html.tb .rule-row .rr-title { display: block; font: 450 1.6rem/1.15 var(--serif-tb); }
+html.tb .rule-row .rr-text { display: block; margin-top: .4rem; font: 400 17.5px/1.42 var(--serif-tb); color: var(--ink-2); hyphens: none; -webkit-hyphens: none; text-wrap: pretty; font-variant-numeric: lining-nums; }
+html.tb .rule-row .ruler { margin-top: .8rem; }
+html.tb .rule-row .rr-meta { display: block; margin-top: .7rem; font: italic 14px/1.3 var(--serif-tb); color: var(--ink-2); font-variant-numeric: lining-nums; }
+html.tb .rule-row a:hover .rr-title { color: var(--red); }
+html.tb .pw .new .ruler { margin: 1.1rem 0 1.4rem; max-width: 30rem; }
+@media (max-width: 600px) {
+  html.tb .rule-card { margin: 0 4px 1.9rem; padding: 1.1rem 1rem 1.15rem; }
+  html.tb .rule-card .rc-text { font-size: 1.32rem; }
+  html.tb .rule-card dl { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  html.tb .rule-row a, html.tb .prose .rule-row a:not(.cite) { grid-template-columns: 2.7rem minmax(0, 1fr); padding: 1.4rem 0 1.3rem; }
+  html.tb .rule-row .rr-no { font-size: 2.6rem; }
+  html.tb .rule-row .rr-title { font-size: 1.4rem; }
+  html.tb .rule-row .rr-text { font-size: 16.5px; }
+  html.tb .rule-row .ruler { margin-left: -2.7rem; }
+}
+@media print { html.tb .ruler, html.tb .ruler * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } html.tb .rule-card { max-width: none; margin: 0 1.5mm 7mm; } }
 
 /* ---------- Save as PDF button (lessons and notes) ---------- */
 html.tb .save-pdf { margin: .9rem 0 0; text-align: center; }
@@ -815,3 +857,7 @@ html.tb .prose figure .plate::after { content: "⤢"; position: absolute; right:
 } }
 @keyframes tb-page-out { to { opacity: 0; } }
 @keyframes tb-page-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* smallest phones: the two section names stay on one line each */
+html.tb .topbar .hb-nav a { white-space: nowrap; }
+@media (max-width: 350px) { html.tb .topbar .hb-nav { gap: 11px; } html.tb .topbar .hb-nav a { font-size: 15.5px; } }

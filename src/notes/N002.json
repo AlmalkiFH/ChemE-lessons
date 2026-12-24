@@ -4,6 +4,37 @@
  "title": "Flash Point: Where a Tank's Flammable Window Opens, Not a Line Above Which Everything Burns",
  "subtitle": "What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day.",
  "teaser": "The high-flash tank can be the flammable one on a hot day.",
+ "rule": {
+  "text": "Treat a tank's headspace as flammable whenever the liquid may be between its flash point and the temperature where the vapour becomes too rich to burn.",
+  "why": "Vapour burns only between a lower and an upper limit, and the liquid's temperature sets how much vapour there is.",
+  "breaks": "Too rich does not mean safe. Cooling, or air drawn in as the tank empties, brings the vapour back into the window.",
+  "scale": {
+   "label": "Example: toluene in a closed, settled tank; liquid temperature, °C",
+   "min": -30,
+   "max": 70,
+   "marks": [
+    4,
+    38
+   ],
+   "zones": [
+    {
+     "to": 4,
+     "kind": "mid",
+     "label": "too lean"
+    },
+    {
+     "to": 38,
+     "kind": "bad",
+     "label": "can burn"
+    },
+    {
+     "to": 70,
+     "kind": "mid",
+     "label": "too rich, for now"
+    }
+   ]
+  }
+ },
  "tags": [
   "Process safety",
   "Thermodynamics"
@@ -14,7 +45,7 @@
   "file": "N002-fig1.svg",
   "alt": "Vapour share in a closed headspace against liquid temperature for n-hexane, toluene and n-decane, with the flammable stretch of each curve drawn thick: n-hexane from about −28 to 4 °C, toluene from about 3 to 38 °C, and n-decane from about 49 °C to beyond the right edge of the chart at 65 °C.",
   "caption": "How much vapour a settled, closed headspace holds as the liquid warms, on a log scale. The thick part of each curve is the flammable range: it starts near the liquid's flash point (open circles) and, for n-hexane and toluene, ends where the vapour passes the upper limit. n-Decane, standing in for kerosene, is still inside its window at the right edge of the chart.",
-  "credit": "Computed for this note from vapour pressures in Růžička and Majer [3] (n-hexane, n-decane) and the NIST Chemistry WebBook (toluene), with flammable limits from the NIOSH Pocket Guide [2] and NOAA CAMEO Chemicals (n-decane); assumes a saturated headspace at 1 atm and room-temperature limits, so the edges are approximate. Pure liquids, not fuels."
+  "credit": "Computed for this page from vapour pressures in Růžička and Majer [3] (n-hexane, n-decane) and the NIST Chemistry WebBook (toluene), with flammable limits from the NIOSH Pocket Guide [2] and NOAA CAMEO Chemicals (n-decane); assumes a saturated headspace at 1 atm and room-temperature limits, so the edges are approximate. Pure liquids, not fuels."
  },
  "references": [
   {

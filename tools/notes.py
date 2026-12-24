@@ -1,9 +1,13 @@
-"""Notes: short Thursday pieces (one quick concept, a 3-5 minute read) published beside the lessons.
+"""Thumb Rules (called Notes until 24 Dec 2026; files, URLs and code keep that name): short Thursday pieces,
+one rule engineers use, why it holds and where it breaks, published beside the lessons.
 
 Source: src/notes/NNN.json (three-digit number), one file per note:
   {
     "number": 1, "date": "YYYY-MM-DD",
     "title": "...", "subtitle": "one line; not shown on the site, used for link previews",
+    "rule": {"text": "the rule in one sentence", "why": "why it holds, one sentence", "breaks": "where it breaks, 1-2 sentences",
+             "scale": {"label": "what is measured, unit", "min": 0, "max": 100, "marks": [30, 60],
+                       "zones": [{"to": 30, "kind": "bad|mid|good", "label": "too little"}, ...]}},   # drawn as the ruler
     "tags": ["Fluid mechanics"],
     "body": "Markdown. The plain explanation, in short paragraphs; cite sources inline as [1], [2].",
     "field": "Markdown. One field sign or practical rule to notice or apply on a plant.",
@@ -14,7 +18,7 @@ Source: src/notes/NNN.json (three-digit number), one file per note:
     "fact_checked": true,
     "tokens": {"fact_check": 40000, "input": 0, "output": 0}
   }
-Output: notes/NNN.html, notes.html (all notes), notes.json (for the alert service), and the Notes
+Output: notes/NNN.html, notes.html (all thumb rules), notes.json (for the alert service), and the Notes
 section on the home page (see textbook.home_page).
 """
 import json
@@ -36,6 +40,9 @@ def load(B):
         words = len(re.findall(r"\w+", " ".join([n.get("body", ""), n.get("field", ""), (n.get("figure") or {}).get("caption", "")])))
         n["read_min"] = max(2, round(words / WPM))
         n["date_human"] = B.human_date(n["date"])
+        rule = n.get("rule") or {}
+        if not all(rule.get(k) for k in ("text", "why", "breaks", "scale")):
+            raise SystemExit(f'{f.name}: "rule" needs text, why, breaks and scale (see README, Thumb Rules)')
         n["href"] = f"notes/N{n['number']:03d}.html"
         out.append(n)
     return sorted(out, key=lambda n: n["number"])
@@ -78,6 +85,40 @@ def figure_html(n, B, refs):
             + (f' <span class="fig-credit">{credit}</span>' if credit else "") + "</figcaption></figure>")
 
 
+def nb(t):
+    """Escape, and keep a number with its unit."""
+    return re.sub(r"(\d) (%|°C)", "\\1\u00a0\\2", e(t))
+
+
+def ruler(n):
+    """The rule drawn on a ruler: one scale, the safe stretch solid, the bad one hatched, the limits numbered."""
+    s = n["rule"]["scale"]
+    lo, hi = s["min"], s["max"]
+    pc = lambda v: round((v - lo) / (hi - lo) * 100, 2)
+    num = lambda v: f"{v:g}".replace("-", "\u2212")
+    a, zones, words = lo, "", []
+    for z in s["zones"]:
+        if z["kind"] not in ("good", "mid", "bad") or z["to"] <= a:
+            raise SystemExit(f"Thumb Rule {n['number']}: bad ruler zone {z}")
+        w = pc(z["to"]) - pc(a)
+        zones += (f'<span class="rz {z["kind"]}{" slim" if w < 18 else ""}" style="left:{pc(a)}%;width:{w:.2f}%">'
+                  f'<b>{e(z["label"])}</b><i></i></span>')
+        words.append(f"{num(a)} to {num(z['to'])}: {z['label']}")
+        a = z["to"]
+    if a != hi:
+        raise SystemExit(f"Thumb Rule {n['number']}: the ruler's zones must end at its max")
+    marks = "".join(f'<span class="rm" style="left:{pc(m)}%">{num(m)}</span>' for m in s["marks"])
+    return (f'<span class="ruler" role="img" aria-label="{e(s["label"])}. {e("; ".join(words))}.">'
+            f'<span class="rb">{zones}<span class="rt"></span></span><span class="rn">{marks}</span>'
+            f'<span class="rl">{e(s["label"])}</span></span>')
+
+
+def rule_card(n):
+    r = n["rule"]
+    return (f'<section class="rule-card" aria-label="The rule"><p class="rc-label">The Rule</p><p class="rc-text">{nb(r["text"])}</p>{ruler(n)}'
+            f'<dl><div><dt>Why it holds</dt><dd>{nb(r["why"])}</dd></div><div><dt>Where it breaks</dt><dd>{nb(r["breaks"])}</dd></div></dl></section>')
+
+
 def note_page(n, prev_n, next_n, B):
     refs = n.get("references") or []
     body = md(n.get("body"), len(refs))
@@ -114,35 +155,36 @@ def note_page(n, prev_n, next_n, B):
     nav = ""
     if prev_n or next_n:
         nav = '<nav class="prevnext">' + (
-            f'<a class="pn prev" href="N{prev_n["number"]:03d}.html"><small>Previous note</small>{e(prev_n["title"])}</a>' if prev_n else "<span></span>") + (
-            f'<a class="pn next" href="N{next_n["number"]:03d}.html"><small>Next note</small>{e(next_n["title"])}</a>' if next_n else "<span></span>") + "</nav>"
+            f'<a class="pn prev" href="N{prev_n["number"]:03d}.html"><small>Previous rule</small>{e(prev_n["title"])}</a>' if prev_n else "<span></span>") + (
+            f'<a class="pn next" href="N{next_n["number"]:03d}.html"><small>Next rule</small>{e(next_n["title"])}</a>' if next_n else "<span></span>") + "</nav>"
     desc = n.get("subtitle") or n["title"]
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Note {n['number']}: {e(n['title'])} — {B.SITE_TITLE}</title>
+<title>Thumb Rule {n['number']}: {e(n['title'])} — {B.SITE_TITLE}</title>
 <meta name="description" content="{e(desc)}">
-{TB.og(f"Note {n['number']}: {n['title']}", desc, n['href'], B)}
+{TB.og(f"Thumb Rule {n['number']}: {n['title']}", desc, n['href'], B)}
 {TB.HEAD_LINKS.format(r='../')}
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/textbook.css">
 </head>
 <body class="page note" data-note="{n['number']}">
-{TB.topbar('../index.html', '', f"Note {n['number']}", current='notes.html')}
+{TB.topbar('../index.html', '', f"Thumb Rule {n['number']}", current='notes.html')}
 <article class="book">
-<header class="opener"><p class="lesson-no">Note {n['number']}</p><h1>{e(n['title'])}</h1>
+<header class="opener"><p class="lesson-no">Thumb Rule {n['number']}</p><h1>{e(n['title'])}</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="provenance">{prov}</p>
 {TB.PDF_BTN}</header>
+{rule_card(n)}
 <main class="prose note-body">{body}
 <aside class="box field"><div class="box-label">On the Plant</div>{field}</aside>
 <h2 id="references"><span class="sectitle">References</span></h2>{ref_html}
 <p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>
 </main>
 {nav}
-<footer class="site-foot"><a href="../lessons.html">Lessons</a> · <a href="../notes.html">All notes</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
+<footer class="site-foot"><a href="../lessons.html">Lessons</a> · <a href="../notes.html">All Thumb Rules</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a><br>Not engineering advice for a specific plant.</footer>
 </article>
 <script src="../assets/app.js" defer></script>
 </body>
@@ -151,43 +193,43 @@ def note_page(n, prev_n, next_n, B):
 
 
 def row(n, root=""):
-    return (f'<li class="note-row"><a href="{root}{n["href"]}"><span class="nno">Note {n["number"]}</span>'
-            f'<span class="nbody"><span class="ntitle">{e(n["title"])}</span>'
-            f'<span class="nmeta">{e(n["date_human"].rsplit(" ", 1)[0])} · {n["read_min"]} min read</span></span></a></li>')
+    return (f'<li class="rule-row"><a href="{root}{n["href"]}"><span class="rr-no" aria-hidden="true">{n["number"]}</span>'
+            f'<span class="rr-body"><span class="rr-title">{e(alert_title(n["title"]))}</span>'
+            f'<span class="rr-text">{nb(n["rule"]["text"])}</span>{ruler(n)}'
+            f'<span class="rr-meta">{e(n["date_human"].rsplit(" ", 1)[0])} · {n["read_min"]} min read</span></span></a></li>')
 
 
 def home_section(notes, k=3):
     if not notes:
         return ""
     latest = sorted(notes, key=lambda n: -n["number"])[:k]
-    more = f'<p class="notes-more"><a href="notes.html">All {len(notes)} notes</a></p>' if len(notes) > k else ""
-    return ('<section class="home-notes" aria-label="Notes"><div class="toc-head"><h2>Notes</h2></div>'
-            '<p class="notes-dek">Short Thursday pieces: one idea, a few minutes.</p>'
-            f'<ul class="notes-list">{"".join(row(n) for n in latest)}</ul>{more}</section>')
+    more = f'<p class="notes-more"><a href="notes.html">All {len(notes)} Thumb Rules</a></p>' if len(notes) > k else ""
+    return ('<section class="home-notes" aria-label="Thumb Rules"><div class="toc-head"><h2>Thumb Rules</h2></div>'
+            f'<ul class="rule-list">{"".join(row(n) for n in latest)}</ul>{more}</section>')
 
 
 def index_page(notes, B):
     rows = "".join(row(n) for n in sorted(notes, key=lambda n: -n["number"]))
-    desc = "Short pieces on one chemical engineering idea at a time, a few minutes each, published on Thursdays."
+    desc = "One rule engineers use, why it holds, and where it breaks. A new one every Thursday."
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Notes — {B.SITE_TITLE}</title>
+<title>Thumb Rules — {B.SITE_TITLE}</title>
 <meta name="description" content="{e(desc)}">
-{TB.og("Notes — ChE Mētis", desc, "notes.html", B)}
+{TB.og("Thumb Rules — ChE Mētis", desc, "notes.html", B)}
 {TB.HEAD_LINKS.format(r='')}
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/textbook.css">
 </head>
 <body class="page notes-index">
-{TB.topbar('index.html', '', 'Notes', current='notes.html')}
+{TB.topbar('index.html', '', 'Thumb Rules', current='notes.html')}
 <article class="book">
-<header class="opener"><p class="lesson-no">Thursdays</p><h1>Notes</h1>
+<header class="opener"><p class="lesson-no">Thursdays</p><h1>Thumb Rules</h1>
 <div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
 <p class="dek">{e(desc)}</p></header>
-<main class="prose"><ul class="notes-list">{rows or '<li class="empty">The first note is on its way.</li>'}</ul></main>
+<main class="prose"><ul class="rule-list">{rows}</ul></main>
 <footer class="site-foot"><a href="lessons.html">Lessons</a> · <a href="terms.html">Glossary</a> · <a href="about.html">About</a> · <a href="changelog.html">Changelog</a></footer>
 </article>
 <script src="assets/app.js" defer></script>
@@ -221,7 +263,7 @@ def build(B, ROOT):
     (ROOT / "notes.html").write_text(index_page(notes, B))
     (ROOT / "notes.json").write_text(json.dumps(
         [{**{k: n.get(k) for k in ("number", "date", "date_human", "title", "subtitle", "read_min", "tags")},
-          "alert_title": alert_title(n["title"]), "teaser": n.get("teaser") or alert_teaser(n.get("subtitle", ""))}
+          "rule": n["rule"], "alert_title": alert_title(n["title"]), "teaser": n.get("teaser") or alert_teaser(n.get("subtitle", ""))}
          for n in notes],
         ensure_ascii=False, indent=1))
     return notes
