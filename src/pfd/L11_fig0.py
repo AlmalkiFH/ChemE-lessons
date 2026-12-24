@@ -21,7 +21,7 @@ t1 = iso.place("steam_trap", 420, Y_T1, height=26, **P)
 o1 = sym.place("process_output", 560, Y_T1, height=34, **P)
 tk = sym.place("storage_tank", 1080, 560, width=300, height=300,
                level=0.62, level_marks={"HH": .9, "H": .82, "L": .4, "LL": .32},
-               tag="TK-102", service="HEATED FUEL OIL TANK", tag_at=(1080, 755, "middle"), **P)
+               tag="TK-102", service="HEATED PROCESS FEED TANK", tag_at=(1080, 755, "middle"), **P)
 t2 = iso.place("steam_trap", 760, Y_COUT, height=26, mirror=True, **P)
 o2 = sym.place("process_output", 610, Y_COUT, height=34, mirror=True, **P)
 
