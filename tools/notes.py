@@ -1,11 +1,11 @@
 """Thumb Rules (called Notes until 24 Dec 2026; files, URLs and code keep that name): short Thursday pieces,
-one rule engineers use, why it holds and where it breaks, published beside the lessons.
+one rule engineers use, what really decides it and where it breaks, published beside the lessons.
 
 Source: src/notes/NNN.json (three-digit number), one file per note:
   {
     "number": 1, "date": "YYYY-MM-DD",
     "title": "...", "subtitle": "one line; not shown on the site, used for link previews",
-    "rule": {"text": "the rule in one sentence", "why": "why it holds, one sentence", "breaks": "where it breaks, 1-2 sentences",
+    "rule": {"text": "the rule in one sentence", "condition": "the physical condition that really decides it, and what the rule's number stands in for", "breaks": "when that number stops standing for it",
              "scale": {"label": "what is measured, unit", "min": 0, "max": 100, "marks": [30, 60],
                        "zones": [{"to": 30, "kind": "bad|mid|good", "label": "too little"}, ...]}},   # drawn as the ruler
     "tags": ["Fluid mechanics"],
@@ -41,8 +41,8 @@ def load(B):
         n["read_min"] = max(2, round(words / WPM))
         n["date_human"] = B.human_date(n["date"])
         rule = n.get("rule") or {}
-        if not all(rule.get(k) for k in ("text", "why", "breaks", "scale")):
-            raise SystemExit(f'{f.name}: "rule" needs text, why, breaks and scale (see README, Thumb Rules)')
+        if not all(rule.get(k) for k in ("text", "condition", "breaks", "scale")):
+            raise SystemExit(f'{f.name}: "rule" needs text, condition, breaks and scale (see README, Thumb Rules)')
         n["href"] = f"notes/N{n['number']:03d}.html"
         out.append(n)
     return sorted(out, key=lambda n: n["number"])
@@ -107,16 +107,20 @@ def ruler(n):
         a = z["to"]
     if a != hi:
         raise SystemExit(f"Thumb Rule {n['number']}: the ruler's zones must end at its max")
-    marks = "".join(f'<span class="rm" style="left:{pc(m)}%">{num(m)}</span>' for m in s["marks"])
+    M = [m if isinstance(m, dict) else {"at": m} for m in s["marks"]]
+    marks = "".join(f'<span class="rm" style="left:{pc(m["at"])}%">{num(m["at"])}' + (f'<small>{e(m["note"])}</small>' if m.get("note") else "") + "</span>" for m in M)
+    noted = any(m.get("note") for m in M)
+    words += [f"{num(m['at'])}: {m['note']}" for m in M if m.get("note")]
+    major = (s.get("step") or (hi - lo) / 10) / (hi - lo) * 100          # large divisions; five small ones in each
     return (f'<span class="ruler" role="img" aria-label="{e(s["label"])}. {e("; ".join(words))}.">'
-            f'<span class="rb">{zones}<span class="rt"></span></span><span class="rn">{marks}</span>'
+            f'<span class="rb">{zones}<span class="rt" style="--maj:{major:.3f}%"></span></span><span class="rn{" noted" if noted else ""}">{marks}</span>'
             f'<span class="rl">{e(s["label"])}</span></span>')
 
 
 def rule_card(n):
     r = n["rule"]
     return (f'<section class="rule-card" aria-label="The rule"><p class="rc-label">The Rule</p><p class="rc-text">{nb(r["text"])}</p>{ruler(n)}'
-            f'<dl><div><dt>Why it holds</dt><dd>{nb(r["why"])}</dd></div><div><dt>Where it breaks</dt><dd>{nb(r["breaks"])}</dd></div></dl></section>')
+            f'<dl><div><dt>What really decides it</dt><dd>{nb(r["condition"])}</dd></div><div><dt>Where it breaks</dt><dd>{nb(r["breaks"])}</dd></div></dl></section>')
 
 
 def note_page(n, prev_n, next_n, B):
@@ -151,7 +155,7 @@ def note_page(n, prev_n, next_n, B):
     elif tok.get("fact_check"):
         bits.append(f'<span class="num">{tok["fact_check"]:,}</span> AI tokens spent on the independent fact-check')
     prov = ('<span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span>' if n.get("fact_checked") else "") + \
-        f'{n["date_human"]} · About {n["read_min"]} minutes to read'
+        f'{n["date_human"]}{", revised " + B.human_date(n["revised"]) if n.get("revised") and n["revised"] != n["date"] else ""} · About {n["read_min"]} minutes to read'
     nav = ""
     if prev_n or next_n:
         nav = '<nav class="prevnext">' + (
@@ -181,6 +185,7 @@ def note_page(n, prev_n, next_n, B):
 <main class="prose note-body">{body}
 <aside class="box field"><div class="box-label">On the Plant</div>{field}</aside>
 <h2 id="references"><span class="sectitle">References</span></h2>{ref_html}
+{f'<p class="correction"><b>Correction.</b> {nb(n["correction"])}</p>' if n.get("correction") else ""}
 <p class="colophon"><b>Colophon</b><br>{" · ".join(bits)}</p>
 </main>
 {nav}
@@ -210,7 +215,7 @@ def home_section(notes, k=3):
 
 def index_page(notes, B):
     rows = "".join(row(n) for n in sorted(notes, key=lambda n: -n["number"]))
-    desc = "One rule engineers use, why it holds, and where it breaks. A new one every Thursday."
+    desc = "One rule engineers use, what really decides it, and where it breaks. A new one every Thursday."
     return f"""<!DOCTYPE html>
 <html lang="en" class="tb">
 <head>

@@ -5,37 +5,43 @@
  "subtitle": "Why an orifice meter's signal grows with the square of the flow, why that makes low flows so hard to read, and how to tell when the square root is taken twice.",
  "teaser": "At 10 % flow an orifice meter sees only 1 % of its DP span.",
  "rule": {
-  "text": "Do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale.",
-  "why": "The DP follows the square of the flow, so the bottom 10 % of the flow range gets only 1 % of the transmitter's span.",
-  "breaks": "10 % is the floor, not the good range. One transmitter typically measures well only down to about 12–20 % of full scale (a turndown of 8:1 to 5:1).",
+  "text": "Do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale, and treat 10 to 20 % with caution.",
+  "breaks": "One transmitter typically measures well only down to about 12–20 % of full scale (a turndown of 8:1 to 5:1). And a high reading is not proof of a good one: a wrong density or a wrongly set square root misleads at almost any flow.",
   "scale": {
    "label": "Flow, % of the meter's full scale",
    "min": 0,
    "max": 100,
    "marks": [
-    10
+    10,
+    20
    ],
    "zones": [
     {
      "to": 10,
      "kind": "bad",
-     "label": "don't trust"
+     "label": "no"
+    },
+    {
+     "to": 20,
+     "kind": "mid",
+     "label": "doubtful"
     },
     {
      "to": 100,
      "kind": "good",
-     "label": "better the higher it reads"
+     "label": "good range"
     }
    ]
-  }
+  },
+  "condition": "The DP must be large compared with the transmitter's own error, the fluid must have the density the meter was set up for, and the plate and its pressure lines must be sound. The percentage of flow only stands in for the first."
  },
  "tags": [
   "Measurement & data",
   "Fluid mechanics",
   "Troubleshooting"
  ],
- "body": "An orifice plate, venturi or other **differential-pressure (DP) flowmeter** does not measure flow directly. It narrows the pipe; the fluid speeds up through the restriction and its pressure falls. A transmitter measures that **differential pressure**, the difference between the pressures upstream and downstream of the restriction. The pressure difference grows with the square of the flow, so the flow is proportional to the square root of the DP [2]. Turning one into the other, in the transmitter or the control system, is called **square-root extraction**.\n\nThe trap is what this does at low flow. Figure 1 shows it: halve the flow and the DP falls to a quarter; at 10 % of full-scale flow the DP is only 1 % of its full-scale value [1]. The whole bottom tenth of the flow range is squeezed into the bottom hundredth of the transmitter's span. A small DP error, say a zero drift of a tenth of a percent of span, barely registers at full flow, but at 10 % flow it is a tenth of the whole signal and makes the flow reading wrong by about 5 % of its value (about 0.5 % of full scale). The smaller the DP, the faster the error grows [2].\n\nThat is why a DP meter's **turndown**, the ratio of the highest to the lowest flow it measures well, is limited: typically about 5:1 to 8:1 with one transmitter [2]. Where a wider range is needed, plants fit a second transmitter with a lower DP range on the same plate [1][2]. And many control systems force the reading to zero below a set **low-flow cut-off**, often around 1 % of DP (10 % of flow), because the signal there jumps around too much to be useful [3].",
- "field": "**Two field signs give it away:** a reading that wanders at low rates, or one that snaps to zero while the line is plainly flowing, which is the low-flow cut-off at work; check its configured value [3]. If a meter disagrees with tank gauging across its range, check first where the square root is taken: it must be taken exactly once. Taken in both the transmitter and the control system, the meter reads high everywhere between zero and full scale [4]; at 50 % of full-scale flow it shows about 71 %, and the error, as a share of the true flow, grows as flow falls. Taken nowhere, it reads low: 25 % at that same flow. A roughly constant percentage error points instead to a wrong range, bore or density setting. The common misreading is to blame the orifice plate or the pump for what is a configuration fault.",
+ "body": "An orifice plate, venturi or other **differential-pressure (DP) flowmeter** does not measure flow directly. It narrows the pipe; the fluid speeds up through the restriction and its pressure falls. A transmitter measures that **differential pressure**, the difference between the pressures upstream and downstream of the restriction. The pressure difference grows with the square of the flow, so the flow is proportional to the square root of the DP [2], as long as the fluid keeps the density the meter was set up for. In gases and steam, density shifts with conditions, so the reading must be corrected for it [5]. Turning one into the other, in the transmitter or the control system, is called **square-root extraction**.\n\nThe trap is what this does at low flow. Figure 1 shows it: halve the flow and the DP falls to a quarter; at 10 % of full-scale flow the DP is only 1 % of its full-scale value [1]. The whole bottom tenth of the flow range is squeezed into the bottom hundredth of the transmitter's span. A small DP error, say a zero drift of a tenth of a percent of span, barely registers at full flow, but at 10 % flow it is a tenth of the whole signal and makes the flow reading wrong by about 5 % of its value (about 0.5 % of full scale). The smaller the DP, the faster the error grows [2].\n\nThat is why a DP meter's **turndown**, the ratio of the highest to the lowest flow it measures well, is limited: typically about 5:1 to 8:1 with one transmitter [2]. Where a wider range is needed, plants fit a second transmitter with a lower DP range on the same plate [1][2]. And many control systems force the reading to zero below a set **low-flow cut-off**, often around 1 % of DP (10 % of flow), because the signal there jumps around too much to be useful [3].",
+ "field": "**Two field signs give it away:** a reading that wanders at low rates, or one that snaps to zero while the line is plainly flowing, which is the low-flow cut-off at work; check its configured value [3]. Never take a zero as proof that the line is shut. If a meter disagrees with tank gauging across its range, first check the transmitter's zero. Make any control loop or trip that uses it safe under your site's procedure, then equalise the manifold and read the raw DP, not the flow. Then check where the square root is taken: it must be taken exactly once. Taken in both the transmitter and the control system, the meter reads high everywhere between zero and full scale [4]; at 50 % of full-scale flow it shows about 71 %, and the error, as a share of the true flow, grows as flow falls. Taken nowhere, it reads low: 25 % at that same flow. A roughly constant percentage error points instead to a wrong range, bore or density setting. The common misreading is to blame the orifice plate or the pump for what is a configuration fault.",
  "figure": {
   "file": "N004-fig1.svg",
   "alt": "Differential pressure against flow, both as a percentage of full scale: the curve rises as the square of flow, giving 25 % DP at 50 % flow and only 1 % DP at 10 % flow, below a dashed straight line for comparison.",
@@ -58,16 +64,21 @@
   {
    "text": "Kuphaldt, T. R. Pressure-based flowmeter calculations (worksheet). Socratic Instrumentation, undated; accessed December 2026.",
    "url": "https://ibiblio.org/kuphaldt/socratic/sinst/output/squareroot.pdf"
+  },
+  {
+   "text": "Sharma, A. The Flaws of Flow Meters: Part 2. Automation.com (ISA), 10 January 2025.",
+   "url": "https://www.isa.org/web/acom/article/the-flaws-of-flow-meters-part-2"
   }
  ],
- "sources_consulted": 7,
+ "sources_consulted": 9,
  "fact_check": {
-  "checked": 16,
-  "corrected": 4,
+  "checked": 40,
+  "corrected": 11,
   "removed": 0
  },
  "fact_checked": true,
  "tokens": {
   "fact_check": 63173
- }
+ },
+ "revised": "2026-12-24"
 }

@@ -5,41 +5,43 @@
   "date_human": "8 Dec 2026",
   "title": "NPSH: Why the Number on the Pump Curve Is Not a Safe Limit",
   "subtitle": "What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.",
-  "read_min": 2,
+  "read_min": 3,
   "tags": [
    "Fluid mechanics",
    "Reliability"
   ],
   "rule": {
-   "text": "Keep the NPSH available at least 25 % above the pump-curve value, at the highest flow and with the hottest liquid.",
-   "why": "The curve value is measured where the head is already 3 % down, so a pump that only just meets it is already cavitating.",
-   "breaks": "The margin protects the head, not the impeller: bubbles typically start at two to twenty times the curve value. Away from the best efficiency point, keep more.",
+   "text": "Keep the NPSH available at least 25 % above the pump-curve value, and never less than about 1 m above it, at the highest flow, the lowest liquid level and source pressure, and the hottest liquid.",
+   "breaks": "25 % is a starting margin that recovers most of the head; it does not protect the impeller. Bubbles typically start at two to twenty times the curve value, and damage can be worst at about 1.4 times. Fast, high-energy pumps, and pumps run away from their best efficiency point, need more.",
    "scale": {
     "label": "NPSH available, % of the pump-curve value",
-    "min": 80,
-    "max": 180,
+    "min": 50,
+    "max": 200,
+    "step": 25,
     "marks": [
      100,
-     125
+     125,
+     150
     ],
     "zones": [
      {
-      "to": 100,
-      "kind": "bad",
-      "label": "short"
-     },
-     {
       "to": 125,
-      "kind": "mid",
+      "kind": "bad",
       "label": "too thin"
      },
      {
-      "to": 180,
+      "to": 150,
+      "kind": "mid",
+      "label": "minimum"
+     },
+     {
+      "to": 200,
       "kind": "good",
-      "label": "keep it here"
+      "label": "safer"
      }
     ]
-   }
+   },
+   "condition": "Bubbles form wherever the pressure inside the pump falls below the liquid's vapour pressure. The NPSH figures only stand in for that, and the curve value is taken where the head is already 3 % down."
   },
   "alert_title": "NPSH",
   "teaser": "The NPSH figure on a pump curve already allows some cavitation."
@@ -48,46 +50,46 @@
   "number": 2,
   "date": "2026-12-10",
   "date_human": "10 Dec 2026",
-  "title": "Flash Point: Where a Tank's Flammable Window Opens, Not a Line Above Which Everything Burns",
-  "subtitle": "What a flash point actually marks, why a liquid well above it can have a headspace too rich to burn, and why the high-flash tank can be the flammable one on a hot day.",
-  "read_min": 2,
+  "title": "Flash Point: A Clue About the Vapour, Not the Condition for Burning",
+  "subtitle": "Vapour burns only when its share in the air is between the LEL and the UEL; what the flash point does and does not say about that.",
+  "read_min": 3,
   "tags": [
    "Process safety",
    "Thermodynamics"
   ],
   "rule": {
-   "text": "Treat a tank's headspace as flammable whenever the liquid may be between its flash point and the temperature where the vapour becomes too rich to burn.",
-   "why": "Vapour burns only between a lower and an upper limit, and the liquid's temperature sets how much vapour there is.",
-   "breaks": "Too rich does not mean safe. Cooling, or air drawn in as the tank empties, brings the vapour back into the window.",
+   "text": "Judge a tank's headspace by its vapour mix, not by temperature alone: it can burn when the vapour's share in the air is between the LEL and the UEL.",
+   "condition": "Three things together: vapour between its two limits, enough oxygen, and an ignition source. The flash point only tells you roughly when a clean, settled tank reaches the lower limit.",
+   "breaks": "The flash point stops predicting the mix in a real tank. Vapour left by a lighter product, or mist, can burn below the flash point, and air moving in can bring a too-rich headspace back into the range.",
    "scale": {
-    "label": "Example: toluene in a closed, settled tank; liquid temperature, °C",
-    "min": -30,
-    "max": 70,
+    "label": "Example: toluene vapour in air, % by volume. A tank can move from one zone to another.",
+    "min": 0,
+    "max": 10,
     "marks": [
-     4,
-     38
+     1.1,
+     7.1
     ],
     "zones": [
      {
-      "to": 4,
+      "to": 1.1,
       "kind": "mid",
       "label": "too lean"
      },
      {
-      "to": 38,
+      "to": 7.1,
       "kind": "bad",
       "label": "can burn"
      },
      {
-      "to": 70,
+      "to": 10,
       "kind": "mid",
-      "label": "too rich, for now"
+      "label": "too rich"
      }
     ]
    }
   },
   "alert_title": "Flash Point",
-  "teaser": "The high-flash tank can be the flammable one on a hot day."
+  "teaser": "Vapour burns between its LEL and UEL. Flash point is only a clue."
  },
  {
   "number": 3,
@@ -102,16 +104,21 @@
    "Reliability"
   ],
   "rule": {
-   "text": "Keep the ethylene glycol in a cooling loop between about 30 % and 60 %, freezing at least 3 °C below the coldest temperature expected.",
-   "why": "Water and glycol each keep the other from crystallising, so the mix freezes at a lower temperature than either does alone.",
-   "breaks": "Somewhere past 60 % the freezing point turns and climbs again. Pure glycol freezes at about −12 °C.",
+   "text": "Choose the glycol content by the freezing point you need, at least 3 °C below the coldest temperature the liquid will meet, and keep it between about 30 % and 60 %.",
+   "breaks": "A 30 % mix freezes at about −14 °C, so with the 3 °C margin it suits only down to about −11 °C. Somewhere past 60 % the freezing point turns and climbs again. And a percentage means little if the loop is not mixed, or holds a different glycol.",
    "scale": {
-    "label": "Ethylene glycol in the mix, % by weight",
+    "label": "Ethylene glycol, % by weight, and where each mix starts to freeze",
     "min": 0,
     "max": 100,
     "marks": [
-     30,
-     60
+     {
+      "at": 30,
+      "note": "−14 °C"
+     },
+     {
+      "at": 60,
+      "note": "−48 °C"
+     }
     ],
     "zones": [
      {
@@ -122,7 +129,7 @@
      {
       "to": 60,
       "kind": "good",
-      "label": "keep it here"
+      "label": "usable"
      },
      {
       "to": 100,
@@ -130,7 +137,8 @@
       "label": "too much"
      }
     ]
-   }
+   },
+   "condition": "The mix that is actually in the pipe must freeze below the coldest temperature it will meet. The percentage only stands in for that freezing point."
   },
   "alert_title": "Glycol Antifreeze",
   "teaser": "Pure glycol freezes at about −12 °C; a half-water mix holds to −34 °C."
@@ -141,36 +149,42 @@
   "date_human": "24 Dec 2026",
   "title": "DP Flowmeters: Why the Bottom Tenth of the Range Is Hard to Read",
   "subtitle": "Why an orifice meter's signal grows with the square of the flow, why that makes low flows so hard to read, and how to tell when the square root is taken twice.",
-  "read_min": 2,
+  "read_min": 3,
   "tags": [
    "Measurement & data",
    "Fluid mechanics",
    "Troubleshooting"
   ],
   "rule": {
-   "text": "Do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale.",
-   "why": "The DP follows the square of the flow, so the bottom 10 % of the flow range gets only 1 % of the transmitter's span.",
-   "breaks": "10 % is the floor, not the good range. One transmitter typically measures well only down to about 12–20 % of full scale (a turndown of 8:1 to 5:1).",
+   "text": "Do not trust a DP flow reading, or a total built from it, below about 10 % of the meter's full scale, and treat 10 to 20 % with caution.",
+   "breaks": "One transmitter typically measures well only down to about 12–20 % of full scale (a turndown of 8:1 to 5:1). And a high reading is not proof of a good one: a wrong density or a wrongly set square root misleads at almost any flow.",
    "scale": {
     "label": "Flow, % of the meter's full scale",
     "min": 0,
     "max": 100,
     "marks": [
-     10
+     10,
+     20
     ],
     "zones": [
      {
       "to": 10,
       "kind": "bad",
-      "label": "don't trust"
+      "label": "no"
+     },
+     {
+      "to": 20,
+      "kind": "mid",
+      "label": "doubtful"
      },
      {
       "to": 100,
       "kind": "good",
-      "label": "better the higher it reads"
+      "label": "good range"
      }
     ]
-   }
+   },
+   "condition": "The DP must be large compared with the transmitter's own error, the fluid must have the density the meter was set up for, and the plate and its pressure lines must be sound. The percentage of flow only stands in for the first."
   },
   "alert_title": "DP Flowmeters",
   "teaser": "At 10 % flow an orifice meter sees only 1 % of its DP span."

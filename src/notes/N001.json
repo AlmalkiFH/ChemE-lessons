@@ -5,42 +5,44 @@
  "subtitle": "What net positive suction head really measures, why the figure on the pump curve already allows some cavitation, and how a pump tells you it is short of it.",
  "teaser": "The NPSH figure on a pump curve already allows some cavitation.",
  "rule": {
-  "text": "Keep the NPSH available at least 25 % above the pump-curve value, at the highest flow and with the hottest liquid.",
-  "why": "The curve value is measured where the head is already 3 % down, so a pump that only just meets it is already cavitating.",
-  "breaks": "The margin protects the head, not the impeller: bubbles typically start at two to twenty times the curve value. Away from the best efficiency point, keep more.",
+  "text": "Keep the NPSH available at least 25 % above the pump-curve value, and never less than about 1 m above it, at the highest flow, the lowest liquid level and source pressure, and the hottest liquid.",
+  "breaks": "25 % is a starting margin that recovers most of the head; it does not protect the impeller. Bubbles typically start at two to twenty times the curve value, and damage can be worst at about 1.4 times. Fast, high-energy pumps, and pumps run away from their best efficiency point, need more.",
   "scale": {
    "label": "NPSH available, % of the pump-curve value",
-   "min": 80,
-   "max": 180,
+   "min": 50,
+   "max": 200,
+   "step": 25,
    "marks": [
     100,
-    125
+    125,
+    150
    ],
    "zones": [
     {
-     "to": 100,
-     "kind": "bad",
-     "label": "short"
-    },
-    {
      "to": 125,
-     "kind": "mid",
+     "kind": "bad",
      "label": "too thin"
     },
     {
-     "to": 180,
+     "to": 150,
+     "kind": "mid",
+     "label": "minimum"
+    },
+    {
+     "to": 200,
      "kind": "good",
-     "label": "keep it here"
+     "label": "safer"
     }
    ]
-  }
+  },
+  "condition": "Bubbles form wherever the pressure inside the pump falls below the liquid's vapour pressure. The NPSH figures only stand in for that, and the curve value is taken where the head is already 3 % down."
  },
  "tags": [
   "Fluid mechanics",
   "Reliability"
  ],
- "body": "A centrifugal pump can only lower the pressure at its inlet; the pressure on the liquid at its source is what pushes it in. Entering the impeller's **eye** (its inlet), the liquid speeds up and its pressure falls. If it falls below the vapour pressure, the liquid boils on the spot, and the bubbles collapse violently a moment later against the vanes. That is **cavitation**: the vapour costs the pump head and flow, and the collapse pits the metal and shakes bearings and seals [1].\n\n**NPSH available** is the margin the system gives: the absolute pressure on the liquid at its source, plus its height above the pump, minus suction friction, minus the vapour pressure, all in metres of liquid [2]. **NPSH required** is the pump maker's figure, printed against flow on the pump curve [1].\n\nThe trap is that the required figure is not where cavitation starts. The Hydraulic Institute defines it as NPSH3, the point where cavitation has already cut the head by 3 %, the smallest drop that could be measured consistently when the rule was set in 1932 [2]. Bubbles start forming far earlier, typically at two to twenty times NPSH3 [3]. Figure 1 shows why that goes unnoticed: across that whole range the pump still meets its curve.\n\nOne more trap sits on the system side. For a liquid stored at its boiling point, such as in a pressurised LPG bullet, a tower bottoms or a deaerator, the surface pressure equals the vapour pressure and the two cancel. The available NPSH is then only the liquid height minus the suction friction, which is why those pumps sit well below their vessels and why the vessel's low-level trip protects the pump.",
- "field": "**Listen before you look at the curve.** Cavitation sounds like marbles or gravel passing through the pump [1][4], and the suction gauge turns erratic [4]; the noise and pitting start before any loss of head. Check the suction side first: a lower vessel level, a warmer liquid, a blocked strainer, gas in the suction, or a flow pushed further right on the curve. If the pump is instead running far below its best efficiency point, the same noise can come from recirculation, which more NPSH will not cure [1]. **Rule:** keep NPSH available at least 25 % above the curve value at the highest flow and hottest liquid, more away from the best efficiency point [1], and never treat the curve figure as an operating limit.",
+ "body": "A centrifugal pump can only lower the pressure at its inlet; the pressure on the liquid at its source is what pushes it in. Entering the impeller's **eye** (its inlet), the liquid speeds up and its pressure falls. If it falls below the vapour pressure, the liquid boils on the spot, and the bubbles collapse violently a moment later against the vanes. That is **cavitation**: the vapour costs the pump head and flow, and the collapse pits the metal and shakes bearings and seals [1].\n\n**NPSH available** is the margin the system gives: the absolute pressure on the liquid at its source, plus its height above the pump, minus suction friction, minus the vapour pressure, all in metres of liquid [2]. **NPSH required** is the pump maker's figure, printed against flow on the pump curve [1].\n\nThe trap is that the required figure is not where cavitation starts. What decides that is the lowest pressure inside the pump against the vapour pressure, and no gauge shows it. The Hydraulic Institute defines the required figure as NPSH3, the point where cavitation has already cut the head by 3 %, the smallest drop that could be measured consistently when the rule was set in 1932 [2]. Bubbles start forming far earlier, typically at two to twenty times NPSH3 [3]. Figure 1 shows why that goes unnoticed: across most of that range the pump still meets its curve, or very nearly, even though the damage can be worst at only about 1.4 times NPSH3 [3].\n\nOne more trap sits on the system side. For a liquid stored at its boiling point, such as in a pressurised LPG bullet, a tower bottoms or a deaerator, the surface pressure equals the vapour pressure and the two cancel. The available NPSH is then only the liquid height minus the suction friction, which is why those pumps sit well below their vessels and why the vessel's low-level trip protects the pump.",
+ "field": "**Listen before you look at the curve.** Cavitation sounds like marbles or gravel passing through the pump [1][4], and the suction gauge turns erratic [4]; the noise and pitting start before any loss of head. Check the suction side first: a lower vessel level, a warmer liquid, a blocked strainer, gas in the suction, or a flow pushed further right on the curve. If the pump is instead running far below its best efficiency point, the same noise can come from flow recirculating inside it; the cure is more flow through the pump, not more NPSH alone. **Rule:** keep NPSH available at least 25 % above the curve value [1], and never less than about 1 m above it [4], at the highest flow, the lowest level and source pressure, and the hottest liquid, and more away from the best efficiency point [1]. For high suction energy pumps, broadly the large, fast ones, one pump specialist advises at least 50 to 100 % [5]. Never treat the curve figure as an operating limit.",
  "references": [
   {
    "text": "U.S. Department of Energy and Hydraulic Institute. Improving Pumping System Performance: A Sourcebook for Industry, Second Edition. May 2006. Section 2, fact sheets 'Common Pumping System Problems' and 'Centrifugal Pumps'.",
@@ -57,12 +59,16 @@
   {
    "text": "Fluke Reliability. Pump Cavitation: What It Is and How to Avoid It. Undated; accessed December 2026.",
    "url": "https://www.fluke.com/en-us/learn/blog/alignment/pump-cavitation-what-it-is-how-to-avoid"
+  },
+  {
+   "text": "Budris, A. R., P.E. High Suction Energy Pumps May Require Higher NPSH Margins Than Recommended. WaterWorld, 1 September 2017.",
+   "url": "https://www.waterworld.com/wastewater-treatment/article/16191719/high-suction-energy-pumps-may-require-higher-npsh-margins-than-recommended"
   }
  ],
- "sources_consulted": 8,
+ "sources_consulted": 12,
  "fact_check": {
-  "checked": 24,
-  "corrected": 10,
+  "checked": 48,
+  "corrected": 19,
   "removed": 1
  },
  "tokens": {
@@ -72,7 +78,9 @@
  "figure": {
   "file": "N001-fig1.svg",
   "alt": "Pump head against NPSH available at constant flow: head stays at 100 % of the curve value from the onset of cavitation down to near NPSH3, where it has fallen 3 %, then drops steeply.",
-  "caption": "What a pump does as its suction margin shrinks, at constant flow. Head stays on the curve until the available NPSH nears NPSH3, the value printed on the pump curve, where it is already 3 % down [2]; below that it falls away. Bubbles start much earlier, at the onset of cavitation [3], so across the shaded band the pump is cavitating while its gauges look normal. The common 25 % design margin [1] sits inside that band: it protects the head, not the impeller.",
+  "caption": "What a pump does as its suction margin shrinks, at constant flow. Head stays on the curve until the available NPSH nears NPSH3, the value printed on the pump curve, where it is already 3 % down [2]; below that it falls away. Bubbles start much earlier, at the onset of cavitation [3], so across the shaded band the pump is cavitating while its head and flow look normal. The common 25 % design margin [1] sits inside that band: it recovers most of the head, but does not protect the impeller.",
   "credit": "Schematic drawn for this page after the Hydraulic Institute's NPSH3 definition [2] and Budris's data on cavitation onset [3]; not test data for a particular pump."
- }
+ },
+ "revised": "2026-12-24",
+ "correction": "Revised 24 December 2026: the rule now names the lowest liquid level and a minimum margin in metres, and no longer says that a 25 % margin protects the pump's head in full."
 }
