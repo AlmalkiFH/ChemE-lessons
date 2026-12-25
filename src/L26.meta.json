@@ -1,0 +1,41 @@
+{
+ "number": 26,
+ "topic": "Pinch Analysis for Heat Recovery",
+ "place": "heat",
+ "date": "2026-12-25",
+ "tags": [
+  "Energy",
+  "Heat transfer",
+  "Economics"
+ ],
+ "synopsis": "A process can have more heat in its hot streams than its cold streams need and still burn fuel to make steam. This lesson shows why one temperature, the pinch, splits every plant into a part that is short of heat and a part that has too much, how to find the least steam a plant can need, and how to spot the exchangers that waste the rest.",
+ "fact_checked": true,
+ "sources_consulted": 19,
+ "fact_check": {
+  "checked": 44,
+  "corrected": 15,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 115161
+ },
+ "call": {
+  "q": "Steam use is 900 kW over the pinch target (pinch 150 °C hot, 140 °C cold). A cooler takes a stream from 170 to 130 °C. You could send that heat to a feed instead. What do you check first?",
+  "options": [
+   {
+    "text": "Whether the feed it would heat is above the cold-side pinch.",
+    "right": true,
+    "why": "Heat from above the pinch must go to a stream above the pinch. Sending it below the pinch at best swaps one crossing for another, so the plant never reaches its steam target."
+   },
+   {
+    "text": "Whether the new exchanger fits in the pipe rack.",
+    "why": "Layout matters, but it comes later. An exchanger that moves heat across the pinch saves nothing, however well it fits."
+   }
+  ]
+ },
+ "audio": {
+  "file": "audio/L26.mp3",
+  "bytes": 3458594,
+  "seconds": 576
+ }
+}

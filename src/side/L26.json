@@ -1,0 +1,86 @@
+{
+ "nom": [
+  [
+   "Q",
+   "heat a stream gives (hot stream) or takes (cold stream)",
+   "kW"
+  ],
+  [
+   "CP",
+   "heat-capacity flow: mass flow times specific heat",
+   "kW/K"
+  ],
+  [
+   "\\Delta T",
+   "size of the stream's temperature change",
+   "K"
+  ],
+  [
+   "Q_H,\\ Q_C",
+   "steam (hot utility) and cooling (cold utility) actually used",
+   "kW"
+  ],
+  [
+   "Q_{H,\\text{min}},\\ Q_{C,\\text{min}}",
+   "least steam and least cooling, from the heat cascade",
+   "kW"
+  ],
+  [
+   "\\alpha",
+   "heat moved across the pinch",
+   "kW"
+  ]
+ ],
+ "gloss": [
+  [
+   "film coefficient",
+   "The heat-transfer coefficient between a fluid and the wall on one side of an exchanger; two film coefficients in series, plus fouling and the wall, set the overall coefficient U."
+  ],
+  [
+   "heat pump",
+   "A machine, such as a vapour-compression cycle, that uses power to take heat in at a low temperature and deliver it at a higher one."
+  ],
+  [
+   "management of change",
+   "The formal procedure that reviews a plant modification for hazards, documents and training before it is built."
+  ],
+  [
+   "thermal relief",
+   "A small relief valve that protects a liquid-full, blocked-in exchanger side from the pressure rise when the trapped liquid is heated."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "it needs a temperature difference to push it through the wall",
+   "topic": "Exchanger temperatures",
+   "why": "How duty, temperature difference and area link in one exchanger, and how fouling eats into them.",
+   "title": "Lesson 06 — Heat-Exchanger Fouling and Cleaning",
+   "source": "ChE Mētis",
+   "url": "L06.html"
+  },
+  {
+   "anchor": "The method is called the problem table",
+   "topic": "Problem table algorithm",
+   "why": "Builds the problem table step by step with shifted temperatures and an infeasible cascade fixed.",
+   "title": "Problem Table Algorithm, Lecture 11 (Module 4: Targeting)",
+   "source": "NPTEL",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture2/lecture2.pdf"
+  },
+  {
+   "anchor": "The total cost has a broad, flat bottom",
+   "topic": "Capital against energy",
+   "why": "Works a capital-versus-energy optimum in full and shows why its bottom is flat.",
+   "title": "Lesson 25 — Economic Pipe Diameter",
+   "source": "ChE Mētis",
+   "url": "L25.html"
+  },
+  {
+   "anchor": "A heat pump saves energy only when it takes heat from below the pinch",
+   "topic": "Heat pumps on columns",
+   "why": "A worked vapour-recompression heat pump on a splitter, with its coefficient of performance and payback.",
+   "title": "Lesson 03 — Low Relative Volatility",
+   "source": "ChE Mētis",
+   "url": "L03.html"
+  }
+ ]
+}

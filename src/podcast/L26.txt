@@ -1,0 +1,49 @@
+HOST[1.08]: Here's a plant that has more heat than it needs. || Its hot streams give out two hundred and fifty kilowatts more than its cold streams want. And it still burns fuel to make steam. Every single day!
+ENGINEER: And it isn't a mistake in the sums. It's temperature. That's the whole lesson today.
+HOST[1.06]: This is Chem-E Metis. I'm your host, and today, lesson twenty-six: pinch analysis for heat recovery. || Let's start simple. Why does a plant heat some streams and cool others at all?
+ENGINEER: Because the process needs it. A feed must be warmed, a product must be cooled. || If every job had its own utility, you'd burn fuel for steam on one side, and pay for cooling water on the other. Often both at once.
+HOST[1.08]: So you put a heat exchanger between them.
+ENGINEER: Exactly. The hot product warms the cold feed through a metal wall. Link dozens of those together and you have a heat-exchanger network. || But heat only flows from hotter to colder. And it needs a temperature difference to push it through the wall.
+HOST[1.1]: Like water running downhill?
+ENGINEER: Like water on terraced fields. A higher field can fill a lower one. Water never climbs back up, however much is lying in the lower fields. || And we set a minimum approach. That's the smallest temperature difference we allow anywhere in an exchanger. In chemical plants it's commonly ten to twenty degrees.
+HOST[1.06]: Okay. Give me the puzzle.
+ENGINEER: A reaction section with four streams. Two need cooling: the reactor effluent, from two hundred and fifty degrees down to forty, and the column bottoms, from two hundred down to eighty. || Two need heating: the reactor feed, from twenty up to one hundred and eighty, and a recycle stream, from one hundred and forty up to two hundred and thirty.
+HOST[1.08]: And the manager adds it up.
+ENGINEER: Hot streams give six thousand one hundred and fifty kilowatts. Cold streams need five thousand nine hundred. "Heat to spare," he says. "No steam needed!" || But the plant uses one thousand six hundred and fifty kilowatts of steam. And even a perfect network would still need seven hundred and fifty.
+HOST[1.1]: Seven hundred and fifty, with a surplus? How?
+ENGINEER: Stop looking at the total, and look at temperature. || Split the plant into bands of temperature, from the hottest down. In each band, the hot streams give some heat, and the cold streams take some. A band can have a surplus or a deficit. || And here's the key. Leftover heat can fall to the bands below. It can never rise to the bands above.
+HOST[1.08]: So the top of the plant can't borrow from the bottom.
+ENGINEER: Never. Near the top, only the reactor effluent is there, so you have a small surplus. Then the recycle starts needing heat, and you go six hundred kilowatts short. || Run it all the way down, and the upper bands end up seven hundred and fifty kilowatts short. So seven hundred and fifty kilowatts of steam must come in at the top.
+HOST[1.1]: And then?
+ENGINEER: With that steam coming in, the heat flowing down hits exactly zero at one temperature. One hundred and fifty degrees on the hot side, one hundred and forty on the cold side. That's the pinch! || Above it, the plant is seven hundred and fifty short. Below it, the plant has a thousand kilowatts too much, and that has to go to cooling water.
+HOST[1.06]: So the surplus of two hundred and fifty is just an average.
+ENGINEER: Just an average. A thousand spare at the bottom, minus seven hundred and fifty missing at the top. And heat can't climb across the pinch to close the gap.
+HOST[1.08]: What happens if an exchanger does move heat across it?
+ENGINEER: Then you pay twice. Say an exchanger takes five hundred kilowatts from a hot stream above the pinch and gives it to a cold stream below. || The top was already short, so it now needs five hundred more steam. The bottom already had too much, so it now throws away five hundred more to cooling. Every kilowatt across the pinch is bought again as steam and thrown away again as cooling.
+HOST[1.1]: And there are other ways to make the same mistake?
+ENGINEER: Two. A cooler above the pinch throws away heat the top needed. A steam heater below the pinch adds heat the bottom didn't want. || So, three rules. No exchanger across the pinch. No cooling above it. No steam below it.
+HOST[1.06]: How do you actually find the target on a real plant?
+ENGINEER: With a method called the problem table, from Linnhoff and Flower in nineteen seventy-eight. It's just the band-by-band balance written as a table. || You can also draw it, as two composite curves, slid together until they come within ten degrees. The overhang at the top is your steam, and at the bottom, your cooling.
+HOST[1.08]: Now, design. Why not just pick a tiny minimum approach and recover everything?
+ENGINEER: Because area costs money. A smaller approach means smaller temperature differences in every exchanger, so more area. || Here, every extra degree of approach costs forty kilowatts of steam and forty of cooling. But the total yearly cost has a broad, flat bottom. With cheap fuel, anywhere from about nine and a half to seventeen degrees is within two percent of the best. With dear fuel, the best approach falls to about six or seven.
+HOST[1.1]: So it's a judgement, not a magic number.
+ENGINEER: Exactly. Typical values: thirty to forty degrees where fouling is heavy, ten to twenty for chemical plants, and three to five in refrigerated processes. || And two placement rules worth remembering. A heat pump only saves energy if it takes heat from below the pinch and delivers it above. A distillation column should only be integrated with the process if its reboiler and condenser are on the same side of the pinch.
+HOST[1.06]: What do people get wrong?
+ENGINEER: Two big ones. "Any exchanger between a hot and a cold stream saves energy." Not if it crosses the pinch! || And "the pinch is fixed." It moves whenever the data, the process or the approach change.
+HOST[1.08]: Okay, I'm on the plant. What do I look for?
+ENGINEER: A cooler on a stream that's hotter than the pinch. A steam heater on a stream that's colder than the pinch. Heaters and coolers running hard in the same section. And steam use well above the target, steady year after year. || People blame fouling. But fouling grows over a run. A cross-pinch loss is there from day one.
+HOST[1.1]: And what do I check first?
+ENGINEER: Build the stream table from a few weeks of real data, and calculate the target. Then list every exchanger, process-to-process ones too, and mark the heat each moves across the pinch. Those crossings should add up to the gap. If they don't, check the data first.
+HOST[1.06]: Let's do the scenario.
+ENGINEER: Our section uses sixteen fifty against a target of seven fifty. A gap of nine hundred. || The engineer finds two units on the wrong side. A water cooler on the bottoms, taking it from one seventy down to one thirty. The part above the pinch is five hundred kilowatts. And a steam heater on the feed, from one twenty to one forty, all below the pinch. Four hundred kilowatts. || Five hundred plus four hundred. Nine hundred. The whole gap explained!
+HOST[1.08]: So, the fix?
+ENGINEER: Send that five hundred kilowatts to a cold stream above the pinch. The recycle comes in at one forty and takes heat well, so a new exchanger of about a hundred and ten square metres cools the bottoms to one fifty and warms the recycle to about one fifty-seven. || Both ends keep the ten-degree approach. The feed wouldn't work here. It would leave the hot end with only five degrees.
+HOST[1.1]: And it pays?
+ENGINEER: With cheap fuel, about two hundred thousand riyals a year, so a payback of roughly one and a half to five years. With dear fuel, about two years or less. || But it's "up to" five hundred kilowatts. The new unit warms the recycle before the existing exchangers, so they lose driving force. Re-rate the whole network before you claim the saving.
+HOST[1.06]: And the steam heater on the feed?
+ENGINEER: A second small exchanger could fix it, but it would also sit at the ten-degree approach on a stream that may foul. So it's phase two, a known, costed exception for now.
+HOST[1.08]: How does the plant stay safe while this goes in?
+ENGINEER: Keep the recycle's steam heater, able to carry the full duty, and put a bypass on the new exchanger. The reactor must start up before the column makes bottoms, and keep running if the column trips. || The steam heater stays the final temperature control, because the column now disturbs the reactor feed. Check a tube leak would be acceptable, add thermal relief, and run it through management of change.
+HOST[1.1]: Give me the takeaways.
+ENGINEER: Temperature limits heat recovery, not quantity. || The pinch splits every problem in two: short of heat above, heat to spare below. || Every kilowatt across the pinch is paid twice. || The minimum approach is an economic choice with a flat optimum. || And a target is a bound, not a design. Keep your utilities sized for start-up and for losing a heat source.
+HOST[1.04]: Send in your thoughts, and we'll work through them together. This has been Chem-E Metis. See you in the next lesson.

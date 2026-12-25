@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" class="tb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 26 — Pinch Analysis for Heat Recovery</title>
+<meta name="description" content="Why a plant with spare heat still needs steam, how one temperature splits every heat-recovery problem in two, and how an engineer finds the steam a heat-exchanger network wastes.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ChE Mētis"><meta property="og:title" content="Lesson 26 — Pinch Analysis for Heat Recovery"><meta property="og:description" content="Why a plant with spare heat still needs steam, how one temperature splits every heat-recovery problem in two, and how an engineer finds the steam a heat-exchanger network wastes."><meta property="og:url" content="https://almalkifh.github.io/ChemE-lessons/lessons/L26.html"><meta property="og:image" content="https://almalkifh.github.io/ChemE-lessons/assets/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5EFDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1813" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=51a11421">
+<link rel="alternate icon" type="image/png" href="../assets/favicon-64.png?v=46fa8dd0">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=942efc14">
+<meta name="apple-mobile-web-app-title" content="ChE Mētis">
+<link rel="preload" href="../assets/fonts/eb-garamond.woff2?v=f12bc30c" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a4b0d354">
+<link rel="stylesheet" href="../assets/style.css?v=a9c21d14">
+<link rel="stylesheet" href="../assets/textbook.css?v=ca01c5e0">
+<script src="../assets/app.js?v=1ee3f403" defer blocking="render"></script>
+</head>
+<body class="lesson ink" data-lesson="26">
+<div id="pipe" aria-hidden="true"><div id="progress" class="fluid"></div></div>
+<nav class="topbar"><a href="../index.html" class="brand" aria-label="ChE Mētis home"><span class="mini-tiles" aria-hidden="true"><span class="mt mt-c">C</span><span class="mt mt-he">He</span></span><span>ChE Mētis</span></a><span class="tb-no"><span class="tb-tag">L26</span><span class="tb-sec" id="tb-sec">Pinch Analysis for Heat Recovery</span></span><span class="hb-nav" aria-label="Sections"><a href="../lessons.html" aria-current="page">Lessons</a><a href="../notes.html">Thumb Rules</a><a href="../terms.html">Glossary</a><a href="../about.html">About</a><a href="../changelog.html">Changelog</a></span><span class="tb-pct" id="tb-pct" aria-hidden="true">0%</span><button id="plates" class="tb-btn plates-btn" type="button" aria-pressed="true" title="Show figures engraved or in colour">Plates</button><span class="bell-wrap"><button id="bell" class="tb-btn bell" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Lesson alerts" data-url="https://daily-che-alerts.dailyche-c13532.workers.dev" data-key="BPwBJW8eVHIPpR59i9cpzg1e1a3TFHHDZjBMCOgzAinZykKkxqD4gDVgoRVepqJd-YxaOP009Nej4OuvSpjHVjk"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="bell-body" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/><path class="bell-slash" d="M4 4l16 16" stroke-linecap="round"/></svg></button><span id="bell-pop" class="bell-pop" role="dialog" aria-label="Lesson alerts" hidden></span></span><button id="theme" class="tb-btn" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
+<article class="book">
+<header class="opener">
+<p class="lesson-no">Lesson XXVI</p>
+<p class="area">Process Design</p>
+<h1>Pinch Analysis for Heat Recovery</h1>
+<p class="dek-sub">More Heat Than You Need, Still Buying Steam: The Pinch and the Limits of Heat Recovery</p>
+<div class="orn" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+<p class="synopsis"><b>Synopsis.</b>—A process can have more heat in its hot streams than its cold streams need and still burn fuel to make steam. This lesson shows why one temperature, the pinch, splits every plant into a part that is short of heat and a part that has too much, how to find the least steam a plant can need, and how to spot the exchangers that waste the rest.</p>
+<p class="facts">Published 25 Dec 2026 · About 14 minutes to read</p>
+<p class="provenance"><span class="pv-check">Independently fact-checked</span><span class="pv-sep">·</span><a href="#sources-consulted">Compiled from 19 sources consulted</a> · <a href="#references">8 cited sources</a> · 6 for further reading</p>
+<div class="ep" role="group" aria-label="Listen to this lesson"><button class="ep-play" type="button" aria-label="Play the episode"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3.2 1.5v9L10.4 6z"/><path class="i-pause" d="M2.7 1.8h2.4v8.4H2.7zM6.9 1.8h2.4v8.4H6.9z"/></svg><span class="ep-spin" aria-hidden="true"></span></button><div class="ep-main"><div class="ep-top"><span class="ep-label">Listen to the episode</span><span class="ep-dur">10 min</span></div><span class="ep-bar" role="slider" tabindex="0" aria-label="Position in the episode" aria-valuemin="0" aria-valuemax="576" aria-valuenow="0" aria-valuetext="0:00 of 9:36"><span class="ep-buf"></span><span class="ep-fill"></span></span><div class="ep-bot"><span class="ep-cur">0:00</span><span class="ep-ctl"><button class="ep-skip" type="button" data-skip="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 1 5.07 8"/><path class="hd" d="M12.7 1.5L9.2 4l3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button><button class="rate" type="button" aria-label="Playback speed">1×</button><button class="ep-skip" type="button" data-skip="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arc" d="M12 4A8 8 0 1 0 18.93 8"/><path class="hd" d="M11.3 1.5L14.8 4l-3.5 2.5z"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button></span><span class="ep-left">−9:36</span></div></div><audio id="ep" preload="none" src="../audio/L26.mp3?v=db34289b"></audio></div>
+<p class="save-pdf"><button type="button" class="pdf-btn" data-print aria-label="Save this page as a PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Save as PDF</button></p>
+</header>
+<details class="contents" open><summary>Contents</summary><ol><li><a href="#the-basics">§ 1 The Basics</a></li><li><a href="#the-puzzle">§ 2 The Puzzle</a></li><li><a href="#first-principles">§ 3 First Principles</a></li><li><a href="#worked-case">§ 4 Worked Case</a></li><li><a href="#designing-it">§ 5 Designing It</a></li><li><a href="#common-misconceptions">§ 6 Common Misconceptions</a></li><li><a href="#in-practice">§ 7 In Practice</a></li><li><a href="#key-takeaways">§ 8 Key Takeaways</a></li><li><a href="#basis-of-the-numbers">Basis of the Numbers</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<main class="prose">
+<details class="toc" hidden><summary>Contents</summary><ol><li><a href="#the-basics">The Basics</a></li><li><a href="#the-puzzle">The Puzzle</a></li><li><a href="#first-principles">First Principles</a></li><li><a href="#worked-case">Worked Case</a></li><li><a href="#designing-it">Designing It</a></li><li><a href="#common-misconceptions">Common Misconceptions</a></li><li><a href="#in-practice">In Practice</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#basis-of-the-numbers">Basis of the Numbers</a></li><li><a href="#references">References</a></li><li><a href="#further-reading">Further Reading</a></li></ol></details>
+<h2 id="the-basics"><span class="secno">§ 1</span><span class="sectitle">The Basics</span></h2><p class="opening">Most process plants heat some streams and cool others. A reactor feed must be warmed before it reacts. A hot product must be cooled before it goes on to the next unit. If each job had its own utility, the plant would burn fuel to make steam for the heaters and pay for cooling water or air coolers to throw heat away, often both at once.</p><p>Heat recovery joins the two jobs. A heat exchanger lets the hot product warm the cold feed through a metal wall, so the plant buys less steam and less cooling. A large plant links dozens of exchangers this way. Engineers call the whole set a <strong>heat-exchanger network</strong>.</p><aside class="brush"><b>Sharpen</b><a href="L06.html" title="Lesson 06 — Heat-Exchanger Fouling and Cleaning. How duty, temperature difference and area link in one exchanger, and how fouling eats into them.">Exchanger temperatures</a><span class="b-src">ChE Mētis</span></aside><p>Heat flows only from hotter to colder, and it needs a temperature difference to push it through the wall. It is like water running down a series of terraced fields. Water can fill a lower field from a higher one, but it never climbs back up, however much is lying in the lower fields. A field that is short of water must get it from above.</p><p>Four terms carry the lesson. A <strong>hot stream</strong> is one that must be cooled; a <strong>cold stream</strong> is one that must be heated. A <strong>utility</strong> is heat bought from outside (steam, hot oil, a furnace) or cooling bought from outside (cooling water, air). The <strong>minimum approach</strong> is the smallest temperature difference the designer allows between the hot and cold side anywhere in an exchanger, commonly 10 to 20 K in chemical plants.</p><p>This lesson asks how much steam a plant really needs once all the heat it can recover has been recovered.</p><h2 id="the-puzzle"><span class="secno">§ 2</span><span class="sectitle">The Puzzle</span></h2><p>A chemical plant's reaction section has four streams that matter. Two must be cooled: the reactor effluent, from 250 °C to 40 °C, and the column bottoms product, from 200 °C to 80 °C. Two must be heated: the reactor feed, from 20 °C to 180 °C, and a recycle stream returning to the reactor, from 140 °C to 230 °C.</p><p>A manager adds up the duties. The two hot streams give out 6,150 kW as they cool. The two cold streams need 5,900 kW to heat up. "We have 250 kW more heat than we need," the manager says. "With enough exchangers, this section should need no steam at all, only a little cooling."</p><p>The plant today uses 1,650 kW of steam and 1,900 kW of cooling water. A design engineer works it out properly and says that even a perfect network, with any number of exchangers, would still need at least 750 kW of steam and 1,000 kW of cooling.</p><p>The plant has more heat than it needs. Why must it still buy 750 kW of steam, and where do the other 900 kW of today's steam go?</p><h2 id="first-principles"><span class="secno">§ 3</span><span class="sectitle">First Principles</span></h2><p>Look at temperature, not only at quantity: split the plant into bands of temperature and do the heat balance band by band, from the hottest down.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="The heat cascade for the four streams, best possible and with 500 kW crossing the pinch" height="583.92pt" role="img" version="1.1" viewbox="0 0 453.575264 583.92" width="453.575264pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-25T03:52:09.921658</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L26f0-figure_1">
+<g id="L26f0-patch_1">
+<path d="M 0 583.92 
+L 453.575264 583.92 
+L 453.575264 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L26f0-axes_1">
+<g id="L26f0-patch_2">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 67.53091 
+Q 125.534035 88.060307 125.534035 105.906422 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.4; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 129.134035 98.706422 
+L 125.534035 105.906422 
+L 121.934035 98.706422 
+z
+" style="fill: #b03a2e; stroke: #b03a2e; stroke-width: 2.4; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_3">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 147.000289 
+L 186.678606 147.000289 
+L 186.678606 111.499952 
+L 64.389463 111.499952 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_4">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 149.453016 
+Q 125.534035 157.695173 125.534035 164.148475 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 127.934035 159.348475 
+L 125.534035 164.148475 
+L 123.134035 159.348475 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_5">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 203.891855 
+L 186.678606 203.891855 
+L 186.678606 168.391518 
+L 64.389463 168.391518 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_6">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 206.344582 
+Q 125.534035 214.586739 125.534035 221.040042 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 127.934035 216.240042 
+L 125.534035 221.040042 
+L 123.134035 216.240042 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_7">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 260.783422 
+L 186.678606 260.783422 
+L 186.678606 225.283084 
+L 64.389463 225.283084 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_8">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 263.236148 
+Q 125.534035 271.478305 125.534035 277.931608 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 127.934035 273.131608 
+L 125.534035 277.931608 
+L 123.134035 273.131608 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_9">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 317.674988 
+L 186.678606 317.674988 
+L 186.678606 282.174651 
+L 64.389463 282.174651 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_10">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 374.566554 
+L 186.678606 374.566554 
+L 186.678606 339.066217 
+L 64.389463 339.066217 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_11">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 377.019281 
+Q 125.534035 385.261438 125.534035 391.71474 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 127.934035 386.91474 
+L 125.534035 391.71474 
+L 123.134035 386.91474 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_12">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 431.45812 
+L 186.678606 431.45812 
+L 186.678606 395.957783 
+L 64.389463 395.957783 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_13">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 433.910847 
+Q 125.534035 442.153004 125.534035 448.606307 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 127.934035 443.806307 
+L 125.534035 448.606307 
+L 123.134035 443.806307 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_14">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 64.389463 488.349687 
+L 186.678606 488.349687 
+L 186.678606 452.849349 
+L 64.389463 452.849349 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_15">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 125.534035 490.807025 
+Q 125.534035 505.646233 125.534035 517.80216 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 129.134035 510.60216 
+L 125.534035 517.80216 
+L 121.934035 510.60216 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-line2d_1">
+<path clip-path="url(#L26f0-p73ecb17216)" d="M 14.035109 328.370602 
+L 219.049262 328.370602 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L26f0-text_1">
+<text style="font-weight: 700; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 44.136543)" x="125.534035" y="44.136543">Best possible</text>
+</g>
+<g id="L26f0-text_2">
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(131.828329 74.760718)">steam</text>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(131.828329 90.364273)">750 kW</text>
+</g>
+<g id="L26f0-text_3">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 132.887386)" x="125.534035" y="132.887386">+150 kW</text>
+</g>
+<g id="L26f0-text_4">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 107.985518)" x="62.591093" y="107.985518">250/240</text>
+</g>
+<g id="L26f0-text_5">
+<g id="L26f0-patch_16">
+<path d="M 129.759144 165.365904 
+L 156.912894 165.365904 
+L 156.912894 150.025904 
+L 129.759144 150.025904 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 130.929144 161.072857)" x="130.929144" y="161.072857">900</text>
+</g>
+<g id="L26f0-text_6">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 189.778952)" x="125.534035" y="189.778952">−600 kW</text>
+</g>
+<g id="L26f0-text_7">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 164.877085)" x="62.591093" y="164.877085">240/230</text>
+</g>
+<g id="L26f0-text_8">
+<g id="L26f0-patch_17">
+<path d="M 129.759144 222.25747 
+L 156.912894 222.25747 
+L 156.912894 206.91747 
+L 129.759144 206.91747 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 130.929144 217.964423)" x="130.929144" y="217.964423">300</text>
+</g>
+<g id="L26f0-text_9">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 246.670519)" x="125.534035" y="246.670519">+100 kW</text>
+</g>
+<g id="L26f0-text_10">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 221.768651)" x="62.591093" y="221.768651">200/190</text>
+</g>
+<g id="L26f0-text_11">
+<g id="L26f0-patch_18">
+<path d="M 129.759144 279.149036 
+L 156.912894 279.149036 
+L 156.912894 263.809036 
+L 129.759144 263.809036 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 130.929144 274.855989)" x="130.929144" y="274.855989">400</text>
+</g>
+<g id="L26f0-text_12">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 303.562085)" x="125.534035" y="303.562085">−400 kW</text>
+</g>
+<g id="L26f0-text_13">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 278.660217)" x="62.591093" y="278.660217">190/180</text>
+</g>
+<g id="L26f0-text_14">
+<g id="L26f0-patch_19">
+<path d="M 129.759144 336.040602 
+L 141.1443 336.040602 
+L 141.1443 320.700602 
+L 129.759144 320.700602 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-weight: 700; font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #b03a2e" transform="rotate(-0 130.929144 331.747556)" x="130.929144" y="331.747556">0</text>
+</g>
+<g id="L26f0-text_15">
+<text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 219.049262 342.950318)" x="219.049262" y="342.950318">pinch</text>
+</g>
+<g id="L26f0-text_16">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 360.453651)" x="125.534035" y="360.453651">+1,400 kW</text>
+</g>
+<g id="L26f0-text_17">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 335.551783)" x="62.591093" y="335.551783">150/140</text>
+</g>
+<g id="L26f0-text_18">
+<g id="L26f0-patch_20">
+<path d="M 129.759144 392.932169 
+L 169.315706 392.932169 
+L 169.315706 377.592169 
+L 129.759144 377.592169 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 130.929144 388.639122)" x="130.929144" y="388.639122">1,400</text>
+</g>
+<g id="L26f0-text_19">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 417.345217)" x="125.534035" y="417.345217">−200 kW</text>
+</g>
+<g id="L26f0-text_20">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 392.44335)" x="62.591093" y="392.44335">80/70</text>
+</g>
+<g id="L26f0-text_21">
+<g id="L26f0-patch_21">
+<path d="M 129.759144 449.823735 
+L 169.315706 449.823735 
+L 169.315706 434.483735 
+L 129.759144 434.483735 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 130.929144 445.530688)" x="130.929144" y="445.530688">1,200</text>
+</g>
+<g id="L26f0-text_22">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 125.534035 474.236784)" x="125.534035" y="474.236784">−200 kW</text>
+</g>
+<g id="L26f0-text_23">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 449.334916)" x="62.591093" y="449.334916">40/30</text>
+</g>
+<g id="L26f0-text_24">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 62.591093 497.578964)" x="62.591093" y="497.578964">30/20</text>
+</g>
+<g id="L26f0-text_25">
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(131.828329 527.162961)">cooling</text>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(131.828329 542.766515)">1,000 kW</text>
+</g>
+<g id="L26f0-text_26">
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(10.43837 65.983394)">hot/cold</text>
+<text style="font-size: 11px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(10.43837 79.185542)">°C</text>
+</g>
+</g>
+<g id="L26f0-axes_2">
+<g id="L26f0-patch_22">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 67.53091 
+Q 349.621666 88.060307 349.621666 105.906422 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.4; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 353.221666 98.706422 
+L 349.621666 105.906422 
+L 346.021666 98.706422 
+z
+" style="fill: #b03a2e; stroke: #b03a2e; stroke-width: 2.4; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_23">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 147.000289 
+L 410.766238 147.000289 
+L 410.766238 111.499952 
+L 288.477095 111.499952 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_24">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 149.453016 
+Q 349.621666 157.695173 349.621666 164.148475 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 159.348475 
+L 349.621666 164.148475 
+L 347.221666 159.348475 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_25">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 203.891855 
+L 410.766238 203.891855 
+L 410.766238 168.391518 
+L 288.477095 168.391518 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_26">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 206.344582 
+Q 349.621666 214.586739 349.621666 221.040042 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 216.240042 
+L 349.621666 221.040042 
+L 347.221666 216.240042 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_27">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 260.783422 
+L 410.766238 260.783422 
+L 410.766238 225.283084 
+L 288.477095 225.283084 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_28">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 263.236148 
+Q 349.621666 271.478305 349.621666 277.931608 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 273.131608 
+L 349.621666 277.931608 
+L 347.221666 273.131608 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_29">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 317.674988 
+L 410.766238 317.674988 
+L 410.766238 282.174651 
+L 288.477095 282.174651 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_30">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 320.127714 
+Q 349.621666 328.369871 349.621666 334.823174 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 330.023174 
+L 349.621666 334.823174 
+L 347.221666 330.023174 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_31">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 374.566554 
+L 410.766238 374.566554 
+L 410.766238 339.066217 
+L 288.477095 339.066217 
+z
+" style="fill: #dce9eb; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_32">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 377.019281 
+Q 349.621666 385.261438 349.621666 391.71474 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 386.91474 
+L 349.621666 391.71474 
+L 347.221666 386.91474 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_33">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 431.45812 
+L 410.766238 431.45812 
+L 410.766238 395.957783 
+L 288.477095 395.957783 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_34">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 433.910847 
+Q 349.621666 442.153004 349.621666 448.606307 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 352.021666 443.806307 
+L 349.621666 448.606307 
+L 347.221666 443.806307 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 1.6; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-patch_35">
+<path clip-path="url(#L26f0-pa958141897)" d="M 288.477095 488.349687 
+L 410.766238 488.349687 
+L 410.766238 452.849349 
+L 288.477095 452.849349 
+z
+" style="fill: #f6e3d3; stroke: #1f1d1a; stroke-width: 1.1; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f0-patch_36">
+<path clip-path="url(#L26f0-pa958141897)" d="M 349.621666 490.807025 
+Q 349.621666 505.646233 349.621666 517.80216 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: round"></path>
+<path clip-path="url(#L26f0-pa958141897)" d="M 353.221666 510.60216 
+L 349.621666 517.80216 
+L 346.021666 510.60216 
+z
+" style="fill: #0b5e6b; stroke: #0b5e6b; stroke-width: 2.4; stroke-linecap: round"></path>
+</g>
+<g id="L26f0-line2d_2">
+<path clip-path="url(#L26f0-pa958141897)" d="M 238.122741 328.370602 
+L 443.136894 328.370602 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 1.4"></path>
+</g>
+<g id="L26f0-text_27">
+<text style="font-weight: 700; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(292.293854 35.734629)">500 kW across</text>
+<text style="font-weight: 700; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(312.581823 52.538457)">the pinch</text>
+</g>
+<g id="L26f0-text_28">
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(355.915961 74.760718)">steam</text>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(355.915961 90.364273)">1,250 kW</text>
+</g>
+<g id="L26f0-text_29">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 132.887386)" x="349.621666" y="132.887386">+150 kW</text>
+</g>
+<g id="L26f0-text_30">
+<g id="L26f0-patch_37">
+<path d="M 353.846776 165.365904 
+L 393.403338 165.365904 
+L 393.403338 150.025904 
+L 353.846776 150.025904 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 161.072857)" x="355.016776" y="161.072857">1,400</text>
+</g>
+<g id="L26f0-text_31">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 189.778952)" x="349.621666" y="189.778952">−600 kW</text>
+</g>
+<g id="L26f0-text_32">
+<g id="L26f0-patch_38">
+<path d="M 353.846776 222.25747 
+L 381.000526 222.25747 
+L 381.000526 206.91747 
+L 353.846776 206.91747 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 217.964423)" x="355.016776" y="217.964423">800</text>
+</g>
+<g id="L26f0-text_33">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 246.670519)" x="349.621666" y="246.670519">+100 kW</text>
+</g>
+<g id="L26f0-text_34">
+<g id="L26f0-patch_39">
+<path d="M 353.846776 279.149036 
+L 381.000526 279.149036 
+L 381.000526 263.809036 
+L 353.846776 263.809036 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 274.855989)" x="355.016776" y="274.855989">900</text>
+</g>
+<g id="L26f0-text_35">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 303.562085)" x="349.621666" y="303.562085">−400 kW</text>
+</g>
+<g id="L26f0-text_36">
+<g id="L26f0-patch_40">
+<path d="M 353.846776 336.040602 
+L 383.322244 336.040602 
+L 383.322244 320.700602 
+L 353.846776 320.700602 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-weight: 700; font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 331.747556)" x="355.016776" y="331.747556">500</text>
+</g>
+<g id="L26f0-text_37">
+<text style="font-size: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #b03a2e" transform="rotate(-0 443.136894 342.950318)" x="443.136894" y="342.950318">pinch</text>
+</g>
+<g id="L26f0-text_38">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 360.453651)" x="349.621666" y="360.453651">+1,400 kW</text>
+</g>
+<g id="L26f0-text_39">
+<g id="L26f0-patch_41">
+<path d="M 353.846776 392.932169 
+L 393.403338 392.932169 
+L 393.403338 377.592169 
+L 353.846776 377.592169 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 388.639122)" x="355.016776" y="388.639122">1,900</text>
+</g>
+<g id="L26f0-text_40">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 417.345217)" x="349.621666" y="417.345217">−200 kW</text>
+</g>
+<g id="L26f0-text_41">
+<g id="L26f0-patch_42">
+<path d="M 353.846776 449.823735 
+L 393.403338 449.823735 
+L 393.403338 434.483735 
+L 353.846776 434.483735 
+z
+" style="fill: #ffffff"></path>
+</g>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 355.016776 445.530688)" x="355.016776" y="445.530688">1,700</text>
+</g>
+<g id="L26f0-text_42">
+<text style="font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 349.621666 474.236784)" x="349.621666" y="474.236784">−200 kW</text>
+</g>
+<g id="L26f0-text_43">
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(355.915961 527.162961)">cooling</text>
+<text style="font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(355.915961 542.766515)">1,500 kW</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L26f0-p73ecb17216">
+<rect height="566.64" width="212.207632" x="8.64" y="8.64"></rect>
+</clippath>
+<clippath id="L26f0-pa958141897">
+<rect height="566.64" width="212.207632" x="232.727632" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 1.</span>—Heat flowing down through temperature bands (hot-stream/cold-stream temperatures, 10 K apart); each box shows the band's surplus (+) or deficit (−), and the numbers between boxes the heat flowing down, in kW. Left: with 750 kW of steam the flow falls to zero at 150/140 °C, the pinch. Right: an exchanger moves 500 kW across the pinch, and every flow, the steam and the cooling all grow by 500 kW.</figcaption></figure><p>The figure is called a heat cascade. Each box is a band of temperature. In each band, the hot streams present give out some heat and the cold streams present need some. Heat left over in a band can fall to the bands below; it cannot rise. Read the left column from the top:</p><ol><li><strong>Each band has a surplus or a deficit.</strong> In the top band only the reactor effluent is present, so the band has 150 kW to spare. In the next band the recycle stream starts to need heat and the band is 600 kW short. The labels give each band's edges as hot-stream and cold-stream temperatures, 10 K apart, so any heat that falls from a hot stream to a cold stream in the same band always has the minimum approach to push it.</li><li><strong>Heat cascades downward.</strong> A surplus in one band can cover a deficit in a band below it, never one above it.</li><li><strong>The top of the plant is short of heat.</strong> Without outside heat, the bands down to 150/140 °C would end up 750 kW short, since the surpluses higher up cannot cover the deficits below them. So 750 kW of steam must enter at the top.</li><li><strong>The flow falls to zero at one temperature.</strong> With 750 kW entering, the heat flowing down out of the fourth band is exactly zero. That point, 150 °C on the hot side and 140 °C on the cold side, is the <strong>pinch</strong>.</li><li><strong>Below the pinch, the plant has heat to throw away.</strong> The lower bands have more surplus than deficit. Their extra 1,000 kW has nowhere to go but cooling water.</li></ol><p>The answer to the puzzle: the 250 kW surplus is an average over the whole plant; above the pinch the plant is 750 kW short, below it the plant has 1,000 kW too much, and heat cannot be pushed up across the pinch to close the gap.</p><p>How big are the two sides? The heat a stream gives or takes is its heat-capacity flow, CP, times its temperature change. CP is mass flow times specific heat, in kW per kelvin:</p><aside class="gloss eqnote">Stream Duty</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>C</mi><mi>P</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q = CP\,\Delta T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="eqno">(1)</span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> = </span><span class="w-def">heat a stream gives (hot stream) or takes (cold stream)</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">CP</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = </span><span class="w-def">heat-capacity flow: mass flow times specific heat</span><span class="w-unit">, kW/K</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = </span><span class="w-def">size of the stream's temperature change</span><span class="w-unit">, K</span>.</div></div></div><p>Apply it to each side of the pinch, with the reactor effluent at a CP of 15 kW/K, the bottoms product 25, the reactor feed 20 and the recycle 30:</p><div aria-label="Calculation: Balance on each side of the pinch" class="calc" role="group"><div class="calc-t">Balance on each side of the pinch</div><div class="calc-case">Above the pinch: hot side above 150 °C, cold side above 140 °C</div><div class="calc-row"><span class="calc-l">Hot streams give</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>15</mn><mo>×</mo><mo stretchy="false">(</mo><mn>250</mn><mo>−</mo><mn>150</mn><mo stretchy="false">)</mo><mo>+</mo><mn>25</mn><mo>×</mo><mo stretchy="false">(</mo><mn>200</mn><mo>−</mo><mn>150</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2,750</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 15 \times (250-150) + 25 \times (200-150) = 2{,}750\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">250</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">150</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">200</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">150</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">750</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Cold streams need</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>20</mn><mo>×</mo><mo stretchy="false">(</mo><mn>180</mn><mo>−</mo><mn>140</mn><mo stretchy="false">)</mo><mo>+</mo><mn>30</mn><mo>×</mo><mo stretchy="false">(</mo><mn>230</mn><mo>−</mo><mn>140</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3,500</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 20 \times (180-140) + 30 \times (230-140) = 3{,}500\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">180</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">140</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">230</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">140</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Shortfall, made up by steam</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>3,500</mn><mo>−</mo><mn>2,750</mn><mo>=</mo><mn>750</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3{,}500 - 2{,}750 = 750\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">750</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">750</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-case">Below the pinch</div><div class="calc-row"><span class="calc-l">Hot streams give</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>15</mn><mo>×</mo><mo stretchy="false">(</mo><mn>150</mn><mo>−</mo><mn>40</mn><mo stretchy="false">)</mo><mo>+</mo><mn>25</mn><mo>×</mo><mo stretchy="false">(</mo><mn>150</mn><mo>−</mo><mn>80</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3,400</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 15 \times (150-40) + 25 \times (150-80) = 3{,}400\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">150</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">40</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">150</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">80</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Cold streams need</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>20</mn><mo>×</mo><mo stretchy="false">(</mo><mn>140</mn><mo>−</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2,400</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 20 \times (140-20) = 2{,}400\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">140</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Surplus, sent to cooling</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>3,400</mn><mo>−</mo><mn>2,400</mn><mo>=</mo><mn>1,000</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3{,}400 - 2{,}400 = 1{,}000\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div></div><p>The two sides are separate problems. Each has its own heat balance, and the 250 kW overall surplus is just the difference between them.</p><p>Now suppose an exchanger takes heat from a hot stream above the pinch and gives it to a cold stream below it, an amount called α. The upper side has lost α it was already short of, so it needs α more steam. The lower side has received α it did not need, so it must reject α more to cooling. This is the right-hand column of Figure 1:</p><aside class="gloss eqnote">Cross-pinch Penalty</aside><div class="eq math"><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>H</mi></msub><mo>=</mo><msub><mi>Q</mi><mrow><mi>H</mi><mo separator="true">,</mo><mtext>min</mtext></mrow></msub><mo>+</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">Q_H = Q_{H,\text{min}} + \alpha</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span><span class="eqno">(2)</span></div><div class="eq-line"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>C</mi></msub><mo>=</mo><msub><mi>Q</mi><mrow><mi>C</mi><mo separator="true">,</mo><mtext>min</mtext></mrow></msub><mo>+</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">Q_C = Q_{C,\text{min}} + \alpha</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span></div><div class="where"><span class="w-label">where</span><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>H</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">Q_H,\ Q_C</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">steam (hot utility) and cooling (cold utility) actually used</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>H</mi><mo separator="true">,</mo><mtext>min</mtext></mrow></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mrow><mi>C</mi><mo separator="true">,</mo><mtext>min</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{H,\text{min}},\ Q_{C,\text{min}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">min</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = </span><span class="w-def">least steam and least cooling, from the heat cascade</span><span class="w-unit">, kW</span>;</div><div class="w-row"><span class="w-sym"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> = </span><span class="w-def">heat moved across the pinch</span><span class="w-unit">, kW</span>.</div></div></div><div aria-label="Calculation: 500 kW moved across the pinch" class="calc" role="group"><div class="calc-t">500 kW moved across the pinch</div><div class="calc-row"><span class="calc-l">Steam</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>750</mn><mo>+</mo><mn>500</mn><mo>=</mo><mn>1,250</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 750 + 500 = 1{,}250\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">750</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">250</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Cooling</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>1,000</mn><mo>+</mo><mn>500</mn><mo>=</mo><mn>1,500</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 1{,}000 + 500 = 1{,}500\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div></div><p>The same penalty comes from two other mistakes. A cooler on a stream above the pinch throws away heat the upper side needed, so steam must replace it. A steam heater on a stream below the pinch adds heat the lower side already had too much of, so cooling must remove it. The three rules of pinch design follow: no exchanger across the pinch, no cooling above it, no steam below it <a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a>.</p><p>The idea in three sentences. Heat can be recovered only where a hot stream is hotter than a cold one by at least the minimum approach, so temperature, not quantity, limits recovery. That limit creates one temperature, the pinch, above which the process is short of heat and below which it has heat to spare. Every kilowatt moved across the pinch must be bought again as steam and thrown away again as cooling.</p><h2 id="worked-case"><span class="secno">§ 4</span><span class="sectitle">Worked Case</span></h2><aside class="brush"><b>Sharpen</b><a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture2/lecture2.pdf" rel="noopener noreferrer" target="_blank" title="Problem Table Algorithm, Lecture 11 (Module 4: Targeting). Builds the problem table step by step with shifted temperatures and an infeasible cascade fixed.">Problem table algorithm</a><span class="b-src">NPTEL</span></aside><p>The cascade gives two numbers, the least steam and the least cooling, before a single exchanger is drawn. The method is called the problem table, and it was set out by Linnhoff and Flower in 1978 <a class="cite" href="#ref-1">1</a>. Here it is for the four streams of the reaction section, with a minimum approach of 10 K. Read the second column first: the heat flowing down out of each band once 750 kW of steam enters at the top.</p><div class="table-wrap"><table class="data"><tr><th><strong>Band, hot/cold (°C)</strong></th><th class="num"><strong>Heat flowing down (kW)</strong></th><th class="num"><strong>Band surplus (+) or deficit (−) (kW)</strong></th></tr><tr><td>Steam in at the top</td><td class="num">750</td><td class="num"></td></tr><tr><td>250–240 / 240–230</td><td class="num">900</td><td class="num">+150</td></tr><tr><td>240–200 / 230–190</td><td class="num">300</td><td class="num">−600</td></tr><tr><td>200–190 / 190–180</td><td class="num">400</td><td class="num">+100</td></tr><tr><td>190–150 / 180–140</td><td class="num"><strong>0 (pinch)</strong></td><td class="num">−400</td></tr><tr><td>150–80 / 140–70</td><td class="num">1,400</td><td class="num">+1,400</td></tr><tr><td>80–40 / 70–30</td><td class="num">1,200</td><td class="num">−200</td></tr><tr><td>40–30 / 30–20</td><td class="num">1,000</td><td class="num">−200</td></tr><tr class="total"><td>To cooling water</td><td class="num"><strong>1,000</strong></td><td class="num"></td></tr></table></div><p>Each band's surplus is the total CP of the hot streams present minus the total CP of the cold streams present, times the band's temperature range. Two bands, worked out:</p><div aria-label="Calculation: Two bands of the problem table" class="calc" role="group"><div class="calc-t">Two bands of the problem table</div><div class="calc-case">Band 240–200 °C hot, 230–190 °C cold: effluent and recycle present</div><div class="calc-row"><span class="calc-l">CP difference</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>15</mn><mo>−</mo><mn>30</mn><mo>=</mo><mo>−</mo><mn>15</mn><mtext> kW/K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 15 - 30 = -15\ \text{kW/K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">15</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW/K</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Deficit</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mo>−</mo><mn>15</mn><mo>×</mo><mn>40</mn><mo>=</mo><mo>−</mo><mn>600</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -15 \times 40 = -600\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">600</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-case">Band 150–80 °C hot, 140–70 °C cold: both hot streams and the feed present</div><div class="calc-row"><span class="calc-l">CP difference</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mo stretchy="false">(</mo><mn>15</mn><mo>+</mo><mn>25</mn><mo stretchy="false">)</mo><mo>−</mo><mn>20</mn><mo>=</mo><mn>20</mn><mtext> kW/K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (15 + 25) - 20 = 20\ \text{kW/K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">25</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW/K</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Surplus</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>20</mn><mo>×</mo><mn>70</mn><mo>=</mo><mn>1,400</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 20 \times 70 = 1{,}400\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">70</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div></div><p>The steam target is the largest shortfall the cascade meets on its way down, which here builds up to 750 kW by the pinch band. The recovered heat follows from the balance on the cold streams:</p><div aria-label="Calculation: Heat recovered between process streams" class="calc" role="group"><div class="calc-t">Heat recovered between process streams</div><div class="calc-row"><span class="calc-l">Cold streams' total need</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>3,200</mn><mo>+</mo><mn>2,700</mn><mo>=</mo><mn>5,900</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3{,}200 + 2{,}700 = 5{,}900\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">200</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">700</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">900</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Recovered from hot streams</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>5,900</mn><mo>−</mo><mn>750</mn><mo>=</mo><mn>5,150</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 5{,}900 - 750 = 5{,}150\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">900</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">750</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">150</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div></div><p>The same result can be drawn. Add up all the hot streams into one curve of temperature against heat, the hot composite curve, and all the cold streams into a cold composite curve. Slide the cold curve sideways until the two curves come no closer than 10 K. Where they overlap, heat can be recovered; the overhang at the top is the steam, and the overhang at the bottom is the cooling.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Hot and cold composite curves of the four streams with a 10 K minimum approach" height="302.170515pt" role="img" version="1.1" viewbox="0 0 454.314375 302.170515" width="454.314375pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-25T03:52:10.124786</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L26f1-figure_1">
+<g id="L26f1-patch_1">
+<path d="M 0 302.170515 
+L 454.314375 302.170515 
+L 454.314375 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L26f1-axes_1">
+<g id="L26f1-patch_2">
+<path d="M 51.181875 260.529616 
+L 445.674375 260.529616 
+L 445.674375 11.131075 
+L 51.181875 11.131075 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L26f1-matplotlib.axis_1">
+<g id="L26f1-xtick_1">
+<g id="L26f1-line2d_1">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 260.529616 
+L 51.181875 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L26f1-m24f55b78e5" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 51.181875 275.507156)" x="51.181875" y="275.507156">0</text>
+</g>
+</g>
+<g id="L26f1-xtick_2">
+<g id="L26f1-line2d_3">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 105.9725 260.529616 
+L 105.9725 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="105.9725" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 105.9725 275.507156)" x="105.9725" y="275.507156">1</text>
+</g>
+</g>
+<g id="L26f1-xtick_3">
+<g id="L26f1-line2d_5">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 160.763125 260.529616 
+L 160.763125 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="160.763125" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 160.763125 275.507156)" x="160.763125" y="275.507156">2</text>
+</g>
+</g>
+<g id="L26f1-xtick_4">
+<g id="L26f1-line2d_7">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 215.55375 260.529616 
+L 215.55375 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="215.55375" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 215.55375 275.507156)" x="215.55375" y="275.507156">3</text>
+</g>
+</g>
+<g id="L26f1-xtick_5">
+<g id="L26f1-line2d_9">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 270.344375 260.529616 
+L 270.344375 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="270.344375" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 270.344375 275.507156)" x="270.344375" y="275.507156">4</text>
+</g>
+</g>
+<g id="L26f1-xtick_6">
+<g id="L26f1-line2d_11">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 325.135 260.529616 
+L 325.135 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="325.135" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 325.135 275.507156)" x="325.135" y="275.507156">5</text>
+</g>
+</g>
+<g id="L26f1-xtick_7">
+<g id="L26f1-line2d_13">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 379.925625 260.529616 
+L 379.925625 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="379.925625" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 379.925625 275.507156)" x="379.925625" y="275.507156">6</text>
+</g>
+</g>
+<g id="L26f1-xtick_8">
+<g id="L26f1-line2d_15">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 434.71625 260.529616 
+L 434.71625 11.131075 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="434.71625" xlink:href="#L26f1-m24f55b78e5" y="260.529616"></use>
+</g>
+</g>
+<g id="L26f1-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 434.71625 275.507156)" x="434.71625" y="275.507156">7</text>
+</g>
+</g>
+<g id="L26f1-text_9">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 248.428125 290.76782)" x="248.428125" y="290.76782">Heat flow (MW)</text>
+</g>
+</g>
+<g id="L26f1-matplotlib.axis_2">
+<g id="L26f1-ytick_1">
+<g id="L26f1-line2d_17">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 238.219204 
+L 445.674375 238.219204 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_18">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L26f1-m6f73b01e59" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="238.219204"></use>
+</g>
+</g>
+<g id="L26f1-text_10">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 242.207973)" x="44.181875" y="242.207973">0</text>
+</g>
+</g>
+<g id="L26f1-ytick_2">
+<g id="L26f1-line2d_19">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 198.379181 
+L 445.674375 198.379181 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_20">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="198.379181"></use>
+</g>
+</g>
+<g id="L26f1-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 202.367951)" x="44.181875" y="202.367951">50</text>
+</g>
+</g>
+<g id="L26f1-ytick_3">
+<g id="L26f1-line2d_21">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 158.539159 
+L 445.674375 158.539159 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="158.539159"></use>
+</g>
+</g>
+<g id="L26f1-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 162.527928)" x="44.181875" y="162.527928">100</text>
+</g>
+</g>
+<g id="L26f1-ytick_4">
+<g id="L26f1-line2d_23">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 118.699136 
+L 445.674375 118.699136 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="118.699136"></use>
+</g>
+</g>
+<g id="L26f1-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 122.687906)" x="44.181875" y="122.687906">150</text>
+</g>
+</g>
+<g id="L26f1-ytick_5">
+<g id="L26f1-line2d_25">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 78.859114 
+L 445.674375 78.859114 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="78.859114"></use>
+</g>
+</g>
+<g id="L26f1-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 82.847883)" x="44.181875" y="82.847883">200</text>
+</g>
+</g>
+<g id="L26f1-ytick_6">
+<g id="L26f1-line2d_27">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 39.019091 
+L 445.674375 39.019091 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="51.181875" xlink:href="#L26f1-m6f73b01e59" y="39.019091"></use>
+</g>
+</g>
+<g id="L26f1-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 44.181875 43.007861)" x="44.181875" y="43.007861">250</text>
+</g>
+</g>
+<g id="L26f1-text_16">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.377305 135.830346)" x="17.377305" y="135.830346">Temperature (°C)</text>
+</g>
+</g>
+<g id="L26f1-line2d_29">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 51.181875 206.347186 
+L 84.05625 174.475168 
+L 347.05125 78.859114 
+L 388.144219 39.019091 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_30">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 105.9725 222.283195 
+L 237.47 126.667141 
+L 347.05125 94.795123 
+L 429.237188 54.9551 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-line2d_31">
+<path clip-path="url(#L26f1-p88361a3982)" d="M 237.47 126.667141 
+L 237.47 118.699136 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 2.6; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-patch_3">
+<path d="M 51.181875 260.529616 
+L 51.181875 11.131075 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-patch_4">
+<path d="M 51.181875 260.529616 
+L 445.674375 260.529616 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-patch_5">
+<path d="M 425.784775 37.42549 
+Q 408.690998 37.42549 391.597222 37.42549 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.3; stroke-linecap: round"></path>
+<path d="M 421.384775 35.22549 
+L 425.784775 37.42549 
+L 421.384775 39.62549 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.3; stroke-linecap: round"></path>
+<path d="M 395.997222 39.62549 
+L 391.597222 37.42549 
+L 395.997222 35.22549 
+" style="fill: none; stroke: #b03a2e; stroke-width: 1.3; stroke-linecap: round"></path>
+</g>
+<g id="L26f1-text_17">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(393.114922 17.238633)">steam</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #b03a2e" transform="translate(389.718828 29.241367)">750 kW</text>
+</g>
+<g id="L26f1-patch_6">
+<path d="M 102.515907 230.251199 
+Q 78.576011 230.251199 54.636114 230.251199 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.3; stroke-linecap: round"></path>
+<path d="M 98.115907 228.051199 
+L 102.515907 230.251199 
+L 98.115907 232.451199 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.3; stroke-linecap: round"></path>
+<path d="M 59.036114 232.451199 
+L 54.636114 230.251199 
+L 59.036114 228.051199 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 1.3; stroke-linecap: round"></path>
+</g>
+<g id="L26f1-text_18">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b5e6b" transform="rotate(-0 78.577188 244.22404)" x="78.577188" y="244.22404">cooling 1,000 kW</text>
+</g>
+<g id="L26f1-patch_7">
+<path d="M 299.270379 139.39843 
+Q 269.333934 131.30145 240.476744 123.496379 
+" style="fill: none; stroke: #1f1d1a; stroke-linecap: round"></path>
+<path d="M 243.815819 126.471371 
+L 240.476744 123.496379 
+L 244.860183 122.610114 
+" style="fill: none; stroke: #1f1d1a; stroke-linecap: round"></path>
+</g>
+<g id="L26f1-text_19">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(292.260625 150.520427)">pinch: 150 °C hot,</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f1d1a" transform="translate(292.260625 162.523161)">140 °C cold (10 K apart)</text>
+</g>
+<g id="L26f1-text_20">
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(223.365625 74.824384)">recovered</text>
+<text style="font-size: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4a5561" transform="translate(224.685938 86.827118)">5,150 kW</text>
+</g>
+<g id="L26f1-legend_1">
+<g id="L26f1-line2d_32">
+<path d="M 60.631875 24.884435 
+L 71.131875 24.884435 
+L 81.631875 24.884435 
+" style="fill: none; stroke: #b03a2e; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 90.031875 28.559435)" x="90.031875" y="28.559435">Hot composite (heat to give)</text>
+</g>
+<g id="L26f1-line2d_33">
+<path d="M 60.631875 40.635255 
+L 71.131875 40.635255 
+L 81.631875 40.635255 
+" style="fill: none; stroke: #0b5e6b; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f1-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 90.031875 44.310255)" x="90.031875" y="44.310255">Cold composite (heat to take)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L26f1-p88361a3982">
+<rect height="249.398541" width="394.4925" x="51.181875" y="11.131075"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 2.</span>—Composite curves for the reaction section. The curves come closest, 10 K apart, at 150 °C hot and 140 °C cold: the pinch. The overhangs are the steam target (750 kW) and the cooling target (1,000 kW).</figcaption></figure><p>To give a sense of size, the cooling target of 1,000 kW, taken by cooling water warming from 30 °C to 40 °C, with water's specific heat 4.18 kJ/kg·K from measured data <a class="cite" href="#ref-8">8</a>:</p><div aria-label="Calculation: Cooling water at the target" class="calc" role="group"><div class="calc-t">Cooling water at the target</div><div class="calc-row ans"><span class="calc-l">Water flow</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1,000</mn><mrow><mn>4.18</mn><mo>×</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>23.9</mn><mtext> kg/s</mtext><mo>≈</mo><mn>86</mn><mtext> </mtext><msup><mtext>m</mtext><mn>3</mn></msup><mtext>/h</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{1{,}000}{4.18 \times 10} = 23.9\ \text{kg/s} \approx 86\ \text{m}^{3}\text{/h}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4.18</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">23.9</span><span class="mspace"> </span><span class="mord text"><span class="mord">kg/s</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">86</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">/h</span></span></span></span></span></span></div></div><aside class="box result"><div class="box-label">Result</div><p>For this section, at a 10 K minimum approach, no network can use less than 750 kW of steam and 1,000 kW of cooling. Today's plant uses 1,650 kW of steam, so 900 kW of its steam is a design loss, not a law of nature. The pinch is at 150 °C on the hot side and 140 °C on the cold side.</p></aside><aside class="box note"><div class="box-label">Note</div><p>These targets hold only for the stream data and the minimum approach used. If a flow, a temperature or the approach changes, the targets and the pinch move. Always rebuild the table from measured plant data before trusting a target.</p></aside><h2 id="designing-it"><span class="secno">§ 5</span><span class="sectitle">Designing It</span></h2><aside class="gloss"><b>film coefficient</b> The heat-transfer coefficient between a fluid and the wall on one side of an exchanger; two film coefficients in series, plus fouling and the wall, set the overall coefficient U.</aside><p><strong>Choosing the minimum approach.</strong> The minimum approach is a design choice, and it sets both the energy and the capital. A smaller approach recovers more heat but needs more exchanger area, because each exchanger works with smaller temperature differences. The table shows the trade for the reaction section: the least steam, the exchanger area and the pinch (hot/cold) at each minimum approach. The area is a rough target that assumes every film coefficient is 0.8 kW/m²·K (illustrative).</p><div class="table-wrap"><table class="data"><tr><th><strong>Approach (K)</strong></th><th class="num"><strong>Steam (kW)</strong></th><th class="num"><strong>Area (m²)</strong></th><th class="num"><strong>Pinch (°C)</strong></th></tr><tr><td>5</td><td class="num">550</td><td class="num">1,030</td><td class="num">145/140</td></tr><tr><td>10</td><td class="num">750</td><td class="num">730</td><td class="num">150/140</td></tr><tr><td>15</td><td class="num">950</td><td class="num">600</td><td class="num">155/140</td></tr><tr><td>20</td><td class="num">1,150</td><td class="num">520</td><td class="num">160/140</td></tr><tr><td>30</td><td class="num">1,550</td><td class="num">430</td><td class="num">170/140</td></tr></table></div><p>In this case each extra kelvin of approach costs steam, and the same amount of cooling:</p><div aria-label="Calculation: Steam per kelvin of approach" class="calc" role="group"><div class="calc-t">Steam per kelvin of approach</div><div class="calc-row ans"><span class="calc-l">Rise in steam target</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>950</mn><mo>−</mo><mn>750</mn></mrow><mrow><mn>15</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>40</mn><mtext> kW/K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{950 - 750}{15 - 10} = 40\ \text{kW/K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">950</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">750</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">40</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW/K</span></span></span></span></span></span></div></div><p>The pinch stays at 140 °C on the cold side, because it is set by the recycle stream entering at that temperature.</p><figure><div class="plate" tabindex="0">
+<svg aria-label="Yearly cost against minimum approach, with energy and capital parts" height="295.920898pt" role="img" version="1.1" viewbox="0 0 454.311523 295.920898" width="454.311523pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-25T03:52:10.308913</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="L26f2-figure_1">
+<g id="L26f2-patch_1">
+<path d="M 0 295.920898 
+L 454.311523 295.920898 
+L 454.311523 0 
+L 0 0 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L26f2-axes_1">
+<g id="L26f2-patch_2">
+<path d="M 57.863398 254.28 
+L 438.990898 254.28 
+L 438.990898 8.64 
+L 57.863398 8.64 
+z
+" style="fill: #ffffff"></path>
+</g>
+<g id="L26f2-patch_3">
+<path clip-path="url(#L26f2-paad2315081)" d="M 148.38118 254.28 
+L 219.842586 254.28 
+L 219.842586 8.64 
+L 148.38118 8.64 
+z
+" style="fill: #e8f3f4; stroke: #e8f3f4; stroke-linejoin: miter"></path>
+</g>
+<g id="L26f2-matplotlib.axis_1">
+<g id="L26f2-xtick_1">
+<g id="L26f2-line2d_1">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 254.28 
+L 57.863398 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="L26f2-me74f52284b" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_1">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 57.863398 269.257539)" x="57.863398" y="269.257539">0</text>
+</g>
+</g>
+<g id="L26f2-xtick_2">
+<g id="L26f2-line2d_3">
+<path clip-path="url(#L26f2-paad2315081)" d="M 105.504336 254.28 
+L 105.504336 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_4">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="105.504336" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_2">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 105.504336 269.257539)" x="105.504336" y="269.257539">5</text>
+</g>
+</g>
+<g id="L26f2-xtick_3">
+<g id="L26f2-line2d_5">
+<path clip-path="url(#L26f2-paad2315081)" d="M 153.145273 254.28 
+L 153.145273 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_6">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="153.145273" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_3">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 153.145273 269.257539)" x="153.145273" y="269.257539">10</text>
+</g>
+</g>
+<g id="L26f2-xtick_4">
+<g id="L26f2-line2d_7">
+<path clip-path="url(#L26f2-paad2315081)" d="M 200.786211 254.28 
+L 200.786211 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_8">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="200.786211" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_4">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 200.786211 269.257539)" x="200.786211" y="269.257539">15</text>
+</g>
+</g>
+<g id="L26f2-xtick_5">
+<g id="L26f2-line2d_9">
+<path clip-path="url(#L26f2-paad2315081)" d="M 248.427148 254.28 
+L 248.427148 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_10">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="248.427148" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_5">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 248.427148 269.257539)" x="248.427148" y="269.257539">20</text>
+</g>
+</g>
+<g id="L26f2-xtick_6">
+<g id="L26f2-line2d_11">
+<path clip-path="url(#L26f2-paad2315081)" d="M 296.068086 254.28 
+L 296.068086 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_12">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="296.068086" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_6">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 296.068086 269.257539)" x="296.068086" y="269.257539">25</text>
+</g>
+</g>
+<g id="L26f2-xtick_7">
+<g id="L26f2-line2d_13">
+<path clip-path="url(#L26f2-paad2315081)" d="M 343.709023 254.28 
+L 343.709023 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_14">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="343.709023" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_7">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 343.709023 269.257539)" x="343.709023" y="269.257539">30</text>
+</g>
+</g>
+<g id="L26f2-xtick_8">
+<g id="L26f2-line2d_15">
+<path clip-path="url(#L26f2-paad2315081)" d="M 391.349961 254.28 
+L 391.349961 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_16">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="391.349961" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_8">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 391.349961 269.257539)" x="391.349961" y="269.257539">35</text>
+</g>
+</g>
+<g id="L26f2-xtick_9">
+<g id="L26f2-line2d_17">
+<path clip-path="url(#L26f2-paad2315081)" d="M 438.990898 254.28 
+L 438.990898 8.64 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_18">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="438.990898" xlink:href="#L26f2-me74f52284b" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_9">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #4a5561" transform="rotate(-0 438.990898 269.257539)" x="438.990898" y="269.257539">40</text>
+</g>
+</g>
+<g id="L26f2-text_10">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-0 248.427148 284.518203)" x="248.427148" y="284.518203">Minimum approach ΔTmin (K)</text>
+</g>
+</g>
+<g id="L26f2-matplotlib.axis_2">
+<g id="L26f2-ytick_1">
+<g id="L26f2-line2d_19">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 254.28 
+L 438.990898 254.28 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_20">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="L26f2-m1763b95eaf" style="stroke: #4a5561; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="254.28"></use>
+</g>
+</g>
+<g id="L26f2-text_11">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 258.26877)" x="50.863398" y="258.26877">0</text>
+</g>
+</g>
+<g id="L26f2-ytick_2">
+<g id="L26f2-line2d_21">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 214.9776 
+L 438.990898 214.9776 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_22">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="214.9776"></use>
+</g>
+</g>
+<g id="L26f2-text_12">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 218.96637)" x="50.863398" y="218.96637">200</text>
+</g>
+</g>
+<g id="L26f2-ytick_3">
+<g id="L26f2-line2d_23">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 175.6752 
+L 438.990898 175.6752 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_24">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="175.6752"></use>
+</g>
+</g>
+<g id="L26f2-text_13">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 179.66397)" x="50.863398" y="179.66397">400</text>
+</g>
+</g>
+<g id="L26f2-ytick_4">
+<g id="L26f2-line2d_25">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 136.3728 
+L 438.990898 136.3728 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_26">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="136.3728"></use>
+</g>
+</g>
+<g id="L26f2-text_14">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 140.36157)" x="50.863398" y="140.36157">600</text>
+</g>
+</g>
+<g id="L26f2-ytick_5">
+<g id="L26f2-line2d_27">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 97.0704 
+L 438.990898 97.0704 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_28">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="97.0704"></use>
+</g>
+</g>
+<g id="L26f2-text_15">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 101.05917)" x="50.863398" y="101.05917">800</text>
+</g>
+</g>
+<g id="L26f2-ytick_6">
+<g id="L26f2-line2d_29">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 57.768 
+L 438.990898 57.768 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_30">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="57.768"></use>
+</g>
+</g>
+<g id="L26f2-text_16">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 61.75677)" x="50.863398" y="61.75677">1000</text>
+</g>
+</g>
+<g id="L26f2-ytick_7">
+<g id="L26f2-line2d_31">
+<path clip-path="url(#L26f2-paad2315081)" d="M 57.863398 18.4656 
+L 438.990898 18.4656 
+" style="fill: none; stroke: #e4e1d6; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_32">
+<g>
+<use style="fill: #4a5561; stroke: #4a5561; stroke-width: 0.8" x="57.863398" xlink:href="#L26f2-m1763b95eaf" y="18.4656"></use>
+</g>
+</g>
+<g id="L26f2-text_17">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: end; fill: #4a5561" transform="rotate(-0 50.863398 22.45437)" x="50.863398" y="22.45437">1200</text>
+</g>
+</g>
+<g id="L26f2-text_18">
+<text style="font-size: 11.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f1d1a" transform="rotate(-90 17.378203 131.46)" x="17.378203" y="131.46">Yearly cost (SAR thousand)</text>
+</g>
+</g>
+<g id="L26f2-line2d_33">
+<path clip-path="url(#L26f2-paad2315081)" d="M 81.683867 52.737338 
+L 86.447961 62.716637 
+L 91.212055 70.675709 
+L 95.976148 77.158298 
+L 100.740242 82.516362 
+L 105.504336 86.990925 
+L 110.26843 90.754294 
+L 115.032523 93.933901 
+L 119.796617 96.626609 
+L 124.560711 98.907729 
+L 129.324805 100.836938 
+L 134.088898 102.462298 
+L 138.852992 103.823057 
+L 143.617086 104.951658 
+L 148.38118 105.875208 
+L 153.145273 106.616569 
+L 157.909367 107.195234 
+L 162.673461 107.628078 
+L 167.437555 107.92965 
+L 172.201648 108.112538 
+L 176.965742 108.1877 
+L 181.729836 108.164731 
+L 186.49393 108.052071 
+L 191.258023 107.857187 
+L 196.022117 107.586707 
+L 200.786211 107.246544 
+L 205.550305 106.841989 
+L 210.314398 106.377795 
+L 215.078492 105.858245 
+L 219.842586 105.287211 
+L 224.60668 104.668203 
+L 229.370773 104.004411 
+L 234.134867 103.298744 
+L 238.898961 102.553857 
+L 243.663055 101.772181 
+L 248.427148 100.955949 
+L 253.191242 100.107213 
+L 257.955336 99.227861 
+L 262.71943 98.319639 
+L 267.483523 97.384159 
+L 272.247617 96.422915 
+L 277.011711 95.437291 
+L 281.775805 94.428576 
+L 286.539898 93.397965 
+L 291.303992 92.346576 
+L 296.068086 91.275447 
+L 300.83218 90.185552 
+L 305.596273 89.0778 
+L 310.360367 87.953041 
+L 315.124461 86.812074 
+L 319.888555 85.655647 
+L 324.652648 84.484465 
+L 329.416742 83.299189 
+L 334.180836 82.100451 
+L 338.94493 80.888887 
+L 343.709023 79.665046 
+L 348.473117 78.429438 
+L 353.237211 77.182544 
+L 358.001305 75.924822 
+L 362.765398 74.656701 
+L 367.529492 73.378593 
+L 372.293586 72.090886 
+L 377.05768 70.793947 
+L 381.821773 69.488128 
+L 386.585867 68.173762 
+L 391.349961 66.851164 
+L 396.114055 65.520637 
+L 400.878148 64.182467 
+L 405.642242 62.836929 
+L 410.406336 61.484282 
+L 415.17043 60.124777 
+L 419.934523 58.75865 
+L 424.698617 57.38613 
+L 429.462711 56.007432 
+L 434.226805 54.622764 
+L 438.990898 53.232325 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-line2d_34">
+<path clip-path="url(#L26f2-paad2315081)" d="M 81.683867 216.830361 
+L 86.447961 215.253272 
+L 91.212055 213.676182 
+L 95.976148 212.099092 
+L 100.740242 210.522003 
+L 105.504336 208.944913 
+L 110.26843 207.367823 
+L 115.032523 205.790733 
+L 119.796617 204.213644 
+L 124.560711 202.636554 
+L 129.324805 201.059464 
+L 134.088898 199.482374 
+L 138.852992 197.905285 
+L 143.617086 196.328195 
+L 148.38118 194.751105 
+L 153.145273 193.174016 
+L 157.909367 191.596926 
+L 162.673461 190.019836 
+L 167.437555 188.442746 
+L 172.201648 186.865657 
+L 176.965742 185.288567 
+L 181.729836 183.711477 
+L 186.49393 182.134388 
+L 191.258023 180.557298 
+L 196.022117 178.980208 
+L 200.786211 177.403118 
+L 205.550305 175.826029 
+L 210.314398 174.248939 
+L 215.078492 172.671849 
+L 219.842586 171.09476 
+L 224.60668 169.51767 
+L 229.370773 167.94058 
+L 234.134867 166.36349 
+L 238.898961 164.786401 
+L 243.663055 163.209311 
+L 248.427148 161.632221 
+L 253.191242 160.055132 
+L 257.955336 158.478042 
+L 262.71943 156.900952 
+L 267.483523 155.323862 
+L 272.247617 153.746773 
+L 277.011711 152.169683 
+L 281.775805 150.592593 
+L 286.539898 149.015504 
+L 291.303992 147.438414 
+L 296.068086 145.861324 
+L 300.83218 144.284234 
+L 305.596273 142.707145 
+L 310.360367 141.130055 
+L 315.124461 139.552965 
+L 319.888555 137.975876 
+L 324.652648 136.398786 
+L 329.416742 134.821696 
+L 334.180836 133.244606 
+L 338.94493 131.667517 
+L 343.709023 130.090427 
+L 348.473117 128.513337 
+L 353.237211 126.936248 
+L 358.001305 125.359158 
+L 362.765398 123.782068 
+L 367.529492 122.204978 
+L 372.293586 120.627889 
+L 377.05768 119.050799 
+L 381.821773 117.473709 
+L 386.585867 115.89662 
+L 391.349961 114.31953 
+L 396.114055 112.74244 
+L 400.878148 111.16535 
+L 405.642242 109.588261 
+L 410.406336 108.011171 
+L 415.17043 106.434081 
+L 419.934523 104.856991 
+L 424.698617 103.279902 
+L 429.462711 101.702812 
+L 434.226805 100.125722 
+L 438.990898 98.548633 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L26f2-line2d_35">
+<path clip-path="url(#L26f2-paad2315081)" d="M 81.683867 90.186977 
+L 86.447961 101.743365 
+L 91.212055 111.279527 
+L 95.976148 119.339206 
+L 100.740242 126.27436 
+L 105.504336 132.326012 
+L 110.26843 137.666471 
+L 115.032523 142.423168 
+L 119.796617 146.692966 
+L 124.560711 150.551175 
+L 129.324805 154.057474 
+L 134.088898 157.259923 
+L 138.852992 160.197772 
+L 143.617086 162.903463 
+L 148.38118 165.404103 
+L 153.145273 167.722553 
+L 157.909367 169.878308 
+L 162.673461 171.888241 
+L 167.437555 173.766903 
+L 172.201648 175.526881 
+L 176.965742 177.179133 
+L 181.729836 178.733253 
+L 186.49393 180.197684 
+L 191.258023 181.579889 
+L 196.022117 182.886499 
+L 200.786211 184.123426 
+L 205.550305 185.29596 
+L 210.314398 186.408856 
+L 215.078492 187.466396 
+L 219.842586 188.472451 
+L 224.60668 189.430533 
+L 229.370773 190.343831 
+L 234.134867 191.215253 
+L 238.898961 192.047456 
+L 243.663055 192.84287 
+L 248.427148 193.603728 
+L 253.191242 194.332081 
+L 257.955336 195.029819 
+L 262.71943 195.698687 
+L 267.483523 196.340297 
+L 272.247617 196.956142 
+L 277.011711 197.547608 
+L 281.775805 198.115983 
+L 286.539898 198.662462 
+L 291.303992 199.188162 
+L 296.068086 199.694123 
+L 300.83218 200.181318 
+L 305.596273 200.650655 
+L 310.360367 201.102986 
+L 315.124461 201.539108 
+L 319.888555 201.959772 
+L 324.652648 202.365679 
+L 329.416742 202.757493 
+L 334.180836 203.135845 
+L 338.94493 203.501371 
+L 343.709023 203.854619 
+L 348.473117 204.196101 
+L 353.237211 204.526297 
+L 358.001305 204.845664 
+L 362.765398 205.154633 
+L 367.529492 205.453615 
+L 372.293586 205.742997 
+L 377.05768 206.023148 
+L 381.821773 206.294419 
+L 386.585867 206.557142 
+L 391.349961 206.811634 
+L 396.114055 207.058197 
+L 400.878148 207.297117 
+L 405.642242 207.528668 
+L 410.406336 207.753111 
+L 415.17043 207.970696 
+L 419.934523 208.181659 
+L 424.698617 208.386228 
+L 429.462711 208.58462 
+L 434.226805 208.777042 
+L 438.990898 208.963693 
+" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 2.2"></path>
+</g>
+<g id="L26f2-patch_4">
+<path d="M 57.863398 254.28 
+L 57.863398 8.64 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-patch_5">
+<path d="M 57.863398 254.28 
+L 438.990898 254.28 
+" style="fill: none; stroke: #4a5561; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-text_19">
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(159.150633 30.644442)">within 2 %</text>
+<text style="font-size: 9.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #0b5e6b" transform="translate(162.653758 42.04704)">of lowest</text>
+</g>
+<g id="L26f2-legend_1">
+<g id="L26f2-line2d_36">
+<path d="M 221.680273 56.782959 
+L 232.180273 56.782959 
+L 242.680273 56.782959 
+" style="fill: none; stroke: #1f1d1a; stroke-width: 2.2; stroke-linecap: square"></path>
+</g>
+<g id="L26f2-text_20">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 251.080273 60.457959)" x="251.080273" y="60.457959">Total yearly cost</text>
+</g>
+<g id="L26f2-line2d_37">
+<path d="M 221.680273 72.53378 
+L 232.180273 72.53378 
+L 242.680273 72.53378 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 2.2"></path>
+</g>
+<g id="L26f2-text_21">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 251.080273 76.20878)" x="251.080273" y="76.20878">Energy (steam and cooling water)</text>
+</g>
+<g id="L26f2-line2d_38">
+<path d="M 221.680273 88.2846 
+L 232.180273 88.2846 
+L 242.680273 88.2846 
+" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #0b5e6b; stroke-width: 2.2"></path>
+</g>
+<g id="L26f2-text_22">
+<text style="font-size: 10.5px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f1d1a" transform="rotate(-0 251.080273 91.9596)" x="251.080273" y="91.9596">Exchanger area (capital charge)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="L26f2-paad2315081">
+<rect height="245.64" width="381.1275" x="57.863398" y="8.64"></rect>
+</clippath>
+</defs>
+</svg>
+</div><figcaption><span class="figno">Fig. 3.</span>—Yearly cost of the reaction section's network against minimum approach: energy rises in a straight line, the capital charge on area falls steeply, and the total has a broad, flat bottom. Fuel at an illustrative 3 US$/MMBtu; all costs illustrative.</figcaption></figure><aside class="brush"><b>Sharpen</b><a href="L25.html" title="Lesson 25 — Economic Pipe Diameter. Works a capital-versus-energy optimum in full and shows why its bottom is flat.">Capital against energy</a><span class="b-src">ChE Mētis</span></aside><p>The total cost has a broad, flat bottom. With fuel at an illustrative 3 US$/MMBtu, the lowest cost is near 12.5 K, and anything from about 9.5 K to 17 K is within 2 % of it. With fuel at 8 US$/MMBtu, the best approach falls to about 6.5 K. So the choice matters less than its context: cheap energy and costly exchangers favour a wide approach; dear energy favours a close one.</p><p>Typical minimum approaches are 30–40 K where fouling is heavy or film coefficients are low, and 20–40 K in refineries, where crude preheat trains foul <a class="cite" href="#ref-5">5</a>; 10–20 K for chemical processes and for matches with utilities; and 3–5 K in refrigerated, low-temperature processes, where every kilowatt of cooling costs compressor power <a class="cite" href="#ref-3">3</a>. Choose a larger value when the composite curves run almost parallel, because then every exchanger, not only those at the pinch, works close to the approach <a class="cite" href="#ref-3">3</a>.</p><p><strong>Taking the right data.</strong> The targets are only as good as the stream data. Use the temperature a stream truly must reach, not the one today's network happens to give it: a product cooled to 40 °C because a cooler was sized that way may only need 60 °C. Treat a stream whose heat capacity changes strongly with temperature, such as a boiling or condensing one, as several straight pieces; the method assumes CP is constant over each piece <a class="cite" href="#ref-4">4</a>.</p><aside class="gloss"><b>heat pump</b> A machine, such as a vapour-compression cycle, that uses power to take heat in at a low temperature and deliver it at a higher one.</aside><aside class="brush"><b>Sharpen</b><a href="L03.html" title="Lesson 03 — Low Relative Volatility. A worked vapour-recompression heat pump on a splitter, with its coefficient of performance and payback.">Heat pumps on columns</a><span class="b-src">ChE Mētis</span></aside><p><strong>Placing columns and heat pumps.</strong> A heat pump saves energy only when it takes heat from below the pinch and delivers it above; placed wholly on one side, it simply turns power into heat <a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-7">7</a>. A distillation column works the other way round. It takes heat in at the reboiler and gives it out at the condenser, and it is worth integrating with the rest of the process only when both sit on the same side of the pinch: the reboiler and condenser both above it, or both below it <a class="cite" href="#ref-4">4</a>.</p><p><strong>How far to trust a target.</strong> The targets themselves are exact for the data given: they follow from the energy balance and the chosen approach alone <a class="cite" href="#ref-1">1</a>. What is approximate is everything fed in. CP is taken as constant over each piece of a stream, and one approach is applied to every match, although a match between two poorly transferring streams really needs a wider one than a match with condensing steam <a class="cite" href="#ref-6">6</a>. A target from rough data can be off by more than the savings it promises.</p><p><strong>Changing the process, not only the network.</strong> The targets can be moved by changing the process itself. The plus-minus principle says: make more heat available above the pinch, or need less there; need more heat below the pinch, or make less there <a class="cite" href="#ref-4">4</a>. Changing a column's pressure, a reactor's feed temperature or a stream's target temperature can each shift heat across the pinch in the useful direction.</p><p>A reviewer should ask: were the targets built from measured data, which units sit on the wrong side of the pinch and why, and can the plant start up and survive the loss of any one heat source with the network as drawn?</p><h2 id="common-misconceptions"><span class="secno">§ 6</span><span class="sectitle">Common Misconceptions</span></h2><p><strong>"A new exchanger between a hot and a cold stream always saves energy."</strong> Only if it moves heat the right way relative to the pinch. An exchanger that cools a stream above the pinch to heat one below it adds steam and cooling, exactly as Equation (2) says, even though heat clearly moved from hot to cold.</p><p><strong>"Hit the target and the job is done."</strong> The target is a bound, not a design. A network that obeys every pinch rule may contain several small, uneconomic exchangers and may be hard to operate, so experienced engineers accept some cross-pinch heat for cost, layout or safety reasons, and they know exactly what each exception costs <a class="cite" href="#ref-3">3</a>.</p><p><strong>"The pinch is a fixed property of the plant."</strong> It is a temperature that comes from the stream data and the chosen approach. Change a feed temperature, a column pressure or the approach, and the pinch moves, sometimes far.</p><h2 id="in-practice"><span class="secno">§ 7</span><span class="sectitle">In Practice</span></h2><p><strong>Field signs.</strong> Cross-pinch heat leaves fingerprints you can find on the control system and the plot plan:</p><ul><li>A cooler working on a stream that is hotter than the pinch: its inlet temperature is above the hot-side pinch.</li><li>A steam heater on a stream that is colder than the pinch: its cold inlet is below the cold-side pinch.</li><li>Steam heaters and coolers running hard in the same section at the same time.</li><li>Steam use well above the target, and stable from year to year. A cross-pinch loss is built into the piping; it does not grow with run length.</li></ul><p><strong>What to check first.</strong> Build the stream table from at least a few weeks of plant data, closed against flows and duties, and calculate the targets. Then list every exchanger, process-to-process units as well as heaters and coolers, with its inlet and outlet temperatures, and mark the heat each one moves across the pinch. The gap between today's steam and the target equals the sum of those cross-pinch duties, so the list should explain the whole gap <a class="cite" href="#ref-3">3</a><span class="cite-sep">,</span><a class="cite" href="#ref-4">4</a>. If it does not, check the data first. Pinch studies typically find savings of 10–35 % of purchased fuel, depending on the industry, though not all of it proves worth building <a class="cite" href="#ref-3">3</a>.</p><p><strong>Common misdiagnoses.</strong> High steam is often blamed on exchanger fouling. Fouling is real, but it grows over a run and recovers after cleaning, while a cross-pinch loss is there from the first day. Another mistake is to add recovery exchangers wherever a hot and a cold line run side by side; without a pinch check, some of them move heat the wrong way.</p><p><strong>Practical rules.</strong> Never transfer heat across the pinch, never cool above it, never heat with steam below it, unless the cost of the exception is known and accepted. Keep every exchanger at or above the minimum approach chosen for the design. Keep utility heaters and coolers in the network, sized for start-up and for the loss of any one heat source.</p><p><strong>A scenario.</strong> The reaction section above uses 1,650 kW of steam against a target of 750 kW. An energy review has a month to propose fixes. The data are good but not perfect: flows are metered, but some temperatures come from local gauges.</p><ol><li><strong>Confirm the gap.</strong> The engineer builds the stream table from four weeks of data, checks that the heat balance closes and repeats the problem table. The target of 750 kW and the pinch at 150/140 °C stand.</li><li><strong>List the crossings.</strong> The engineer marks every exchanger against the pinch. No process-to-process exchanger crosses it, but two utility exchangers are on the wrong side. The bottoms product's water cooler, E-105, cools it from 170 °C to 130 °C, so part of its duty is above the pinch. The reactor feed's steam heater, E-104, heats it from 120 °C to 140 °C, entirely below the cold-side pinch.<div aria-label="Calculation: Cross-pinch heat in today's network" class="calc" role="group"><div class="calc-t">Cross-pinch heat in today's network</div><div class="calc-row"><span class="calc-l">E-105, cooling above the pinch</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>25</mn><mo>×</mo><mo stretchy="false">(</mo><mn>170</mn><mo>−</mo><mn>150</mn><mo stretchy="false">)</mo><mo>=</mo><mn>500</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 25 \times (170-150) = 500\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">170</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">150</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">500</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">E-104, steam below the pinch</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>20</mn><mo>×</mo><mo stretchy="false">(</mo><mn>140</mn><mo>−</mo><mn>120</mn><mo stretchy="false">)</mo><mo>=</mo><mn>400</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 20 \times (140-120) = 400\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">140</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">120</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">400</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Total, compare with the gap</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>500</mn><mo>+</mo><mn>400</mn><mo>=</mo><mn>900</mn><mtext> kW</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 500 + 400 = 900\ \text{kW}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">900</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></div></div></li></ol><p>The two exchangers explain the whole 900 kW gap, which confirms the diagnosis.</p><ol><li><strong>Find a fix for the larger crossing.</strong> The 500 kW that E-105 throws away above the pinch should go to a cold stream above the pinch. The recycle stream enters at 140 °C and has a CP of 30 kW/K, so a new exchanger can cool the bottoms from 170 °C to 150 °C while warming the recycle from 140 °C upward, and the recycle's steam heater should do up to 500 kW less. The words "up to" matter: the new unit raises the inlet temperature of any exchanger downstream of it on the recycle, so those exchangers lose driving force and recover less. Before claiming the 500 kW, re-rate the whole network at its existing areas with the new exchanger in place.<div aria-label="Calculation: New exchanger, bottoms to recycle" class="calc" role="group"><div class="calc-t">New exchanger, bottoms to recycle</div><div class="calc-row"><span class="calc-l">Recycle outlet</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>140</mn><mo>+</mo><mfrac><mn>500</mn><mn>30</mn></mfrac><mo>=</mo><mn>156.7</mn><msup><mtext> </mtext><mo lspace="0em" rspace="0em">∘</mo></msup><mtext>C</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 140 + \frac{500}{30} = 156.7\ ^{\circ}\text{C}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">140</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">30</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">500</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7241em;"></span><span class="mord">156.7</span><span class="mord"><span class="mspace"> </span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∘</span></span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Approach at hot end</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>170</mn><mo>−</mo><mn>156.7</mn><mo>=</mo><mn>13.3</mn><mtext> K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 170 - 156.7 = 13.3\ \text{K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">170</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">156.7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">13.3</span><span class="mspace"> </span><span class="mord text"><span class="mord">K</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Approach at cold end</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>150</mn><mo>−</mo><mn>140</mn><mo>=</mo><mn>10</mn><mtext> K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 150 - 140 = 10\ \text{K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">150</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">140</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">10</span><span class="mspace"> </span><span class="mord text"><span class="mord">K</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Log-mean difference</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>13.3</mn><mo>−</mo><mn>10</mn></mrow><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>13.3</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mn>11.6</mn><mtext> K</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{13.3 - 10}{\ln(13.3/10)} = 11.6\ \text{K}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">ln</span><span class="mopen">(</span><span class="mord">13.3/10</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">13.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">10</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">11.6</span><span class="mspace"> </span><span class="mord text"><span class="mord">K</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Area, U = 0.4 kW/m²·K</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>500</mn><mrow><mn>0.4</mn><mo>×</mo><mn>11.6</mn></mrow></mfrac><mo>=</mo><mn>108</mn><mtext> </mtext><msup><mtext>m</mtext><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{500}{0.4 \times 11.6} = 108\ \text{m}^{2}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">11.6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">500</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord">108</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></div></div></li></ol><p>Both ends meet the 10 K approach. Matching the bottoms with the reactor feed instead would fail: the feed's CP of 20 kW/K is smaller than the bottoms' 25, so the feed would leave at 165 °C and the hot end would have only 5 K.</p><ol><li><strong>Weigh the money.</strong> The exchanger saves 500 kW of steam and 500 kW of cooling. With fuel at an illustrative 3 US$/MMBtu and the costs listed in Basis of the Numbers, and an installed cost of SAR 0.3–1.0 million (also illustrative):<div aria-label="Calculation: Value of the new exchanger, fuel at 3 US$/MMBtu" class="calc" role="group"><div class="calc-t">Value of the new exchanger, fuel at 3 US$/MMBtu</div><div class="calc-row"><span class="calc-l">Steam, per kW for a year</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>8,000</mn><mo>×</mo><mn>0.003412</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3.75</mn></mrow><mn>0.85</mn></mfrac><mo>=</mo><mn>361</mn><mtext> SAR</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{8{,}000 \times 0.003412 \times 3 \times 3.75}{0.85} = 361\ \text{SAR}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.85</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.003412</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3.75</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">361</span><span class="mspace"> </span><span class="mord text"><span class="mord">SAR</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Saving</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>500</mn><mo>×</mo><mn>361</mn><mo>+</mo><mn>500</mn><mo>×</mo><mn>40</mn><mo>=</mo><mn>200,500</mn><mtext> SAR/y</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 500 \times 361 + 500 \times 40 = 200{,}500\ \text{SAR/y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">361</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">200</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span><span class="mspace"> </span><span class="mord text"><span class="mord">SAR/y</span></span></span></span></span></span></div><div class="calc-row"><span class="calc-l">Payback, low cost</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>300,000</mn><mn>200,500</mn></mfrac><mo>=</mo><mn>1.5</mn><mtext> y</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{300{,}000}{200{,}500} = 1.5\ \text{y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">200</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">300</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1.5</span><span class="mspace"> </span><span class="mord text"><span class="mord">y</span></span></span></span></span></span></div><div class="calc-row ans"><span class="calc-l">Payback, high cost</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1,000,000</mn><mn>200,500</mn></mfrac><mo>=</mo><mn>5.0</mn><mtext> y</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{1{,}000{,}000}{200{,}500} = 5.0\ \text{y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">200</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">500</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5.0</span><span class="mspace"> </span><span class="mord text"><span class="mord">y</span></span></span></span></span></span></div></div></li></ol><p>At 8 US$/MMBtu the steam is worth SAR 963 per kW for a year and the payback is about two years even at the high cost. The case for the exchanger does not hang on the fuel price.</p><ol><li><strong>Decide.</strong> Build the bottoms-to-recycle exchanger. Keep the existing recycle steam heater in place and able to carry the full duty, with a bypass on the new exchanger, so the reactor can start up before the column makes bottoms and can keep running if the column trips. E-104's 400 kW also has a fix: a second small exchanger on the same bottoms line, cooling it from 150 °C to 134 °C against the feed from 120 °C to 140 °C (approaches 10 K and 14 K, about 84 m² at the same coefficient), worth about the same per kilowatt. Hold it as phase two: both new units would then work at the 10 K approach on a column bottoms stream that may foul, so first confirm the fouling rate and the re-rated savings from the first unit.</li><li><strong>Check it against the rules.</strong> No new exchanger crosses the pinch, and both approaches are at least 10 K. The remaining 400 kW of steam below the pinch is a known, accepted exception, and its cost is known:<div aria-label="Calculation: Cost of the accepted exception, fuel at 3 US$/MMBtu" class="calc" role="group"><div class="calc-t">Cost of the accepted exception, fuel at 3 US$/MMBtu</div><div class="calc-row ans"><span class="calc-l">E-104's 400 kW</span><span class="calc-m math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mn>400</mn><mo>×</mo><mn>361</mn><mo>+</mo><mn>400</mn><mo>×</mo><mn>40</mn><mo>=</mo><mn>160,400</mn><mtext> SAR/y</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 400 \times 361 + 400 \times 40 = 160{,}400\ \text{SAR/y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">361</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">160</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span><span class="mspace"> </span><span class="mord text"><span class="mord">SAR/y</span></span></span></span></span></span></div></div></li></ol><p>The steam heater stays sized for start-up and loss of the column, so the reactor's feed temperature is protected.</p><aside class="gloss"><b>management of change</b> The formal procedure that reviews a plant modification for hazards, documents and training before it is built.</aside><aside class="gloss"><b>thermal relief</b> A small relief valve that protects a liquid-full, blocked-in exchanger side from the pressure rise when the trapped liquid is heated.</aside><p>Before acting, confirm: that the bottoms flow is steady whenever the recycle runs; that the steam heater stays the final temperature control and can absorb swings of up to 500 kW when the column's bottoms flow or temperature moves, since the column now disturbs the reactor feed; that the pressures and compositions make a tube leak between the two streams acceptable for product quality and safety; that the bottoms fouling rate suits a 10 K approach; that the new exchanger's pressure drop fits both pumps; and that the blocked-in side has thermal relief and the change goes through management of change and a hazard review. The decision would change if the bottoms flow is intermittent, if a leak would contaminate the recycle with something the reactor cannot accept, or if corrected data move the pinch.</p><h2 id="key-takeaways"><span class="secno">§ 8</span><span class="sectitle">Key Takeaways</span></h2><ol><li><strong>Temperature limits heat recovery, not quantity.</strong> A plant with more heat than it needs can still need steam, because heat cannot be pushed up past the pinch.</li><li><strong>The pinch splits every heat-recovery problem in two.</strong> Above it the plant is short of heat and needs only steam; below it the plant has heat to spare and needs only cooling.</li><li><strong>Every kilowatt that crosses the pinch is paid twice.</strong> It must be bought again as steam above and thrown away again as cooling below, so the gap to the target is the sum of all such crossings.</li><li><strong>The minimum approach is an economic choice with a flat optimum.</strong> Pick it from fouling, film coefficients and the cost of energy, and do not chase the last few kelvin.</li><li><strong>A target is a bound, not a design.</strong> Accept exceptions for operability, layout and safety when you know their cost, and always keep utilities sized for start-up and for the loss of a heat source.</li></ol><h2 id="basis-of-the-numbers"><span class="sectitle">Basis of the Numbers</span></h2><ul><li><strong>Streams.</strong> Illustrative case. Reactor effluent 250 → 40 °C, CP 15 kW/K; column bottoms 200 → 80 °C, CP 25 kW/K; reactor feed 20 → 180 °C, CP 20 kW/K; recycle 140 → 230 °C, CP 30 kW/K. CP is taken as constant for each stream; a real stream with a varying CP would be split into pieces.</li><li><strong>Cascade.</strong> The problem table uses temperatures shifted by half the approach (hot streams 5 K down, cold streams 5 K up), so heat can pass between any hot and cold stream in the same band. The bands in the table and Figure 1 are labelled with the real hot and cold temperatures.</li><li><strong>Utilities.</strong> Steam (or hot oil) hot enough to heat the recycle to 230 °C; cooling water 30 → 40 °C. Water's specific heat, 4.1785 kJ/kg·K at 30 °C and 4.1786 at 40 °C, is measured data (Osborne, Stimson and Ginnings, via Cranium) <a class="cite" href="#ref-8">8</a>.</li><li><strong>Area.</strong> Rough area target from the composite curves, with the steam condensing at 260 °C and the cooling water warming from 30 °C to 40 °C, divided into heat-flow intervals, with every film coefficient 0.8 kW/m²·K (an overall coefficient of 0.4 kW/m²·K) and pure counter-current flow. Real film coefficients differ from stream to stream, so real areas can be 10–30 % off this target in either direction; the trend with approach is what the figure shows.</li><li><strong>Costs.</strong> All illustrative. Fuel at 3 or 8 US$/MMBtu, boiler efficiency 85 %, 8,000 hours a year, 3.75 SAR per US$, giving SAR 361 (or 963) per kW of steam per year; cooling SAR 40 per kW per year; exchanger area US$ 800 per m² installed, charged at 20 % a year. Doubling the area cost moves the best approach up by about 5–7 K; the flat bottom remains.</li><li><strong>Scenario.</strong> Today's network, the exchangers E-104 and E-105 and the overall coefficient of 0.4 kW/m²·K for the new exchanger are illustrative.</li></ul><h2 id="references"><span class="sectitle">References</span></h2><p id="ref-1">[1] B. Linnhoff, J. R. Flower (1978). "Synthesis of heat exchanger networks: I. Systematic generation of energy optimal networks." AIChE Journal 24(4), 633–642. <a href="https://doi.org/10.1002/aic.690240411" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/aic.690240411</a></p><p id="ref-2">[2] B. Linnhoff, E. Hindmarsh (1983). "The pinch design method for heat exchanger networks." Chemical Engineering Science 38(5), 745–763. <a href="https://doi.org/10.1016/0009-2509(83" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0009-2509(83</a>)80185-7</p><p id="ref-3">[3] Natural Resources Canada, CANMET Energy Technology Centre – Varennes (2003). "Pinch Analysis: For the Efficient Use of Energy, Water &amp; Hydrogen." Section 3.2: Figure 3.6 and heat across the pinch, p. 26; selection of ΔTmin, pp. 26–28; heat pumps, pp. 35–36; typical savings, pp. 21–22; design rules and flexibility, pp. 38–39. <a href="https://pubdb.bfe.admin.ch/en/publication/download/1378" target="_blank" rel="noopener noreferrer">https://pubdb.bfe.admin.ch/en/publication/download/1378</a> (archived official copy: <a href="https://publications.gc.ca/collections/collection_2012/rncan-nrcan/M39-96-2003-eng.pdf" target="_blank" rel="noopener noreferrer">https://publications.gc.ca/collections/collection_2012/rncan-nrcan/M39-96-2003-eng.pdf</a>)</p><p id="ref-4">[4] T. Gundersen (2000). "A Process Integration Primer." IEA Implementing Agreement on Process Integration, SINTEF Energy Research, Trondheim. Constant mCp and the plus-minus principle, p. 16; each kW across the pinch needs an extra 1 kW of steam and of cooling water, p. 18; reasons to exclude matches, p. 14. <a href="https://pubdb.bfe.admin.ch/en/publication/download/1401" target="_blank" rel="noopener noreferrer">https://pubdb.bfe.admin.ch/en/publication/download/1401</a></p><p id="ref-5">[5] M. Rokni (2016). "Introduction to Pinch Technology." Technical University of Denmark (DTU), Section of Thermal Energy. Pinch rules, §3.3; typical ΔTmin by sector, Table 9. <a href="https://backend.orbit.dtu.dk/ws/files/123620478/Pinch_Tech_1.pdf" target="_blank" rel="noopener noreferrer">https://backend.orbit.dtu.dk/ws/files/123620478/Pinch_Tech_1.pdf</a></p><p id="ref-6">[6] NPTEL, course 103107094, Module 4. "Problem Table Algorithm," Lecture 11, and "Global and stream specific ΔTmin and its relevance," Lecture 24, Table 24.2. <a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture2/lecture2.pdf" target="_blank" rel="noopener noreferrer">https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture2/lecture2.pdf</a> ; <a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture15/lecture15.pdf" target="_blank" rel="noopener noreferrer">https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture15/lecture15.pdf</a></p><p id="ref-7">[7] D. W. Townsend, B. Linnhoff (1983). "Heat and power networks in process design. Part I: Criteria for placement of heat engines and heat pumps in process networks." AIChE Journal 29(5), 742–748. <a href="https://doi.org/10.1002/aic.690290508" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/aic.690290508</a></p><p id="ref-8">[8] N. S. Osborne, H. F. Stimson, D. C. Ginnings (1939). "Measurements of heat capacity and heat of vaporization of water in the range 0° to 100° C." Journal of Research of the National Bureau of Standards 23(2), 197–260. <a href="https://doi.org/10.6028/jres.023.008" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/jres.023.008</a> (via Cranium)</p><h2 id="further-reading"><span class="sectitle">Further Reading</span></h2><ul><li>Natural Resources Canada (2003), reference 3: a plain, well-illustrated guide to pinch analysis, with typical savings by industry and the extension to water and hydrogen networks. <a href="https://pubdb.bfe.admin.ch/en/publication/download/1378" target="_blank" rel="noopener noreferrer">https://pubdb.bfe.admin.ch/en/publication/download/1378</a></li><li>Gundersen (2000), reference 4: the IEA tutorial; strongest on retrofit, on the limits of the pinch rules and on when mathematical programming does better. <a href="https://pubdb.bfe.admin.ch/en/publication/download/1401" target="_blank" rel="noopener noreferrer">https://pubdb.bfe.admin.ch/en/publication/download/1401</a></li><li>I. C. Kemp (2007). "Pinch Analysis and Process Integration," 2nd edition, Butterworth-Heinemann: the standard practitioner's book, with worked studies and the grand composite curve for choosing steam levels. <a href="https://doi.org/10.1016/B978-0-7506-8260-2.X5001-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/B978-0-7506-8260-2.X5001-9</a></li><li>Linnhoff and Hindmarsh (1983), reference 2: the original pinch design method, still the clearest statement of why a network should be designed outward from the pinch. <a href="https://doi.org/10.1016/0009-2509(83" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0009-2509(83</a>)80185-7</li><li>NPTEL Module 4 lectures, reference 6: step-by-step problem tables and the effect of the minimum approach, with a refinery table of typical approaches. <a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture15/lecture15.pdf" target="_blank" rel="noopener noreferrer">https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture15/lecture15.pdf</a></li><li>"Pinch and Minimum Utility Usage," University of Oklahoma chemical engineering design course slides: a compact walk through the problem table and composite curves. <a href="https://ou.edu/class/che-design/a-design/Minimum%20Utility.pdf" target="_blank" rel="noopener noreferrer">https://ou.edu/class/che-design/a-design/Minimum%20Utility.pdf</a></li></ul>
+</main>
+<details id="sources-consulted" class="consulted"><summary>All 19 sources consulted while compiling and fact-checking this lesson</summary><ol><li><a href="https://natural-resources.canada.ca/energy-efficiency/pinch-analysis-guide" target="_blank" rel="noopener">Pinch Analysis Guide (Natural Resources Canada)</a></li><li><a href="https://natural-resources.canada.ca/energy-efficiency/process-integration-approach" target="_blank" rel="noopener">Process Integration Approach (Natural Resources Canada)</a></li><li><a href="https://publications.gc.ca/site/eng/419215/publication.html" target="_blank" rel="noopener">Pinch analysis - for the efficient use of energy, water &amp; hydrogen: catalogue record M39-96/2003E-PDF</a></li><li><a href="https://publications.gc.ca/collections/collection_2012/rncan-nrcan/M39-96-2003-eng.pdf" target="_blank" rel="noopener">Pinch Analysis: For the Efficient Use of Energy, Water &amp; Hydrogen (NRCan 2003), archived official PDF</a></li><li><a href="https://pubdb.bfe.admin.ch/en/publication/download/1378" target="_blank" rel="noopener">Pinch Analysis: For the Efficient Use of Energy, Water &amp; Hydrogen (NRCan 2003), copy</a></li><li><a href="https://pubdb.bfe.admin.ch/en/publication/download/1401" target="_blank" rel="noopener">Gundersen (2000), A Process Integration Primer, IEA / SINTEF</a></li><li><a href="https://backend.orbit.dtu.dk/ws/files/123620478/Pinch_Tech_1.pdf" target="_blank" rel="noopener">Rokni (2016), Introduction to Pinch Technology, DTU</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture2/lecture2.pdf" target="_blank" rel="noopener">NPTEL 103107094, Lecture 11: Problem Table Algorithm</a></li><li><a href="https://archive.nptel.ac.in/content/storage2/courses/103107094/module4/lecture15/lecture15.pdf" target="_blank" rel="noopener">NPTEL 103107094, Lecture 24: Global and stream specific ΔTmin</a></li><li><a href="https://ou.edu/class/che-design/a-design/Minimum%20Utility.pdf" target="_blank" rel="noopener">Pinch and Minimum Utility Usage, University of Oklahoma ChE design slides</a></li><li><a href="https://doi.org/10.1002/aic.690240411" target="_blank" rel="noopener">Linnhoff &amp; Flower (1978), Synthesis of heat exchanger networks I, AIChE J (DOI record)</a></li><li><a href="https://doi.org/10.1016/0009-2509(83)80185-7" target="_blank" rel="noopener">Linnhoff &amp; Hindmarsh (1983), The pinch design method for heat exchanger networks, Chem Eng Sci (DOI record)</a></li><li><a href="https://doi.org/10.1002/aic.690290508" target="_blank" rel="noopener">Townsend &amp; Linnhoff (1983), Heat and power networks in process design Part I, AIChE J (Crossref record)</a></li><li><a href="https://doi.org/10.6028/jres.023.008" target="_blank" rel="noopener">Osborne, Stimson &amp; Ginnings (1939), heat capacity of water 0-100 °C, J Res NBS (Crossref record)</a></li><li><a href="https://doi.org/10.1016/B978-0-7506-8260-2.X5001-9" target="_blank" rel="noopener">Kemp (2007), Pinch Analysis and Process Integration, 2nd ed. (Crossref record)</a></li><li><a href="https://www.molecularknowledge.com/" target="_blank" rel="noopener">Cranium physical-property knowledge base (Molecular Knowledge Systems)</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L06.html" target="_blank" rel="noopener">ChE Mētis Lesson 06 — Heat-Exchanger Fouling and Cleaning</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L25.html" target="_blank" rel="noopener">ChE Mētis Lesson 25 — Economic Pipe Diameter</a></li><li><a href="https://almalkifh.github.io/ChemE-lessons/lessons/L03.html" target="_blank" rel="noopener">ChE Mētis Lesson 03 — Low Relative Volatility</a></li></ol></details>
+<p class="colophon"><b>Colophon</b><br><span class="num">19</span> sources read · <span class="num">8</span> cited · <span class="num">44</span> claims fact-checked (<span class="num">15</span> corrected) · <span class="num">2</span> equations · <span class="num">10</span> worked calculations · <span class="num">3</span> figures · <span class="num">4</span> terms defined · <span class="num">4,161</span> words · <span class="num">115,161</span> AI tokens spent on the independent fact-check</p>
+<nav class="prevnext"><a class="pn prev" href="L25.html"><span>← Lesson XXV</span>Economic Pipe Diameter</a><span></span></nav>
+<footer class="site-foot"><a href="../lessons.html">All lessons</a> · <a href="../terms.html">Glossary</a> · <a href="../about.html">About</a> · <a href="../changelog.html">Changelog</a></footer>
+</article>
+</body>
+</html>

@@ -516,5 +516,27 @@
   },
   "teaser": "How the cost of a pipe and the cost of pushing liquid through it balance as the diameter changes, why that balance…",
   "place": "piping"
+ },
+ {
+  "number": 26,
+  "date": "2026-12-25",
+  "date_human": "25 Dec 2026",
+  "title": "Pinch Analysis for Heat Recovery",
+  "subtitle": "More Heat Than You Need, Still Buying Steam: The Pinch and the Limits of Heat Recovery",
+  "dek": "Why a plant with spare heat still needs steam, how one temperature splits every heat-recovery problem in two, and how an engineer finds the steam a heat-exchanger network wastes.",
+  "kicker": "PROCESS DESIGN · ENERGY INTEGRATION · LESSON 26",
+  "read_min": 14,
+  "tags": [
+   "Energy",
+   "Heat transfer",
+   "Economics"
+  ],
+  "audio": {
+   "file": "audio/L26.mp3",
+   "bytes": 3458594,
+   "seconds": 576
+  },
+  "teaser": "Why a plant with spare heat still needs steam, how one temperature splits every heat-recovery problem in two, and how…",
+  "place": "heat"
  }
 ]
