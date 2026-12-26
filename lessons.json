@@ -538,5 +538,26 @@
   },
   "teaser": "Why a plant with spare heat still needs steam, how one temperature splits every heat-recovery problem in two, and how…",
   "place": "heat"
+ },
+ {
+  "number": 27,
+  "date": "2026-12-26",
+  "date_human": "26 Dec 2026",
+  "title": "Secondary Dust Explosions",
+  "subtitle": "One Millimetre on the Beams: How a Small Dust Explosion Levels a Whole Building",
+  "dek": "Why a small explosion inside one machine can destroy a whole building, how to tell when the dust lying around a plant has become fuel, and how an engineer judges housekeeping, enclosures and explosion protection.",
+  "kicker": "PROCESS SAFETY · DUST EXPLOSIONS · LESSON 27",
+  "read_min": 15,
+  "tags": [
+   "Process safety",
+   "Troubleshooting"
+  ],
+  "audio": {
+   "file": "audio/L27.mp3",
+   "bytes": 3571490,
+   "seconds": 595
+  },
+  "teaser": "Why a small explosion inside one machine can destroy a whole building, how to tell when the dust lying around a plant…",
+  "place": "solids"
  }
 ]

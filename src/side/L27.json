@@ -1,0 +1,107 @@
+{
+ "nom": [
+  [
+   "C",
+   "dust in the air once the layer is lifted",
+   "g/m³"
+  ],
+  [
+   "\\rho_b",
+   "bulk density of the settled dust layer",
+   "kg/m³"
+  ],
+  [
+   "h",
+   "thickness of the layer",
+   "m"
+  ],
+  [
+   "H",
+   "depth of the cloud the layer is lifted into",
+   "m"
+  ],
+  [
+   "\\left(\\frac{dP}{dt}\\right)_{\\text{max}}",
+   "maximum rate of pressure rise in a closed vessel",
+   "bar/s"
+  ],
+  [
+   "V",
+   "volume of the vessel",
+   "m³"
+  ],
+  [
+   "K_{St}",
+   "dust explosion index from a standard closed-vessel test",
+   "bar·m/s"
+  ]
+ ],
+ "gloss": [
+  [
+   "bulk density",
+   "The mass of a powder or dust layer divided by the volume it occupies, including the air between the grains; much lower than the density of the solid itself."
+  ],
+  [
+   "explosion pentagon",
+   "The five conditions a dust explosion needs together: fuel, oxygen, an ignition source, dust dispersed as a cloud, and confinement."
+  ],
+  [
+   "tramp metal",
+   "Stray pieces of metal, such as bolts or wire, carried along with a product, which can strike sparks or heat up in mills and conveyors."
+  ],
+  [
+   "flameless vent",
+   "A device fitted over an explosion vent that lets the pressure out but holds back the flame and burning dust, so the vent can discharge indoors."
+  ],
+  [
+   "management of change",
+   "The formal procedure that reviews a plant modification for hazards, documents and training before it is built."
+  ],
+  [
+   "dust hazard analysis",
+   "A systematic review of where combustible dust is present in a plant, how it could ignite, and which safeguards control each hazard."
+  ]
+ ],
+ "brush": [
+  {
+   "anchor": "balanced combustion equation",
+   "topic": "Combustion stoichiometry",
+   "why": "Balancing a combustion equation and turning mole ratios into masses of fuel and air.",
+   "title": "4.4 Chemical Equations and Stoichiometry (sections “Mass Relations in Chemical Equations” and “Air-to-fuel ratios in combustion”)",
+   "source": "Chemistry LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chem1_(Lower)/04%3A_The_Basics_of_Chemistry/4.04%3A_Chemical_Equations_and_Stoichiometry"
+  },
+  {
+   "anchor": "Counting the moles of oxygen",
+   "topic": "Gas stoichiometry",
+   "why": "Using the ideal-gas law to find the moles of a gas in a volume and react them.",
+   "title": "7.4 Stoichiometry of Gaseous Substances, Mixtures, and Reactions (section “Chemical Stoichiometry and Gases”)",
+   "source": "Chemistry LibreTexts",
+   "url": "https://chem.libretexts.org/Courses/Manchester_University/CHEM_111_and_CHEM_113_(General_Chemistry_I_and_II)/07%3A_The_Gas_Phase_is_Different/7.04%3A_Stoichiometry_of_Gaseous_Substances_Mixtures_and_Reactions"
+  },
+  {
+   "anchor": "The cube-root law says",
+   "topic": "K_St and dust classes",
+   "why": "How K_St is measured, the St classes, and how fineness changes explosion violence.",
+   "title": "Combustion and Explosion Characteristics of Dusts, sections 2 and 6",
+   "source": "IFA (DGUV)",
+   "url": "https://www.dguv.de/medien/ifa/en/gestis/expl/manual45e.pdf"
+  },
+  {
+   "anchor": "earthing of equipment and people",
+   "topic": "Static ignition",
+   "why": "How charge builds up and when a discharge can ignite a flammable atmosphere.",
+   "title": "Lesson 10 — Static Electricity in Liquid Handling",
+   "source": "ChE Mētis",
+   "url": "L10.html"
+  },
+  {
+   "anchor": "an explosion vent that bursts open",
+   "topic": "Explosion venting",
+   "why": "What vents do, where they must discharge, and the alternatives of suppression and isolation.",
+   "title": "Explosion relief (COMAH Technical Measures)",
+   "source": "HSE",
+   "url": "https://www.hse.gov.uk/comah/sragtech/techmeasexplosio.htm"
+  }
+ ]
+}

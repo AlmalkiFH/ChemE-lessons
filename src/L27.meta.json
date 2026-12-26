@@ -1,0 +1,40 @@
+{
+ "number": 27,
+ "topic": "Secondary Dust Explosions",
+ "place": "solids",
+ "date": "2026-12-26",
+ "tags": [
+  "Process safety",
+  "Troubleshooting"
+ ],
+ "synopsis": "A heap of sugar on the floor will not explode, yet a layer of the same sugar thinner than a coin can feed an explosion that brings a building down. This lesson shows why, how to turn the thickness of settled dust into a concentration in the air, and how to judge housekeeping, enclosures and explosion protection on a real plant.",
+ "fact_checked": true,
+ "sources_consulted": 24,
+ "fact_check": {
+  "checked": 64,
+  "corrected": 23,
+  "removed": 0
+ },
+ "tokens": {
+  "fact_check": 108562
+ },
+ "call": {
+  "q": "A dusty mill hall has a 2 mm sugar layer on the beams over 60 m² (criterion 1.6 mm, 30 m²). Next week, steel covers go on the outlet conveyor to stop spillage. What do you do about the covers?",
+  "options": [
+   {
+    "text": "Install them as planned; covers keep dust in, so they reduce the hazard.",
+    "why": "A closed cover with no extraction is a space where a cloud forms, with nothing to relieve its pressure. That is how the Imperial Sugar primary explosion started."
+   },
+   {
+    "text": "Hold them until dust extraction and explosion protection (venting outside, suppression or containment, plus isolation) are designed in.",
+    "right": true,
+    "why": "Every new enclosure around dusty equipment needs extraction plus explosion protection and isolation. Fix the dust leak and clean the beams first."
+   }
+  ]
+ },
+ "audio": {
+  "file": "audio/L27.mp3",
+  "bytes": 3571490,
+  "seconds": 595
+ }
+}
